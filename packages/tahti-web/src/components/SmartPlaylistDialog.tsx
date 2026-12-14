@@ -19,7 +19,7 @@ import type {
   NativeSmartRule,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 import {
   EMPTY_SMART,
   needsSecondValue,
@@ -49,7 +49,7 @@ export function SmartPlaylistDialog({
   onClose,
   onSaved,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [draft, setDraft] = useState<NativeSmartDefinition>(EMPTY_SMART);
   const [saving, setSaving] = useState(false);
   const [matches, setMatches] = useState<number | null>(null);
@@ -85,7 +85,7 @@ export function SmartPlaylistDialog({
             setProblem(
               failure instanceof Error
                 ? failure.message
-                : t('smartPlaylistDialogStates.invalidRule'),
+                : t('library:smartPlaylistDialogStates.invalidRule'),
             );
           }
         });
@@ -129,11 +129,11 @@ export function SmartPlaylistDialog({
     <Dialog.Root isOpen={editing !== null} onClose={onClose}>
       <Dialog.Title>
         {editing?.id
-          ? t('smartPlaylistDialogStates.editSmartPlaylist')
-          : t('smartPlaylistDialogStates.newSmartPlaylist')}
+          ? t('library:smartPlaylistDialogStates.editSmartPlaylist')
+          : t('library:smartPlaylistDialogStates.newSmartPlaylist')}
       </Dialog.Title>
       <Dialog.Description>
-        {t('smartPlaylist.aSmartPlaylistFollowsYour')}
+        {t('library:smartPlaylist.aSmartPlaylistFollowsYour')}
       </Dialog.Description>
       <form
         onSubmit={(event) => {
@@ -144,7 +144,7 @@ export function SmartPlaylistDialog({
         <div className="flex max-h-[60vh] flex-col gap-3 overflow-y-auto py-2">
           <Input
             autoComplete="off"
-            label={t('smartPlaylist.name')}
+            label={t('library:smartPlaylist.name')}
             value={draft.name}
             onChange={(event) =>
               setDraft((current) => ({ ...current, name: event.target.value }))
@@ -152,13 +152,19 @@ export function SmartPlaylistDialog({
           />
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium" aria-hidden>
-              {t('smartPlaylist.includeTracksThatMatch')}
+              {t('library:smartPlaylist.includeTracksThatMatch')}
             </span>
             <FilterChips
-              aria-label={t('smartPlaylist.includeTracksThatMatch')}
+              aria-label={t('library:smartPlaylist.includeTracksThatMatch')}
               items={[
-                { id: 'all', label: t('smartPlaylistDialog.allOfTheRules') },
-                { id: 'any', label: t('smartPlaylistDialog.anyOfTheRules') },
+                {
+                  id: 'all',
+                  label: t('library:smartPlaylistDialog.allOfTheRules'),
+                },
+                {
+                  id: 'any',
+                  label: t('library:smartPlaylistDialog.anyOfTheRules'),
+                },
               ]}
               selected={draft.matchAll ? 'all' : 'any'}
               onChange={(id) =>
@@ -168,7 +174,7 @@ export function SmartPlaylistDialog({
           </div>
           <ul
             className="flex flex-col gap-2"
-            aria-label={t('smartPlaylist.rules')}
+            aria-label={t('library:smartPlaylist.rules')}
           >
             {draft.rules.map((rule, index) => (
               <li
@@ -176,7 +182,7 @@ export function SmartPlaylistDialog({
                 className="border-border flex flex-wrap items-end gap-2 rounded-md border p-2"
               >
                 <Select
-                  label={t('smartPlaylist.field')}
+                  label={t('library:smartPlaylist.field')}
                   value={rule.field}
                   onValueChange={(field) =>
                     setRule(index, withField(rule, field as typeof rule.field))
@@ -187,7 +193,7 @@ export function SmartPlaylistDialog({
                   }))}
                 />
                 <Select
-                  label={t('smartPlaylist.condition')}
+                  label={t('library:smartPlaylist.condition')}
                   value={rule.op}
                   onValueChange={(op) =>
                     setRule(index, { ...rule, op: op as typeof rule.op })
@@ -198,7 +204,7 @@ export function SmartPlaylistDialog({
                   <SmartRuleValueInput
                     rule={rule}
                     which="value"
-                    label={t('smartPlaylist.value')}
+                    label={t('library:smartPlaylist.value')}
                     onChange={(value) => setRule(index, { ...rule, value })}
                   />
                 ) : null}
@@ -206,19 +212,21 @@ export function SmartPlaylistDialog({
                   <SmartRuleValueInput
                     rule={rule}
                     which="value2"
-                    label={webT()('jsxText30k.and')}
+                    label={libraryT()('jsxText30k.and')}
                     onChange={(value2) => setRule(index, { ...rule, value2 })}
                   />
                 ) : null}
                 <Tooltip
-                  content={webT()('a11yNamed.removeRuleN', { n: index + 1 })}
+                  content={libraryT()('a11yNamed.removeRuleN', {
+                    n: index + 1,
+                  })}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
                     intent="danger"
-                    aria-label={webT()('a11yNamed.removeRuleN', {
+                    aria-label={libraryT()('a11yNamed.removeRuleN', {
                       n: index + 1,
                     })}
                     onClick={() =>
@@ -247,12 +255,12 @@ export function SmartPlaylistDialog({
               }
             >
               <PlusIcon size={14} aria-hidden />
-              {t('smartPlaylist.addRule')}
+              {t('library:smartPlaylist.addRule')}
             </Button>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Select
-              label={t('smartPlaylist.sortBy')}
+              label={t('library:smartPlaylist.sortBy')}
               value={draft.sort}
               onValueChange={(sort) =>
                 setDraft((current) => ({
@@ -263,7 +271,7 @@ export function SmartPlaylistDialog({
               options={smartSorts(t)}
             />
             <Select
-              label={t('smartPlaylist.order')}
+              label={t('library:smartPlaylist.order')}
               value={draft.descending ? 'desc' : 'asc'}
               onValueChange={(value) =>
                 setDraft((current) => ({
@@ -272,15 +280,21 @@ export function SmartPlaylistDialog({
                 }))
               }
               options={[
-                { id: 'asc', label: t('smartPlaylistDialog.ascending') },
-                { id: 'desc', label: t('smartPlaylistDialog.descending') },
+                {
+                  id: 'asc',
+                  label: t('library:smartPlaylistDialog.ascending'),
+                },
+                {
+                  id: 'desc',
+                  label: t('library:smartPlaylistDialog.descending'),
+                },
               ]}
             />
             <Input
               type="number"
               inputMode="numeric"
               enterKeyHint="done"
-              label={t('smartPlaylist.limitToFirstTracksOptional')}
+              label={t('library:smartPlaylist.limitToFirstTracksOptional')}
               value={draft.limit === null ? '' : String(draft.limit)}
               onChange={(event) => {
                 const value = event.target.value.trim();
@@ -298,9 +312,9 @@ export function SmartPlaylistDialog({
             {problem ? (
               <span className="text-accent-red-strong">{problem}</span>
             ) : matches === null ? (
-              webT()('smartRuleSummary.checking')
+              libraryT()('library:smartRuleSummary.checking')
             ) : (
-              webT()('smartRuleSummary.matches', {
+              libraryT()('library:smartRuleSummary.matches', {
                 count: matches,
                 n: formatNumber(matches),
               })
@@ -308,14 +322,14 @@ export function SmartPlaylistDialog({
           </p>
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('smartPlaylist.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('library:smartPlaylist.cancel')}</Dialog.Close>
           <Button
             className="gap-1.5"
             disabled={saving || problem !== null || draft.name.trim() === ''}
             type="submit"
           >
             {saving ? <Loader size="inline" shape="circle" /> : null}
-            {webT()('jsxText30k.save')}
+            {libraryT()('jsxText30k.save')}
           </Button>
         </Dialog.Actions>
       </form>

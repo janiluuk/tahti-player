@@ -60,7 +60,7 @@ export function DirectoryArtistCardGrid({
   artists,
   liveIndicator = 'text',
 }: DirectoryArtistCardGridProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const navigate = useNavigate();
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
@@ -128,7 +128,7 @@ export function DirectoryArtistCardGrid({
                           color="cyan"
                           className="px-1.5 py-0 text-[10px] font-bold tracking-wide uppercase"
                         >
-                          {t('directoryArtistCardGridText.live')}
+                          {t('discover:directoryArtistCardGridText.live')}
                         </Badge>
                       ) : null}
                       <span>{genreLine}</span>

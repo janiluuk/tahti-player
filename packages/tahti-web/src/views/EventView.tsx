@@ -72,20 +72,20 @@ function EventBrowseNav({
   onGo: (direction: 'next' | 'previous') => void;
   overlay?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const { previous, next } = neighbours;
   const previousLabel = previous
-    ? t('eventPage.previousEvent', { title: previous.title })
-    : t('eventPage.noPreviousEvent');
+    ? t('discover:eventPage.previousEvent', { title: previous.title })
+    : t('discover:eventPage.noPreviousEvent');
   const nextLabel = next
-    ? t('eventPage.nextEvent', { title: next.title })
-    : t('eventPage.noNextEvent');
+    ? t('discover:eventPage.nextEvent', { title: next.title })
+    : t('discover:eventPage.noNextEvent');
   const arrowClassName = overlay
     ? 'bg-background/70 hover:bg-background/90 pointer-events-auto size-10 rounded-full shadow-lg backdrop-blur-sm disabled:opacity-0'
     : undefined;
   return (
     <nav
-      aria-label={t('eventPage.browse')}
+      aria-label={t('discover:eventPage.browse')}
       data-testid="event-browse"
       className={
         overlay
@@ -140,7 +140,7 @@ function EventBrowseNav({
 /** When, where and with whom, right under the title: the header already
  * names the event and its host, so this repeats neither. */
 function EventFacts({ event }: { event: CalendarEvent }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const cancelled = event.status === 'CANCELLED';
   const localTime = eventLocalTime(event.startAt, event.timezone);
   const place = event.venue?.name ?? event.place;
@@ -232,7 +232,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
 
 /** Public page for one published or cancelled event (`/events/$eventId`). */
 export function EventView({ eventId }: { eventId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   useEscapeBack();
   const viewer = useAuthStore((state) => state.user);
   const {
@@ -264,14 +264,14 @@ export function EventView({ eventId }: { eventId: string }) {
 
   const corner = (
     <Tooltip
-      content={t('eventPage.backToEvents')}
+      content={t('discover:eventPage.backToEvents')}
       side="right"
       wrapperClassName={backButtonCornerClassName}
     >
       <BackButtonLink
         to="/discover"
         search={{ tab: 'events' }}
-        aria-label={t('eventPage.backToEvents')}
+        aria-label={t('discover:eventPage.backToEvents')}
       />
     </Tooltip>
   );
@@ -365,7 +365,7 @@ export function EventView({ eventId }: { eventId: string }) {
               ? {
                   previous: neighbours.previous
                     ? {
-                        label: t('eventPage.previousEvent', {
+                        label: t('discover:eventPage.previousEvent', {
                           title: neighbours.previous.title,
                         }),
                         go: () => go('previous'),
@@ -373,7 +373,7 @@ export function EventView({ eventId }: { eventId: string }) {
                     : null,
                   next: neighbours.next
                     ? {
-                        label: t('eventPage.nextEvent', {
+                        label: t('discover:eventPage.nextEvent', {
                           title: neighbours.next.title,
                         }),
                         go: () => go('next'),
@@ -419,7 +419,7 @@ export function EventView({ eventId }: { eventId: string }) {
                   className="gap-1.5"
                 >
                   <PencilIcon size={14} aria-hidden />
-                  {t('eventPage.edit')}
+                  {t('discover:eventPage.edit')}
                 </ButtonLink>
               </div>
             ) : null}
@@ -433,7 +433,7 @@ export function EventView({ eventId }: { eventId: string }) {
             />
           </div>
           <aside
-            aria-label={t('eventPage.sidePanel')}
+            aria-label={t('discover:eventPage.sidePanel')}
             data-testid="event-side-panel"
             className={cn(
               'flex min-w-0 flex-col gap-4',

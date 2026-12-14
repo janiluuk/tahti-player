@@ -62,7 +62,7 @@ export function ChannelElementEditor({
   onToggleDisabled,
   className = '',
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const selectedMeta =
     channelLookElements(t).find((element) => element.id === selectedId) ??
     channelLookElements(t)[0];
@@ -88,14 +88,14 @@ export function ChannelElementEditor({
   return (
     <section
       data-testid="channel-element-editor"
-      aria-label={t('channelElementEditor.channelLookEditor')}
+      aria-label={t('channel:channelElementEditor.channelLookEditor')}
       className={`flex min-h-0 flex-col overflow-hidden bg-transparent ${className}`}
     >
       <header className="border-border flex shrink-0 flex-col gap-2 border-b pb-3">
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
             <Select
-              label={t('channelElementEditor.section')}
+              label={t('channel:channelElementEditor.section')}
               value={selectedId}
               onValueChange={(value) => {
                 if (isChannelLookElementId(value)) {
@@ -110,23 +110,26 @@ export function ChannelElementEditor({
           </div>
           <div className="flex shrink-0 items-center gap-1 pb-0.5">
             <Tooltip
-              content={t('channelElementEditor.previousSection')}
+              content={t('channel:channelElementEditor.previousSection')}
               side="top"
             >
               <Button
                 size="icon-sm"
                 variant="secondary"
-                aria-label={t('channelElementEditor.previousSection')}
+                aria-label={t('channel:channelElementEditor.previousSection')}
                 onClick={() => selectAdjacent(-1)}
               >
                 <ChevronLeftIcon size={16} aria-hidden />
               </Button>
             </Tooltip>
-            <Tooltip content={t('channelElementEditor.nextSection')} side="top">
+            <Tooltip
+              content={t('channel:channelElementEditor.nextSection')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
                 variant="secondary"
-                aria-label={t('channelElementEditor.nextSection')}
+                aria-label={t('channel:channelElementEditor.nextSection')}
                 onClick={() => selectAdjacent(1)}
               >
                 <ChevronRightIcon size={16} aria-hidden />
@@ -164,7 +167,7 @@ export function ChannelElementEditor({
         </div>
         <div className="border-primary bg-primary/10 rounded-md border-l-4 p-3">
           <p className="text-sm font-semibold">
-            {t('channelElementEditor.editingLabel', {
+            {t('channel:channelElementEditor.editingLabel', {
               label: selectedMeta.label,
             })}
           </p>
@@ -179,8 +182,8 @@ export function ChannelElementEditor({
                 <EyeIcon size={14} aria-hidden />
               )}
               {selectedItem?.disabled
-                ? t('channelElementEditorStates.hiddenFromYourPage')
-                : t('channelElementEditorStates.visibleOnYourPage')}
+                ? t('channel:channelElementEditorStates.hiddenFromYourPage')
+                : t('channel:channelElementEditorStates.visibleOnYourPage')}
             </p>
           )}
         </div>

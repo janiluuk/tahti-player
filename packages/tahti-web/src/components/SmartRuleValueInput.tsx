@@ -8,25 +8,28 @@ import {
   type KeyNotation,
 } from '../lib/musicalKey';
 import type { NativeSmartRule } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 import { useDjPrefsStore } from '../stores/djPrefsStore';
 import { fieldKind } from './smartPlaylistRules';
 
 const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
-function keyOptionLabels(t: TFunction<'web'>) {
+function keyOptionLabels(t: TFunction<['web', 'library']>) {
   return NOTES.flatMap((note) => [
-    { id: note, label: t('smartRuleValueInputLeftovers.major', { note }) },
+    {
+      id: note,
+      label: t('library:smartRuleValueInputLeftovers.major', { note }),
+    },
     {
       id: `${note}m`,
-      label: t('smartRuleValueInputLeftovers.minor', { note }),
+      label: t('library:smartRuleValueInputLeftovers.minor', { note }),
     },
   ]);
 }
 
 export function keyOptions(
   notation: KeyNotation,
-  t: TFunction<'web'> = webT(),
+  t: TFunction<['web', 'library']> = libraryT(),
 ) {
   const options = keyOptionLabels(t);
   if (notation === 'musical') {
@@ -45,17 +48,17 @@ export function keyOptions(
     .sort((a, b) => a.number - b.number || Number(b.minor) - Number(a.minor))
     .map(({ option, code }) => ({
       id: option.id,
-      label: t('smartRuleValueInputLeftovers.camelotLabel', {
+      label: t('library:smartRuleValueInputLeftovers.camelotLabel', {
         code,
         label: option.label,
       }),
     }));
 }
 
-function ratingOptions(t: TFunction<'web'>) {
+function ratingOptions(t: TFunction<['web', 'library']>) {
   return [0, 1, 2, 3, 4, 5].map((stars) => ({
     id: String(stars),
-    label: t('smartRuleValueInputLeftovers.star', { count: stars }),
+    label: t('library:smartRuleValueInputLeftovers.star', { count: stars }),
   }));
 }
 
@@ -84,7 +87,7 @@ type Props = {
 
 /** The value box for one side of a rule, typed to its field and condition. */
 export function SmartRuleValueInput({ rule, which, label, onChange }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const value = rule[which] ?? '';
   const kind = fieldKind(rule.field);
   const notation = useDjPrefsStore((state) => state.keyNotation);
@@ -95,10 +98,10 @@ export function SmartRuleValueInput({ rule, which, label, onChange }: Props) {
       <Input
         label={
           relative
-            ? t('smartRuleValueInputLeftovers.days')
+            ? t('library:smartRuleValueInputLeftovers.days')
             : label === 'and'
-              ? t('smartRuleValueInputLeftovers.and')
-              : t('smartRuleValueInputLeftovers.date')
+              ? t('library:smartRuleValueInputLeftovers.and')
+              : t('library:smartRuleValueInputLeftovers.date')
         }
         type={relative ? 'number' : 'date'}
         min={relative ? 0 : undefined}
@@ -132,8 +135,8 @@ export function SmartRuleValueInput({ rule, which, label, onChange }: Props) {
       <Input
         label={
           label === 'and'
-            ? t('smartRuleValueInputLeftovers.andDuration')
-            : t('smartRuleValueInputLeftovers.length')
+            ? t('library:smartRuleValueInputLeftovers.andDuration')
+            : t('library:smartRuleValueInputLeftovers.length')
         }
         placeholder="3:30"
         value={secondsToDuration(value)}

@@ -19,15 +19,15 @@ export function ListeningPartySlowModeControl({
   value: number;
   onChange: (seconds: number) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const options = LISTENING_PARTY_SLOW_MODE_OPTIONS.map((seconds) => ({
     id: String(seconds),
     label:
       seconds === 0
-        ? t('listeningPartyChatText.slowModeOff')
-        : t('listeningPartyChatText.slowModeSeconds', { seconds }),
+        ? t('community:listeningPartyChatText.slowModeOff')
+        : t('community:listeningPartyChatText.slowModeSeconds', { seconds }),
   }));
 
   async function choose(id: string) {
@@ -50,21 +50,21 @@ export function ListeningPartySlowModeControl({
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium">
-          {t('listeningPartyChatText.slowMode')}
+          {t('community:listeningPartyChatText.slowMode')}
         </span>
         <SegmentedControl
-          aria-label={t('listeningPartyChatText.slowMode')}
+          aria-label={t('community:listeningPartyChatText.slowMode')}
           options={options}
           value={String(value)}
           onChange={(id) => void choose(id)}
         />
       </div>
       <p className="text-foreground-secondary text-xs">
-        {t('listeningPartyChatText.slowModeHint')}
+        {t('community:listeningPartyChatText.slowModeHint')}
       </p>
       {failed ? (
         <InlineError>
-          {t('listeningPartyChatText.slowModeNotSaved')}
+          {t('community:listeningPartyChatText.slowModeNotSaved')}
         </InlineError>
       ) : null}
     </div>

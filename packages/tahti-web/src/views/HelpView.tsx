@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import { i18n, useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation, type TFunction } from '@tahti-player/i18n';
 import {
   Badge,
   Box,
@@ -87,29 +87,29 @@ const QUICK_START_ICONS: Record<QuickStartId, LucideIcon> = {
 };
 
 function quickStartText(
-  t: ReturnType<typeof useTranslation<'web'>>['t'],
+  t: TFunction<['web', 'help']>,
   id: QuickStartId,
 ): { title: string; description: string } {
   switch (id) {
     case 'listen':
       return {
-        title: t('helpViewMore.iWantToListen'),
-        description: t('helpViewMore.browseChannelsPlayTahtiRadio'),
+        title: t('help:helpViewMore.iWantToListen'),
+        description: t('help:helpViewMore.browseChannelsPlayTahtiRadio'),
       };
     case 'broadcast':
       return {
-        title: t('helpViewMore.iWantToBroadcast'),
-        description: t('helpViewMore.createAChannelAndConnect'),
+        title: t('help:helpViewMore.iWantToBroadcast'),
+        description: t('help:helpViewMore.createAChannelAndConnect'),
       };
     case 'keyboard':
       return {
-        title: t('helpViewMore.keyboardNavigation'),
-        description: t('helpHub.keyboardDescription'),
+        title: t('help:helpViewMore.keyboardNavigation'),
+        description: t('help:helpHub.keyboardDescription'),
       };
     default:
       return {
-        title: t('helpViewMore.iNeedSupport'),
-        description: t('helpViewMore.sendTheTeamAQuestion'),
+        title: t('help:helpViewMore.iNeedSupport'),
+        description: t('help:helpViewMore.sendTheTeamAQuestion'),
       };
   }
 }
@@ -118,10 +118,10 @@ function articleMatches(article: HelpArticle, query: string): boolean {
   const keyboardExtra =
     article.slug === 'keyboard-shortcuts'
       ? KEYBOARD_NAVIGATION_SECTIONS.flatMap((section) => [
-          i18n.t(`web:${section.headingKey}`),
-          ...(section.noteKeys ?? []).map((key) => i18n.t(`web:${key}`)),
+          i18n.t(section.headingKey),
+          ...(section.noteKeys ?? []).map((key) => i18n.t(key)),
           ...section.rows.flatMap((row) => [
-            i18n.t(`web:${row.labelKey}`),
+            i18n.t(row.labelKey),
             row.shortcut,
           ]),
         ])
@@ -213,7 +213,7 @@ function ArticleLinkRow({
 }
 
 export function HelpHubView() {
-  const { t } = useTranslation(['web', 'listen']);
+  const { t } = useTranslation(['web', 'listen', 'help']);
   const locale = useContentLocale();
   const [query, setQuery] = useState('');
   const startTour = useTourStore((state) => state.start);
@@ -227,8 +227,8 @@ export function HelpHubView() {
     () =>
       HELP_GROUPS.map((group) => ({
         ...group,
-        title: t(`helpHub.groups.${group.id}.title`),
-        description: t(`helpHub.groups.${group.id}.description`),
+        title: t(`help:helpHub.groups.${group.id}.title`),
+        description: t(`help:helpHub.groups.${group.id}.description`),
         articles: localizedArticles(group.slugs, locale).filter((article) =>
           articleMatches(article, query),
         ),
@@ -238,7 +238,7 @@ export function HelpHubView() {
 
   return (
     <ViewShell
-      title={t('helpView.help')}
+      title={t('help:helpView.help')}
       data-testid="help-view"
       classes={{ root: 'px-0 pt-0 mx-auto max-w-full min-w-0 pb-8' }}
     >
@@ -246,7 +246,7 @@ export function HelpHubView() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
-              {t('helpHub.hubHeading')}
+              {t('help:helpHub.hubHeading')}
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -260,12 +260,15 @@ export function HelpHubView() {
               data-testid="help-hub-feedback"
             >
               <MessageSquareIcon size={16} aria-hidden />
-              {t('helpHub.sendFeedback')}
+              {t('help:helpHub.sendFeedback')}
             </ButtonLink>
-            <Tooltip content={t('helpView.takeAGuidedTourOf')} side="bottom">
+            <Tooltip
+              content={t('help:helpView.takeAGuidedTourOf')}
+              side="bottom"
+            >
               <Button
                 size="icon-sm"
-                aria-label={t('helpView.takeTour')}
+                aria-label={t('help:helpView.takeTour')}
                 className="bg-accent-purple hover:bg-accent-purple/90 text-white"
                 onClick={() => startTour()}
               >
@@ -279,22 +282,22 @@ export function HelpHubView() {
             className="w-full sm:max-w-md"
             searchValue={query}
             onSearchChange={setQuery}
-            searchPlaceholder={t('helpView.searchGuides')}
-            searchLabel={t('helpView.searchHelpGuides')}
+            searchPlaceholder={t('help:helpView.searchGuides')}
+            searchLabel={t('help:helpView.searchHelpGuides')}
           />
           <Badge
             variant="pill"
             color="secondary"
             className="hidden sm:inline-flex"
           >
-            {t('helpHub.guidesCount', { count: totalGuides })}
+            {t('help:helpHub.guidesCount', { count: totalGuides })}
           </Badge>
         </div>
       </section>
 
       {query.trim() ? null : (
         <SectionShell
-          title={t('helpView.pickAPath')}
+          title={t('help:helpView.pickAPath')}
           data-testid="help-quick-start"
         >
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -338,20 +341,20 @@ export function HelpHubView() {
       )}
 
       <SectionShell
-        title={t('helpView.browseAllHelp')}
+        title={t('help:helpView.browseAllHelp')}
         data-testid="help-guide-index"
       >
         {visibleGroups.length === 0 ? (
           <PageEmpty
             title={t('empties.noGuidesMatch')}
-            description={t('helpHub.noMatchDescription', { query })}
+            description={t('help:helpHub.noMatchDescription', { query })}
             action={
               <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => setQuery('')}
               >
-                {t('helpView.clearSearch')}
+                {t('help:helpView.clearSearch')}
               </Button>
             }
           />
@@ -396,7 +399,7 @@ export function HelpHubView() {
       </SectionShell>
 
       <SectionShell
-        title={t('helpView.policiesAndService')}
+        title={t('help:helpView.policiesAndService')}
         data-testid="help-policies"
       >
         <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -414,7 +417,7 @@ export function HelpHubView() {
           href={`${PRODUCTION}/help`}
           className="no-underline underline-offset-2 hover:underline"
         >
-          {t('helpView.openTahtiLiveHelp')}
+          {t('help:helpView.openTahtiLiveHelp')}
         </ExternalLink>
         .
       </p>
@@ -423,7 +426,7 @@ export function HelpHubView() {
 }
 
 export function HelpArticleView({ slug }: { slug: string }) {
-  const { t } = useTranslation(['web', 'listen']);
+  const { t } = useTranslation(['web', 'listen', 'help']);
   const locale = useContentLocale();
   const article = getLocalizedHelpArticle(slug, locale);
 
@@ -434,7 +437,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
           headingLevel={1}
           icon="alert"
           title={t('empties.articleNotFound')}
-          description={t('helpViewLabels.noHelpPageForSlug', { slug })}
+          description={t('help:helpViewLabels.noHelpPageForSlug', { slug })}
           action={
             <ButtonLink
               className="w-fit"
@@ -442,7 +445,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
               size="sm"
               variant="secondary"
             >
-              {t('helpView.backToHelpHub')}
+              {t('help:helpView.backToHelpHub')}
             </ButtonLink>
           }
         />
@@ -478,7 +481,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
         back={
           <ButtonLink className="w-fit" to="/help" size="xs" variant="text">
             <ArrowLeftIcon size={14} aria-hidden className="mr-1" />
-            {t('helpView.helpCenter')}
+            {t('help:helpView.helpCenter')}
           </ButtonLink>
         }
         meta={
@@ -492,7 +495,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
                 )}
               >
                 <GroupIcon size={13} aria-hidden />
-                {t(`helpHub.groups.${group.id}.title`)}
+                {t(`help:helpHub.groups.${group.id}.title`)}
               </span>
             ) : null}
             {article.productionPath ? (
@@ -500,7 +503,9 @@ export function HelpArticleView({ slug }: { slug: string }) {
                 href={`${PRODUCTION}${article.productionPath}`}
                 className="text-foreground-secondary text-xs no-underline underline-offset-2 hover:underline"
               >
-                {t('helpHub.openOnTahti', { path: article.productionPath })}
+                {t('help:helpHub.openOnTahti', {
+                  path: article.productionPath,
+                })}
               </ExternalLink>
             ) : null}
             <ContentLanguageToggle />
@@ -527,7 +532,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
               toneClasses.text,
             )}
           >
-            {t('helpHub.inShort')}
+            {t('help:helpHub.inShort')}
           </p>
           <p className="mt-1 text-sm leading-relaxed sm:text-base">
             {article.description}
@@ -540,10 +545,12 @@ export function HelpArticleView({ slug }: { slug: string }) {
       <div className="grid min-w-0 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="h-fit lg:sticky lg:top-4">
           <Box variant="tertiary" shadow="default" className="flex-col gap-3">
-            <div className="text-sm font-bold">{t('helpView.inThisGuide')}</div>
+            <div className="text-sm font-bold">
+              {t('help:helpView.inThisGuide')}
+            </div>
             <nav
               className="flex flex-col gap-1.5"
-              aria-label={t('helpView.articleSections')}
+              aria-label={t('help:helpView.articleSections')}
             >
               {toc.map((item, index) => (
                 <a
@@ -663,10 +670,10 @@ export function HelpArticleView({ slug }: { slug: string }) {
 
           {related.length > 0 && (
             <nav
-              aria-label={t('helpView.relatedGuides')}
+              aria-label={t('help:helpView.relatedGuides')}
               className="border-border mt-8 border-t pt-5"
             >
-              <SectionShell title={t('helpView.relatedGuides')}>
+              <SectionShell title={t('help:helpView.relatedGuides')}>
                 <ul className="-mx-2 grid gap-1 sm:grid-cols-2">
                   {related.map((item) => (
                     <ArticleLinkRow

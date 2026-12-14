@@ -33,7 +33,7 @@ export function MemoryCueList({
   onChanged,
   onPlay,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [busy, setBusy] = useState(false);
   const [looping, setLooping] = useState<number | null>(null);
   const stopLoop = useRef<(() => void) | null>(null);
@@ -51,9 +51,11 @@ export function MemoryCueList({
 
   const nameOf = (cue: NativeMemoryCue) =>
     cue.label ||
-    (cue.loopEnd === null ? t('memoryCues.cue') : t('memoryCues.loop'));
+    (cue.loopEnd === null
+      ? t('library:memoryCues.cue')
+      : t('library:memoryCues.loop'));
   const rangeOf = (cue: NativeMemoryCue) =>
-    t('memoryCues.loopRange', {
+    t('library:memoryCues.loopRange', {
       start: formatCuePosition(cue.position),
       end: formatCuePosition(cue.loopEnd ?? cue.position),
     });
@@ -68,7 +70,7 @@ export function MemoryCueList({
       await onChanged();
       toast.success(done, {
         action: {
-          label: t('memoryCues.undo'),
+          label: t('library:memoryCues.undo'),
           onClick: () => {
             void library.analysis.memoryCues
               .restore(track.id, previous)
@@ -77,7 +79,7 @@ export function MemoryCueList({
                 toast.error(
                   failure instanceof Error
                     ? failure.message
-                    : t('memoryCues.couldNotUndo'),
+                    : t('library:memoryCues.couldNotUndo'),
                 ),
               );
           },
@@ -87,7 +89,7 @@ export function MemoryCueList({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('memoryCues.couldNotSave'),
+          : t('library:memoryCues.couldNotSave'),
       );
     } finally {
       setBusy(false);
@@ -108,7 +110,7 @@ export function MemoryCueList({
           color: '',
           source: 'user',
         }),
-      t('memoryCues.added'),
+      t('library:memoryCues.added'),
     );
   };
 
@@ -124,7 +126,7 @@ export function MemoryCueList({
     }
     void change(
       () => library.analysis.memoryCues.remove(track.id, cue.id),
-      t('memoryCues.removed', { name: nameOf(cue) }),
+      t('library:memoryCues.removed', { name: nameOf(cue) }),
     );
   };
 
@@ -159,10 +161,10 @@ export function MemoryCueList({
       size="xs"
       variant="text"
       disabled={busy || playhead === null}
-      aria-label={t('memoryCues.addAtPlayhead')}
+      aria-label={t('library:memoryCues.addAtPlayhead')}
       onClick={add}
     >
-      {t('memoryCues.add')}
+      {t('library:memoryCues.add')}
     </Button>
   );
 
@@ -170,10 +172,10 @@ export function MemoryCueList({
     <div data-testid="memory-cues" className="mt-2">
       <div className="mb-1 flex items-center justify-between gap-2">
         <h4 className="text-foreground-secondary text-xs font-semibold">
-          {t('memoryCues.title')}
+          {t('library:memoryCues.title')}
         </h4>
         {playhead === null ? (
-          <Tooltip content={t('memoryCues.playToAdd')} side="top">
+          <Tooltip content={t('library:memoryCues.playToAdd')} side="top">
             <span>{addButton}</span>
           </Tooltip>
         ) : (
@@ -182,7 +184,7 @@ export function MemoryCueList({
       </div>
       {cues.length === 0 ? (
         <p className="text-foreground-secondary text-xs">
-          {t('memoryCues.empty')}
+          {t('library:memoryCues.empty')}
         </p>
       ) : (
         <ul className="flex flex-col gap-0.5">
@@ -199,7 +201,10 @@ export function MemoryCueList({
                   variant="tertiary"
                   className="min-w-0 flex-1 justify-start gap-1.5 tabular-nums"
                   disabled={!track.available}
-                  aria-label={t('memoryCues.jumpTo', { name, position })}
+                  aria-label={t('library:memoryCues.jumpTo', {
+                    name,
+                    position,
+                  })}
                   onClick={() => jump(cue)}
                 >
                   <span
@@ -224,8 +229,8 @@ export function MemoryCueList({
                     aria-pressed={active}
                     aria-label={
                       active
-                        ? t('memoryCues.exitLoop', { name })
-                        : t('memoryCues.playLoop', { name, range })
+                        ? t('library:memoryCues.exitLoop', { name })
+                        : t('library:memoryCues.playLoop', { name, range })
                     }
                     onClick={() => toggleLoop(cue)}
                   >
@@ -236,7 +241,7 @@ export function MemoryCueList({
                   size="icon-sm"
                   variant="text"
                   disabled={busy}
-                  aria-label={t('memoryCues.remove', { name })}
+                  aria-label={t('library:memoryCues.remove', { name })}
                   onClick={() => remove(cue)}
                 >
                   <XIcon size={14} aria-hidden />
@@ -248,7 +253,7 @@ export function MemoryCueList({
       )}
       {activeLoop ? (
         <p role="status" className="text-foreground-secondary mt-1 text-xs">
-          {t('memoryCues.looping', { range: rangeOf(activeLoop) })}
+          {t('library:memoryCues.looping', { range: rangeOf(activeLoop) })}
         </p>
       ) : null}
     </div>

@@ -1,6 +1,7 @@
 import type { ParseKeys } from '@tahti-player/i18n';
 
-type KeyboardHelpKey = ParseKeys<'web'> & `keyboardHelp.${string}`;
+type KeyboardHelpKey = ParseKeys<['web', 'help']> &
+  `help:keyboardHelp.${string}`;
 
 export type KeyboardShortcutRow = {
   labelKey: KeyboardHelpKey;
@@ -20,40 +21,40 @@ export type KeyboardShortcutSection = {
 export const KEYBOARD_NAVIGATION_SECTIONS: KeyboardShortcutSection[] = [
   {
     id: 'page-tour',
-    headingKey: 'keyboardHelp.pageTour',
+    headingKey: 'help:keyboardHelp.pageTour',
     rows: [
-      { labelKey: 'keyboardHelp.tourToggle', shortcut: 'h' },
-      { labelKey: 'keyboardHelp.tourPrevious', shortcut: 'left' },
-      { labelKey: 'keyboardHelp.tourNext', shortcut: 'right' },
-      { labelKey: 'keyboardHelp.tourClose', shortcut: 'escape' },
+      { labelKey: 'help:keyboardHelp.tourToggle', shortcut: 'h' },
+      { labelKey: 'help:keyboardHelp.tourPrevious', shortcut: 'left' },
+      { labelKey: 'help:keyboardHelp.tourNext', shortcut: 'right' },
+      { labelKey: 'help:keyboardHelp.tourClose', shortcut: 'escape' },
     ],
-    noteKeys: ['keyboardHelp.tourNote'],
+    noteKeys: ['help:keyboardHelp.tourNote'],
   },
   {
     id: 'navigation',
-    headingKey: 'keyboardHelp.navigation',
+    headingKey: 'help:keyboardHelp.navigation',
     rows: [
-      { labelKey: 'keyboardHelp.listen', shortcut: 'alt+1' },
-      { labelKey: 'keyboardHelp.radio', shortcut: 'alt+2' },
-      { labelKey: 'keyboardHelp.feed', shortcut: 'alt+3' },
-      { labelKey: 'keyboardHelp.library', shortcut: 'alt+4' },
-      { labelKey: 'keyboardHelp.studio', shortcut: 'alt+5' },
+      { labelKey: 'help:keyboardHelp.listen', shortcut: 'alt+1' },
+      { labelKey: 'help:keyboardHelp.radio', shortcut: 'alt+2' },
+      { labelKey: 'help:keyboardHelp.feed', shortcut: 'alt+3' },
+      { labelKey: 'help:keyboardHelp.library', shortcut: 'alt+4' },
+      { labelKey: 'help:keyboardHelp.studio', shortcut: 'alt+5' },
     ],
   },
   {
     id: 'player',
-    headingKey: 'keyboardHelp.player',
+    headingKey: 'help:keyboardHelp.player',
     rows: [
-      { labelKey: 'keyboardHelp.playPause', shortcut: 'space' },
-      { labelKey: 'keyboardHelp.fullScreen', shortcut: 'v' },
-      { labelKey: 'keyboardHelp.skipBack', shortcut: 'shift+left' },
-      { labelKey: 'keyboardHelp.skipForward', shortcut: 'shift+right' },
+      { labelKey: 'help:keyboardHelp.playPause', shortcut: 'space' },
+      { labelKey: 'help:keyboardHelp.fullScreen', shortcut: 'v' },
+      { labelKey: 'help:keyboardHelp.skipBack', shortcut: 'shift+left' },
+      { labelKey: 'help:keyboardHelp.skipForward', shortcut: 'shift+right' },
     ],
   },
   {
     id: 'notes',
-    headingKey: 'keyboardHelp.notes',
+    headingKey: 'help:keyboardHelp.notes',
     rows: [],
-    noteKeys: ['keyboardHelp.typingNote'],
+    noteKeys: ['help:keyboardHelp.typingNote'],
   },
 ];

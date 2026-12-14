@@ -19,11 +19,15 @@ import {
 } from '@tahti-web/api/mock-overrides';
 
 import {
+  loadAccountNamespace,
   loadAdminNamespace,
   loadChannelNamespace,
+  loadCommunityNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadHelpNamespace,
   loadLibraryNamespace,
+  loadRadioNamespace,
   loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
@@ -109,6 +113,10 @@ const preview: Preview = {
       await loadSettingsNamespace();
       await loadLibraryNamespace();
       await loadChannelNamespace();
+      await loadHelpNamespace();
+      await loadCommunityNamespace();
+      await loadRadioNamespace();
+      await loadAccountNamespace();
       return {};
     },
   ],

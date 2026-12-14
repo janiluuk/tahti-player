@@ -18,7 +18,7 @@ import { ScrobbleSetupDialog } from './ScrobbleSetupDialog';
 /** Settings → Integrations row: toggle on starts the Last.fm OAuth redirect,
  * off disconnects. The OAuth callback lands back here with `?lastfm=`. */
 export function LastFmIntegrationRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [connected, setConnected] = useState(false);
   const [busy, setBusy] = useState(false);
   const [ownKeyOpen, setOwnKeyOpen] = useState(false);
@@ -52,10 +52,10 @@ export function LastFmIntegrationRow() {
     } else {
       toast.error(
         status === 'unconfigured'
-          ? t('lastFmIntegrationRowBatch31.noServerKey')
+          ? t('settings:lastFmIntegrationRowBatch31.noServerKey')
           : status === 'login'
-            ? t('lastFmIntegrationRowStates.signInAgainThenReconnect')
-            : t('lastFmIntegrationRowStates.couldNotConnectLastFm'),
+            ? t('settings:lastFmIntegrationRowStates.signInAgainThenReconnect')
+            : t('settings:lastFmIntegrationRowStates.couldNotConnectLastFm'),
       );
     }
     params.delete('lastfm');
@@ -115,8 +115,8 @@ export function LastFmIntegrationRow() {
   return (
     <div data-testid="integration-lastfm">
       <SettingsToggle
-        label={t('lastFmRow.lastFmScrobbling')}
-        description={t('lastFmRow.whenATahtiTrackCounts')}
+        label={t('settings:lastFmRow.lastFmScrobbling')}
+        description={t('settings:lastFmRow.whenATahtiTrackCounts')}
         value={connected}
         onChange={(next) => {
           if (busy) {
@@ -136,7 +136,7 @@ export function LastFmIntegrationRow() {
           className="mt-2 self-start"
           onClick={() => setOwnKeyOpen(true)}
         >
-          {t('lastFmRow.useYourOwnLastFm')}
+          {t('settings:lastFmRow.useYourOwnLastFm')}
         </Button>
       ) : null}
       <ScrobbleSetupDialog
@@ -144,24 +144,24 @@ export function LastFmIntegrationRow() {
         onClose={() => setOwnKeyOpen(false)}
         service="Last.fm"
         brandClassName="bg-[#d51007]"
-        title={t('lastFmRow.dialogTitle')}
-        lead={t('lastFmRow.dialogLead')}
+        title={t('settings:lastFmRow.dialogTitle')}
+        lead={t('settings:lastFmRow.dialogLead')}
         steps={[
           {
-            text: t('lastFmRow.stepCreate'),
+            text: t('settings:lastFmRow.stepCreate'),
             link: {
               href: 'https://www.last.fm/api/account/create',
-              label: t('lastFmRow.stepCreateLink'),
+              label: t('settings:lastFmRow.stepCreateLink'),
             },
           },
           {
-            text: t('lastFmRow.stepCopy'),
+            text: t('settings:lastFmRow.stepCopy'),
             link: {
               href: 'https://www.last.fm/api/accounts',
-              label: t('lastFmRow.stepCopyLink'),
+              label: t('settings:lastFmRow.stepCopyLink'),
             },
           },
-          { text: t('lastFmRow.stepConnect') },
+          { text: t('settings:lastFmRow.stepConnect') },
         ]}
       >
         <form
@@ -172,7 +172,7 @@ export function LastFmIntegrationRow() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('lastFmRow.lastFmApiKey')}
+            label={t('settings:lastFmRow.lastFmApiKey')}
             autoComplete="off"
             value={apiKey}
             onChange={(event) => setApiKey(event.target.value)}
@@ -181,7 +181,7 @@ export function LastFmIntegrationRow() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('lastFmRow.sharedSecret')}
+            label={t('settings:lastFmRow.sharedSecret')}
             type="password"
             variant="password"
             autoComplete="off"
@@ -189,15 +189,15 @@ export function LastFmIntegrationRow() {
             onChange={(event) => setApiSecret(event.target.value)}
           />
           <Dialog.Actions>
-            <Dialog.Close>{t('lastFmRow.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('settings:lastFmRow.cancel')}</Dialog.Close>
             <Button
               type="submit"
               size="sm"
               disabled={busy || !apiKey.trim() || !apiSecret.trim()}
             >
               {busy
-                ? t('lastFmIntegrationRowStates.openingLastFm')
-                : t('lastFmIntegrationRowStates.connectWithMyKey')}
+                ? t('settings:lastFmIntegrationRowStates.openingLastFm')
+                : t('settings:lastFmIntegrationRowStates.connectWithMyKey')}
             </Button>
           </Dialog.Actions>
         </form>

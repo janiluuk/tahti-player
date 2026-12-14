@@ -29,13 +29,13 @@ export function RandomTrackGenres({
   onShuffle: () => void;
   shuffleDisabled?: boolean;
 }) {
-  const { t } = useTranslation(['web', 'listen']);
+  const { t } = useTranslation(['web', 'listen', 'discover']);
   const [open, setOpen] = useState(false);
   return (
     <div className="flex items-start justify-between gap-2">
       <ul
         className="flex min-w-0 flex-wrap gap-1"
-        aria-label={t('randomGenres.randomTrackGenres')}
+        aria-label={t('discover:randomGenres.randomTrackGenres')}
       >
         {(genres.length > 0
           ? genres
@@ -50,8 +50,8 @@ export function RandomTrackGenres({
         <Button
           size="icon-sm"
           variant="text"
-          aria-label={t('randomGenres.chooseGenres')}
-          title={t('randomGenres.chooseGenres')}
+          aria-label={t('discover:randomGenres.chooseGenres')}
+          title={t('discover:randomGenres.chooseGenres')}
           onClick={() => setOpen(true)}
         >
           <SlidersHorizontalIcon size={14} aria-hidden />
@@ -59,8 +59,8 @@ export function RandomTrackGenres({
         <Button
           size="icon-sm"
           variant="text"
-          aria-label={t('randomGenres.anotherRandomTrack')}
-          title={t('randomGenres.anotherRandomTrack')}
+          aria-label={t('discover:randomGenres.anotherRandomTrack')}
+          title={t('discover:randomGenres.anotherRandomTrack')}
           disabled={shuffleDisabled}
           onClick={onShuffle}
         >
@@ -68,20 +68,22 @@ export function RandomTrackGenres({
         </Button>
       </div>
       <Dialog.Root isOpen={open} onClose={() => setOpen(false)}>
-        <Dialog.Title>{t('randomGenres.randomTrackGenres')}</Dialog.Title>
+        <Dialog.Title>
+          {t('discover:randomGenres.randomTrackGenres')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('randomGenres.pickTheGenresToDraw')}
+          {t('discover:randomGenres.pickTheGenresToDraw')}
         </Dialog.Description>
         <FilterChips
           className="mt-4"
-          aria-label={t('randomGenres.genres')}
+          aria-label={t('discover:randomGenres.genres')}
           multiple
           items={genreItems(t)}
           selected={genres.length > 0 ? genres : [ALL_FILTER_ID]}
           onChange={(selected) => onChange(allOrSpecific(selected, genres))}
         />
         <Dialog.Actions>
-          <Dialog.Close>{t('randomGenres.done')}</Dialog.Close>
+          <Dialog.Close>{t('discover:randomGenres.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
     </div>

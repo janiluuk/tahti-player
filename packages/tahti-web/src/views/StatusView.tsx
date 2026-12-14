@@ -28,25 +28,25 @@ function stateClass(state: string): string {
   return 'text-accent-red-strong';
 }
 
-function stateLabel(state: string, t: TFunction<'web'>): string {
+function stateLabel(state: string, t: TFunction<['web', 'help']>): string {
   switch (state) {
     case 'ok':
-      return t('statusPage.states.ok');
+      return t('help:statusPage.states.ok');
     case 'healthy':
-      return t('statusPage.states.healthy');
+      return t('help:statusPage.states.healthy');
     case 'degraded':
-      return t('statusPage.states.degraded');
+      return t('help:statusPage.states.degraded');
     case 'down':
-      return t('statusPage.states.down');
+      return t('help:statusPage.states.down');
     case 'error':
-      return t('statusPage.states.error');
+      return t('help:statusPage.states.error');
     default:
       return state;
   }
 }
 
 export function StatusView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const {
     data,
     error: loadError,
@@ -63,10 +63,10 @@ export function StatusView() {
 
   return (
     <ViewShell
-      title={t('statusPage.status')}
+      title={t('help:statusPage.status')}
       classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl', content: 'gap-4' }}
     >
-      <PageBackLink to="/help" label={t('statusPage.helpCenter')} />
+      <PageBackLink to="/help" label={t('help:statusPage.helpCenter')} />
       {loading && <PageLoading label={t('loading.checking')} />}
       {!loading && !data && (
         <PageError
@@ -85,13 +85,17 @@ export function StatusView() {
           <dl className="text-foreground-secondary grid gap-2 text-sm sm:grid-cols-2">
             {data.version && (
               <div>
-                <dt className="text-xs uppercase">{t('statusPage.version')}</dt>
+                <dt className="text-xs uppercase">
+                  {t('help:statusPage.version')}
+                </dt>
                 <dd className="text-foreground">{data.version}</dd>
               </div>
             )}
             {typeof data.uptimeSec === 'number' && (
               <div>
-                <dt className="text-xs uppercase">{t('statusPage.uptime')}</dt>
+                <dt className="text-xs uppercase">
+                  {t('help:statusPage.uptime')}
+                </dt>
                 <dd className="text-foreground">
                   {Math.floor(data.uptimeSec / 60)} min
                 </dd>
@@ -99,7 +103,9 @@ export function StatusView() {
             )}
             {data.ts && (
               <div>
-                <dt className="text-xs uppercase">{t('statusPage.checked')}</dt>
+                <dt className="text-xs uppercase">
+                  {t('help:statusPage.checked')}
+                </dt>
                 <dd className="text-foreground">{numericDateTime(data.ts)}</dd>
               </div>
             )}
@@ -116,16 +122,16 @@ export function StatusView() {
                 <DataTableHead>
                   <DataTableRow>
                     <DataTableHeaderCell>
-                      {t('statusPage.check')}
+                      {t('help:statusPage.check')}
                     </DataTableHeaderCell>
                     <DataTableHeaderCell>
-                      {t('statusPage.state')}
+                      {t('help:statusPage.state')}
                     </DataTableHeaderCell>
                     <DataTableHeaderCell>
-                      {t('statusPage.latency')}
+                      {t('help:statusPage.latency')}
                     </DataTableHeaderCell>
                     <DataTableHeaderCell>
-                      {t('statusPage.detail')}
+                      {t('help:statusPage.detail')}
                     </DataTableHeaderCell>
                   </DataTableRow>
                 </DataTableHead>
@@ -163,17 +169,19 @@ export function StatusView() {
 
       <dl className="text-foreground-secondary border-border grid gap-2 border-t pt-4 text-sm sm:grid-cols-3">
         <div>
-          <dt className="text-xs uppercase">{t('statusPage.clientVersion')}</dt>
+          <dt className="text-xs uppercase">
+            {t('help:statusPage.clientVersion')}
+          </dt>
           <dd className="text-foreground">{__APP_VERSION__.split('+')[0]}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase">{t('statusPage.tagged')}</dt>
+          <dt className="text-xs uppercase">{t('help:statusPage.tagged')}</dt>
           <dd className="text-foreground">
             {numericDateTime(__RELEASE_TAG_DATE__)}
           </dd>
         </div>
         <div>
-          <dt className="text-xs uppercase">{t('statusPage.deployed')}</dt>
+          <dt className="text-xs uppercase">{t('help:statusPage.deployed')}</dt>
           <dd className="text-foreground">{numericDateTime(__BUILD_TIME__)}</dd>
         </div>
       </dl>

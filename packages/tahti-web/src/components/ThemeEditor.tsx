@@ -12,7 +12,7 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
-import { webT } from '../lib/webT';
+import { settingsT } from '../lib/webT';
 import { activeThemeRecord, useThemeStore } from '../plugins/themes';
 
 type VarField = { key: string; label: string };
@@ -23,49 +23,58 @@ type VarGroup = {
   fields: VarField[];
 };
 
-function varGroups(t: TFunction<'web'>): VarGroup[] {
+function varGroups(t: TFunction<['web', 'settings']>): VarGroup[] {
   return [
     {
       id: 'surfaces',
-      title: t('themeEditorMore.surfaces'),
+      title: t('settings:themeEditorMore.surfaces'),
       fields: [
-        { key: 'background', label: t('themeEditorMore.background') },
-        { key: 'background-secondary', label: t('themeEditorMore.secondary') },
-        { key: 'border', label: t('themeEditorMore.border') },
+        { key: 'background', label: t('settings:themeEditorMore.background') },
+        {
+          key: 'background-secondary',
+          label: t('settings:themeEditorMore.secondary'),
+        },
+        { key: 'border', label: t('settings:themeEditorMore.border') },
       ],
     },
     {
       id: 'text',
-      title: t('themeEditorMore.text'),
+      title: t('settings:themeEditorMore.text'),
       fields: [
-        { key: 'foreground', label: t('themeEditorMore.primary') },
-        { key: 'foreground-secondary', label: t('themeEditorMore.secondary') },
+        { key: 'foreground', label: t('settings:themeEditorMore.primary') },
+        {
+          key: 'foreground-secondary',
+          label: t('settings:themeEditorMore.secondary'),
+        },
       ],
     },
     {
       id: 'brand',
-      title: t('themeEditorMore.brand'),
+      title: t('settings:themeEditorMore.brand'),
       fields: [
-        { key: 'primary', label: t('themeEditorMore.primary') },
-        { key: 'primary-foreground', label: t('themeEditorMore.onPrimary') },
-        { key: 'secondary', label: t('themeEditorMore.secondary') },
+        { key: 'primary', label: t('settings:themeEditorMore.primary') },
+        {
+          key: 'primary-foreground',
+          label: t('settings:themeEditorMore.onPrimary'),
+        },
+        { key: 'secondary', label: t('settings:themeEditorMore.secondary') },
         {
           key: 'secondary-foreground',
-          label: t('themeEditorMore.onSecondary'),
+          label: t('settings:themeEditorMore.onSecondary'),
         },
       ],
     },
     {
       id: 'accents',
-      title: t('themeEditorMore.accents'),
+      title: t('settings:themeEditorMore.accents'),
       fields: [
-        { key: 'accent-green', label: t('themeEditorMore.green') },
-        { key: 'accent-yellow', label: t('themeEditorMore.yellow') },
-        { key: 'accent-purple', label: t('themeEditorMore.purple') },
-        { key: 'accent-blue', label: t('themeEditorMore.blue') },
-        { key: 'accent-orange', label: t('themeEditorMore.orange') },
-        { key: 'accent-cyan', label: t('themeEditorMore.cyan') },
-        { key: 'accent-red', label: t('themeEditorBatch35.red') },
+        { key: 'accent-green', label: t('settings:themeEditorMore.green') },
+        { key: 'accent-yellow', label: t('settings:themeEditorMore.yellow') },
+        { key: 'accent-purple', label: t('settings:themeEditorMore.purple') },
+        { key: 'accent-blue', label: t('settings:themeEditorMore.blue') },
+        { key: 'accent-orange', label: t('settings:themeEditorMore.orange') },
+        { key: 'accent-cyan', label: t('settings:themeEditorMore.cyan') },
+        { key: 'accent-red', label: t('settings:themeEditorBatch35.red') },
       ],
     },
   ];
@@ -104,7 +113,7 @@ function themeDraftFromActive(): ThemeDraftSnapshot {
   const { themeId, themes, dark } = useThemeStore.getState();
   const basic = themes.find((theme) => theme.id === themeId);
   const tokens = Object.fromEntries(
-    varGroups(webT())
+    varGroups(settingsT())
       .flatMap((group) => group.fields)
       .flatMap((field) => {
         const value = currentValue(field.key);
@@ -229,7 +238,7 @@ function ColorTokenRow({
   onChange,
   onClear,
 }: ColorTokenRowProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const display = value || placeholder;
   const [hue, saturation, lightness] = expanded
     ? hexToHsl(display)
@@ -259,7 +268,7 @@ function ColorTokenRow({
         </span>
         {overridden ? (
           <span className="text-foreground-secondary font-mono text-[10px] uppercase">
-            {t('themeEditorBatch35.edited')}
+            {t('settings:themeEditorBatch35.edited')}
           </span>
         ) : null}
         <ChevronDownIcon
@@ -278,7 +287,7 @@ function ColorTokenRow({
               value={colorToHex(display)}
               onChange={(event) => onChange(event.target.value)}
               className="border-border size-8 rounded-md border p-0.5"
-              aria-label={t('themeEditorLabels.pickLabel', {
+              aria-label={t('settings:themeEditorLabels.pickLabel', {
                 label: field.label,
               })}
             />
@@ -286,14 +295,14 @@ function ColorTokenRow({
               value={value}
               onChange={(event) => onChange(event.target.value)}
               placeholder={placeholder}
-              aria-label={t('themeEditorBatch35.cssColor', {
+              aria-label={t('settings:themeEditorBatch35.cssColor', {
                 label: field.label,
               })}
               className="font-mono text-xs"
             />
             {overridden ? (
               <Tooltip
-                content={t('themeEditorLabels.clearLabelOverride', {
+                content={t('settings:themeEditorLabels.clearLabelOverride', {
                   label: field.label,
                 })}
                 side="top"
@@ -301,9 +310,12 @@ function ColorTokenRow({
                 <Button
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('themeEditorLabels.clearLabelOverride', {
-                    label: field.label,
-                  })}
+                  aria-label={t(
+                    'settings:themeEditorLabels.clearLabelOverride',
+                    {
+                      label: field.label,
+                    },
+                  )}
                   onClick={onClear}
                 >
                   <XIcon size={14} aria-hidden />
@@ -312,7 +324,7 @@ function ColorTokenRow({
             ) : null}
           </div>
           <Slider
-            label={t('themeEditorFields.hue')}
+            label={t('settings:themeEditorFields.hue')}
             value={hue}
             min={0}
             max={360}
@@ -324,7 +336,7 @@ function ColorTokenRow({
             }
           />
           <Slider
-            label={t('themeEditor.saturation')}
+            label={t('settings:themeEditor.saturation')}
             value={Math.round(saturation * 100)}
             min={0}
             max={100}
@@ -336,7 +348,7 @@ function ColorTokenRow({
             }
           />
           <Slider
-            label={t('themeEditor.lightness')}
+            label={t('settings:themeEditor.lightness')}
             value={Math.round(lightness * 100)}
             min={0}
             max={100}
@@ -357,7 +369,7 @@ function ColorTokenRow({
  * reveal Storybook Slider HSL controls. Light/dark variant follows the
  * Settings → Themes appearance row (`ThemeController`), not a local toggle. */
 export function ThemeEditor() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const dark = useThemeStore((state) => state.dark);
   const importCustomTheme = useThemeStore((state) => state.importCustomTheme);
   const [initialDraft] = useState(themeDraftFromActive);
@@ -413,7 +425,7 @@ export function ThemeEditor() {
   const save = () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setNameError(t('themeEditorBatch35.nameRequired'));
+      setNameError(t('settings:themeEditorBatch35.nameRequired'));
       setSaveMsg(null);
       return;
     }
@@ -486,7 +498,7 @@ export function ThemeEditor() {
         <div className="min-w-0 flex-1">
           <Input
             autoComplete="off"
-            label={t('themeEditor.name')}
+            label={t('settings:themeEditor.name')}
             value={name}
             error={nameError}
             onChange={(event) => {
@@ -499,19 +511,21 @@ export function ThemeEditor() {
         </div>
         {hasUnsavedChanges ? (
           <Button size="sm" variant="secondary" onClick={discard}>
-            {t('themeEditor.discard')}
+            {t('settings:themeEditor.discard')}
           </Button>
         ) : null}
         <Button size="sm" type="submit">
-          {t('themeEditor.save')}
+          {t('settings:themeEditor.save')}
         </Button>
       </form>
       <p className="text-foreground-secondary text-xs">
-        {t('themeEditorBatch35.editingBefore')}{' '}
+        {t('settings:themeEditorBatch35.editingBefore')}{' '}
         <strong>
-          {dark ? t('themeEditorBatch35.dark') : t('themeEditorBatch35.light')}
+          {dark
+            ? t('settings:themeEditorBatch35.dark')
+            : t('settings:themeEditorBatch35.light')}
         </strong>{' '}
-        {t('themeEditorBatch35.editingAfter')}
+        {t('settings:themeEditorBatch35.editingAfter')}
       </p>
 
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
@@ -569,9 +583,11 @@ export function ThemeEditor() {
           importTheme();
         }}
       >
-        <h3 className="text-sm font-bold">{t('themeEditor.importATheme')}</h3>
+        <h3 className="text-sm font-bold">
+          {t('settings:themeEditor.importATheme')}
+        </h3>
         <p className="text-foreground-secondary text-xs">
-          {t('themeEditor.pasteAThemeJsonVersion')}
+          {t('settings:themeEditor.pasteAThemeJsonVersion')}
         </p>
         <Textarea
           autoCapitalize="none"
@@ -588,12 +604,12 @@ export function ThemeEditor() {
           placeholder={
             '{\n  "version": 1,\n  "name": "My theme",\n  "vars": { "primary": "oklch(0.7 0.15 250)" }\n}'
           }
-          aria-label={t('themeEditor.themeJson')}
+          aria-label={t('settings:themeEditor.themeJson')}
           submitOnModEnter
         />
         <div className="flex items-center gap-2">
           <Button type="submit" size="sm" disabled={!importJson.trim()}>
-            {t('themeEditor.importApply')}
+            {t('settings:themeEditor.importApply')}
           </Button>
           {importMsg ? (
             <span className="text-accent-red-strong text-xs">{importMsg}</span>

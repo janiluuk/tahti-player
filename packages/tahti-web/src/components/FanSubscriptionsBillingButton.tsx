@@ -35,8 +35,8 @@ export function FanSubscriptionsBillingButton() {
     >
       <CreditCardIcon size={14} aria-hidden className="mr-1.5" />
       {busy
-        ? i18n.t('web:fanSubscriptionsBilling.opening')
-        : i18n.t('web:fanSubscriptionsBilling.paymentMethodAndReceipts')}
+        ? i18n.t('settings:fanSubscriptionsBilling.opening')
+        : i18n.t('settings:fanSubscriptionsBilling.paymentMethodAndReceipts')}
     </Button>
   );
 }

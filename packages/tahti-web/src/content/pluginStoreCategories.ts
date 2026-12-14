@@ -8,7 +8,7 @@ import {
 import type { TFunction } from '@tahti-player/i18n';
 
 import type { AccountRole } from '../api/types';
-import { webT } from '../lib/webT';
+import { settingsT } from '../lib/webT';
 
 export type PluginCategoryId = 'listener' | 'artist' | 'admin';
 
@@ -37,20 +37,22 @@ export type PluginCategory = {
   minimumRole: AccountRole;
 };
 
-export function pluginCategories(t: TFunction<'web'>): PluginCategory[] {
+export function pluginCategories(
+  t: TFunction<['web', 'settings']>,
+): PluginCategory[] {
   return [
     {
       id: 'listener',
-      label: t('pluginStoreCategories.listener'),
+      label: t('settings:pluginStoreCategories.listener'),
       description: t(
-        'pluginStoreCategories.radioListeningServicesPersonalWidgets',
+        'settings:pluginStoreCategories.radioListeningServicesPersonalWidgets',
       ),
       icon: HeadphonesIcon,
       minimumRole: 'LISTENER',
     },
     {
       id: 'artist',
-      label: t('pluginStoreCategories.artist'),
+      label: t('settings:pluginStoreCategories.artist'),
       description:
         'Import, releases, distribution, broadcast, channel and production tools.',
       icon: SlidersHorizontalIcon,
@@ -58,8 +60,10 @@ export function pluginCategories(t: TFunction<'web'>): PluginCategory[] {
     },
     {
       id: 'admin',
-      label: t('pluginStoreCategories.admin'),
-      description: t('pluginStoreCategories.boardOnlyPlatformOperationsAnd'),
+      label: t('settings:pluginStoreCategories.admin'),
+      description: t(
+        'settings:pluginStoreCategories.boardOnlyPlatformOperationsAnd',
+      ),
       icon: WrenchIcon,
       minimumRole: 'BOARD',
     },
@@ -115,19 +119,21 @@ export function pluginAudienceForTarget(
 
 export function pluginCategoriesForRole(role: AccountRole): PluginCategory[] {
   if (role === 'BOARD') {
-    return pluginCategories(webT());
+    return pluginCategories(settingsT());
   }
   if (role === 'ARTIST') {
-    return pluginCategories(webT()).filter(
+    return pluginCategories(settingsT()).filter(
       (category) => category.id !== 'admin',
     );
   }
-  return pluginCategories(webT()).filter(
+  return pluginCategories(settingsT()).filter(
     (category) => category.id === 'listener',
   );
 }
 
 export function pluginCategory(id: string): PluginCategory | undefined {
   const audience = pluginAudienceForTarget(id);
-  return pluginCategories(webT()).find((category) => category.id === audience);
+  return pluginCategories(settingsT()).find(
+    (category) => category.id === audience,
+  );
 }

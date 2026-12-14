@@ -23,24 +23,24 @@ type Props = {
 export function firstBeatError(
   text: string,
   duration: number,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'library']>,
 ): string | null {
   if (text.trim() === '') {
     return null;
   }
   const value = Number(text);
   if (!Number.isFinite(value) || value < 0) {
-    return t('beatgrid.notASecond');
+    return t('library:beatgrid.notASecond');
   }
   if (duration > 0 && value >= duration) {
-    return t('beatgrid.pastTheEnd');
+    return t('library:beatgrid.pastTheEnd');
   }
   return null;
 }
 
 /** Shows where the beatgrid starts and lets you set it (seconds, or the playhead). */
 export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const saved =
     detail.userFirstBeat == null ? '' : String(detail.userFirstBeat);
   const [text, setText] = useState(saved);
@@ -62,9 +62,9 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
         text.trim() === '' ? null : Number(text),
       );
       await onChanged();
-      toast.success(t('beatgrid.saved'), {
+      toast.success(t('library:beatgrid.saved'), {
         action: {
-          label: t('beatgrid.undo'),
+          label: t('library:beatgrid.undo'),
           onClick: () => {
             void library.analysis
               .setFirstBeat(track.id, previous)
@@ -73,7 +73,7 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
                 toast.error(
                   failure instanceof Error
                     ? failure.message
-                    : t('beatgrid.couldNotUndo'),
+                    : t('library:beatgrid.couldNotUndo'),
                 ),
               );
           },
@@ -81,7 +81,9 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
       });
     } catch (failure) {
       toast.error(
-        failure instanceof Error ? failure.message : t('beatgrid.couldNotSave'),
+        failure instanceof Error
+          ? failure.message
+          : t('library:beatgrid.couldNotSave'),
       );
     } finally {
       setBusy(false);
@@ -104,7 +106,7 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
           inputMode="decimal"
           step={0.001}
           min={0}
-          label={t('beatgrid.yourFirstBeat')}
+          label={t('library:beatgrid.yourFirstBeat')}
           placeholder={estimate == null ? '' : estimate.toFixed(3)}
           value={text}
           error={error ?? undefined}
@@ -117,7 +119,7 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
         disabled={playhead === null}
         onClick={() => playhead !== null && setText(playhead.toFixed(3))}
       >
-        {t('beatgrid.usePlayhead')}
+        {t('library:beatgrid.usePlayhead')}
       </Button>
       <Button
         size="sm"
@@ -127,7 +129,7 @@ export function FirstBeatEditor({ library, track, detail, onChanged }: Props) {
         disabled={busy || !!error || text.trim() === saved}
       >
         {busy ? <Loader size="inline" shape="circle" /> : null}
-        {t('beatgrid.save')}
+        {t('library:beatgrid.save')}
       </Button>
     </form>
   );

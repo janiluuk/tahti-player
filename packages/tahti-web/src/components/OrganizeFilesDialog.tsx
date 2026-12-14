@@ -97,7 +97,7 @@ export function OrganizeFilesDialog({
   ids,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [destination, setDestination] = useState('');
   const [template, setTemplate] = useState(DEFAULT_TEMPLATE);
   const [move, setMove] = useState(false);
@@ -202,7 +202,7 @@ export function OrganizeFilesDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('organizeFilesDialogLeftovers.couldNotPickFolder'),
+          : t('library:organizeFilesDialogLeftovers.couldNotPickFolder'),
       );
     }
   };
@@ -226,12 +226,12 @@ export function OrganizeFilesDialog({
         : undefined;
       const notes = [
         result.skipped
-          ? t('organizeFilesDialogBatch35.leftAlone', {
+          ? t('library:organizeFilesDialogBatch35.leftAlone', {
               value: n(result.skipped),
             })
           : '',
         result.errors.length
-          ? t('organizeFilesDialogBatch35.failed', {
+          ? t('library:organizeFilesDialogBatch35.failed', {
               value: n(result.errors.length),
               error: result.errors[0],
             })
@@ -244,8 +244,10 @@ export function OrganizeFilesDialog({
       } else {
         toast.success(
           move
-            ? t('organizeFilesDialogStates.movedFiles', { count: result.done })
-            : t('organizeFilesDialogStates.copiedFiles', {
+            ? t('library:organizeFilesDialogStates.movedFiles', {
+                count: result.done,
+              })
+            : t('library:organizeFilesDialogStates.copiedFiles', {
                 count: result.done,
               }),
           {
@@ -258,7 +260,7 @@ export function OrganizeFilesDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('organizeFilesDialogBatch35.couldNotOrganize'),
+          : t('library:organizeFilesDialogBatch35.couldNotOrganize'),
       );
     } finally {
       setBusy(false);
@@ -274,9 +276,9 @@ export function OrganizeFilesDialog({
         onClose={() => (busy ? undefined : onClose())}
         className="max-w-xl"
       >
-        <Dialog.Title>{t('organizeFiles.organizeFiles')}</Dialog.Title>
+        <Dialog.Title>{t('library:organizeFiles.organizeFiles')}</Dialog.Title>
         <Dialog.Description>
-          {t('organizeFiles.putsTheSelectedTracksInto')}
+          {t('library:organizeFiles.putsTheSelectedTracksInto')}
         </Dialog.Description>
         <form
           onSubmit={(event) => {
@@ -322,10 +324,10 @@ export function OrganizeFilesDialog({
             <div className="flex items-end gap-2">
               <div className="min-w-0 flex-1">
                 <Input
-                  label={t('organizeFiles.destinationFolder')}
+                  label={t('library:organizeFiles.destinationFolder')}
                   value={destination}
                   readOnly
-                  placeholder={t('organizeFiles.chooseAFolder')}
+                  placeholder={t('library:organizeFiles.chooseAFolder')}
                 />
               </div>
               <Button
@@ -334,27 +336,27 @@ export function OrganizeFilesDialog({
                 onClick={() => void pick()}
               >
                 <FolderOpenIcon size={14} aria-hidden />
-                {t('organizeFiles.choose')}
+                {t('library:organizeFiles.choose')}
               </Button>
             </div>
             <Input
-              label={t('organizeFiles.layout')}
+              label={t('library:organizeFiles.layout')}
               value={template}
               onChange={(event) => setTemplate(event.target.value)}
               placeholder={DEFAULT_TEMPLATE}
             />
             <p className="text-foreground-secondary text-xs">
-              {t('organizeFilesDialogBatch35.layoutHint', {
+              {t('library:organizeFilesDialogBatch35.layoutHint', {
                 tokens: TEMPLATE_TOKENS,
               })}
             </p>
             <Toggle
-              label={t('organizeFiles.moveFilesInsteadOfCopying')}
+              label={t('library:organizeFiles.moveFilesInsteadOfCopying')}
               checked={move}
               onChange={setMove}
             />
             <Toggle
-              label={t('organizeFiles.ifAFileAlreadyExists')}
+              label={t('library:organizeFiles.ifAFileAlreadyExists')}
               checked={keepBoth}
               onChange={setKeepBoth}
             />
@@ -365,32 +367,32 @@ export function OrganizeFilesDialog({
             ) : checking ? (
               <p className="text-foreground-secondary flex items-center gap-2">
                 <Loader size="inline" shape="circle" />
-                {t('organizeFiles.checking')}
+                {t('library:organizeFiles.checking')}
               </p>
             ) : plan ? (
               <div className="flex flex-col gap-1">
                 <p role="status">
                   {move
-                    ? t('organizeFilesDialogBatch35.planMove', {
+                    ? t('library:organizeFilesDialogBatch35.planMove', {
                         count: plan.ready,
                         value: n(plan.ready),
                       })
-                    : t('organizeFilesDialogBatch35.planCopy', {
+                    : t('library:organizeFilesDialogBatch35.planCopy', {
                         count: plan.ready,
                         value: n(plan.ready),
                       })}
                   {plan.unchanged
-                    ? t('organizeFilesDialogBatch35.planUnchanged', {
+                    ? t('library:organizeFilesDialogBatch35.planUnchanged', {
                         value: n(plan.unchanged),
                       })
                     : ''}
                   {plan.collisions
-                    ? t('organizeFilesDialogBatch35.planCollisions', {
+                    ? t('library:organizeFilesDialogBatch35.planCollisions', {
                         value: n(plan.collisions),
                       })
                     : ''}
                   {plan.missing
-                    ? t('organizeFilesDialogBatch35.planMissing', {
+                    ? t('library:organizeFilesDialogBatch35.planMissing', {
                         value: n(plan.missing),
                       })
                     : ''}
@@ -398,7 +400,7 @@ export function OrganizeFilesDialog({
                 </p>
                 {!move && plan.originalsInWatchedFolders > 0 ? (
                   <p className="text-foreground-secondary text-xs">
-                    {t('organizeFilesDialogBatch35.originalsWatched', {
+                    {t('library:organizeFilesDialogBatch35.originalsWatched', {
                       count: plan.originalsInWatchedFolders,
                       value: n(plan.originalsInWatchedFolders),
                     })}
@@ -417,9 +419,12 @@ export function OrganizeFilesDialog({
                           <div className="min-w-0 flex-1">
                             <Input
                               autoFocus
-                              label={t('organizeTrackLayout.layoutFor', {
-                                name,
-                              })}
+                              label={t(
+                                'library:organizeTrackLayout.layoutFor',
+                                {
+                                  name,
+                                },
+                              )}
                               value={editing.text}
                               placeholder={template}
                               onChange={(event) =>
@@ -445,14 +450,14 @@ export function OrganizeFilesDialog({
                             variant="secondary"
                             onClick={saveTrackTemplate}
                           >
-                            {t('organizeTrackLayout.apply')}
+                            {t('library:organizeTrackLayout.apply')}
                           </Button>
                           <Button
                             size="sm"
                             variant="text"
                             onClick={() => setEditing(null)}
                           >
-                            {t('organizeTrackLayout.cancel')}
+                            {t('library:organizeTrackLayout.cancel')}
                           </Button>
                         </li>
                       );
@@ -476,14 +481,17 @@ export function OrganizeFilesDialog({
                           >
                             → {item.to || name}
                             {custom
-                              ? ` · ${t('organizeTrackLayout.ownLayout')}`
+                              ? ` · ${t('library:organizeTrackLayout.ownLayout')}`
                               : ''}
                           </p>
                         </Tooltip>
                         <EditIconButton
-                          label={t('organizeTrackLayout.editLayoutFor', {
-                            name,
-                          })}
+                          label={t(
+                            'library:organizeTrackLayout.editLayoutFor',
+                            {
+                              name,
+                            },
+                          )}
                           onClick={() =>
                             setEditing({
                               id: item.id,
@@ -497,7 +505,7 @@ export function OrganizeFilesDialog({
                 </ul>
                 {plan.items.length > EDITABLE_ROWS ? (
                   <p className="text-foreground-secondary text-xs">
-                    {t('organizeTrackLayout.more', {
+                    {t('library:organizeTrackLayout.more', {
                       count: plan.items.length - EDITABLE_ROWS,
                     })}
                   </p>
@@ -506,25 +514,25 @@ export function OrganizeFilesDialog({
             ) : null}
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('organizeFiles.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('library:organizeFiles.cancel')}</Dialog.Close>
             <Button className="gap-1.5" disabled={!canRun} type="submit">
               {busy ? <Loader size="inline" shape="circle" /> : null}
               {move
-                ? t('organizeFilesDialogStates.moveFiles')
-                : t('organizeFilesDialogStates.copyFiles')}
+                ? t('library:organizeFilesDialogStates.moveFiles')
+                : t('library:organizeFilesDialogStates.copyFiles')}
             </Button>
           </Dialog.Actions>
         </form>
       </Dialog.Root>
       <ConfirmDialog
         isOpen={confirmingMove}
-        title={t('organizeFiles.moveTheseFiles')}
-        description={t('organizeFilesDialogBatch35.moveConfirm', {
+        title={t('library:organizeFiles.moveTheseFiles')}
+        description={t('library:organizeFilesDialogBatch35.moveConfirm', {
           count: plan?.ready ?? 0,
           value: n(plan?.ready ?? 0),
           destination,
         })}
-        confirmLabel={t('organizeFiles.moveFiles')}
+        confirmLabel={t('library:organizeFiles.moveFiles')}
         destructive
         onCancel={() => setConfirmingMove(false)}
         onConfirm={() => void run()}

@@ -34,7 +34,7 @@ export function MembershipStatusPanel({
   userEmail: string;
   onChange: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -63,10 +63,10 @@ export function MembershipStatusPanel({
       if ('activated' in res && res.activated) {
         setMessage(
           res.memberNumber != null
-            ? t('membershipStatusPanelBatch35.activatedWithNumber', {
+            ? t('settings:membershipStatusPanelBatch35.activatedWithNumber', {
                 number: res.memberNumber,
               })
-            : t('membershipStatusPanelBatch35.activated'),
+            : t('settings:membershipStatusPanelBatch35.activated'),
         );
         onChange();
       }
@@ -103,32 +103,32 @@ export function MembershipStatusPanel({
     return (
       <Box variant="tertiary" className="flex-col items-start gap-3">
         <Badge variant="pill" color="green">
-          {t('membershipStatusPanelBatch35.activeMember', {
+          {t('settings:membershipStatusPanelBatch35.activeMember', {
             number: membership.memberNumber ?? '—',
           })}
         </Badge>
         <p className="text-foreground-secondary text-sm">
-          {t('membershipStatus.thankYouForSupportingThe')}
+          {t('settings:membershipStatus.thankYouForSupportingThe')}
         </p>
         {membership.subscriptionMigrationRequired && (
           <Alert tone="warning" className="text-foreground">
-            {t('membershipStatus.yourMembershipUsesTheLegacy')}
+            {t('settings:membershipStatus.yourMembershipUsesTheLegacy')}
           </Alert>
         )}
         {renewalDueAt &&
           !membership.hasStripeSubscription &&
           !membership.subscriptionMigrationRequired && (
             <p className="text-foreground-secondary text-sm">
-              {t('membershipStatus.renewalDueAround')}{' '}
+              {t('settings:membershipStatus.renewalDueAround')}{' '}
               <ListingDate value={renewalDueAt} />
-              {t('membershipStatusPanelBatch35.renewalDueTail')}
+              {t('settings:membershipStatusPanelBatch35.renewalDueTail')}
             </p>
           )}
         {membership.hasStripeSubscription && renewalDueAt && (
           <p className="text-foreground-secondary text-sm">
-            {t('membershipStatus.nextRenewalAround')}{' '}
+            {t('settings:membershipStatus.nextRenewalAround')}{' '}
             <ListingDate value={renewalDueAt} />{' '}
-            {t('membershipStatusPanelBatch35.stripeSubscription')}
+            {t('settings:membershipStatusPanelBatch35.stripeSubscription')}
           </p>
         )}
         {error && <InlineError>{error}</InlineError>}
@@ -140,16 +140,19 @@ export function MembershipStatusPanel({
             onClick={openPortal}
           >
             {busy
-              ? t('membershipStatusPanelStates.opening')
-              : t('membershipStatusPanelStates.manageBilling')}
+              ? t('settings:membershipStatusPanelStates.opening')
+              : t('settings:membershipStatusPanelStates.manageBilling')}
           </Button>
         ) : membership.subscriptionMigrationRequired ? (
           <Button size="sm" disabled={busy} onClick={pay}>
             {busy
-              ? t('membershipStatusPanelBatch35.processing')
-              : t('membershipStatusPanelBatch35.subscribeAutoRenewal', {
-                  price: euros(membership.priceCents ?? 0),
-                })}
+              ? t('settings:membershipStatusPanelBatch35.processing')
+              : t(
+                  'settings:membershipStatusPanelBatch35.subscribeAutoRenewal',
+                  {
+                    price: euros(membership.priceCents ?? 0),
+                  },
+                )}
           </Button>
         ) : null}
       </Box>
@@ -164,11 +167,11 @@ export function MembershipStatusPanel({
       <div>
         <h3 className="font-display font-bold">
           {lapsed
-            ? t('membershipStatusPanelStates.renewYourMembership')
-            : t('membershipStatusPanelStates.completeYourMembership')}
+            ? t('settings:membershipStatusPanelStates.renewYourMembership')
+            : t('settings:membershipStatusPanelStates.completeYourMembership')}
         </h3>
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('membershipStatusPanelBatch35.intro', {
+          {t('settings:membershipStatusPanelBatch35.intro', {
             price: euros(membership.priceCents ?? 0),
           })}
         </p>
@@ -182,13 +185,13 @@ export function MembershipStatusPanel({
       </Badge>
       {lapsed && (
         <InlineError announce={false}>
-          {t('membershipStatus.yourMembershipLapsedRenewTo')}
+          {t('settings:membershipStatus.yourMembershipLapsedRenewTo')}
         </InlineError>
       )}
       {pendingEmail && (
         <div className="flex flex-col gap-2">
           <InlineError announce={false}>
-            {t('membershipStatus.verifyYourEmailBeforeCompleting')}
+            {t('settings:membershipStatus.verifyYourEmailBeforeCompleting')}
           </InlineError>
           {resendMessage && <p className="text-sm">{resendMessage}</p>}
           <Button
@@ -198,8 +201,10 @@ export function MembershipStatusPanel({
             onClick={resend}
           >
             {resendBusy
-              ? t('membershipStatusPanelStates.sending')
-              : t('membershipStatusPanelStates.resendVerificationEmail')}
+              ? t('settings:membershipStatusPanelStates.sending')
+              : t(
+                  'settings:membershipStatusPanelStates.resendVerificationEmail',
+                )}
           </Button>
         </div>
       )}
@@ -210,8 +215,8 @@ export function MembershipStatusPanel({
         onClick={pay}
       >
         {busy
-          ? t('membershipStatusPanelBatch35.processing')
-          : t('membershipStatusPanelBatch35.payPerYear', {
+          ? t('settings:membershipStatusPanelBatch35.processing')
+          : t('settings:membershipStatusPanelBatch35.payPerYear', {
               price: euros(membership.priceCents ?? 0),
             })}
       </Button>

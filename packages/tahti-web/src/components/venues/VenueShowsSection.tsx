@@ -36,12 +36,12 @@ const SHOW_STATE_COLOR = {
 } as const;
 
 function ShowStatePill({ state }: { state: VenueBroadcast['state'] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const labels: Record<keyof typeof SHOW_STATE_COLOR, string> = {
-    SCHEDULED: t('venueShowsSection.stateScheduled'),
-    LIVE: t('venueShowsSection.stateLive'),
-    ENDED: t('venueShowsSection.stateEnded'),
-    CANCELED: t('venueShowsSection.stateCanceled'),
+    SCHEDULED: t('discover:venueShowsSection.stateScheduled'),
+    LIVE: t('discover:venueShowsSection.stateLive'),
+    ENDED: t('discover:venueShowsSection.stateEnded'),
+    CANCELED: t('discover:venueShowsSection.stateCanceled'),
   };
   if (!(state in SHOW_STATE_COLOR)) {
     return null;
@@ -64,7 +64,7 @@ export function VenueShowsSection({
   /** Extra venue actions shown on the same row as "Book a show". */
   actions?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const headingId = useId();
   const [booking, setBooking] = useState(false);
   const [startAt, setStartAt] = useState('');
@@ -82,11 +82,11 @@ export function VenueShowsSection({
     const start = toIso(startAt);
     const end = toIso(endAt);
     if (!start) {
-      setError(t('venueShowsSectionBatch34.chooseStart'));
+      setError(t('discover:venueShowsSectionBatch34.chooseStart'));
       return;
     }
     if (end && end <= start) {
-      setError(t('venueShowsSectionBatch34.endAfterStart'));
+      setError(t('discover:venueShowsSectionBatch34.endAfterStart'));
       return;
     }
     setBusy(true);
@@ -124,7 +124,7 @@ export function VenueShowsSection({
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-2">
       <h3 id={headingId} className="text-sm font-semibold">
-        {t('venueShowsSection.upcomingShows')}
+        {t('discover:venueShowsSection.upcomingShows')}
       </h3>
       {shows.length === 0 ? (
         <PageEmpty title={t('empties.noVenueShows')} />
@@ -150,12 +150,15 @@ export function VenueShowsSection({
                 <Button
                   size="sm"
                   variant="secondary"
-                  aria-label={t('venueShowsSectionBatch34.cancelShowOn', {
-                    when: formatShow(show),
-                  })}
+                  aria-label={t(
+                    'discover:venueShowsSectionBatch34.cancelShowOn',
+                    {
+                      when: formatShow(show),
+                    },
+                  )}
                   onClick={() => setCancelling(show)}
                 >
-                  {t('venueShowsSection.cancelShow')}
+                  {t('discover:venueShowsSection.cancelShow')}
                 </Button>
               ) : null}
             </li>
@@ -166,16 +169,16 @@ export function VenueShowsSection({
       <ConfirmDialog
         destructive
         isOpen={cancelling !== null}
-        title={t('venueShowsSection.cancelThisShow')}
+        title={t('discover:venueShowsSection.cancelThisShow')}
         description={
           cancelling
-            ? t('venueShowsSectionBatch34.cancelDescription', {
+            ? t('discover:venueShowsSectionBatch34.cancelDescription', {
                 when: formatShow(cancelling),
               })
             : ''
         }
-        confirmLabel={t('venueShowsSection.cancelShow')}
-        cancelLabel={t('venueShowsSectionBatch34.keepIt')}
+        confirmLabel={t('discover:venueShowsSection.cancelShow')}
+        cancelLabel={t('discover:venueShowsSectionBatch34.keepIt')}
         onCancel={() => setCancelling(null)}
         onConfirm={() => {
           if (cancelling) {
@@ -193,19 +196,19 @@ export function VenueShowsSection({
           }}
         >
           <Input
-            label={t('venueShowsSection.starts')}
+            label={t('discover:venueShowsSection.starts')}
             type="datetime-local"
             value={startAt}
             onChange={(e) => setStartAt(e.target.value)}
           />
           <Input
-            label={t('venueShowsSection.endsOptional')}
+            label={t('discover:venueShowsSection.endsOptional')}
             type="datetime-local"
             value={endAt}
             onChange={(e) => setEndAt(e.target.value)}
           />
           <Input
-            label={t('venueShowsSection.whatIsOnOptional')}
+            label={t('discover:venueShowsSection.whatIsOnOptional')}
             value={description}
             maxLength={500}
             onChange={(e) => setDescription(e.target.value)}
@@ -214,8 +217,8 @@ export function VenueShowsSection({
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={busy}>
               {busy
-                ? t('venueShowsSectionStates.booking')
-                : t('venueShowsSectionStates.bookTheShow')}
+                ? t('discover:venueShowsSectionStates.booking')
+                : t('discover:venueShowsSectionStates.bookTheShow')}
             </Button>
             <Button
               type="button"
@@ -227,7 +230,7 @@ export function VenueShowsSection({
                 setError(null);
               }}
             >
-              {t('venueShowsSection.cancel')}
+              {t('discover:venueShowsSection.cancel')}
             </Button>
           </div>
         </form>
@@ -239,7 +242,7 @@ export function VenueShowsSection({
             variant="secondary"
             onClick={() => setBooking(true)}
           >
-            {t('venueShowsSection.bookAShow')}
+            {t('discover:venueShowsSection.bookAShow')}
           </Button>
         )}
         {actions}

@@ -1,0 +1,281 @@
+{
+  "supportTickets": {
+    "yourRequests": "Pyyntösi",
+    "loadError": "Pyyntöjäsi ei voitu ladata",
+    "emptyTitle": "Ei tukipyyntöjä vielä",
+    "emptyDescription": "Kirjautuneena lähettämäsi pyynnöt ja vastauksemme näkyvät täällä.",
+    "noReply": "Ei vastausta vielä.",
+    "sent": "Lähetetty",
+    "markResolved": "Merkitse ratkaistuksi",
+    "loading": "Ladataan…"
+  },
+  "keyboardHelp": {
+    "pageTour": "Sivun esittely",
+    "tourToggle": "Avaa tai sulje sivun opastettu esittely",
+    "tourPrevious": "Edellinen esittelyvaihe",
+    "tourNext": "Seuraava esittelyvaihe",
+    "tourClose": "Sulje esittely",
+    "tourNote": "Sivupalkki esitellään kaikkialla, yläpalkki vain etusivulla ja Studion ja Hallinnan kohdat, kun olet niissä osioissa.",
+    "navigation": "Navigointi",
+    "listen": "Kuuntele",
+    "radio": "Radio",
+    "feed": "Syöte",
+    "library": "Oma kirjasto",
+    "studio": "Studio",
+    "player": "Soitin",
+    "playPause": "Toista / tauko (kun kappale on ladattu)",
+    "fullScreen": "Koko näytön soitin päälle tai pois (kun kappale on ladattu)",
+    "skipBack": "Siirry taaksepäin (pituus asetetaan kohdassa Asetukset → Toisto)",
+    "skipForward": "Siirry eteenpäin",
+    "notes": "Huomioita",
+    "typingNote": "Pikanäppäimet eivät toimi, kun kirjoitat tekstikenttään, tekstialueeseen, pudotusvalikkoon tai muuhun muokattavaan sisältöön."
+  },
+  "statusPage": {
+    "version": "Versio",
+    "uptime": "Käynnissäoloaika",
+    "checked": "Tarkistettu",
+    "check": "Tarkistus",
+    "state": "Tila",
+    "latency": "Viive",
+    "detail": "Lisätiedot",
+    "clientVersion": "Sovelluksen versio",
+    "tagged": "Merkitty",
+    "deployed": "Julkaistu",
+    "status": "Tila",
+    "helpCenter": "Ohjekeskus",
+    "states": {
+      "ok": "OK",
+      "healthy": "Kunnossa",
+      "degraded": "Heikentynyt",
+      "down": "Poissa käytöstä",
+      "error": "Virhe"
+    }
+  },
+  "onboarding": {
+    "optionalJpegPngOrWebp": "Valinnainen — JPEG, PNG tai WebP.",
+    "iAmA": "Olen…",
+    "lightOrDarkWeStarted": "Vaalea vai tumma? Aloitimme laitteesi mukaisella — vaihda milloin tahansa Asetuksista.",
+    "skipForNow": "Ohita toistaiseksi",
+    "welcomeToTahti": "Tervetuloa Tahtiin",
+    "profilePhoto": "Profiilikuva",
+    "displayName": "Näyttönimi",
+    "tellListenersWhatYouDo": "Kerro kuuntelijoille, mitä teet…",
+    "country": "Maa",
+    "cityLocation": "Kaupunki / sijainti",
+    "optionalShownOnYourPublic": "Valinnainen — näkyy julkisessa profiilissasi",
+    "yourTahtiDomain": "Tahti-verkkotunnuksesi",
+    "appearance": "Ulkoasu",
+    "signInToSetUp": "Kirjaudu sisään, niin voit viimeistellä profiilisi ja kanavasi."
+  },
+  "newsletterStatus": {
+    "youAposReSubscribed": "Olet tilaaja",
+    "thanksForConfirmingYouApos": "Kiitos vahvistuksesta. Saat artistin päivitykset sähköpostiin, ja jokaisessa viestissä on linkki tilauksen lopettamiseen.",
+    "youAposReUnsubscribed": "Tilaus on lopetettu",
+    "youWonAposTGet": "Et saa enää tämän artistin uutiskirjettä. Voit tilata sen uudelleen artistin sivulta.",
+    "stopTheseEmails": "Lopetetaanko nämä viestit?",
+    "youAposLlNoLonger": "Et saa enää tämän artistin uutiskirjettä.",
+    "goToTahti": "Siirry Tahtiin"
+  },
+  "supportContact": {
+    "weReceivedYourMessage": "Saimme viestisi.",
+    "feedbackTitle": "Palaute ja kysymykset",
+    "feedbackBlurb": "Kysy lisätietoja, jäsenyydestä, hallituksesta tai muusta — hallitus lukee nämä admin-postilaatikosta.",
+    "yourEmail": "Sähköpostisi",
+    "topic": "Mistä on kyse?",
+    "subject": "Aihe",
+    "message": "Viesti"
+  },
+  "platformStats": {
+    "tahtiInNumbers": "Tahti lukuina",
+    "broadcastingArtists": "Lähettäviä artisteja",
+    "broadcastsThisMonth": "Lähetyksiä tässä kuussa",
+    "hoursOnAir": "Tunteja lähetyksessä",
+    "musicStored": "Tallennettua musiikkia"
+  },
+  "helpView": {
+    "clearSearch": "Tyhjennä haku",
+    "openTahtiLiveHelp": "Avaa tahti.live/help",
+    "backToHelpHub": "Takaisin ohjeiden etusivulle",
+    "helpCenter": "Ohjekeskus",
+    "inThisGuide": "Tässä oppaassa",
+    "help": "Ohjeet",
+    "takeAGuidedTourOf": "Katso opastettu esittely tästä sivusta",
+    "takeTour": "Katso esittely",
+    "pickAPath": "Valitse polku",
+    "browseAllHelp": "Selaa kaikkia ohjeita",
+    "searchGuides": "Hae oppaista…",
+    "searchHelpGuides": "Hae ohjeoppaista",
+    "policiesAndService": "Käytännöt ja palvelu",
+    "articleSections": "Artikkelin osiot",
+    "relatedGuides": "Aiheeseen liittyvät oppaat",
+    "seeItInTahti": "Katso Tahdissa",
+    "screensCaptured": "Kuvakaappaukset {{date}}",
+    "screenshotOf": "Kuvakaappaus sivusta {{path}}",
+    "openPage": "Avaa sivu"
+  },
+  "featureRequestsView": {
+    "signInWithACooperative": "Kirjaudu osuuskunnan jäsentilillä ehdottaaksesi ja äänestääksesi.",
+    "logIn": "Kirjaudu sisään",
+    "manageMembership": "Hallitse jäsenyyttä",
+    "title": "Otsikko",
+    "description": "Kuvaus",
+    "comment": "Kommentoi",
+    "addAComment": "Lisää kommentti…",
+    "featureRequests": "Toive-ehdotukset"
+  },
+  "newsView": {
+    "seeWhatSNewIn": "Katso, mitä uutta kussakin julkaisussa on",
+    "retry": "Yritä uudelleen",
+    "platformNews": "Alustan uutiset",
+    "intro": "Uutiset, palvelupäivitykset ja Tahti-tiimin julkaisut.",
+    "latest": "Uusin",
+    "readMore": "Lue lisää",
+    "couldNotRefresh": "Uutisia ei voitu päivittää: {{reason}}",
+    "showMore_one": "Näytä {{count}} lisää",
+    "showMore_other": "Näytä {{count}} lisää"
+  },
+  "onboardingView": {
+    "profile": "Profiili",
+    "locationDomain": "Sijainti ja verkkotunnus",
+    "preferNotToSay": "En halua kertoa",
+    "genres": "Tyylilajit",
+    "appearance": "Ulkoasu",
+    "defaults": "Oletukset"
+  },
+  "helpViewMore": {
+    "iWantToListen": "Haluan kuunnella",
+    "browseChannelsPlayTahtiRadio": "Selaa kanavia, kuuntele Tahti Radiota ja liity yhteisöön.",
+    "iWantToBroadcast": "Haluan lähettää",
+    "createAChannelAndConnect": "Luo kanava ja yhdistä lähetysohjelmistosi.",
+    "keyboardNavigation": "Näppäimistöllä liikkuminen",
+    "iNeedSupport": "Palaute ja tuki",
+    "sendTheTeamAQuestion": "Pyydä lisätietoja, lähetä ohjekeskuksen palaute tai ota yhteyttä hallitukseen tiliäsi koskevassa asiassa."
+  },
+  "supportContactForm": {
+    "technical": "Tekninen",
+    "billingPayouts": "Laskutus / maksut",
+    "other": "Muu",
+    "askMoreInfo": "Kysy lisätietoja",
+    "askMoreInfoSubject": "Haluaisin lisätietoja Tahdista",
+    "membershipGoverning": "Jäsenyys ja hallinto",
+    "membershipGoverningSubject": "Kiinnostus hallitusjäsenyyteen"
+  },
+  "mySupportTicketsLabels": {
+    "replyToSubject": "Vastaa: {{subject}}",
+    "repliesToSubject": "Vastaukset: {{subject}}"
+  },
+  "helpViewLabels": {
+    "noHelpPageForSlug": "Ohjesivua ei löydy: {{slug}}."
+  },
+  "helpHub": {
+    "hubHeading": "Miten voimme auttaa?",
+    "sendFeedback": "Lähetä palautetta",
+    "guidesCount_one": "{{count}} opas",
+    "guidesCount_other": "{{count}} opasta",
+    "noMatchDescription": "Kokeile toista hakua hakusanan ”{{query}}” sijaan.",
+    "keyboardDescription": "Pikanäppäimet Kuuntelelle, Radiolle, Kirjastolle, Studiolle ja esittelylle.",
+    "inShort": "Lyhyesti",
+    "openOnTahti": "Avaa tahti.live{{path}}",
+    "groups": {
+      "start-here": {
+        "title": "Aloita tästä",
+        "description": "Löydä kuunneltavaa tai perusta artistiprofiilisi."
+      },
+      "listen-and-share": {
+        "title": "Kuuntele ja jaa",
+        "description": "Tallenna musiikkia, kommentoi hetkiä ja jaa julkisia sivuja."
+      },
+      "artist-tools": {
+        "title": "Artistin työkalut",
+        "description": "Julkaise musiikkia, suunnittele kanavasi ja seuraa ansioita."
+      },
+      "broadcasting": {
+        "title": "Lähettäminen",
+        "description": "Mene lähetykseen ja peilaa se muille alustoille."
+      },
+      "releasing": {
+        "title": "Julkaiseminen",
+        "description": "Julkaisutunnisteet, tietokannat, älylinkit ja toimitus."
+      },
+      "account-support": {
+        "title": "Tili ja tuki",
+        "description": "Rajat, turvallisuus, pikanäppäimet ja mistä saat apua."
+      },
+      "admin": {
+        "title": "Ylläpito",
+        "description": "Alustan ylläpidon työkalut."
+      },
+      "add-ons": {
+        "title": "Lisäosat",
+        "description": "Teemat, tuonnit, livepeilaukset, äänityökalut ja sivuwidgetit."
+      },
+      "build-with-tahti": {
+        "title": "Rakenna Tahtiin",
+        "description": "Tee alustalle oma Disco-widget."
+      }
+    }
+  },
+  "historyBackButtonText": {
+    "back": "Takaisin"
+  },
+  "legalViewText": {
+    "whatIsTahti": "Mikä Tahti on"
+  },
+  "featureRequestsViewStates": {
+    "cancel": "Peruuta",
+    "proposeAnIdea": "Ehdota ideaa",
+    "posting": "Lähetetään…",
+    "postIdea": "Lähetä idea",
+    "hideDiscussion": "Piilota keskustelu",
+    "discussion": "Keskustelu"
+  },
+  "newsletterStatusViewStates": {
+    "unsubscribing": "Perutaan tilausta…",
+    "unsubscribe": "Peru tilaus"
+  },
+  "onboardingViewStates": {
+    "saving": "Tallennetaan…",
+    "finishSetup": "Viimeistele käyttöönotto"
+  },
+  "mySupportTicketsStates": {
+    "stillNeedHelpReplyingReopens": "Tarvitsetko vielä apua? Vastaaminen avaa tämän pyynnön uudelleen.",
+    "addAReply": "Kirjoita vastaus…",
+    "sending": "Lähetetään…",
+    "sendReply": "Lähetä vastaus"
+  },
+  "supportContactFormStates": {
+    "sending": "Lähetetään…",
+    "sendMessage": "Lähetä viesti"
+  },
+  "supportContactFormText": {
+    "replyTimeWithRequests": "Vastaamme osallistumista ja laskutusta koskeviin kysymyksiin kahden arkipäivän kuluessa. Vastaukset näkyvät kohdassa Omat pyynnöt.",
+    "replyTime": "Vastaamme osallistumista ja laskutusta koskeviin kysymyksiin kahden arkipäivän kuluessa."
+  },
+  "onboardingViewBatch30": {
+    "couldNotCreateChannel": "Kanavaasi ei voitu luoda.",
+    "couldNotUpdateDomain": "Verkkotunnustasi ei voitu päivittää.",
+    "couldNotSaveProfile": "Profiiliasi ei voitu tallentaa.",
+    "finishSetupFailed": "Käyttöönoton viimeistely epäonnistui. Yritä uudelleen.",
+    "inviteBandMembersLater": "Voit kutsua bändin jäsenet myöhemmin kohdasta Studio → Artisti → Jäsenet.",
+    "slugHint": "pieniä kirjaimia, numeroita ja -",
+    "slugChecking": "Tarkistetaan…",
+    "slugAvailable": "Vapaana",
+    "slugTaken": "Jo varattu",
+    "slugTooShort": "Vähintään 3 merkkiä",
+    "yourChannel": "Kanavasi:",
+    "yourEmailWillBe": "Sähköpostiosoitteesi on:",
+    "pickGenres": "Valitse enintään {{max}} genreä, joita teet tai soitat — auttaa kuuntelijoita löytämään sinut.",
+    "showFollowers": "Näytä seuraajat",
+    "showFollowersHint": "Seuraajamääräsi näkyy julkisessa profiilissasi.",
+    "showFollowing": "Näytä seurattavat",
+    "showFollowingHint": "Ketä seuraat, näkyy julkisessa profiilissasi."
+  },
+  "featureRequestsViewBatch33": {
+    "ideaPosted": "Idea julkaistu.",
+    "proposedBy_one": "Ehdottaja {{name}}, {{count}} kommentti",
+    "proposedBy_other": "Ehdottaja {{name}}, {{count}} kommenttia",
+    "mergedInto": "Yhdistetty ehdotukseen ”{{title}}”",
+    "boardNote": "Hallituksen huomio: {{note}}",
+    "member": "Jäsen"
+  }
+}

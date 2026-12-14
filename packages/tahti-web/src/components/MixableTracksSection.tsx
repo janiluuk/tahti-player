@@ -41,7 +41,7 @@ export function MixableTracksSection({
   onPlay,
   onQueue,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const notation = useDjPrefsStore((state) => state.keyNotation);
   const tolerancePercent = useDjPrefsStore((state) => state.bpmTolerance);
   const halfDouble = useDjPrefsStore((state) => state.halfDouble);
@@ -67,25 +67,34 @@ export function MixableTracksSection({
   return (
     <section data-testid="mixable-tracks">
       <h3 className="mb-1 text-sm font-semibold">
-        {t('mixableTracks.mixesWellWith')}
+        {t('library:mixableTracks.mixesWellWith')}
       </h3>
       <p className="text-foreground-secondary mb-2 text-xs">
-        {t(halfDouble ? 'mixableTracks.hintHalfDouble' : 'mixableTracks.hint', {
-          tolerance: tolerancePercent,
-          tempo: track.bpm
-            ? `${roundBpm(track.bpm)} BPM`
-            : t('mixableTracks.thisTempo'),
-        })}
+        {t(
+          halfDouble
+            ? 'library:mixableTracks.hintHalfDouble'
+            : 'library:mixableTracks.hint',
+          {
+            tolerance: tolerancePercent,
+            tempo: track.bpm
+              ? `${roundBpm(track.bpm)} BPM`
+              : t('library:mixableTracks.thisTempo'),
+          },
+        )}
       </p>
       {!searchable ? (
-        <p className="text-sm">{t('mixableTracks.analyzeThisTrackOrSet')}</p>
+        <p className="text-sm">
+          {t('library:mixableTracks.analyzeThisTrackOrSet')}
+        </p>
       ) : failed ? (
-        <p className="text-sm">{t('mixableTracks.couldNotLookForMixable')}</p>
+        <p className="text-sm">
+          {t('library:mixableTracks.couldNotLookForMixable')}
+        </p>
       ) : matches === null ? (
         <Loader size="inline" shape="circle" />
       ) : matches.length === 0 ? (
         <p className="text-sm">
-          {t('mixableTracks.nothingInYourLibraryMatches')}
+          {t('library:mixableTracks.nothingInYourLibraryMatches')}
         </p>
       ) : (
         <ul className="flex flex-col gap-1">
@@ -112,39 +121,48 @@ export function MixableTracksSection({
                   .filter(Boolean)
                   .join(' · ')}
               </span>
-              <Tooltip content={t('mixableTracks.play')} side="top">
+              <Tooltip content={t('library:mixableTracks.play')} side="top">
                 <Button
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('mixableTracksSectionLabels.playTitle', {
-                    title: match.track.title,
-                  })}
+                  aria-label={t(
+                    'library:mixableTracksSectionLabels.playTitle',
+                    {
+                      title: match.track.title,
+                    },
+                  )}
                   onClick={() => onPlay(match.track)}
                 >
                   <PlayIcon size={14} aria-hidden />
                 </Button>
               </Tooltip>
-              <Tooltip content={t('mixableTracks.addToQueue')} side="top">
+              <Tooltip
+                content={t('library:mixableTracks.addToQueue')}
+                side="top"
+              >
                 <Button
                   size="sm"
                   variant="text"
-                  aria-label={t('mixableTracksSectionLabels.queueTitle', {
-                    title: match.track.title,
-                  })}
+                  aria-label={t(
+                    'library:mixableTracksSectionLabels.queueTitle',
+                    {
+                      title: match.track.title,
+                    },
+                  )}
                   onClick={() => onQueue(match.track)}
                 >
-                  {t('mixableTracks.queue')}
+                  {t('library:mixableTracks.queue')}
                 </Button>
               </Tooltip>
               <Tooltip
-                content={t('mixableTracks.addToThePreparePlaylist')}
+                content={t('library:mixableTracks.addToThePreparePlaylist')}
                 side="top"
               >
                 <Button
                   size="icon-sm"
                   variant="text"
                   aria-label={t(
-                    'mixableTracksSectionLabels.addTitleToPrepare',
+                    'library:mixableTracksSectionLabels.addTitleToPrepare',
                     { title: match.track.title },
                   )}
                   onClick={() => void prepareTracks([match.track.id])}

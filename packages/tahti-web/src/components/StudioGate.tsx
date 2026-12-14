@@ -23,7 +23,7 @@ export function StudioGate({
   requireChannel = true,
   embedded = false,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
@@ -39,11 +39,11 @@ export function StudioGate({
       <PageGate
         page={embedded ? null : 'Studio'}
         icon={<Lock size={40} className="opacity-40" />}
-        title={t('studioGate.studio')}
-        description={t('studioGate.signInToManageYour')}
+        title={t('studio:studioGate.studio')}
+        description={t('studio:studioGate.signInToManageYour')}
         action={
           <Button onClick={() => openAuth('login')}>
-            {t('studioGate.logIn')}
+            {t('studio:studioGate.logIn')}
           </Button>
         }
       />
@@ -59,15 +59,15 @@ export function StudioGate({
       <PageGate
         page={embedded ? null : 'Studio'}
         icon={<LayoutDashboard size={40} className="opacity-40" />}
-        title={t('studioGate.studioIsForArtists')}
+        title={t('studio:studioGate.studioIsForArtists')}
         description={`@${user.username} is a listener account. Create your channel to upload, release and broadcast. Listening needs none of it.`}
         action={
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="sm" onClick={openChannelSetup}>
-              {t('studioGate.createYourChannel')}
+              {t('studio:studioGate.createYourChannel')}
             </Button>
             <Button size="sm" variant="text" onClick={() => openAuth('login')}>
-              {t('studioGate.switchAccount')}
+              {t('studio:studioGate.switchAccount')}
             </Button>
           </div>
         }
@@ -84,14 +84,14 @@ export function StudioGate({
       <PageGate
         page={embedded ? null : 'Studio'}
         icon={<LayoutDashboard size={40} className="opacity-40" />}
-        title={t('studioGate.artistChannelRequired')}
-        description={t('studioGateLabels.signedInAsUsernameBut', {
+        title={t('studio:studioGate.artistChannelRequired')}
+        description={t('studio:studioGateLabels.signedInAsUsernameBut', {
           username: user.username,
         })}
         action={
           <div className="flex flex-wrap justify-center gap-2">
             <Button size="sm" onClick={openChannelSetup}>
-              {t('studioGate.createChannel')}
+              {t('studio:studioGate.createChannel')}
             </Button>
           </div>
         }

@@ -49,7 +49,7 @@ export function Waveform({
   cues = [],
   bars = [],
 }: WaveformProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   if (peaks.length === 0) {
     return null;
   }
@@ -62,7 +62,7 @@ export function Waveform({
       preserveAspectRatio="none"
       className="text-foreground-secondary h-10 w-full"
       role="img"
-      aria-label={t('trackAnalysis.waveform')}
+      aria-label={t('library:trackAnalysis.waveform')}
       data-testid="waveform"
     >
       {peaks.map((peak, index) => {
@@ -118,7 +118,7 @@ const rounded = (value: number) => Math.round(value * 10) / 10;
 export function analysisRows(
   detail: NativeAnalysisDetail,
   notation: KeyNotation = 'musical',
-  t: TFunction<'web'> = i18n.getFixedT(null, 'web'),
+  t: TFunction<['web', 'library']> = i18n.getFixedT(null, 'web'),
 ): Array<{ label: string; value: string }> {
   const showKey = (raw: string) => {
     const shown = formatKey(raw, notation) ?? raw;
@@ -128,62 +128,62 @@ export function analysisRows(
   const conf = (value: number | null) =>
     value === null
       ? ''
-      : t('trackAnalysisSectionMore.percentSure', {
+      : t('library:trackAnalysisSectionMore.percentSure', {
           percent: Math.round(value * 100),
         });
   const rows: Array<{ label: string; value: string }> = [];
   const bpm =
     detail.userBpm !== null
-      ? t('trackAnalysisSectionMore.yourCorrection', {
+      ? t('library:trackAnalysisSectionMore.yourCorrection', {
           value: rounded(detail.userBpm),
         })
       : detail.tagBpm !== null
-        ? t('trackAnalysisSectionMore.fromFileTag', {
+        ? t('library:trackAnalysisSectionMore.fromFileTag', {
             value: rounded(detail.tagBpm),
           })
         : detail.bpmEstimate !== null
-          ? t('trackAnalysisSectionMore.estimate', {
+          ? t('library:trackAnalysisSectionMore.estimate', {
               value: rounded(detail.bpmEstimate),
               confidence: conf(detail.bpmConfidence),
             })
           : '—';
   const key =
     detail.userKey !== null
-      ? t('trackAnalysisSectionMore.yourCorrection', {
+      ? t('library:trackAnalysisSectionMore.yourCorrection', {
           value: showKey(detail.userKey),
         })
       : detail.tagKey !== null
-        ? t('trackAnalysisSectionMore.fromFileTag', {
+        ? t('library:trackAnalysisSectionMore.fromFileTag', {
             value: showKey(detail.tagKey),
           })
         : detail.keyEstimate !== null
-          ? t('trackAnalysisSectionMore.estimate', {
+          ? t('library:trackAnalysisSectionMore.estimate', {
               value: showKey(detail.keyEstimate),
               confidence: conf(detail.keyConfidence),
             })
           : '—';
   rows.push(
-    { label: t('trackAnalysisSectionMore.bpm'), value: bpm },
-    { label: t('trackAnalysisSectionMore.key'), value: key },
+    { label: t('library:trackAnalysisSectionMore.bpm'), value: bpm },
+    { label: t('library:trackAnalysisSectionMore.key'), value: key },
   );
   if (detail.energy != null) {
     rows.push({
-      label: t('beatgrid.energy'),
-      value: t('beatgrid.energyValue', { value: detail.energy }),
+      label: t('library:beatgrid.energy'),
+      value: t('library:beatgrid.energyValue', { value: detail.energy }),
     });
   }
   if (detail.firstBeat != null) {
     rows.push({
-      label: t('beatgrid.firstBeat'),
+      label: t('library:beatgrid.firstBeat'),
       value:
         detail.userFirstBeat != null
-          ? t('trackAnalysisSectionMore.yourCorrection', {
-              value: t('beatgrid.seconds', {
+          ? t('library:trackAnalysisSectionMore.yourCorrection', {
+              value: t('library:beatgrid.seconds', {
                 value: detail.userFirstBeat.toFixed(3),
               }),
             })
-          : t('beatgrid.estimated', {
-              value: t('beatgrid.seconds', {
+          : t('library:beatgrid.estimated', {
+              value: t('library:beatgrid.seconds', {
                 value: detail.firstBeat.toFixed(3),
               }),
             }),
@@ -195,7 +195,7 @@ export function analysisRows(
       : `${gain > 0 ? '+' : ''}${gain.toFixed(2)} dB${
           peak == null
             ? ''
-            : t('trackAnalysisSectionMore.peakSuffix', {
+            : t('library:trackAnalysisSectionMore.peakSuffix', {
                 peak: peak.toFixed(3),
               })
         }`;
@@ -209,27 +209,27 @@ export function analysisRows(
   );
   if (trackGain) {
     rows.push({
-      label: t('trackAnalysisSectionMore.replayGainTrack'),
+      label: t('library:trackAnalysisSectionMore.replayGainTrack'),
       value: trackGain,
     });
   }
   if (albumGain) {
     rows.push({
-      label: t('trackAnalysisSectionMore.replayGainAlbum'),
+      label: t('library:trackAnalysisSectionMore.replayGainAlbum'),
       value: albumGain,
     });
   }
   if (detail.analyzed) {
     rows.push(
       {
-        label: t('trackAnalysisSectionMore.loudness'),
+        label: t('library:trackAnalysisSectionMore.loudness'),
         value:
           detail.loudnessLufs === null
             ? '—'
             : `${detail.loudnessLufs.toFixed(1)} LUFS`,
       },
       {
-        label: t('trackAnalysisSectionMore.truePeak'),
+        label: t('library:trackAnalysisSectionMore.truePeak'),
         value:
           detail.truePeakDbtp === null
             ? '—'
@@ -255,7 +255,7 @@ export function TrackAnalysisSection({
   onChanged,
   onPlay,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [detail, setDetail] = useState<NativeAnalysisDetail | null>(null);
   const [cues, setCues] = useState<NativeHotCue[]>([]);
   const [memoryCues, setMemoryCues] = useState<NativeMemoryCue[]>([]);
@@ -358,7 +358,7 @@ export function TrackAnalysisSection({
       onChanged?.();
       toast.success(i18n.t('web:toasts.correctionSaved'), {
         action: {
-          label: t('trackAnalysisSectionFields.undo'),
+          label: t('library:trackAnalysisSectionFields.undo'),
           onClick: () => {
             void library.analysis
               .restoreCorrections(undo)
@@ -368,7 +368,7 @@ export function TrackAnalysisSection({
                 toast.error(
                   failure instanceof Error
                     ? failure.message
-                    : t('trackAnalysisSectionMore.couldNotUndo'),
+                    : t('library:trackAnalysisSectionMore.couldNotUndo'),
                 ),
               );
           },
@@ -378,7 +378,7 @@ export function TrackAnalysisSection({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('trackAnalysisSectionMore.couldNotSave'),
+          : t('library:trackAnalysisSectionMore.couldNotSave'),
       );
     } finally {
       setBusy(null);
@@ -396,7 +396,7 @@ export function TrackAnalysisSection({
   return (
     <section data-testid="track-analysis">
       <h3 className="mb-1 text-sm font-semibold">
-        {t('trackAnalysis.analysis')}
+        {t('library:trackAnalysis.analysis')}
       </h3>
       {detail?.analyzed ? (
         <Waveform
@@ -434,14 +434,14 @@ export function TrackAnalysisSection({
           ))}
           <div className="contents">
             <dt className="text-foreground-secondary">
-              {t('trackAnalysis.status')}
+              {t('library:trackAnalysis.status')}
             </dt>
             <dd>
               {!detail.analyzed
-                ? t('trackAnalysisSectionBatch32.notAnalyzedYet')
+                ? t('library:trackAnalysisSectionBatch32.notAnalyzedYet')
                 : detail.stale
-                  ? t('trackAnalysisSectionBatch32.outOfDate')
-                  : t('trackAnalysisSectionBatch32.analyzedAt', {
+                  ? t('library:trackAnalysisSectionBatch32.outOfDate')
+                  : t('library:trackAnalysisSectionBatch32.analyzedAt', {
                       date: detail.analyzedAt ?? '',
                     })}
             </dd>
@@ -449,7 +449,7 @@ export function TrackAnalysisSection({
         </dl>
       ) : null}
       <p className="text-foreground-secondary mt-1 text-xs">
-        {t('trackAnalysis.bpmAndKeyAreEstimates')}
+        {t('library:trackAnalysis.bpmAndKeyAreEstimates')}
       </p>
       <form
         onSubmit={(event) => {
@@ -462,7 +462,7 @@ export function TrackAnalysisSection({
             type="number"
             inputMode="decimal"
             enterKeyHint="done"
-            label={t('trackAnalysis.yourBpm')}
+            label={t('library:trackAnalysis.yourBpm')}
             placeholder={
               detail?.bpmEstimate ? String(rounded(detail.bpmEstimate)) : ''
             }
@@ -473,7 +473,7 @@ export function TrackAnalysisSection({
           <Input
             autoCorrect="off"
             spellCheck={false}
-            label={t('trackAnalysis.yourKey')}
+            label={t('library:trackAnalysis.yourKey')}
             placeholder={detail?.keyEstimate ?? 'Am, F#, 8A'}
             value={keyText}
             error={keyError ?? undefined}
@@ -484,16 +484,19 @@ export function TrackAnalysisSection({
           className="mt-2 flex flex-wrap items-center gap-1"
           data-testid="bpm-tools"
         >
-          <Tooltip content={t('trackAnalysis.tapAlongWithTheBeat')} side="top">
+          <Tooltip
+            content={t('library:trackAnalysis.tapAlongWithTheBeat')}
+            side="top"
+          >
             <Button
               size="sm"
               variant="text"
               className="gap-1.5"
               onClick={tap}
-              aria-label={t('trackAnalysis.tapTempo')}
+              aria-label={t('library:trackAnalysis.tapTempo')}
             >
               <HandIcon size={14} aria-hidden />
-              {t('trackAnalysisSectionBatch32.tap')}
+              {t('library:trackAnalysisSectionBatch32.tap')}
             </Button>
           </Tooltip>
           <span
@@ -501,10 +504,10 @@ export function TrackAnalysisSection({
             aria-live="polite"
           >
             {taps.length === 0
-              ? t('trackAnalysisSectionMore.tapAlongHint')
+              ? t('library:trackAnalysisSectionMore.tapAlongHint')
               : tapped === null
-                ? t('trackAnalysisSectionMore.keepTapping')
-                : t('trackAnalysisSectionMore.bpmFromTaps', {
+                ? t('library:trackAnalysisSectionMore.keepTapping')
+                : t('library:trackAnalysisSectionMore.bpmFromTaps', {
                     bpm: tapped,
                     count: taps.length,
                   })}
@@ -516,8 +519,10 @@ export function TrackAnalysisSection({
             onClick={() => half !== null && setBpmText(String(half))}
             aria-label={
               half === null
-                ? t('trackAnalysisSectionMore.halfTempo')
-                : t('trackAnalysisSectionMore.halfTempoBpm', { bpm: half })
+                ? t('library:trackAnalysisSectionMore.halfTempo')
+                : t('library:trackAnalysisSectionMore.halfTempoBpm', {
+                    bpm: half,
+                  })
             }
           >
             ½×
@@ -529,8 +534,10 @@ export function TrackAnalysisSection({
             onClick={() => double !== null && setBpmText(String(double))}
             aria-label={
               double === null
-                ? t('trackAnalysisSectionMore.doubleTempo')
-                : t('trackAnalysisSectionMore.doubleTempoBpm', { bpm: double })
+                ? t('library:trackAnalysisSectionMore.doubleTempo')
+                : t('library:trackAnalysisSectionMore.doubleTempoBpm', {
+                    bpm: double,
+                  })
             }
           >
             2×
@@ -545,7 +552,7 @@ export function TrackAnalysisSection({
             className="gap-1.5"
           >
             {busy === 'save' ? <Loader size="inline" shape="circle" /> : null}
-            {t('trackAnalysisText.saveCorrection')}
+            {t('library:trackAnalysisText.saveCorrection')}
           </Button>
           <Button
             size="sm"
@@ -562,8 +569,8 @@ export function TrackAnalysisSection({
               <ActivityIcon size={14} aria-hidden />
             )}
             {detail?.analyzed
-              ? t('trackAnalysisSectionStates.reAnalyze')
-              : t('trackAnalysisSectionStates.analyze')}
+              ? t('library:trackAnalysisSectionStates.reAnalyze')
+              : t('library:trackAnalysisSectionStates.analyze')}
           </Button>
         </div>
       </form>

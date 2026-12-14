@@ -22,14 +22,14 @@ export function ChannelBlocksSection({
 }: {
   blocks: PublicChannelBlock[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const rows = packChannelBlocks(blocks);
   if (rows.length === 0) {
     return null;
   }
   return (
     <section
-      aria-label={t('channelBlocksSectionText.channelBlocks')}
+      aria-label={t('channel:channelBlocksSectionText.channelBlocks')}
       className="@container flex w-full flex-col gap-3"
       data-testid="channel-blocks"
     >
@@ -50,7 +50,7 @@ export function ChannelBlocksSection({
                 <div className="relative aspect-[3/1] w-full">
                   <MediaArtwork
                     src={block.logoUrl}
-                    alt={t('channelBlocksSectionText.channelLogo')}
+                    alt={t('channel:channelBlocksSectionText.channelLogo')}
                     size="fill"
                     fit="contain"
                     imageReveal={false}

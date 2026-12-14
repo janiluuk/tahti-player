@@ -627,5 +627,606 @@
     "notFoundPrefix": "Ei löytynyt:",
     "notFoundExamples": "Ei löytynyt, esimerkiksi:",
     "restore": "Palauta"
+  },
+  "playHistory": {
+    "clearTitle": "Tyhjennetäänkö kuunteluhistoria?",
+    "clearDescription": "Aiempien kuuntelujen lista poistetaan. Jokainen kappale säilyttää toistomääränsä ja viimeksi toistetun päivän.",
+    "clearAria": "Tyhjennä historia"
+  },
+  "smartPlaylist": {
+    "aSmartPlaylistFollowsYour": "Älysoittolista noudattaa sääntöjäsi: se päivittyy itsestään, kun arviot, soitot, tagit ja analyysi muuttuvat.",
+    "includeTracksThatMatch": "Ota mukaan kappaleet, jotka täyttävät",
+    "addRule": "Lisää sääntö",
+    "cancel": "Peruuta",
+    "name": "Nimi",
+    "rules": "Säännöt",
+    "field": "Kenttä",
+    "condition": "Ehto",
+    "value": "Arvo",
+    "sortBy": "Järjestys",
+    "order": "Suunta",
+    "limitToFirstTracksOptional": "Rajaa ensimmäisiin … kappaleeseen (valinnainen)"
+  },
+  "organizeFiles": {
+    "organizeFiles": "Järjestä tiedostot",
+    "putsTheSelectedTracksInto": "Sijoittaa valitut kappaleet niiden tageista koottuun kansiorakenteeseen. Mikään ei muutu ennen vahvistusta, olemassa olevia tiedostoja ei koskaan korvata, ja kirjasto säilyttää kunkin kappaleen soittolistat ja muokkaukset.",
+    "choose": "Valitse…",
+    "checking": "Tarkistetaan…",
+    "cancel": "Peruuta",
+    "destinationFolder": "Kohdekansio",
+    "chooseAFolder": "Valitse kansio…",
+    "layout": "Rakenne",
+    "moveFilesInsteadOfCopying": "Siirrä tiedostot kopioimisen sijaan (muuttaa alkuperäisiä)",
+    "ifAFileAlreadyExists": "Jos tiedosto on jo olemassa, säilytä molemmat (muuten ohita)",
+    "moveTheseFiles": "Siirretäänkö nämä tiedostot?",
+    "moveFiles": "Siirrä tiedostot"
+  },
+  "localLibraryFilters": {
+    "filterTracks": "Suodata kappaleita",
+    "narrowTheListByYear": "Rajaa listaa vuoden, keston, formaatin ja muun mukaan. Suodattimet yhdistyvät hakuun ja selaamaasi ryhmään.",
+    "analysis": "Analyysi",
+    "format": "Formaatti",
+    "availability": "Saatavuus",
+    "rating": "Arvio",
+    "colorLabel": "Värimerkintä",
+    "clearAll": "Tyhjennä kaikki",
+    "cancel": "Peruuta",
+    "apply": "Käytä",
+    "yearFrom": "Vuodesta",
+    "yearTo": "Vuoteen",
+    "longerThanMinutes": "Pidempi kuin (minuuttia)",
+    "shorterThanMinutes": "Lyhyempi kuin (minuuttia)",
+    "bitrateAtLeastKbps": "Bittinopeus vähintään (kbps)",
+    "addedSince": "Lisätty alkaen",
+    "bpmFrom": "BPM alkaen",
+    "bpmTo": "BPM enintään",
+    "keyEGAmF": "Sävellaji (esim. Am, F#, 8A)",
+    "louderThanLufs": "Äänekkäämpi kuin (LUFS)",
+    "watchedFolder": "Seurattu kansio"
+  },
+  "trackAnalysis": {
+    "analysis": "Analyysi",
+    "status": "Tila",
+    "bpmAndKeyAreEstimates": "BPM ja sävellaji ovat arvioita ja voivat olla väärin (puoli- tai kaksinkertainen tempo, rinnakkaissävellaji). Korjaa ne alla; uusi analyysi ei koskaan korvaa korjauksia.",
+    "waveform": "Aaltomuoto",
+    "yourBpm": "Oma BPM",
+    "yourKey": "Oma sävellaji",
+    "tapAlongWithTheBeat": "Napauta tahdissa",
+    "tapTempo": "Napauta tempo"
+  },
+  "mixableTracks": {
+    "mixesWellWith": "Miksautuu hyvin näihin",
+    "analyzeThisTrackOrSet": "Analysoi tämä kappale tai aseta sen BPM ja sävellaji ensin. Osumat tarvitsevat ainakin toisen niistä.",
+    "couldNotLookForMixable": "Miksattavia kappaleita ei voitu hakea.",
+    "nothingInYourLibraryMatches": "Kirjastossasi ei vielä ole osumia. Laajenna tempoaluetta tai analysoi lisää kappaleita.",
+    "queue": "Jonoon",
+    "play": "Soita",
+    "addToQueue": "Lisää jonoon",
+    "addToThePreparePlaylist": "Lisää Valmistele-soittolistaan",
+    "hint": "Kappaleet Camelot-kehän viereisissä sävellajeissa, tempo enintään ±{{tolerance}} % ({{tempo}}). Muuta tätä kappalelistan yläpuolella olevista DJ-asetuksista.",
+    "hintHalfDouble": "Kappaleet Camelot-kehän viereisissä sävellajeissa, tempo enintään ±{{tolerance}} % ({{tempo}}), puolikas ja kaksinkertainen tempo mukaan lukien. Muuta tätä kappalelistan yläpuolella olevista DJ-asetuksista.",
+    "thisTempo": "tämä tempo"
+  },
+  "trackInspector": {
+    "play": "Soita",
+    "addToQueue": "Lisää jonoon",
+    "addToPrepare": "Lisää Valmisteluun",
+    "revealInFolder": "Näytä kansiossa",
+    "locateFile": "Etsi tiedosto",
+    "remove": "Poista",
+    "close": "Sulje"
+  },
+  "writeTags": {
+    "writeTagsToFiles": "Kirjoita tunnisteet tiedostoihin",
+    "savesYourEditedFieldsInto": "Tallentaa muokkaamasi kentät itse äänitiedostoihin, jotta muutkin soittimet näkevät ne. Muokkaamattomiin kappaleisiin ei kosketa. Jokainen tiedosto merkitään kopioon ja tarkistetaan ennen kuin se korvaa alkuperäisen.",
+    "checking": "Tarkistetaan…",
+    "skipped": "Ohitettu",
+    "cancel": "Peruuta",
+    "keepABackupCopyOf": "Säilytä varmuuskopio jokaisesta alkuperäisestä sen vieressä"
+  },
+  "trackEditorDialog": {
+    "changesAreKeptInYour": "Muutokset säilyvät kirjastossasi ja uudelleenskannauksissa; äänitiedostoja ei muuteta. Jätä kenttä koskematta säilyttääksesi kunkin kappaleen oman arvon.",
+    "cancel": "Peruuta",
+    "loading": "Ladataan…"
+  },
+  "playlistNameDialog": {
+    "cancel": "Peruuta",
+    "name": "Nimi"
+  },
+  "playlistExportDialog": {
+    "savesAnM3u8FileUtf": "Tallentaa M3U8-tiedoston (UTF-8), jossa on kaikki merkinnät järjestyksessä toistot mukaan lukien. Merkinnät, joiden tiedosto puuttuu, säilytetään viimeisellä tunnetulla polulla.",
+    "filePaths": "Tiedostopolut",
+    "cancel": "Peruuta"
+  },
+  "localLibraryAnalysis": {
+    "audioAnalysis": "Äänianalyysi",
+    "stop": "Pysäytä",
+    "starting": "Käynnistetään"
+  },
+  "localLibraryBrowse": {
+    "browseLocalLibrary": "Selaa paikallista kirjastoa",
+    "addToPlaylist": "Lisää soittolistaan"
+  },
+  "smartPlaylists": {
+    "smartPlaylists": "Älykkäät soittolistat",
+    "newSmartPlaylist": "Uusi älykäs soittolista",
+    "working": "Työstetään",
+    "play": "Soita",
+    "shuffle": "Sekoita",
+    "saveAFixedCopyAs": "Tallenna kiinteä kopio soittolistaksi",
+    "delete": "Poista",
+    "saveAFixedCopyDoes": "Tallenna kiinteä kopio (ei päivity)",
+    "saveCopy": "Tallenna kopio",
+    "deleteThisSmartPlaylist": "Poistetaanko tämä älykäs soittolista?"
+  },
+  "addToPlaylistDialog": {
+    "addToPlaylist": "Lisää soittolistaan",
+    "cancel": "Peruuta",
+    "loading": "Ladataan…",
+    "newPlaylist": "Uusi soittolista",
+    "playlistName": "Soittolistan nimi"
+  },
+  "playHistoryDialog": {
+    "listeningHistory": "Kuunteluhistoria",
+    "localFilesYouHaveListened": "Kuuntelemasi paikalliset tiedostot, uusimmat ensin. Säilytetään vain tällä laitteella.",
+    "resume": "Jatka"
+  },
+  "localLibraryFiltersMore": {
+    "analyzed": "Analysoitu",
+    "notAnalyzed": "Analysoimaton",
+    "available": "Saatavilla",
+    "missing": "Puuttuu",
+    "anyTag": "Mikä tahansa tunniste",
+    "anyFolder": "Mikä tahansa kansio"
+  },
+  "smartPlaylistDialog": {
+    "allOfTheRules": "Kaikki säännöt",
+    "anyOfTheRules": "Mikä tahansa sääntö",
+    "ascending": "Nouseva",
+    "descending": "Laskeva"
+  },
+  "smartPlaylistRules": {
+    "title": "Nimi",
+    "artist": "Artisti",
+    "album": "Albumi",
+    "composer": "Säveltäjä",
+    "rating": "Arvio",
+    "playCount": "Soittokerrat",
+    "lastPlayed": "Viimeksi soitettu",
+    "dateAdded": "Lisäyspäivä",
+    "year": "Vuosi",
+    "length": "Kesto",
+    "loudness": "Äänekkyys",
+    "energy": "Energia",
+    "key": "Sävellaji"
+  },
+  "trackEditorDialogMore": {
+    "title": "Nimi",
+    "artist": "Artisti",
+    "albumArtist": "Albumin artisti",
+    "album": "Albumi",
+    "genre": "Tyylilaji",
+    "composer": "Säveltäjä",
+    "year": "Vuosi",
+    "track": "Kappale #",
+    "disc": "Levy #",
+    "comment": "Kommentti"
+  },
+  "localLibraryBrowseMore": {
+    "tracks": "Kappaleet",
+    "artists": "Artistit",
+    "albums": "Albumit",
+    "genres": "Tyylilajit",
+    "composers": "Säveltäjät",
+    "folders": "Kansiot",
+    "playlists": "Soittolistat"
+  },
+  "smartPlaylistsLabels": {
+    "playName": "Soita: {{name}}",
+    "shuffleName": "Sekoita: {{name}}",
+    "saveAFixedCopyOf": "Tallenna kiinteä kopio: {{name}}",
+    "editName": "Muokkaa: {{name}}",
+    "deleteName": "Poista: {{name}}"
+  },
+  "mixableTracksSectionLabels": {
+    "playTitle": "Soita: {{title}}",
+    "queueTitle": "Lisää jonoon: {{title}}",
+    "addTitleToPrepare": "Lisää valmisteluun: {{title}}"
+  },
+  "nativeTrackColumnsText": {
+    "missing": "Puuttuu",
+    "originalFileIsMissing": "Alkuperäinen tiedosto puuttuu"
+  },
+  "playlistExportDialogFields": {
+    "relativeToTheSavedFile": "Suhteessa tallennettuun tiedostoon",
+    "fullPaths": "Täydet polut"
+  },
+  "trackEditorDialogFields": {
+    "undo": "Kumoa"
+  },
+  "playHistoryDialogFields": {
+    "playCountsOnTracksAre": "Kappaleiden soittomäärät eivät muutu."
+  },
+  "trackAnalysisSectionFields": {
+    "undo": "Kumoa"
+  },
+  "trackAnalysisSectionStates": {
+    "reAnalyze": "Analysoi uudelleen",
+    "analyze": "Analysoi"
+  },
+  "localLibraryAnalysisStates": {
+    "analyzeLibrary": "Analysoi kirjasto",
+    "analyzeRemaining": "Analysoi loput {{remaining}}",
+    "resume": "Jatka",
+    "pause": "Tauko",
+    "pausedProgress": "Keskeytetty {{done}}/{{total}}",
+    "analyzingProgress": "Analysoidaan {{done}}/{{total}}",
+    "analyzedSummary": "{{done}}/{{total}} kappaletta analysoitu (aaltomuoto, äänekkyys, BPM, sävellaji)",
+    "idleSummary": "Aaltomuoto, äänekkyys, BPM ja sävellaji"
+  },
+  "organizeFilesDialogStates": {
+    "moveFiles": "Siirrä tiedostot",
+    "copyFiles": "Kopioi tiedostot",
+    "movedFiles_one": "Siirrettiin {{count}} tiedosto.",
+    "movedFiles_other": "Siirrettiin {{count}} tiedostoa.",
+    "copiedFiles_one": "Kopioitiin {{count}} tiedosto.",
+    "copiedFiles_other": "Kopioitiin {{count}} tiedostoa."
+  },
+  "playlistExportDialogStates": {
+    "bestForSharingOrMoving": "Paras jakamiseen tai siirtämiseen: lista toimii, jos tiedosto ja musiikki siirtyvät yhdessä. Tallennuskansion ulkopuoliset tiedostot kirjoitetaan muodossa ../ ja löytyvät vain, jos kansiorakenne on toisessa päässä sama; toisella asemalla olevat tiedostot tallennetaan täysinä polkuina.",
+    "worksOnThisComputerAs": "Toimii tällä tietokoneella sellaisenaan, mutta ei toisella, jonka kansiorakenne on erilainen."
+  },
+  "smartPlaylistDialogStates": {
+    "invalidRule": "Virheellinen sääntö.",
+    "editSmartPlaylist": "Muokkaa älykästä soittolistaa",
+    "newSmartPlaylist": "Uusi älykäs soittolista"
+  },
+  "trackAnalysisText": {
+    "saveCorrection": "Tallenna korjaus"
+  },
+  "localLibraryFiltersFields": {
+    "tag": "Tagi"
+  },
+  "addToPlaylistDialogText": {
+    "createAndAdd": "Luo ja lisää"
+  },
+  "writeTagsDialogText": {
+    "writeToFiles": "Kirjoita tiedostoihin"
+  },
+  "playlistExportDialogText": {
+    "chooseWhereToSave": "Valitse tallennuspaikka…"
+  },
+  "trackAnalysisSectionMore": {
+    "bpm": "BPM",
+    "key": "Sävellaji",
+    "replayGainTrack": "ReplayGain (kappale)",
+    "replayGainAlbum": "ReplayGain (albumi)",
+    "loudness": "Äänekkyys",
+    "truePeak": "Todellinen huippu",
+    "yourCorrection": "{{value}} (oma korjaus)",
+    "fromFileTag": "{{value}} (tiedoston tagista)",
+    "estimate": "{{value}} (arvio{{confidence}})",
+    "percentSure": " ({{percent}} % varma)",
+    "peakSuffix": ", huippu {{peak}}",
+    "couldNotUndo": "Kumoaminen epäonnistui.",
+    "couldNotSave": "Tallennus epäonnistui.",
+    "tapAlongHint": "Napauta tahdissa asettaaksesi BPM:n.",
+    "keepTapping": "Jatka napauttamista…",
+    "bpmFromTaps": "{{bpm}} BPM {{count}} napautuksesta",
+    "halfTempo": "Puolita tempo",
+    "halfTempoBpm": "Puolita tempo, {{bpm}} BPM",
+    "doubleTempo": "Tuplaa tempo",
+    "doubleTempoBpm": "Tuplaa tempo, {{bpm}} BPM"
+  },
+  "trackEditorDialogLeftovers": {
+    "couldNotLoadTags": "Tageja ei voitu ladata.",
+    "couldNotSaveEdit": "Muokkausta ei voitu tallentaa."
+  },
+  "smartRuleValueInputLeftovers": {
+    "major": "{{note}} duuri",
+    "minor": "{{note}} molli",
+    "camelotLabel": "{{code}} · {{label}}",
+    "days": "Päivät",
+    "and": "ja",
+    "date": "Päivä",
+    "star_one": "{{count}} tähti",
+    "star_other": "{{count}} tähteä",
+    "andDuration": "ja (m:ss)",
+    "length": "Pituus (m:ss)"
+  },
+  "localLibraryAnalysisLeftovers": {
+    "couldNotAnalyze": "Analyysi epäonnistui.",
+    "couldNotPause": "Keskeytys epäonnistui."
+  },
+  "addToPlaylistDialogLeftovers": {
+    "couldNotAdd": "Soittolistaan lisääminen epäonnistui."
+  },
+  "organizeFilesDialogLeftovers": {
+    "couldNotPickFolder": "Kansiota ei voitu valita."
+  },
+  "playHistoryDialogLeftovers": {
+    "couldNotClearHistory": "Historiaa ei voitu tyhjentää."
+  },
+  "playlistExportDialogLeftovers": {
+    "exportFailed": "Vienti epäonnistui."
+  },
+  "playlistNameDialogLeftovers": {
+    "couldNotSave": "Tallennus epäonnistui."
+  },
+  "trackEditorDialogBatch30": {
+    "nothingNeededChanging": "Mitään ei tarvinnut muuttaa.",
+    "updatedTracks_one": "Päivitettiin {{formattedCount}} kappale.",
+    "updatedTracks_other": "Päivitettiin {{formattedCount}} kappaletta.",
+    "couldNotUndo": "Kumoaminen epäonnistui.",
+    "editTags": "Muokkaa tunnisteita",
+    "editTracks_one": "Muokkaa {{formattedCount}} kappaletta",
+    "editTracks_other": "Muokkaa {{formattedCount}} kappaletta",
+    "willRevertToFileTag": "Palautuu tiedoston tunnisteeseen",
+    "mixedValues": "Eri arvoja",
+    "discardChangeTo": "Hylkää kentän {{label}} muutos",
+    "putBackToFileTag": "Palauta {{label}} tiedoston tunnisteeseen",
+    "discard": "Hylkää",
+    "revertCount": "Palauta ({{edited}})",
+    "revertToFileTag": "Palauta tiedoston tunnisteeseen",
+    "noTrackWouldChange": "Mikään kappale ei muuttuisi.",
+    "tracksWillChange_one": "{{formattedCount}} kappale muuttuu.",
+    "tracksWillChange_other": "{{formattedCount}} kappaletta muuttuu.",
+    "tracksWillChangeSomeMatch_one": "{{formattedCount}} kappale muuttuu, {{matching}} täsmää jo.",
+    "tracksWillChangeSomeMatch_other": "{{formattedCount}} kappaletta muuttuu, {{matching}} täsmää jo.",
+    "empty": "(tyhjä)",
+    "apply": "Käytä"
+  },
+  "playlistsBrowserBatch30": {
+    "couldNotReadFile": "Tiedostoa ei voitu lukea.",
+    "couldNotLoad": "Soittolistoja ei voitu ladata.",
+    "import": "Tuo…",
+    "couldNotPlay": "Soittolistaa ei voitu toistaa.",
+    "createdNamed": "Luotu “{{name}}”.",
+    "couldNotDuplicate": "Soittolistaa ei voitu kopioida.",
+    "deleteDescription_one": "“{{name}}” ja sen {{count}} rivi poistetaan. Kappaleet säilyvät kirjastossasi.",
+    "deleteDescription_other": "“{{name}}” ja sen {{count}} riviä poistetaan. Kappaleet säilyvät kirjastossasi.",
+    "couldNotDelete": "Soittolistaa ei voitu poistaa."
+  },
+  "playHistoryDialogBatch31": {
+    "couldNotLoadHistory": "Historiaa ei voitu ladata.",
+    "couldNotPlaySession": "Tätä kuuntelukertaa ei voitu soittaa.",
+    "showMoreOlder": "Näytä lisää ({{n}} vanhempaa)",
+    "lastSession_one": "Viimeisin kuuntelukertasi on {{count}} kappale ilman yli {{minutes}} minuutin taukoa.",
+    "lastSession_other": "Viimeisin kuuntelukertasi on {{count}} kappaletta ilman yli {{minutes}} minuutin taukoa."
+  },
+  "trackAnalysisSectionBatch32": {
+    "notAnalyzedYet": "Ei vielä analysoitu",
+    "outOfDate": "Vanhentunut – tiedosto tai analyysi on muuttunut",
+    "analyzedAt": "Analysoitu {{date}} UTC",
+    "tap": "Napauta"
+  },
+  "playlistExportDialogBatch32": {
+    "title": "Vie “{{name}}”",
+    "exported_one": "Vietiin {{count}} kappale kohteeseen {{path}}",
+    "exported_other": "Vietiin {{count}} kappaletta kohteeseen {{path}}",
+    "absoluteNote": "Mukana ovat täydet polut, joten lista toimii tällä tietokoneella mutta ei koneella, jonka kansiorakenne on erilainen.",
+    "outsideRoot_one": "{{count}} tiedosto on tallennuskansion ulkopuolella ja kirjoitettiin muodossa ../ – se löytyy vain, jos kansiorakenne on muualla sama.",
+    "outsideRoot_other": "{{count}} tiedostoa on tallennuskansion ulkopuolella ja kirjoitettiin muodossa ../ – ne löytyvät vain, jos kansiorakenne on muualla sama.",
+    "otherDrive_one": "{{count}} tiedosto on toisella levyllä, ja se kirjoitettiin täytenä polkuna.",
+    "otherDrive_other": "{{count}} tiedostoa on toisella levyllä, ja ne kirjoitettiin täysinä polkuina.",
+    "relativeNote": "Kaikki tiedostot ovat tallennuskansion sisällä, joten lista toimii edelleen, jos siirrät sen yhdessä musiikin kanssa."
+  },
+  "writeTagsDialogBatch34": {
+    "failedNote": "{{n}} epäonnistui ({{reason}})",
+    "skippedNote": "{{n}} ohitettu",
+    "fieldsUnsupported_one": "{{n}} muokattu kenttä ei mahdu tiedostomuotoon, joten se jää vain kirjastoon",
+    "fieldsUnsupported_other": "{{n}} muokattua kenttää ei mahdu tiedostomuotoon, joten ne jäävät vain kirjastoon",
+    "wroteTags_one": "Tunnisteet kirjoitettu {{n}} tiedostoon.",
+    "wroteTags_other": "Tunnisteet kirjoitettu {{n}} tiedostoon.",
+    "willBeWritten_one": "{{n}} tiedosto kirjoitetaan",
+    "willBeWritten_other": "{{n}} tiedostoa kirjoitetaan",
+    "noEditsNote": "; {{n}} ilman muokkauksia",
+    "supportedFormats": "Tuetut muodot: {{formats}}. WAV ei tallenna albumin artistia eikä levyn numeroa, joten ne muokkaukset jäävät vain kirjastoon."
+  },
+  "organizeFilesDialogBatch35": {
+    "leftAlone": "{{value}} jätettiin ennalleen",
+    "failed": "{{value}} epäonnistui ({{error}})",
+    "couldNotOrganize": "Tiedostoja ei voitu järjestää.",
+    "layoutHint": "Käytä tunnisteita {{tokens}}; “/” aloittaa kansion. Tiedostopääte säilyy.",
+    "planCopy_one": "{{value}} tiedosto kopioidaan",
+    "planCopy_other": "{{value}} tiedostoa kopioidaan",
+    "planMove_one": "{{value}} tiedosto siirretään",
+    "planMove_other": "{{value}} tiedostoa siirretään",
+    "planUnchanged": "; {{value}} jo paikallaan",
+    "planCollisions": "; {{value}} ohitettiin (nimi varattu)",
+    "planMissing": "; {{value}} puuttuu levyltä",
+    "originalsWatched_one": "{{value}} alkuperäinen on seuratussa kansiossa, ja seuraava skannaus lisää sen uudelleen uutena kappaleena.",
+    "originalsWatched_other": "{{value}} alkuperäistä on seuratussa kansiossa, ja seuraava skannaus lisää ne uudelleen uusina kappaleina.",
+    "moveConfirm_one": "Tämä siirtää {{value}} tiedoston nykyisestä kansiostaan kohteeseen {{destination}}. Muut ohjelmat eivät enää löydä sitä vanhasta sijainnista.",
+    "moveConfirm_other": "Tämä siirtää {{value}} tiedostoa nykyisistä kansioistaan kohteeseen {{destination}}. Muut ohjelmat eivät enää löydä niitä vanhoista sijainneista."
+  },
+  "addToPlaylistDialogBatch35": {
+    "added_one": "Lisättiin {{value}} kappale soittolistaan “{{name}}”.",
+    "added_other": "Lisättiin {{value}} kappaletta soittolistaan “{{name}}”.",
+    "notAdded_one": "{{count}} kappaletta ei voitu lisätä, koska sitä ei ole enää kirjastossa.",
+    "notAdded_other": "{{count}} kappaletta ei voitu lisätä, koska niitä ei ole enää kirjastossa.",
+    "description": "{{summary}}. Kappaleet lisätään loppuun; sama kappale voi olla listalla useammin kuin kerran."
+  },
+  "smartPlaylistsBatch35": {
+    "emptyHint": "Säännöt kuten “house, 120–128 BPM, arvio 4+, ei soitettu 30 päivään” pitävät listan itsestään ajan tasalla.",
+    "rulesNeedAttention": "Säännöt vaativat huomiota",
+    "tracksNow_one": "Nyt {{countLabel}} kappale",
+    "tracksNow_other": "Nyt {{countLabel}} kappaletta",
+    "snapshotName": "{{name}} (tilannekuva)",
+    "deleteDescription": "“{{name}}” poistetaan. Vain säännöt poistuvat; kappaleisiisi ja tiedostoihisi ei kosketa."
+  },
+  "hotCues": {
+    "title": "Pikamerkit (hot cue)",
+    "undo": "Kumoa",
+    "couldNotUndo": "Kumoaminen epäonnistui.",
+    "couldNotSave": "Pikamerkin tallennus epäonnistui.",
+    "set": "Pikamerkki {{letter}} asetettu.",
+    "cleared": "Pikamerkki {{letter}} poistettu.",
+    "setAtPlayhead": "Aseta pikamerkki {{letter}} toistokohtaan",
+    "setShort": "Aseta",
+    "playToSet": "Toista tämä kappale asettaaksesi merkin toistokohtaan",
+    "jumpTo": "Siirry pikamerkkiin {{letter}} kohdassa {{position}}",
+    "clear": "Poista pikamerkki {{letter}}"
+  },
+  "beatgrid": {
+    "energy": "Energia",
+    "energyValue": "{{value}}/10 (arvio)",
+    "firstBeat": "Ensimmäinen isku",
+    "seconds": "{{value}} s",
+    "estimated": "{{value}} (arvio)",
+    "notASecond": "Anna sekunnit, 0 tai enemmän",
+    "pastTheEnd": "Kohta on kappaleen lopun jälkeen",
+    "saved": "Iskuruudukko tallennettu.",
+    "undo": "Kumoa",
+    "couldNotUndo": "Kumoaminen epäonnistui.",
+    "couldNotSave": "Iskuruudukon tallennus epäonnistui.",
+    "yourFirstBeat": "Oma ensimmäinen isku (s)",
+    "usePlayhead": "Käytä toistokohtaa",
+    "save": "Tallenna iskuruudukko"
+  },
+  "organizeTrackLayout": {
+    "layoutFor": "Rakenne: {{name}}",
+    "apply": "Käytä",
+    "cancel": "Peruuta",
+    "ownLayout": "oma rakenne",
+    "editLayoutFor": "Muokkaa rakennetta: {{name}}",
+    "more_one": "{{count}} muu kappale käyttää yhteistä rakennetta.",
+    "more_other": "{{count}} muuta kappaletta käyttää yhteistä rakennetta."
+  },
+  "nativePlayback": {
+    "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",
+    "missingSkipped_other": "{{count}} tiedostoa puuttuu, ja ne ohitettiin.",
+    "limited": "Vain ensimmäiset {{used}} kappaletta {{total}}:stä otettiin mukaan."
+  },
+  "memoryCues": {
+    "title": "Muistimerkit ja luupit",
+    "empty": "Ei vielä muistimerkkejä tai luuppeja. Lisää merkki toistokohtaan tai tuo ne Rekordboxista, Traktorista tai Seratosta.",
+    "addAtPlayhead": "Lisää muistimerkki toistokohtaan",
+    "add": "Lisää muistimerkki",
+    "playToAdd": "Toista kappaletta lisätäksesi merkin toistokohtaan",
+    "added": "Muistimerkki lisätty.",
+    "removed": "{{name}} poistettu.",
+    "undo": "Kumoa",
+    "couldNotUndo": "Kumoaminen ei onnistunut.",
+    "couldNotSave": "Merkin tallentaminen ei onnistunut.",
+    "cue": "Muistimerkki",
+    "loop": "Luuppi",
+    "loopRange": "{{start}}–{{end}}",
+    "jumpTo": "Siirry kohtaan {{name}} ({{position}})",
+    "playLoop": "Toista luuppi {{name}} ({{range}})",
+    "exitLoop": "Lopeta luuppi {{name}}",
+    "remove": "Poista {{name}}",
+    "looping": "Luupataan {{range}}"
+  },
+  "trackInspectorRows": {
+    "Tags": "Tagit",
+    "File": "Tiedosto",
+    "Title": "Nimi",
+    "Artist": "Artisti",
+    "Album artist": "Albumin artisti",
+    "Album": "Albumi",
+    "Track": "Kappale",
+    "Disc": "Levy",
+    "Year": "Vuosi",
+    "Genre": "Tyylilaji",
+    "Composer": "Säveltäjä",
+    "Comment": "Kommentti",
+    "Path": "Polku",
+    "Format": "Muoto",
+    "Duration": "Kesto",
+    "Sample rate": "Näytteenottotaajuus",
+    "Channels": "Kanavat",
+    "Bit depth": "Bittisyvyys",
+    "Bitrate": "Bittinopeus",
+    "Size": "Koko",
+    "Added": "Lisätty",
+    "Status": "Tila"
+  },
+  "trackInspectorText": {
+    "available": "Saatavilla",
+    "missingSince": "Puuttunut {{date}} alkaen",
+    "unknown": "tuntematon",
+    "coverOf": "Kansikuva: {{name}}",
+    "editedFileSays": "Muokattu · tiedostossa {{value}}",
+    "empty": "(tyhjä)"
+  },
+  "smartRuleFields": {
+    "genre": "Tyylilaji",
+    "artist": "Artisti",
+    "album": "Albumi",
+    "composer": "Säveltäjä",
+    "title": "Nimi",
+    "format": "Muoto",
+    "tag": "Tagi",
+    "rating": "Arvio (tähdet)",
+    "playCount": "Soittokerrat",
+    "lastPlayed": "Viimeksi soitettu",
+    "added": "Lisäyspäivä",
+    "year": "Vuosi",
+    "duration": "Kesto (sekuntia)",
+    "bpm": "BPM",
+    "key": "Sävellaji",
+    "loudness": "Äänekkyys (LUFS)",
+    "energy": "Energia (1–10)",
+    "analyzed": "Analyysi"
+  },
+  "smartRuleOps": {
+    "is": "on",
+    "isNot": "ei ole",
+    "contains": "sisältää",
+    "notContains": "ei sisällä",
+    "atLeast": "on vähintään",
+    "atMost": "on enintään",
+    "above": "on enemmän kuin",
+    "below": "on vähemmän kuin",
+    "startsWith": "alkaa",
+    "between": "on välillä",
+    "inLastDays": "on viimeisten … päivän aikana",
+    "notInLastDays": "ei ole viimeisten … päivän aikana",
+    "before": "on ennen",
+    "after": "on jälkeen",
+    "isSet": "on arvo",
+    "isNotSet": "ei arvoa",
+    "analyzed": "on analysoitu",
+    "notAnalyzed": "ei ole analysoitu"
+  },
+  "smartRuleSummary": {
+    "everyTrack": "Kaikki kappaleet",
+    "and": " ja ",
+    "or": " tai ",
+    "range": "{{from}} ja {{to}}",
+    "matches_one": "{{n}} kappale vastaa nyt",
+    "matches_other": "{{n}} kappaletta vastaa nyt",
+    "checking": "Tarkistetaan…"
+  },
+  "analysisResult30j": {
+    "analyzed": "{{count}} analysoitu",
+    "reused": "{{count}} jo valmiina",
+    "failed": "{{count}} ei voitu lukea"
+  },
+  "nativeColumns": {
+    "title": "Nimi",
+    "artist": "Artisti",
+    "album": "Albumi",
+    "albumArtist": "Albumin artisti",
+    "year": "Vuosi",
+    "genre": "Tyylilaji",
+    "composer": "Säveltäjä",
+    "trackNo": "Raita #",
+    "time": "Kesto",
+    "format": "Muoto",
+    "bitrate": "Bittinopeus",
+    "size": "Koko",
+    "rating": "Arvio",
+    "label": "Levymerkki",
+    "bpm": "BPM",
+    "key": "Sävellaji",
+    "loudness": "Äänekkyys",
+    "energy": "Energia",
+    "plays": "Toistot",
+    "skips": "Ohitukset",
+    "lastPlayed": "Viimeksi soitettu",
+    "added": "Lisätty",
+    "bpmSourceHint": "Oma korjauksesi, muuten tiedoston tagi, muuten arvio"
   }
 }

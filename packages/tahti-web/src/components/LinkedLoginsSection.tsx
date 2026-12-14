@@ -23,7 +23,7 @@ export const LINKED_LOGINS_RETURN_TO = '/settings/security';
 /** Settings → Security: Google/Facebook logins on this account, with Link
  * and Disconnect. The linked address is account info, never a name. */
 export function LinkedLoginsSection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const headingId = useId();
   const providers = useOAuthProviders(true);
   const hasPassword = useAuthStore((s) => accountHasPassword(s.user));
@@ -138,7 +138,7 @@ export function LinkedLoginsSection() {
               )}
               {account && onlyWayIn ? (
                 <p className="text-foreground-secondary w-full text-xs">
-                  {t('oauthSetPassword.disconnectHint')}
+                  {t('settings:oauthSetPassword.disconnectHint')}
                 </p>
               ) : null}
             </li>

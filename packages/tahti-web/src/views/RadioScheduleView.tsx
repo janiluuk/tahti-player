@@ -66,7 +66,7 @@ function isToday(day: Date): boolean {
 }
 
 export function RadioScheduleView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   const user = useAuthStore((s) => s.user);
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
   const ownChannelSlug = user?.channel?.slug ?? null;
@@ -204,7 +204,7 @@ export function RadioScheduleView() {
         return;
       }
       setBookings((prev) => prev.filter((b) => b.id !== id));
-      setMessage(t('radioScheduleViewBatch33.bookingCancelled'));
+      setMessage(t('radio:radioScheduleViewBatch33.bookingCancelled'));
       setSelectedBooking(null);
       setCancelConfirming(false);
     });
@@ -229,7 +229,7 @@ export function RadioScheduleView() {
         prev.map((b) => (b.id === res.data.id ? res.data : b)),
       );
       setSelectedBooking(res.data);
-      setMessage(t('radioScheduleViewBatch33.bookingUpdated'));
+      setMessage(t('radio:radioScheduleViewBatch33.bookingUpdated'));
     });
   }
 
@@ -289,13 +289,13 @@ export function RadioScheduleView() {
       setSelection(null);
       setNote('');
       setShowType('LIVE_SET');
-      setMessage(t('radioScheduleViewBatch33.slotBooked'));
+      setMessage(t('radio:radioScheduleViewBatch33.slotBooked'));
     });
   }
 
   return (
     <ViewShell
-      title={t('radioSchedule.schedule')}
+      title={t('radio:radioSchedule.schedule')}
       classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
     >
       {greenRoomBookings.length > 0 ? (
@@ -308,21 +308,21 @@ export function RadioScheduleView() {
               <span>
                 <strong>{bookingTitle(b)}</strong>{' '}
                 {new Date(b.startAt).getTime() <= Date.now()
-                  ? t('radioScheduleViewBatch33.byNameLiveNow', {
+                  ? t('radio:radioScheduleViewBatch33.byNameLiveNow', {
                       name: b.displayName,
                     })
-                  : t('radioScheduleViewBatch33.byNameStartingSoon', {
+                  : t('radio:radioScheduleViewBatch33.byNameStartingSoon', {
                       name: b.displayName,
                     })}
               </span>
-              <Tooltip content={t('radioSchedule.greenRoom')} side="top">
+              <Tooltip content={t('radio:radioSchedule.greenRoom')} side="top">
                 <ButtonLink
                   to="/u/$username/green-room"
                   params={{ username: b.username }}
                   size="icon-sm"
                   variant="secondary"
                   aria-label={t(
-                    'radioScheduleViewLabels.openDisplaynameSGreenRoom',
+                    'radio:radioScheduleViewLabels.openDisplaynameSGreenRoom',
                     { displayName: b.displayName },
                   )}
                 >
@@ -338,7 +338,7 @@ export function RadioScheduleView() {
         {ownChannelSlug ? (
           <aside className="border-primary/30 bg-primary/10 shrink-0 rounded-xl border p-4 lg:w-64">
             <div className="text-primary-strong mb-3 font-mono text-xs font-semibold tracking-wider uppercase">
-              {t('radioSchedule.yourNextTwoWeeks')}
+              {t('radio:radioSchedule.yourNextTwoWeeks')}
             </div>
             {upcomingBookings.length === 0 ? (
               <PageEmpty title={t('empties.noUpcomingShows')} />
@@ -415,11 +415,14 @@ export function RadioScheduleView() {
             </Tabs.Root>
 
             <div className="flex items-center justify-between gap-2 sm:justify-end">
-              <Tooltip content={t('radioSchedule.previousWeek')} side="top">
+              <Tooltip
+                content={t('radio:radioSchedule.previousWeek')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="secondary"
-                  aria-label={t('radioSchedule.previousWeek')}
+                  aria-label={t('radio:radioSchedule.previousWeek')}
                   disabled={busy}
                   onClick={() => setWeekStart((w) => addDays(w, -7))}
                 >
@@ -429,11 +432,11 @@ export function RadioScheduleView() {
               <span className="text-sm font-semibold tabular-nums">
                 {weekLabel(days)}
               </span>
-              <Tooltip content={t('radioSchedule.nextWeek')} side="top">
+              <Tooltip content={t('radio:radioSchedule.nextWeek')} side="top">
                 <Button
                   size="icon-sm"
                   variant="secondary"
-                  aria-label={t('radioSchedule.nextWeek')}
+                  aria-label={t('radio:radioSchedule.nextWeek')}
                   disabled={busy}
                   onClick={() => setWeekStart((w) => addDays(w, 7))}
                 >
@@ -447,7 +450,7 @@ export function RadioScheduleView() {
                   variant="text"
                   onClick={() => setWeekStart(startOfLocalDay(new Date()))}
                 >
-                  {t('radioSchedule.thisWeek')}
+                  {t('radio:radioSchedule.thisWeek')}
                 </Button>
               ) : null}
             </div>
@@ -459,12 +462,12 @@ export function RadioScheduleView() {
           >
             {ownChannelSlug ? (
               <Badge variant="pill" color="orange">
-                {t('radioSchedule.legendYours')}
+                {t('radio:radioSchedule.legendYours')}
               </Badge>
             ) : null}
             <Badge variant="pill" color="purple">
               <MicIcon size={11} aria-hidden className="mr-1 inline" />
-              {t('radioScheduleView.liveSet')}
+              {t('radio:radioScheduleView.liveSet')}
             </Badge>
             <Badge variant="pill" color="blue">
               <MessageCircleIcon
@@ -472,7 +475,7 @@ export function RadioScheduleView() {
                 aria-hidden
                 className="mr-1 inline"
               />
-              {t('radioScheduleView.talk')}
+              {t('radio:radioScheduleView.talk')}
             </Badge>
           </div>
 
@@ -484,7 +487,7 @@ export function RadioScheduleView() {
             />
           ) : (
             <HorizontalScroll
-              label={t('radioSchedule.weeklySchedule')}
+              label={t('radio:radioSchedule.weeklySchedule')}
               className="border-border rounded-xl border"
             >
               <div className="grid min-w-[46.5rem] grid-cols-[4.5rem_repeat(7,minmax(6rem,1fr))]">
@@ -545,8 +548,8 @@ export function RadioScheduleView() {
                             booking
                               ? t(
                                   booking.isMine
-                                    ? 'radioScheduleViewBatch33.bookedCellMine'
-                                    : 'radioScheduleViewBatch33.bookedCell',
+                                    ? 'radio:radioScheduleViewBatch33.bookedCellMine'
+                                    : 'radio:radioScheduleViewBatch33.bookedCell',
                                   {
                                     title: bookingTitle(booking),
                                     name: booking.displayName,
@@ -554,8 +557,8 @@ export function RadioScheduleView() {
                                 )
                               : t(
                                   isPast
-                                    ? 'radioScheduleViewBatch33.slotUnavailable'
-                                    : 'radioScheduleViewBatch33.slotAvailable',
+                                    ? 'radio:radioScheduleViewBatch33.slotUnavailable'
+                                    : 'radio:radioScheduleViewBatch33.slotAvailable',
                                   {
                                     date: day.toLocaleDateString(
                                       dateLocaleTag(),
@@ -647,26 +650,26 @@ export function RadioScheduleView() {
               disabled={busy}
               onClick={extendSelection}
             >
-              {t('radioScheduleViewBatch33.addHour')}
+              {t('radio:radioScheduleViewBatch33.addHour')}
             </Button>
           ) : null}
           <FilterChips
             items={[
-              { id: 'LIVE_SET', label: t('radioScheduleView.liveSet') },
-              { id: 'TALK', label: t('radioScheduleView.talk') },
+              { id: 'LIVE_SET', label: t('radio:radioScheduleView.liveSet') },
+              { id: 'TALK', label: t('radio:radioScheduleView.talk') },
             ]}
             selected={showType}
             onChange={(id) => setShowType(id as ShowType)}
-            aria-label={t('radioSchedule.showType')}
+            aria-label={t('radio:radioSchedule.showType')}
           />
           <Input
-            aria-label={t('radioSchedule.note')}
+            aria-label={t('radio:radioSchedule.note')}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={
               showType === 'TALK'
-                ? t('radioScheduleViewBatch33.notePlaceholderTalk')
-                : t('radioScheduleViewBatch33.notePlaceholderSet')
+                ? t('radio:radioScheduleViewBatch33.notePlaceholderTalk')
+                : t('radio:radioScheduleViewBatch33.notePlaceholderSet')
             }
             className="min-w-0 flex-1 sm:min-w-48"
           />
@@ -681,7 +684,7 @@ export function RadioScheduleView() {
             disabled={busy}
             onClick={() => setSelection(null)}
           >
-            {t('radioSchedule.cancel')}
+            {t('radio:radioSchedule.cancel')}
           </Button>
         </form>
       ) : !user ? (
@@ -690,9 +693,9 @@ export function RadioScheduleView() {
             to="/login"
             className="text-foreground underline-offset-2 hover:underline"
           >
-            {t('radioSchedule.signIn')}
+            {t('radio:radioSchedule.signIn')}
           </Link>{' '}
-          {t('radioScheduleViewBatch33.toBookSlot')}
+          {t('radio:radioScheduleViewBatch33.toBookSlot')}
         </p>
       ) : !ownChannelSlug ? (
         <p className="text-foreground-secondary text-sm">
@@ -703,9 +706,9 @@ export function RadioScheduleView() {
             onClick={openChannelSetup}
             className="text-foreground p-0 underline-offset-2 hover:underline"
           >
-            {t('radioSchedule.setUpAChannel')}
+            {t('radio:radioSchedule.setUpAChannel')}
           </Button>{' '}
-          {t('radioScheduleViewBatch33.toBookSlot')}
+          {t('radio:radioScheduleViewBatch33.toBookSlot')}
         </p>
       ) : null}
 

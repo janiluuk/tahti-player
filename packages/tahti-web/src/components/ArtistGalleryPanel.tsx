@@ -51,7 +51,7 @@ export function ArtistGalleryPanel({
   onChange,
   showUpload = true,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,8 +78,8 @@ export function ArtistGalleryPanel({
       onChange([...images, ...added]);
       toastWithUndo(
         added.length === 1
-          ? t('artistGalleryPanelLeftovers.photoAdded')
-          : t('artistGalleryPanelLeftovers.photosAdded', {
+          ? t('channel:artistGalleryPanelLeftovers.photoAdded')
+          : t('channel:artistGalleryPanelLeftovers.photosAdded', {
               count: added.length,
             }),
         {
@@ -95,8 +95,8 @@ export function ArtistGalleryPanel({
           },
           undoneMessage:
             added.length === 1
-              ? t('artistGalleryPanelStates.photoRemoved')
-              : t('artistGalleryPanelStates.photosRemoved'),
+              ? t('channel:artistGalleryPanelStates.photoRemoved')
+              : t('channel:artistGalleryPanelStates.photosRemoved'),
           onUndone: () => onChange(images),
         },
       );
@@ -229,7 +229,7 @@ export function ArtistGalleryPanel({
               onClick={() => setLightbox(0)}
             >
               <Maximize2Icon size={14} aria-hidden className="mr-1.5" />
-              {t('artistGalleryPanel.startSlideshow')}
+              {t('channel:artistGalleryPanel.startSlideshow')}
             </Button>
           ) : null}
           {isOwner && showUpload ? (
@@ -244,8 +244,12 @@ export function ArtistGalleryPanel({
                   disabled={busy}
                   aria-label={
                     busy
-                      ? t('artistGalleryPanelStates.uploadingGalleryImages')
-                      : t('artistGalleryPanelStates.uploadMoreGalleryImages')
+                      ? t(
+                          'channel:artistGalleryPanelStates.uploadingGalleryImages',
+                        )
+                      : t(
+                          'channel:artistGalleryPanelStates.uploadMoreGalleryImages',
+                        )
                   }
                   onClick={() => inputRef.current?.click()}
                 >
@@ -312,8 +316,8 @@ export function ArtistGalleryPanel({
                     <Tooltip
                       content={
                         selected.has(img.id)
-                          ? t('artistGalleryPanelStates.deselect')
-                          : t('artistGalleryPanelStates.select')
+                          ? t('channel:artistGalleryPanelStates.deselect')
+                          : t('channel:artistGalleryPanelStates.select')
                       }
                       side="top"
                     >
@@ -328,8 +332,10 @@ export function ArtistGalleryPanel({
                         }`}
                         aria-label={
                           selected.has(img.id)
-                            ? t('artistGalleryPanelStates.deselectPhoto')
-                            : t('artistGalleryPanelStates.selectPhoto')
+                            ? t(
+                                'channel:artistGalleryPanelStates.deselectPhoto',
+                              )
+                            : t('channel:artistGalleryPanelStates.selectPhoto')
                         }
                         aria-pressed={selected.has(img.id)}
                         onClick={() => toggleSelected(img.id)}
@@ -343,7 +349,7 @@ export function ArtistGalleryPanel({
                         size="icon-sm"
                         variant="text"
                         className="bg-background/80 text-foreground absolute top-1.5 right-1.5 rounded-md p-1 opacity-0 transition-opacity group-hover:opacity-100"
-                        aria-label={t('artistGalleryPanel.removePhoto')}
+                        aria-label={t('channel:artistGalleryPanel.removePhoto')}
                         onClick={() => requestDelete(img.id)}
                       >
                         <Trash2Icon
@@ -359,7 +365,9 @@ export function ArtistGalleryPanel({
                           size="icon-sm"
                           variant="text"
                           className="bg-background/80 text-foreground rounded-md p-1 disabled:pointer-events-none disabled:opacity-30"
-                          aria-label={t('artistGalleryPanel.movePhotoEarlier')}
+                          aria-label={t(
+                            'channel:artistGalleryPanel.movePhotoEarlier',
+                          )}
                           disabled={index === 0}
                           onClick={() => moveBy(img.id, -1)}
                         >
@@ -372,7 +380,9 @@ export function ArtistGalleryPanel({
                           size="icon-sm"
                           variant="text"
                           className="bg-background/80 text-foreground rounded-md p-1 disabled:pointer-events-none disabled:opacity-30"
-                          aria-label={t('artistGalleryPanel.movePhotoLater')}
+                          aria-label={t(
+                            'channel:artistGalleryPanel.movePhotoLater',
+                          )}
                           disabled={index === images.length - 1}
                           onClick={() => moveBy(img.id, 1)}
                         >
@@ -418,9 +428,9 @@ export function ArtistGalleryPanel({
       <ConfirmDialog
         destructive
         isOpen={pendingDeleteId !== null}
-        title={t('artistGalleryPanel.removeThisPhoto')}
-        description={t('artistGalleryPanel.thePhotoIsRemovedFrom')}
-        confirmLabel={t('artistGalleryPanel.remove')}
+        title={t('channel:artistGalleryPanel.removeThisPhoto')}
+        description={t('channel:artistGalleryPanel.thePhotoIsRemovedFrom')}
+        confirmLabel={t('channel:artistGalleryPanel.remove')}
         onCancel={() => setPendingDeleteId(null)}
         onConfirm={() => {
           const id = pendingDeleteId;
@@ -448,7 +458,7 @@ export function ArtistGalleryAddIcon({
 }: {
   onCreated: (images: PublicPressKitImage[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -467,8 +477,8 @@ export function ArtistGalleryAddIcon({
       onCreated(result.images);
       toast.success(
         result.images.length === 1
-          ? t('artistGalleryPanelLeftovers.photoAdded')
-          : t('artistGalleryPanelLeftovers.photosAdded', {
+          ? t('channel:artistGalleryPanelLeftovers.photoAdded')
+          : t('channel:artistGalleryPanelLeftovers.photosAdded', {
               count: result.images.length,
             }),
       );
@@ -487,8 +497,8 @@ export function ArtistGalleryAddIcon({
       <Tooltip
         content={
           busy
-            ? t('artistGalleryPanelStates.uploading')
-            : t('artistGalleryPanelStates.addGalleryImages')
+            ? t('channel:artistGalleryPanelStates.uploading')
+            : t('channel:artistGalleryPanelStates.addGalleryImages')
         }
         side="top"
       >
@@ -499,8 +509,8 @@ export function ArtistGalleryAddIcon({
           disabled={busy}
           aria-label={
             busy
-              ? t('artistGalleryPanelStates.uploadingGalleryImages')
-              : t('artistGalleryPanelStates.addGalleryImages')
+              ? t('channel:artistGalleryPanelStates.uploadingGalleryImages')
+              : t('channel:artistGalleryPanelStates.addGalleryImages')
           }
           onClick={() => inputRef.current?.click()}
         >

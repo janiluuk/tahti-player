@@ -33,7 +33,7 @@ export function AddToPlaylistDialog({
   summary,
   onAdded,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const [playlists, setPlaylists] = useState<NativePlaylistSummary[] | null>(
     null,
@@ -63,7 +63,7 @@ export function AddToPlaylistDialog({
           setLoadError(
             error instanceof Error
               ? error.message
-              : t('playlistsBrowserBatch30.couldNotLoad'),
+              : t('library:playlistsBrowserBatch30.couldNotLoad'),
           );
         }
       });
@@ -82,14 +82,14 @@ export function AddToPlaylistDialog({
       const playlist = await target();
       const added = await library.playlists.addTracks(playlist.id, ids);
       toast.success(
-        t('addToPlaylistDialogBatch35.added', {
+        t('library:addToPlaylistDialogBatch35.added', {
           count: added,
           value: formatNumber(added),
           name: playlist.name,
         }),
         added < ids.length
           ? {
-              description: t('addToPlaylistDialogBatch35.notAdded', {
+              description: t('library:addToPlaylistDialogBatch35.notAdded', {
                 count: ids.length - added,
               }),
             }
@@ -102,7 +102,7 @@ export function AddToPlaylistDialog({
       toast.error(
         error instanceof Error
           ? error.message
-          : t('addToPlaylistDialogLeftovers.couldNotAdd'),
+          : t('library:addToPlaylistDialogLeftovers.couldNotAdd'),
       );
     } finally {
       setBusy(null);
@@ -111,13 +111,15 @@ export function AddToPlaylistDialog({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={() => (busy ? undefined : onClose())}>
-      <Dialog.Title>{t('addToPlaylistDialog.addToPlaylist')}</Dialog.Title>
+      <Dialog.Title>
+        {t('library:addToPlaylistDialog.addToPlaylist')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('addToPlaylistDialogBatch35.description', { summary })}
+        {t('library:addToPlaylistDialogBatch35.description', { summary })}
       </Dialog.Description>
       <div className="flex max-h-[45vh] flex-col gap-1 overflow-y-auto py-2">
         {playlists === null ? (
-          <InlineLoader label={t('addToPlaylistDialog.loading')} />
+          <InlineLoader label={t('library:addToPlaylistDialog.loading')} />
         ) : loadError ? (
           <PageError
             title={t('loadErrors.couldNotLoadYourPlaylists')}
@@ -176,8 +178,8 @@ export function AddToPlaylistDialog({
       >
         <Input
           ref={nameInputRef}
-          label={t('addToPlaylistDialog.newPlaylist')}
-          placeholder={t('addToPlaylistDialog.playlistName')}
+          label={t('library:addToPlaylistDialog.newPlaylist')}
+          placeholder={t('library:addToPlaylistDialog.playlistName')}
           value={name}
           onChange={(event) => setName(event.target.value)}
           className="flex-1"
@@ -189,11 +191,11 @@ export function AddToPlaylistDialog({
           className="gap-1.5"
         >
           {busy === 'new' ? <Loader size="inline" shape="circle" /> : null}
-          {t('addToPlaylistDialogText.createAndAdd')}
+          {t('library:addToPlaylistDialogText.createAndAdd')}
         </Button>
       </form>
       <Dialog.Actions>
-        <Dialog.Close>{t('addToPlaylistDialog.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:addToPlaylistDialog.cancel')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

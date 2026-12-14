@@ -194,5 +194,227 @@
     "unplaced_one": "{{count}} tapahtumalla ei ole tunnettua paikkakuntaa, joten se ei näy kartalla.",
     "unplaced_other": "{{count}} tapahtumalla ei ole tunnettua paikkakuntaa, joten ne eivät näy kartalla.",
     "loading": "Ladataan karttaa…"
+  },
+  "discordBotCard": {
+    "statusUnavailable": "Tila ei saatavilla",
+    "retry": "Yritä uudelleen",
+    "configured": "Määritetty",
+    "notConfigured": "Ei määritetty",
+    "boardOnlyValuesAreStored": "Vain hallitukselle. Tahti tallentaa arvot ja lähettää ne Discord-botille. Tunnistetta ei näytetä enää tallennuksen jälkeen.",
+    "cancel": "Peruuta",
+    "restart": "Käynnistä uudelleen",
+    "restartTahtiRadioDiscordBot": "Käynnistä Tahti Radion Discord-botti uudelleen",
+    "configure": "Määritä",
+    "configureTahtiRadioDiscordBot": "Määritä Tahti Radion Discord-botti",
+    "applicationClientId": "Sovelluksen / asiakkaan tunnus",
+    "fromDiscordDeveloperPortalGeneral": "Discord Developer Portalista → General Information.",
+    "botToken": "Botin tunniste",
+    "restartTheDiscordBot": "Käynnistetäänkö Discord-botti uudelleen?",
+    "theBotDropsOutOf": "Botti katoaa Discordista muutamaksi sekunniksi ja yhdistää uudelleen. Tahti Radion kuuntelijoihin tämä ei vaikuta.",
+    "storedToken": "Tallennettu tunnus {{hint}} — jätä tyhjäksi säilyttääksesi sen.",
+    "tokenSource": "Discord Developer Portal → Bot → Reset Token."
+  },
+  "randomGenres": {
+    "randomTrackGenres": "Satunnaisen kappaleen tyylilajit",
+    "pickTheGenresToDraw": "Valitse tyylilajit, joista arvotaan. Kaikki tyylilajit tyhjentää muut.",
+    "done": "Valmis",
+    "chooseGenres": "Valitse tyylilajit",
+    "anotherRandomTrack": "Uusi satunnainen kappale",
+    "genres": "Tyylilajit"
+  },
+  "groupsDirectoryView": {
+    "groups": "Ryhmät",
+    "artistCollectivesWithAShared": "Artistikollektiiveja, joilla on yhteinen soittolista."
+  },
+  "directoryArtistsBrowser": {
+    "artistType": "Artistityyppi",
+    "clearFilters": "Tyhjennä suodattimet",
+    "browseArtists": "Selaa artisteja",
+    "search": "Hae",
+    "artistNameUsernameGenre": "Artistin nimi, käyttäjänimi, tyylilaji…",
+    "directoryControls": "Hakemiston säätimet",
+    "genre": "Tyylilaji"
+  },
+  "feedView": {
+    "logIn": "Kirjaudu sisään",
+    "discoverArtists": "Löydä artisteja",
+    "feed": "Syöte",
+    "yourFeed": "Oma syötteesi"
+  },
+  "discoWidgetManagerPanelLabels": {
+    "configureName": "Määritä: {{name}}",
+    "widthOfNameOnYour": "Leveys kanavallasi: {{name}}"
+  },
+  "widgetCardLabels": {
+    "configureTitle": "Määritä: {{title}}"
+  },
+  "directoryArtistsBrowserLabels": {
+    "allLength": "Kaikki ({{length}})"
+  },
+  "directoryArtistCardGridText": {
+    "live": "Suora"
+  },
+  "discoWidgetManagerPanelFields": {
+    "addALogoBlock": "Lisää logolohko"
+  },
+  "directoryArtistsBrowserFields": {
+    "allTypes": "Kaikki tyypit"
+  },
+  "discordBotAddonCardStates": {
+    "saving": "Tallennetaan…",
+    "save": "Tallenna"
+  },
+  "feedViewStates": {
+    "discoverArtistsUnderDiscoverArtists": "Etsi artisteja kohdasta Löydä → Artistit ja seuraa heitä täyttääksesi tämän syötteen.",
+    "newPostsTracksAndReleases": "Seuraamiesi artistien uudet julkaisut, kappaleet ja levyt näkyvät täällä."
+  },
+  "discoWidgetManagerPanelStates": {
+    "noWidgetsAvailable": "Widgettejä ei ole saatavilla",
+    "noMatchingWidgets": "Ei vastaavia widgettejä",
+    "nothingInThisStoreYet": "Tässä kaupassa ei ole vielä mitään.",
+    "tryADifferentSearch": "Kokeile toista hakua."
+  },
+  "discoWidgetManagerPanelLeftovers": {
+    "full": "Koko",
+    "half": "Puolikas",
+    "third": "Kolmannes"
+  },
+  "feedViewBatch33": {
+    "notFollowingAnyone": "Et seuraa vielä yhtään artistia",
+    "allQuiet": "Täällä on hiljaista"
+  },
+  "eventPage": {
+    "backToEvents": "Takaisin tapahtumiin",
+    "bannerAlt": "Tapahtuman {{title}} banneri",
+    "viewBanner": "Näytä banneri koko näytöllä",
+    "bannerViewer": "Tapahtuman {{title}} banneri",
+    "edit": "Muokkaa tapahtumaa",
+    "browse": "Selaa tapahtumia",
+    "previousEvent": "Edellinen tapahtuma: {{title}}",
+    "nextEvent": "Seuraava tapahtuma: {{title}}",
+    "noPreviousEvent": "Ei edellistä tapahtumaa",
+    "noNextEvent": "Ei seuraavaa tapahtumaa",
+    "sidePanel": "Tapahtuman toiminnot ja kommentit"
+  },
+  "widgetCardBatch34": {
+    "couldNotLoad": "Lataus epäonnistui: {{title}}",
+    "artistProfile": "Artistin {{name}} profiilikuva",
+    "trackCount_one": "{{count}} kappale",
+    "trackCount_other": "{{count}} kappaletta"
+  },
+  "directoryArtistsBrowserBatch35": {
+    "radioHost": "Radiojuontaja",
+    "activeNow": "Aktiivisena nyt ({{n}})",
+    "filters": "Suodattimet",
+    "filtersWithCount": "Suodattimet ({{n}})",
+    "showing": "Näytetään {{shown}}/{{total}} artistia",
+    "tryAnotherFilter": "Kokeile toista suodatinta",
+    "inGenre": " tyylilajissa {{genre}}"
+  },
+  "uxFollowupsListen": {
+    "editLayout": "Muokkaa asettelua"
+  },
+  "venueRegister": {
+    "goToMyVenues": "Siirry omiin tapahtumapaikkoihin",
+    "registerAVenue": "Rekisteröi tapahtumapaikka",
+    "submitted": "Lähetetty",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "urlSlug": "URL-tunniste",
+    "venueName": "Tapahtumapaikan nimi",
+    "streetAddress": "Katuosoite",
+    "city": "Kaupunki",
+    "countryCode": "Maakoodi",
+    "capacityOptional": "Kapasiteetti (valinnainen)",
+    "descriptionOptional": "Kuvaus (valinnainen)",
+    "venueImage": "Tapahtumapaikan kuva",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF",
+    "coverArt": "Kansikuva",
+    "venueWebsiteOptional": "Tapahtumapaikan verkkosivu (valinnainen)",
+    "logInLink": "Kirjaudu sisään →"
+  },
+  "venueDetails": {
+    "cancel": "Peruuta",
+    "name": "Nimi",
+    "streetAddress": "Katuosoite",
+    "city": "Kaupunki",
+    "capacity": "Kapasiteetti",
+    "description": "Kuvaus"
+  },
+  "myVenuesView": {
+    "publicPage": "Julkinen sivu",
+    "itAppearsInTheVenue": "Se näkyy tapahtumapaikkahakemistossa, kun hallitus on vahvistanut sen.",
+    "registerAVenue": "Rekisteröi tapahtumapaikka",
+    "logIn": "Kirjaudu sisään",
+    "clearSearch": "Tyhjennä haku",
+    "myVenues": "Omat tapahtumapaikat",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "searchVenues": "Hae tapahtumapaikkoja…",
+    "searchVenues2": "Hae tapahtumapaikkoja"
+  },
+  "venueDetailView": {
+    "browseVenues": "Selaa tapahtumapaikkoja",
+    "thisVenueHasnAposT": "Tämä tapahtumapaikka ei ole vielä lisännyt kuvausta.",
+    "venueWebsite": "Tapahtumapaikan verkkosivu",
+    "upcomingShows": "Tulevat keikat",
+    "addToCalendar": "Lisää kalenteriin",
+    "liveNow": "Livenä nyt",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "copyCalendarFeedLink": "Kopioi kalenterisyötteen linkki"
+  },
+  "venueShowsSection": {
+    "upcomingShows": "Tulevat keikat",
+    "cancelShow": "Peru keikka",
+    "cancel": "Peruuta",
+    "bookAShow": "Varaa keikka",
+    "cancelThisShow": "Perutaanko tämä keikka?",
+    "starts": "Alkaa",
+    "endsOptional": "Päättyy (valinnainen)",
+    "whatIsOnOptional": "Mitä ohjelmassa (valinnainen)",
+    "stateScheduled": "Tulossa",
+    "stateLive": "Livenä",
+    "stateEnded": "Päättynyt",
+    "stateCanceled": "Peruttu"
+  },
+  "venueDetailViewLabels": {
+    "noVerifiedVenueMatchesSlug": "Mikään vahvistettu tapahtumapaikka ei vastaa hakua ”{{slug}}”."
+  },
+  "myVenuesViewLabels": {
+    "editName": "Muokkaa: {{name}}"
+  },
+  "venueRecordingsText": {
+    "recordedHere": "Tallennettu täällä"
+  },
+  "venueDetailViewFields": {
+    "capacity": "Kapasiteetti"
+  },
+  "venueDetailsFormStates": {
+    "saving": "Tallennetaan…",
+    "saveDetails": "Tallenna tiedot"
+  },
+  "venueShowsSectionStates": {
+    "booking": "Varataan…",
+    "bookTheShow": "Varaa keikka"
+  },
+  "myVenuesViewStates": {
+    "verified": "Vahvistettu",
+    "waitingForBoardVerification": "Odottaa hallituksen vahvistusta"
+  },
+  "venueRegisterViewStates": {
+    "submitting": "Lähetetään…",
+    "submitForReview": "Lähetä tarkistettavaksi"
+  },
+  "venueDetailViewBatch33": {
+    "loadError": "Tapahtumapaikkaa ei voitu ladata.",
+    "feedCopied": "Kalenterisyötteen linkki kopioitu. Tilaa se kalenterisovelluksessasi, niin se pysyy ajan tasalla."
+  },
+  "myVenuesViewBatch33": {
+    "noMatch": "Mikään tapahtumapaikka ei vastaa hakua ”{{query}}”"
+  },
+  "venueShowsSectionBatch34": {
+    "chooseStart": "Valitse, milloin keikka alkaa.",
+    "endAfterStart": "Keikan pitää päättyä alkamisen jälkeen.",
+    "cancelShowOn": "Peru keikka {{when}}",
+    "cancelDescription": "Keikka {{when}} poistetaan tapahtumapaikan sivulta ja sen kalenterisyötteestä. Jos artisti varasi sen, hänelle ilmoitetaan.",
+    "keepIt": "Pidä se"
   }
 }

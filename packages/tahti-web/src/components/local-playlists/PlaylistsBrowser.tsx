@@ -64,7 +64,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('playlistsBrowserBatch30.couldNotReadFile'),
+          : t('library:playlistsBrowserBatch30.couldNotReadFile'),
       );
     } finally {
       setChoosing(false);
@@ -79,7 +79,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       setError(
         failure instanceof Error
           ? failure.message
-          : t('playlistsBrowserBatch30.couldNotLoad'),
+          : t('library:playlistsBrowserBatch30.couldNotLoad'),
       );
     }
   }, [library, t]);
@@ -122,7 +122,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
           ) : (
             <UploadIcon size={14} aria-hidden />
           )}
-          {t('playlistsBrowserBatch30.import')}
+          {t('library:playlistsBrowserBatch30.import')}
         </Button>
         <Button
           className="gap-1.5"
@@ -207,7 +207,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                         void run(
                           playlist.id,
                           () => playPlaylist(library, playlist.id),
-                          t('playlistsBrowserBatch30.couldNotPlay'),
+                          t('library:playlistsBrowserBatch30.couldNotPlay'),
                         )
                       }
                     >
@@ -232,7 +232,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                             playPlaylist(library, playlist.id, {
                               shuffle: true,
                             }),
-                          t('playlistsBrowserBatch30.couldNotPlay'),
+                          t('library:playlistsBrowserBatch30.couldNotPlay'),
                         )
                       }
                     >
@@ -257,9 +257,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                               playlist.id,
                             );
                             toastWithUndo(
-                              t('playlistsBrowserBatch30.createdNamed', {
-                                name: copy.name,
-                              }),
+                              t(
+                                'library:playlistsBrowserBatch30.createdNamed',
+                                {
+                                  name: copy.name,
+                                },
+                              ),
                               {
                                 undo: async () => {
                                   await library.playlists.delete(copy.id);
@@ -274,7 +277,9 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                               },
                             );
                           },
-                          t('playlistsBrowserBatch30.couldNotDuplicate'),
+                          t(
+                            'library:playlistsBrowserBatch30.couldNotDuplicate',
+                          ),
                         )
                       }
                     >
@@ -348,7 +353,9 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
         onSubmit={async (name) => {
           const created = await library.playlists.create(name);
           toastWithUndo(
-            t('playlistsBrowserBatch30.createdNamed', { name: created.name }),
+            t('library:playlistsBrowserBatch30.createdNamed', {
+              name: created.name,
+            }),
             {
               undo: async () => {
                 await library.playlists.delete(created.id);
@@ -384,7 +391,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
         destructive
         isOpen={deleting !== null}
         title={t('library:localPlaylists.deleteThisPlaylist')}
-        description={t('playlistsBrowserBatch30.deleteDescription', {
+        description={t('library:playlistsBrowserBatch30.deleteDescription', {
           name: deleting?.name ?? '',
           count: deleting?.trackCount ?? 0,
         })}
@@ -404,7 +411,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                   }),
                 );
               },
-              t('playlistsBrowserBatch30.couldNotDelete'),
+              t('library:playlistsBrowserBatch30.couldNotDelete'),
             );
           }
         }}

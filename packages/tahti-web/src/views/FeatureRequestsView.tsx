@@ -41,7 +41,7 @@ const STATUS_BADGE: Record<
 };
 
 export function FeatureRequestsView() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'help']);
   const user = useAuthStore((s) => s.user);
   const [requests, setRequests] = useState<FeatureRequest[]>([]);
   const [forbidden, setForbidden] = useState(false);
@@ -108,8 +108,8 @@ export function FeatureRequestsView() {
             onClick={() => setComposerOpen((v) => !v)}
           >
             {composerOpen
-              ? t('featureRequestsViewStates.cancel')
-              : t('featureRequestsViewStates.proposeAnIdea')}
+              ? t('help:featureRequestsViewStates.cancel')
+              : t('help:featureRequestsViewStates.proposeAnIdea')}
           </Button>
         ) : null}
       </div>
@@ -117,13 +117,13 @@ export function FeatureRequestsView() {
       {!user && (
         <div className="border-border flex flex-col gap-3 rounded-lg border p-4">
           <p className="text-sm">
-            {t('featureRequestsView.signInWithACooperative')}
+            {t('help:featureRequestsView.signInWithACooperative')}
           </p>
           <Button
             size="sm"
             onClick={() => useAuthModalStore.getState().open('login')}
           >
-            {t('featureRequestsView.logIn')}
+            {t('help:featureRequestsView.logIn')}
           </Button>
         </div>
       )}
@@ -142,7 +142,7 @@ export function FeatureRequestsView() {
             variant="secondary"
             onClick={() => useSettingsModalStore.getState().open('account')}
           >
-            {t('featureRequestsView.manageMembership')}
+            {t('help:featureRequestsView.manageMembership')}
           </Button>
         </div>
       )}
@@ -166,12 +166,12 @@ export function FeatureRequestsView() {
               setNewTitle('');
               setNewDescription('');
               setComposerOpen(false);
-              setActionMsg(t('featureRequestsViewBatch33.ideaPosted'));
+              setActionMsg(t('help:featureRequestsViewBatch33.ideaPosted'));
             });
           }}
         >
           <Input
-            label={t('featureRequestsView.title')}
+            label={t('help:featureRequestsView.title')}
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             required
@@ -179,7 +179,7 @@ export function FeatureRequestsView() {
           />
           <Textarea
             submitOnModEnter
-            label={t('featureRequestsView.description')}
+            label={t('help:featureRequestsView.description')}
             tone="secondary"
             className="min-h-[6rem] text-sm"
             value={newDescription}
@@ -194,8 +194,8 @@ export function FeatureRequestsView() {
             className="self-start"
           >
             {submitting
-              ? t('featureRequestsViewStates.posting')
-              : t('featureRequestsViewStates.postIdea')}
+              ? t('help:featureRequestsViewStates.posting')
+              : t('help:featureRequestsViewStates.postIdea')}
           </Button>
         </form>
       )}
@@ -256,21 +256,21 @@ export function FeatureRequestsView() {
                   {r.description}
                 </p>
                 <p className="text-foreground-secondary mt-2 text-xs">
-                  {t('featureRequestsViewBatch33.proposedBy', {
+                  {t('help:featureRequestsViewBatch33.proposedBy', {
                     name: r.proposer,
                     count: r.commentCount,
                   })}
                 </p>
                 {r.status === 'DUPLICATE' && r.mergedIntoTitle && (
                   <p className="text-foreground-secondary mt-1 text-xs">
-                    {t('featureRequestsViewBatch33.mergedInto', {
+                    {t('help:featureRequestsViewBatch33.mergedInto', {
                       title: r.mergedIntoTitle,
                     })}
                   </p>
                 )}
                 {r.reviewNote && (
                   <p className="border-border bg-background-secondary/40 mt-2 rounded-md border px-2.5 py-1.5 text-xs">
-                    {t('featureRequestsViewBatch33.boardNote', {
+                    {t('help:featureRequestsViewBatch33.boardNote', {
                       note: r.reviewNote,
                     })}
                   </p>
@@ -317,8 +317,8 @@ export function FeatureRequestsView() {
                     }}
                   >
                     {expandedId === r.id
-                      ? t('featureRequestsViewStates.hideDiscussion')
-                      : t('featureRequestsViewStates.discussion')}
+                      ? t('help:featureRequestsViewStates.hideDiscussion')
+                      : t('help:featureRequestsViewStates.discussion')}
                   </Button>
                 </div>
 
@@ -340,7 +340,7 @@ export function FeatureRequestsView() {
                           <li key={c.id} className="px-3 py-2">
                             <div className="text-foreground-secondary text-xs">
                               {c.authorDisplayName ??
-                                t('featureRequestsViewBatch33.member')}
+                                t('help:featureRequestsViewBatch33.member')}
                               {c.createdAt ? (
                                 <>
                                   {', '}
@@ -357,8 +357,8 @@ export function FeatureRequestsView() {
                       value={commentBody}
                       onChange={setCommentBody}
                       posting={false}
-                      ariaLabel={t('featureRequestsView.comment')}
-                      placeholder={t('featureRequestsView.addAComment')}
+                      ariaLabel={t('help:featureRequestsView.comment')}
+                      placeholder={t('help:featureRequestsView.addAComment')}
                       onSubmit={() => {
                         void postFeatureRequestComment(
                           r.id,
@@ -400,7 +400,7 @@ export function FeatureRequestsView() {
         label={t('governanceMembersView.governance')}
       />
       <ViewShell
-        title={t('featureRequestsView.featureRequests')}
+        title={t('help:featureRequestsView.featureRequests')}
         classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
         {body}

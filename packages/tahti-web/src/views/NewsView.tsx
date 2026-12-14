@@ -30,7 +30,7 @@ function NewsEntry({
   isLatest: boolean;
   onOpen: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const safeUrl = (value: string | null | undefined, relative = false) => {
     if (!value) {
       return null;
@@ -64,7 +64,7 @@ function NewsEntry({
               data-testid="news-latest"
             >
               <SparklesIcon size={12} aria-hidden />
-              {t('newsView.latest')}
+              {t('help:newsView.latest')}
             </Badge>
           ) : null}
           <span className="truncate font-medium">{entry.authorName}</span>
@@ -111,7 +111,7 @@ function NewsEntry({
               rel={linkUrl.startsWith('/') ? undefined : 'noreferrer'}
               className="text-primary-strong mt-3 h-auto justify-start gap-1.5 px-0 text-sm font-semibold underline-offset-2 hover:underline"
             >
-              {entry.linkLabel?.trim() || t('newsView.readMore')}
+              {entry.linkLabel?.trim() || t('help:newsView.readMore')}
               <ExternalLinkIcon size={14} aria-hidden />
             </ButtonAnchor>
           ) : null}
@@ -124,7 +124,7 @@ function NewsEntry({
 const INITIAL_COUNT = 5;
 
 export function NewsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [showAll, setShowAll] = useState(false);
   const snapshot = useSnapshotFetch<Announcement[]>('platform-news', async () =>
@@ -142,7 +142,7 @@ export function NewsView() {
 
   return (
     <ViewShell
-      title={t('newsView.platformNews')}
+      title={t('help:newsView.platformNews')}
       corner={<HistoryBackButton />}
     >
       {selected ? (
@@ -167,12 +167,12 @@ export function NewsView() {
         data-testid="news-column"
       >
         <p className="text-foreground-secondary text-sm">
-          {t('newsView.intro')}{' '}
+          {t('help:newsView.intro')}{' '}
           <Link
             to="/whats-new"
             className="text-primary-strong font-medium underline-offset-2 hover:underline"
           >
-            {t('newsView.seeWhatSNewIn')}
+            {t('help:newsView.seeWhatSNewIn')}
           </Link>
           .
         </p>
@@ -192,14 +192,14 @@ export function NewsView() {
             className="border-border bg-background-secondary rounded-md border px-3 py-2 text-xs"
             role="status"
           >
-            {t('newsView.couldNotRefresh', { reason: loadError })}{' '}
+            {t('help:newsView.couldNotRefresh', { reason: loadError })}{' '}
             <Button
               variant="plain"
               size="flexible"
               className="inline p-0 text-xs underline underline-offset-2"
               onClick={retry}
             >
-              {t('newsView.retry')}
+              {t('help:newsView.retry')}
             </Button>
           </p>
         )}
@@ -225,7 +225,7 @@ export function NewsView() {
             className="self-start"
             onClick={() => setShowAll(true)}
           >
-            {t('newsView.showMore', { count: hiddenCount })}
+            {t('help:newsView.showMore', { count: hiddenCount })}
           </Button>
         )}
       </div>

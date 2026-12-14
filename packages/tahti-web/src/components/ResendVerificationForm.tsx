@@ -17,7 +17,7 @@ export function ResendVerificationForm({
 }: {
   initialEmail?: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const [email, setEmail] = useState(initialEmail);
   const { status, message, resend } = useResendVerification();
   const { captchaRef, configured, getToken, reset } = useHcaptcha(true);
@@ -28,7 +28,7 @@ export function ResendVerificationForm({
   if (status === 'sent') {
     return (
       <p role="status" className="text-sm">
-        {t('verifyFlow.resendSent')}
+        {t('account:verifyFlow.resendSent')}
       </p>
     );
   }
@@ -59,7 +59,7 @@ export function ResendVerificationForm({
         autoComplete="email"
         autoCapitalize="none"
         spellCheck={false}
-        label={t('verifyFlow.emailLabel')}
+        label={t('account:verifyFlow.emailLabel')}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
@@ -70,7 +70,9 @@ export function ResendVerificationForm({
         <InlineError>{message}</InlineError>
       ) : null}
       <Button type="submit" disabled={busy || !valid}>
-        {busy ? t('verifyFlow.resendSending') : t('verifyFlow.resend')}
+        {busy
+          ? t('account:verifyFlow.resendSending')
+          : t('account:verifyFlow.resend')}
       </Button>
     </form>
   );

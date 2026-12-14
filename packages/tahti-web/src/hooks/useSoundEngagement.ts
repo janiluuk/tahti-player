@@ -37,7 +37,7 @@ export function useSoundEngagement(
       if (!slug) {
         return {
           ok: false as const,
-          error: i18n.t('web:soundEngagement.noChannel'),
+          error: i18n.t('channel:soundEngagement.noChannel'),
         };
       }
       const result = await setSoundEngagement(kind, slug, soundId, active);

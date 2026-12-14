@@ -10,35 +10,35 @@ import type {
   NativePlaylistSummary,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 
 /** What the finished export means for moving the file, in plain words. */
 export function describeExport(
   result: NativeExportResult,
   style: NativeExportStyle,
-  t: TFunction<'web'> = webT(),
+  t: TFunction<['web', 'library']> = libraryT(),
 ): { title: string; description?: string } {
-  const title = t('playlistExportDialogBatch32.exported', {
+  const title = t('library:playlistExportDialogBatch32.exported', {
     count: result.written,
     path: result.path,
   });
   if (style === 'absolute') {
     return {
       title,
-      description: t('playlistExportDialogBatch32.absoluteNote'),
+      description: t('library:playlistExportDialogBatch32.absoluteNote'),
     };
   }
   const notes: string[] = [];
   if (result.outsideRoot > 0) {
     notes.push(
-      t('playlistExportDialogBatch32.outsideRoot', {
+      t('library:playlistExportDialogBatch32.outsideRoot', {
         count: result.outsideRoot,
       }),
     );
   }
   if (result.absoluteFallback > 0) {
     notes.push(
-      t('playlistExportDialogBatch32.otherDrive', {
+      t('library:playlistExportDialogBatch32.otherDrive', {
         count: result.absoluteFallback,
       }),
     );
@@ -47,7 +47,7 @@ export function describeExport(
     title,
     description: notes.length
       ? notes.join(' ')
-      : t('playlistExportDialogBatch32.relativeNote'),
+      : t('library:playlistExportDialogBatch32.relativeNote'),
   };
 }
 
@@ -59,7 +59,7 @@ type Props = {
 
 /** Chooses relative or absolute paths, then asks where to save the M3U8. */
 export function PlaylistExportDialog({ playlist, library, onClose }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [style, setStyle] = useState<NativeExportStyle>('relative');
   const [busy, setBusy] = useState(false);
 
@@ -79,7 +79,7 @@ export function PlaylistExportDialog({ playlist, library, onClose }: Props) {
       toast.error(
         error instanceof Error
           ? error.message
-          : t('playlistExportDialogLeftovers.exportFailed'),
+          : t('library:playlistExportDialogLeftovers.exportFailed'),
       );
     } finally {
       setBusy(false);
@@ -92,25 +92,29 @@ export function PlaylistExportDialog({ playlist, library, onClose }: Props) {
       onClose={() => (busy ? undefined : onClose())}
     >
       <Dialog.Title>
-        {t('playlistExportDialogBatch32.title', { name: playlist?.name ?? '' })}
+        {t('library:playlistExportDialogBatch32.title', {
+          name: playlist?.name ?? '',
+        })}
       </Dialog.Title>
       <Dialog.Description>
-        {t('playlistExportDialog.savesAnM3u8FileUtf')}
+        {t('library:playlistExportDialog.savesAnM3u8FileUtf')}
       </Dialog.Description>
       <div className="flex flex-col gap-2 py-2">
         <span className="text-sm font-medium" aria-hidden>
-          {t('playlistExportDialog.filePaths')}
+          {t('library:playlistExportDialog.filePaths')}
         </span>
         <FilterChips
-          aria-label={t('playlistExportDialog.filePaths')}
+          aria-label={t('library:playlistExportDialog.filePaths')}
           items={[
             {
               id: 'relative',
-              label: t('playlistExportDialogFields.relativeToTheSavedFile'),
+              label: t(
+                'library:playlistExportDialogFields.relativeToTheSavedFile',
+              ),
             },
             {
               id: 'absolute',
-              label: t('playlistExportDialogFields.fullPaths'),
+              label: t('library:playlistExportDialogFields.fullPaths'),
             },
           ]}
           selected={style}
@@ -118,15 +122,15 @@ export function PlaylistExportDialog({ playlist, library, onClose }: Props) {
         />
         <p className="text-foreground-secondary text-xs">
           {style === 'relative'
-            ? t('playlistExportDialogStates.bestForSharingOrMoving')
-            : t('playlistExportDialogStates.worksOnThisComputerAs')}
+            ? t('library:playlistExportDialogStates.bestForSharingOrMoving')
+            : t('library:playlistExportDialogStates.worksOnThisComputerAs')}
         </p>
       </div>
       <Dialog.Actions>
-        <Dialog.Close>{t('playlistExportDialog.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:playlistExportDialog.cancel')}</Dialog.Close>
         <Button className="gap-1.5" disabled={busy} onClick={() => void run()}>
           {busy ? <Loader size="inline" shape="circle" /> : null}
-          {t('playlistExportDialogText.chooseWhereToSave')}
+          {t('library:playlistExportDialogText.chooseWhereToSave')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

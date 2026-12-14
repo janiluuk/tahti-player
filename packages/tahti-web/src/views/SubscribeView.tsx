@@ -47,7 +47,7 @@ export function SubscribeView({
   username: string;
   checkoutReturn?: FanCheckoutReturn;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   // Prices must be current before checkout: the saved tiers only fill the
   // page while they refresh, Subscribe waits for the fresh ones, and a failed
   // refresh shows the error.
@@ -70,7 +70,7 @@ export function SubscribeView({
   useEffect(() => {
     if (artistName) {
       syncDocumentMetadata(window.location.pathname, {
-        title: t('subscribeViewLabels.subscribeToNameTahti', {
+        title: t('account:subscribeViewLabels.subscribeToNameTahti', {
           name: artistName,
         }),
       });
@@ -130,7 +130,7 @@ export function SubscribeView({
       />
 
       <EntitySocialHeader
-        title={t('subscribeViewLabels.subscribeToDisplayname', {
+        title={t('account:subscribeViewLabels.subscribeToDisplayname', {
           displayName: data.artist.displayName,
         })}
         imageUrl={
@@ -144,7 +144,7 @@ export function SubscribeView({
               {data.artist.bio}
             </ClampedText>
           ) : (
-            <p>{t('subscribeView.supportThisArtistOnTahti')}</p>
+            <p>{t('account:subscribeView.supportThisArtistOnTahti')}</p>
           )
         }
         visualizerPreset={resolveArtworkVisualizerPreset(data.artist.username)}
@@ -153,15 +153,21 @@ export function SubscribeView({
       />
 
       {checkoutReturn === 'subscribed' && (
-        <Alert tone="success" title={t('subscribeView.thanksForSubscribing')}>
-          {t('subscribeViewBatch30.supportGoesStraightTo', {
+        <Alert
+          tone="success"
+          title={t('account:subscribeView.thanksForSubscribing')}
+        >
+          {t('account:subscribeViewBatch30.supportGoesStraightTo', {
             name: data.artist.displayName,
           })}
         </Alert>
       )}
       {checkoutReturn === 'canceled' && (
-        <Alert tone="neutral" title={t('subscribeView.checkoutCancelled')}>
-          {t('subscribeView.youHavenTBeenCharged')}
+        <Alert
+          tone="neutral"
+          title={t('account:subscribeView.checkoutCancelled')}
+        >
+          {t('account:subscribeView.youHavenTBeenCharged')}
         </Alert>
       )}
 
@@ -170,35 +176,35 @@ export function SubscribeView({
       ) : (
         <>
           <h2 className="font-display text-xl font-bold tracking-tight">
-            {t('subscribeViewLabels.subscribeToDisplayname', {
+            {t('account:subscribeViewLabels.subscribeToDisplayname', {
               displayName: data.artist.displayName,
             })}
           </h2>
 
           {!data.paymentsReady && !tiers.data?.mock && (
             <p className="text-foreground-secondary text-sm">
-              {t('subscribeView.thisArtistIsnTSet')}
+              {t('account:subscribeView.thisArtistIsnTSet')}
             </p>
           )}
 
           {!user && (
             <div className="border-border bg-background-secondary flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3 py-2 text-sm">
               <p className="min-w-0 flex-1 basis-48">
-                {t('subscribeView.logInOrJoinTahti')}
+                {t('account:subscribeView.logInOrJoinTahti')}
               </p>
               <div className="flex gap-2">
                 <Button
                   size="xs"
                   onClick={() => useAuthModalStore.getState().open('login')}
                 >
-                  {t('subscribeView.logIn')}
+                  {t('account:subscribeView.logIn')}
                 </Button>
                 <Button
                   size="xs"
                   variant="secondary"
                   onClick={() => useAuthModalStore.getState().open('join')}
                 >
-                  {t('subscribeView.join')}
+                  {t('account:subscribeView.join')}
                 </Button>
               </div>
             </div>
@@ -209,15 +215,15 @@ export function SubscribeView({
           {data.tiers.length > 0 && (
             <div className="border-border flex flex-col gap-2 rounded-lg border p-4 text-sm">
               <p className="text-foreground-secondary">
-                {t('subscribeView.billingTerms')}{' '}
+                {t('account:subscribeView.billingTerms')}{' '}
                 <Link to="/terms" className="text-primary-strong underline">
-                  {t('subscribeView.termsLink')}
+                  {t('account:subscribeView.termsLink')}
                 </Link>
               </p>
               <Checkbox
                 checked={immediateStart}
                 onChange={setImmediateStart}
-                label={t('subscribeView.immediateStartConsent')}
+                label={t('account:subscribeView.immediateStartConsent')}
               />
             </div>
           )}
@@ -236,7 +242,7 @@ export function SubscribeView({
                       {tier.name}
                     </div>
                     <div className="text-primary-strong text-sm font-semibold">
-                      {t('subscribeViewBatch30.pricePerMonth', {
+                      {t('account:subscribeViewBatch30.pricePerMonth', {
                         price: formatEur(tier.amountCents),
                       })}
                     </div>
@@ -279,10 +285,18 @@ export function SubscribeView({
                         }
                         if ('checkoutUrl' in res) {
                           if (!assignStripeRedirectUrl(res.checkoutUrl)) {
-                            setNote(t('subscribeViewStates.checkoutNotStripe'));
+                            setNote(
+                              t(
+                                'account:subscribeViewStates.checkoutNotStripe',
+                              ),
+                            );
                             return;
                           }
-                          setNote(t('subscribeViewStates.takingYouToCheckout'));
+                          setNote(
+                            t(
+                              'account:subscribeViewStates.takingYouToCheckout',
+                            ),
+                          );
                           return;
                         }
                         setNote(res.message);
@@ -291,8 +305,8 @@ export function SubscribeView({
                     }}
                   >
                     {busyTier === tier.id
-                      ? t('subscribeViewStates.starting')
-                      : t('subscribeViewStates.subscribe')}
+                      ? t('account:subscribeViewStates.starting')
+                      : t('account:subscribeViewStates.subscribe')}
                   </Button>
                 </div>
               ))}

@@ -9,7 +9,7 @@ import { SettingsToggle } from '../views/settings/SettingsFields';
 
 /** Settings → Integrations in the desktop app: the installed version, a manual check and installing a newer release. */
 export function DesktopUpdatesRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const {
     status,
     update,
@@ -37,10 +37,13 @@ export function DesktopUpdatesRow() {
   return (
     <div className="flex flex-col gap-3" data-testid="integration-updates">
       <SettingsToggle
-        label={t('desktopUpdatesRow.checkForUpdates')}
-        description={t('desktopUpdatesRowLabels.youHaveTahtiPlayerVersion', {
-          version,
-        })}
+        label={t('settings:desktopUpdatesRow.checkForUpdates')}
+        description={t(
+          'settings:desktopUpdatesRowLabels.youHaveTahtiPlayerVersion',
+          {
+            version,
+          },
+        )}
         value={checkOnStart}
         onChange={setCheckOnStart}
       />
@@ -51,7 +54,7 @@ export function DesktopUpdatesRow() {
           </Button>
         ) : status === 'ready' ? (
           <Button size="sm" onClick={() => void relaunch()}>
-            {t('desktopUpdatesRow.restartToFinish')}
+            {t('settings:desktopUpdatesRow.restartToFinish')}
           </Button>
         ) : (
           <Button
@@ -60,7 +63,7 @@ export function DesktopUpdatesRow() {
             disabled={status === 'checking' || status === 'installing'}
             onClick={() => void check()}
           >
-            {t('desktopUpdatesRow.checkNow')}
+            {t('settings:desktopUpdatesRow.checkNow')}
           </Button>
         )}
         <p className="text-foreground-secondary text-sm" role="status">
@@ -83,7 +86,7 @@ export function DesktopUpdatesRow() {
         <Meter
           role="progressbar"
           value={progress}
-          aria-label={t('desktopUpdatesRow.updateDownload')}
+          aria-label={t('settings:desktopUpdatesRow.updateDownload')}
         />
       ) : null}
       {status === 'available' && update?.notes ? (

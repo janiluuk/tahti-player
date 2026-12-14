@@ -9,11 +9,15 @@ import { afterAll, afterEach, vi } from 'vitest';
 import {
   DEFAULT_LOCALE,
   i18n,
+  loadAccountNamespace,
   loadAdminNamespace,
   loadChannelNamespace,
+  loadCommunityNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadHelpNamespace,
   loadLibraryNamespace,
+  loadRadioNamespace,
   loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
@@ -73,6 +77,10 @@ await loadGovernanceNamespace();
 await loadSettingsNamespace();
 await loadLibraryNamespace();
 await loadChannelNamespace();
+await loadHelpNamespace();
+await loadCommunityNamespace();
+await loadRadioNamespace();
+await loadAccountNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

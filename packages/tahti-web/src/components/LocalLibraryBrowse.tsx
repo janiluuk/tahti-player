@@ -19,7 +19,7 @@ import type {
   NativeFacetKind,
   NativeLibraryTotals,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 
 const FACET_VIRTUALIZE_AT = 40;
 const FACET_ROW_ESTIMATE_PX = 52;
@@ -29,16 +29,16 @@ const FACET_OVERSCAN = 8;
 export type BrowseKind = 'tracks' | 'playlists' | NativeFacetKind;
 
 function browseTabs(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'library']>,
 ): Array<{ id: BrowseKind; label: string }> {
   return [
-    { id: 'tracks', label: t('localLibraryBrowseMore.tracks') },
-    { id: 'artists', label: t('localLibraryBrowseMore.artists') },
-    { id: 'albums', label: t('localLibraryBrowseMore.albums') },
-    { id: 'genres', label: t('localLibraryBrowseMore.genres') },
-    { id: 'composers', label: t('localLibraryBrowseMore.composers') },
-    { id: 'folders', label: t('localLibraryBrowseMore.folders') },
-    { id: 'playlists', label: t('localLibraryBrowseMore.playlists') },
+    { id: 'tracks', label: t('library:localLibraryBrowseMore.tracks') },
+    { id: 'artists', label: t('library:localLibraryBrowseMore.artists') },
+    { id: 'albums', label: t('library:localLibraryBrowseMore.albums') },
+    { id: 'genres', label: t('library:localLibraryBrowseMore.genres') },
+    { id: 'composers', label: t('library:localLibraryBrowseMore.composers') },
+    { id: 'folders', label: t('library:localLibraryBrowseMore.folders') },
+    { id: 'playlists', label: t('library:localLibraryBrowseMore.playlists') },
   ];
 }
 
@@ -65,7 +65,7 @@ export function BrowseTabs({
   value: BrowseKind;
   onChange: (kind: BrowseKind) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return (
     <Tabs.Root
       selectedIndex={Math.max(
@@ -80,7 +80,7 @@ export function BrowseTabs({
       }}
     >
       <Tabs.List
-        aria-label={t('localLibraryBrowse.browseLocalLibrary')}
+        aria-label={t('library:localLibraryBrowse.browseLocalLibrary')}
         className="overflow-x-auto"
       >
         {browseTabs(t).map((item) => (
@@ -98,7 +98,7 @@ export function LibraryTotalsLine({
 }: {
   totals: NativeLibraryTotals | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   if (!totals || totals.trackCount === 0) {
     return null;
   }
@@ -118,7 +118,7 @@ export function LibraryTotalsLine({
 
 export function facetTitle(kind: NativeFacetKind, group: NativeFacetGroup) {
   if (!group.name) {
-    return webT()(UNKNOWN_LABEL[kind]);
+    return libraryT()(UNKNOWN_LABEL[kind]);
   }
   if (kind === 'folders') {
     const trimmed = group.name.replace(/[\\/]+$/, '');
@@ -131,7 +131,7 @@ function facetSubtitle(kind: NativeFacetKind, group: NativeFacetGroup) {
   const parts: string[] = [];
   if (kind === 'albums') {
     parts.push(
-      group.secondary || webT()('localLibraryBrowseBatch35.unknownArtist'),
+      group.secondary || libraryT()('localLibraryBrowseBatch35.unknownArtist'),
     );
     if (group.year) {
       parts.push(String(group.year));
@@ -156,7 +156,7 @@ function FacetGroupRow({
   onSelect: (group: NativeFacetGroup) => void;
   onAddToPlaylist?: (group: NativeFacetGroup) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return (
     <div className="flex items-center gap-1">
       <Tooltip
@@ -181,11 +181,14 @@ function FacetGroupRow({
         </Button>
       </Tooltip>
       {onAddToPlaylist ? (
-        <Tooltip content={t('localLibraryBrowse.addToPlaylist')} side="top">
+        <Tooltip
+          content={t('library:localLibraryBrowse.addToPlaylist')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={webT()('a11yNamed.addToPlaylist', {
+            aria-label={libraryT()('a11yNamed.addToPlaylist', {
               name: facetTitle(kind, group),
             })}
             onClick={() => onAddToPlaylist(group)}
@@ -210,7 +213,7 @@ export function FacetGroupList({
   /** Adds every track in the group to a local playlist. */
   onAddToPlaylist?: (group: NativeFacetGroup) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const virtualize = groups.length > FACET_VIRTUALIZE_AT;
   const virtualizer = useVirtualizer({

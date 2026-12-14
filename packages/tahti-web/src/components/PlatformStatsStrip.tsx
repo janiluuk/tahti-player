@@ -14,7 +14,7 @@ function storageLabel(bytes: number): string {
 }
 
 export function PlatformStatsStrip() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const [stats, setStats] = useState<PlatformStats | null>(null);
 
   useEffect(() => {
@@ -35,23 +35,23 @@ export function PlatformStatsStrip() {
 
   return (
     <section
-      aria-label={t('platformStats.tahtiInNumbers')}
+      aria-label={t('help:platformStats.tahtiInNumbers')}
       className="grid grid-cols-2 gap-3 sm:grid-cols-4"
     >
       <StatTile
-        label={t('platformStats.broadcastingArtists')}
+        label={t('help:platformStats.broadcastingArtists')}
         value={formatNumber(stats.activeArtists)}
       />
       <StatTile
-        label={t('platformStats.broadcastsThisMonth')}
+        label={t('help:platformStats.broadcastsThisMonth')}
         value={formatNumber(stats.broadcastsThisMonth)}
       />
       <StatTile
-        label={t('platformStats.hoursOnAir')}
+        label={t('help:platformStats.hoursOnAir')}
         value={formatNumber(stats.totalHours)}
       />
       <StatTile
-        label={t('platformStats.musicStored')}
+        label={t('help:platformStats.musicStored')}
         value={storageLabel(stats.totalStorageBytes)}
       />
     </section>

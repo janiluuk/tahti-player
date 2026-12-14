@@ -94,7 +94,7 @@ function feedStory(item: FeedItem, t: TFunction<'web'>): FeedStory {
 const NO_ITEMS: FeedItem[] = [];
 
 export function FeedView({ embedded = false }: { embedded?: boolean }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const userId = user?.id ?? null;
@@ -207,7 +207,10 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
     embedded ? (
       body
     ) : (
-      <ViewShell title={t('feedView.feed')} classes={{ root: 'px-0 pt-0' }}>
+      <ViewShell
+        title={t('discover:feedView.feed')}
+        classes={{ root: 'px-0 pt-0' }}
+      >
         {body}
       </ViewShell>
     );
@@ -225,7 +228,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
         action={
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Button onClick={() => useAuthModalStore.getState().open('login')}>
-              {t('feedView.logIn')}
+              {t('discover:feedView.logIn')}
             </Button>
             <ButtonLink
               to="/discover"
@@ -233,7 +236,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
               size="sm"
               variant="secondary"
             >
-              {t('feedView.discoverArtists')}
+              {t('discover:feedView.discoverArtists')}
             </ButtonLink>
           </div>
         }
@@ -388,13 +391,13 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
           icon="inbox"
           title={
             followingCount === 0
-              ? t('feedViewBatch33.notFollowingAnyone')
-              : t('feedViewBatch33.allQuiet')
+              ? t('discover:feedViewBatch33.notFollowingAnyone')
+              : t('discover:feedViewBatch33.allQuiet')
           }
           description={
             followingCount === 0
-              ? t('feedViewStates.discoverArtistsUnderDiscoverArtists')
-              : t('feedViewStates.newPostsTracksAndReleases')
+              ? t('discover:feedViewStates.discoverArtistsUnderDiscoverArtists')
+              : t('discover:feedViewStates.newPostsTracksAndReleases')
           }
           action={
             <ButtonLink
@@ -403,12 +406,15 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
               size="sm"
               variant="secondary"
             >
-              {t('feedView.discoverArtists')}
+              {t('discover:feedView.discoverArtists')}
             </ButtonLink>
           }
         />
       ) : (
-        <StoryRow title={t('feedView.yourFeed')} data-testid="feed-stories">
+        <StoryRow
+          title={t('discover:feedView.yourFeed')}
+          data-testid="feed-stories"
+        >
           {items.map((item) => (
             <StoryCard
               key={`${item.kind}-${item.id}`}

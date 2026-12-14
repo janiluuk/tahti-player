@@ -22,7 +22,7 @@ export function PlaylistNameDialog({
   onClose,
   onSubmit,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [name, setName] = useState(initialName);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,7 +47,7 @@ export function PlaylistNameDialog({
       setError(
         failure instanceof Error
           ? failure.message
-          : t('playlistNameDialogLeftovers.couldNotSave'),
+          : t('library:playlistNameDialogLeftovers.couldNotSave'),
       );
     } finally {
       setBusy(false);
@@ -65,7 +65,7 @@ export function PlaylistNameDialog({
       >
         <Input
           autoComplete="off"
-          label={t('playlistNameDialog.name')}
+          label={t('library:playlistNameDialog.name')}
           value={name}
           autoFocus
           error={error ?? undefined}
@@ -73,7 +73,7 @@ export function PlaylistNameDialog({
         />
       </form>
       <Dialog.Actions>
-        <Dialog.Close>{t('playlistNameDialog.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:playlistNameDialog.cancel')}</Dialog.Close>
         <Button
           className="gap-1.5"
           disabled={!name.trim() || busy}

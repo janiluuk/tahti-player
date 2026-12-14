@@ -36,7 +36,7 @@ function TicketReplyForm({
   ticket: MySupportTicket;
   onSent: (reply: MySupportTicketReply) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const [body, setBody] = useState('');
   const [sending, setSending] = useState(false);
 
@@ -64,13 +64,13 @@ function TicketReplyForm({
     >
       <Textarea
         submitOnModEnter
-        aria-label={t('mySupportTicketsLabels.replyToSubject', {
+        aria-label={t('help:mySupportTicketsLabels.replyToSubject', {
           subject: ticket.subject,
         })}
         placeholder={
           ticket.status === 'RESOLVED'
-            ? t('mySupportTicketsStates.stillNeedHelpReplyingReopens')
-            : t('mySupportTicketsStates.addAReply')
+            ? t('help:mySupportTicketsStates.stillNeedHelpReplyingReopens')
+            : t('help:mySupportTicketsStates.addAReply')
         }
         rows={2}
         maxLength={MAX_REPLY_LENGTH}
@@ -85,8 +85,8 @@ function TicketReplyForm({
         disabled={sending || !body.trim()}
       >
         {sending
-          ? t('mySupportTicketsStates.sending')
-          : t('mySupportTicketsStates.sendReply')}
+          ? t('help:mySupportTicketsStates.sending')
+          : t('help:mySupportTicketsStates.sendReply')}
       </Button>
     </form>
   );
@@ -102,7 +102,7 @@ export function MySupportTickets({
   refreshKey = 0,
   onNewRequest,
 }: MySupportTicketsProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const [tickets, setTickets] = useState<MySupportTicket[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -170,11 +170,11 @@ export function MySupportTickets({
         id="my-support-tickets-title"
         className="font-display text-lg font-bold"
       >
-        {t('supportTickets.yourRequests')}
+        {t('help:supportTickets.yourRequests')}
       </h2>
       {error ? (
         <PageError
-          title={t('supportTickets.loadError')}
+          title={t('help:supportTickets.loadError')}
           description={error}
           onRetry={() => {
             setError(null);
@@ -182,11 +182,11 @@ export function MySupportTickets({
           }}
         />
       ) : tickets === null ? (
-        <InlineLoader label={t('supportTickets.loading')} />
+        <InlineLoader label={t('help:supportTickets.loading')} />
       ) : tickets.length === 0 ? (
         <PageEmpty
-          title={t('supportTickets.emptyTitle')}
-          description={t('supportTickets.emptyDescription')}
+          title={t('help:supportTickets.emptyTitle')}
+          description={t('help:supportTickets.emptyDescription')}
           action={
             onNewRequest ? (
               <Button size="sm" variant="secondary" onClick={onNewRequest}>
@@ -209,19 +209,22 @@ export function MySupportTickets({
                   </Badge>
                 </div>
                 <span className="text-foreground-secondary flex items-center gap-1 text-xs">
-                  {t('supportTickets.sent')}{' '}
+                  {t('help:supportTickets.sent')}{' '}
                   <ListingDate value={ticket.createdAt} />
                 </span>
                 <p className="text-foreground-secondary whitespace-pre-wrap">
                   {ticket.message}
                 </p>
                 {ticket.replies.length === 0 ? (
-                  <PageEmpty title={t('supportTickets.noReply')} />
+                  <PageEmpty title={t('help:supportTickets.noReply')} />
                 ) : (
                   <ul
-                    aria-label={t('mySupportTicketsLabels.repliesToSubject', {
-                      subject: ticket.subject,
-                    })}
+                    aria-label={t(
+                      'help:mySupportTicketsLabels.repliesToSubject',
+                      {
+                        subject: ticket.subject,
+                      },
+                    )}
                     className="flex flex-col gap-2"
                   >
                     {ticket.replies.map((reply) => (
@@ -255,11 +258,11 @@ export function MySupportTickets({
                     <Button
                       size="sm"
                       variant="text"
-                      aria-label={`${t('supportTickets.markResolved')}: ${ticket.subject}`}
+                      aria-label={`${t('help:supportTickets.markResolved')}: ${ticket.subject}`}
                       disabled={closing === ticket.id}
                       onClick={() => void closeTicket(ticket.id)}
                     >
-                      {t('supportTickets.markResolved')}
+                      {t('help:supportTickets.markResolved')}
                     </Button>
                     {closeError?.ticketId === ticket.id ? (
                       <span

@@ -19,7 +19,7 @@ export function ChannelNavigationEditor({
   candidateItems: Array<{ id: string; label: string }>;
   onChange: (tabs: ChannelNavigationTab[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const updateLabel = (index: number, label: string) => {
     onChange(tabs.map((tab, i) => (i === index ? { ...tab, label } : tab)));
   };
@@ -43,8 +43,8 @@ export function ChannelNavigationEditor({
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-xs">
         {tabs.length <= 1
-          ? t('channelNavigationEditorBatch32.singleTabHint')
-          : t('channelNavigationEditorBatch32.multiTabHint')}
+          ? t('channel:channelNavigationEditorBatch32.singleTabHint')
+          : t('channel:channelNavigationEditorBatch32.multiTabHint')}
       </p>
       {tabs.map((tab, i) => (
         <div
@@ -53,12 +53,12 @@ export function ChannelNavigationEditor({
         >
           <div className="flex items-center gap-1.5">
             <Input
-              aria-label={t('channelNavigationEditorBatch32.tabLabel', {
+              aria-label={t('channel:channelNavigationEditorBatch32.tabLabel', {
                 number: i + 1,
               })}
               size="sm"
               placeholder={t(
-                'channelNavigationEditorBatch32.tabLabelPlaceholder',
+                'channel:channelNavigationEditorBatch32.tabLabelPlaceholder',
                 {
                   number: i + 1,
                 },
@@ -69,20 +69,23 @@ export function ChannelNavigationEditor({
               className="min-w-0 flex-1"
             />
             <Tooltip
-              content={t('channelNavigationEditor.removeTab')}
+              content={t('channel:channelNavigationEditor.removeTab')}
               side="top"
             >
               <Button
                 type="button"
                 size="icon-sm"
                 variant="text"
-                aria-label={t('channelNavigationEditorBatch32.removeName', {
-                  name:
-                    tab.label ||
-                    t('channelNavigationEditorBatch32.tabNumber', {
-                      number: i + 1,
-                    }),
-                })}
+                aria-label={t(
+                  'channel:channelNavigationEditorBatch32.removeName',
+                  {
+                    name:
+                      tab.label ||
+                      t('channel:channelNavigationEditorBatch32.tabNumber', {
+                        number: i + 1,
+                      }),
+                  },
+                )}
                 onClick={() => removeTab(i)}
               >
                 <Trash2Icon
@@ -99,17 +102,20 @@ export function ChannelNavigationEditor({
               items={candidateItems}
               selected={tab.itemIds}
               onChange={(itemIds) => updateItemIds(i, itemIds)}
-              aria-label={t('channelNavigationEditorBatch32.sectionsUnder', {
-                name:
-                  tab.label ||
-                  t('channelNavigationEditorBatch32.tabNumber', {
-                    number: i + 1,
-                  }),
-              })}
+              aria-label={t(
+                'channel:channelNavigationEditorBatch32.sectionsUnder',
+                {
+                  name:
+                    tab.label ||
+                    t('channel:channelNavigationEditorBatch32.tabNumber', {
+                      number: i + 1,
+                    }),
+                },
+              )}
             />
           ) : (
             <p className="text-foreground-secondary text-xs">
-              {t('channelNavigationEditor.addAnotherBlockToThe')}
+              {t('channel:channelNavigationEditor.addAnotherBlockToThe')}
             </p>
           )}
         </div>
@@ -117,7 +123,7 @@ export function ChannelNavigationEditor({
       <Button type="button" size="sm" variant="secondary" onClick={addTab}>
         <span className="inline-flex items-center gap-1.5">
           <PlusIcon size={14} aria-hidden />
-          {t('channelNavigationEditor.addTab')}
+          {t('channel:channelNavigationEditor.addTab')}
         </span>
       </Button>
     </div>

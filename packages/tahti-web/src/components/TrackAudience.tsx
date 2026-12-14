@@ -37,10 +37,10 @@ function toPerson(
   };
 }
 
-function playsLabel(t: TFunction<'web'>, plays: number): string {
+function playsLabel(t: TFunction<['web', 'channel']>, plays: number): string {
   return plays === 1
-    ? t('trackAudienceStates.playedOnce')
-    : t('trackAudienceStates.playedTimes', { count: plays });
+    ? t('channel:trackAudienceStates.playedOnce')
+    : t('channel:trackAudienceStates.playedTimes', { count: plays });
 }
 
 /** The sound page's Collections / Liked / Reposted / Played by widget. */
@@ -62,7 +62,7 @@ export function TrackAudience({
   leadingTabs?: TabsItem[];
   iconOnlyTabs?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [loadingMore, setLoadingMore] = useState<SoundAudienceTab | null>(null);
@@ -159,8 +159,8 @@ export function TrackAudience({
           onClick={() => showMore(tab)}
         >
           {loadingMore === tab
-            ? t('trackAudienceStates.loading')
-            : t('trackAudienceStates.showMore')}
+            ? t('channel:trackAudienceStates.loading')
+            : t('channel:trackAudienceStates.showMore')}
         </Button>
       )}
       renderLink={(href, children) => (

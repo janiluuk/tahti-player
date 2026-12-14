@@ -3930,5 +3930,54 @@
       "range": "Voimakkuusvaihtelu",
       "mono": "Häviö monona"
     }
+  },
+  "imageUrlForm": {
+    "imageUrl": "Kuvan osoite",
+    "aDirectLinkToA": "Suora linkki JPEG-, PNG- tai WebP-kuvaan. Tahti tallentaa siitä oman kopion."
+  },
+  "stashFilesPanel": {
+    "moveTrack": "Siirrä kappale",
+    "moveCollection": "Siirrä kokoelma",
+    "grantAccess": "Anna käyttöoikeus",
+    "addFromYourLibrary": "Lisää kirjastostasi",
+    "moveTracksAndCollectionsInto": "Siirrä kappaleita ja kokoelmia yksityiseen stashiisi. Yksityiset kohteet poistetaan julkisista listauksista.",
+    "delete": "Poista",
+    "permission": "Oikeus",
+    "expires": "Vanhenee",
+    "revokeAccess": "Peru käyttöoikeus"
+  },
+  "studioGate": {
+    "logIn": "Kirjaudu sisään",
+    "createYourChannel": "Luo kanavasi",
+    "switchAccount": "Vaihda tiliä",
+    "createChannel": "Luo kanava",
+    "studio": "Studio",
+    "signInToManageYour": "Kirjaudu sisään hallitaksesi luetteloasi, latauksiasi ja äänieditoria.",
+    "studioIsForArtists": "Studio on artisteille",
+    "artistChannelRequired": "Artistikanava vaaditaan"
+  },
+  "stashFilesPanelMore": {
+    "filesStayPrivateUntilYou": "Tiedostot pysyvät yksityisinä, kunnes myönnät pääsyn.",
+    "readOnly": "Vain luku"
+  },
+  "stashFilesPanelLabels": {
+    "playFilename": "Soita: {{filename}}",
+    "deleteFilename": "Poista: {{filename}}"
+  },
+  "studioGateLabels": {
+    "signedInAsUsernameBut": "Kirjautuneena käyttäjänä @{{username}}, mutta tällä tilillä ei ole vielä kanavaa."
+  },
+  "stashFilesPanelStates": {
+    "uploading": "Ladataan…",
+    "uploadAPrivateFile": "Lataa yksityinen tiedosto",
+    "working": "Käsitellään…",
+    "chooseFile": "Valitse tiedosto"
+  },
+  "imageUrlFormStates": {
+    "fetching": "Haetaan…",
+    "useThisImage": "Käytä tätä kuvaa"
+  },
+  "releaseTrackVersions": {
+    "newVersion": "Uusi versio"
   }
 }

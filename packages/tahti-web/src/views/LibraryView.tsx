@@ -10,7 +10,11 @@ import {
 } from 'lucide-react';
 import { lazy, Suspense, type ReactNode } from 'react';
 
-import { loadStudioNamespace, useTranslation } from '@tahti-player/i18n';
+import {
+  loadLibraryNamespace,
+  loadStudioNamespace,
+  useTranslation,
+} from '@tahti-player/i18n';
 import { FilterChips, TabLabel, Tabs, ViewShell } from '@tahti-player/ui';
 
 import { PageLoading } from '../components/PageStates';
@@ -44,8 +48,12 @@ const StudioStashView = lazy(async () => ({
   )[0].StudioStashView,
 }));
 const DesktopLibraryPanel = lazy(async () => ({
-  default: (await import('../components/DesktopLibraryPanel'))
-    .DesktopLibraryPanel,
+  default: (
+    await Promise.all([
+      import('../components/DesktopLibraryPanel'),
+      loadLibraryNamespace(),
+    ])
+  )[0].DesktopLibraryPanel,
 }));
 
 /** History (charts) and Files load with their tab, so opening Library on

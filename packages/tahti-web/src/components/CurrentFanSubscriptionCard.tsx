@@ -18,7 +18,7 @@ export function CurrentFanSubscriptionCard({
 }: {
   subscription: FanSubscriptionRow;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const periodEnd = subscription.currentPeriodEnd;
   return (
     <div
@@ -27,12 +27,12 @@ export function CurrentFanSubscriptionCard({
     >
       <div>
         <div className="font-display text-lg font-bold">
-          {t('currentFanSubscriptionCardText.subscribedTo', {
+          {t('account:currentFanSubscriptionCardText.subscribedTo', {
             tier: subscription.tierName,
           })}
         </div>
         <div className="text-foreground-secondary text-sm">
-          {t('currentFanSubscriptionCardText.perMonth', {
+          {t('account:currentFanSubscriptionCardText.perMonth', {
             amount: formatEur(subscription.amountCents),
           })}
           {periodEnd ? (
@@ -40,7 +40,7 @@ export function CurrentFanSubscriptionCard({
               `, ${fanSubscriptionStatusLabel(subscription)}`
             ) : (
               <>
-                , {t('currentFanSubscriptionCardText.renews')}{' '}
+                , {t('account:currentFanSubscriptionCardText.renews')}{' '}
                 <ListingDate value={periodEnd} />
               </>
             )
@@ -56,7 +56,7 @@ export function CurrentFanSubscriptionCard({
             .open('account', undefined, undefined, 'subscriptions')
         }
       >
-        {t('currentFanSubscriptionCardText.manageSubscription')}
+        {t('account:currentFanSubscriptionCardText.manageSubscription')}
       </Button>
     </div>
   );

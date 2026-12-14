@@ -1,0 +1,281 @@
+{
+  "supportTickets": {
+    "yourRequests": "Your requests",
+    "loadError": "Could not load your requests",
+    "emptyTitle": "No support requests yet",
+    "emptyDescription": "Requests you send below while signed in, and our replies, appear here.",
+    "noReply": "No reply yet.",
+    "sent": "Sent",
+    "markResolved": "Mark resolved",
+    "loading": "Loading…"
+  },
+  "keyboardHelp": {
+    "pageTour": "Page tour",
+    "tourToggle": "Open or close the guided page tour",
+    "tourPrevious": "Previous tour step",
+    "tourNext": "Next tour step",
+    "tourClose": "Close the tour",
+    "tourNote": "The sidebar is explained everywhere; the top bar only on the homepage; Studio and Admin panel items while you’re inside those sections.",
+    "navigation": "Navigation",
+    "listen": "Listen",
+    "radio": "Radio",
+    "feed": "Feed",
+    "library": "My Library",
+    "studio": "Studio",
+    "player": "Player",
+    "playPause": "Play / pause (when a track is loaded)",
+    "fullScreen": "Toggle the full-screen player (when a track is loaded)",
+    "skipBack": "Skip backward (Settings → Playback sets the duration)",
+    "skipForward": "Skip forward",
+    "notes": "Notes",
+    "typingNote": "Shortcuts are disabled while typing in a text field, textarea, dropdown, or any editable content."
+  },
+  "statusPage": {
+    "version": "Version",
+    "uptime": "Uptime",
+    "checked": "Checked",
+    "check": "Check",
+    "state": "State",
+    "latency": "Latency",
+    "detail": "Detail",
+    "clientVersion": "Client version",
+    "tagged": "Tagged",
+    "deployed": "Deployed",
+    "status": "Status",
+    "helpCenter": "Help center",
+    "states": {
+      "ok": "OK",
+      "healthy": "Healthy",
+      "degraded": "Degraded",
+      "down": "Down",
+      "error": "Error"
+    }
+  },
+  "onboarding": {
+    "optionalJpegPngOrWebp": "Optional — JPEG, PNG, or WebP.",
+    "iAmA": "I am a…",
+    "lightOrDarkWeStarted": "Light or dark? We started you off matching your device — change it any time in Settings.",
+    "skipForNow": "Skip for now",
+    "welcomeToTahti": "Welcome to Tahti",
+    "profilePhoto": "Profile photo",
+    "displayName": "Display name",
+    "tellListenersWhatYouDo": "Tell listeners what you do…",
+    "country": "Country",
+    "cityLocation": "City / location",
+    "optionalShownOnYourPublic": "Optional — shown on your public profile",
+    "yourTahtiDomain": "Your Tahti domain",
+    "appearance": "Appearance",
+    "signInToSetUp": "Sign in to set up your profile and channel."
+  },
+  "newsletterStatus": {
+    "youAposReSubscribed": "You're subscribed",
+    "thanksForConfirmingYouApos": "Thanks for confirming. You'll get the artist's updates by email, and every email has a link to stop them.",
+    "youAposReUnsubscribed": "You're unsubscribed",
+    "youWonAposTGet": "You won't get this artist's newsletter any more. You can subscribe again from their page.",
+    "stopTheseEmails": "Stop these emails?",
+    "youAposLlNoLonger": "You'll no longer get this artist's newsletter.",
+    "goToTahti": "Go to Tahti"
+  },
+  "supportContact": {
+    "weReceivedYourMessage": "We received your message.",
+    "feedbackTitle": "Feedback & questions",
+    "feedbackBlurb": "Ask for more info, membership, governing roles, or anything else — the board reads these in the admin inbox.",
+    "yourEmail": "Your email",
+    "topic": "What is this about?",
+    "subject": "Subject",
+    "message": "Message"
+  },
+  "platformStats": {
+    "tahtiInNumbers": "Tahti in numbers",
+    "broadcastingArtists": "Broadcasting artists",
+    "broadcastsThisMonth": "Broadcasts this month",
+    "hoursOnAir": "Hours on air",
+    "musicStored": "Music stored"
+  },
+  "helpView": {
+    "clearSearch": "Clear search",
+    "openTahtiLiveHelp": "Open tahti.live/help",
+    "backToHelpHub": "Back to help hub",
+    "helpCenter": "Help center",
+    "inThisGuide": "In this guide",
+    "help": "Help",
+    "takeAGuidedTourOf": "Take a guided tour of this page",
+    "takeTour": "Take Tour",
+    "pickAPath": "Pick a path",
+    "browseAllHelp": "Browse all help",
+    "searchGuides": "Search guides…",
+    "searchHelpGuides": "Search help guides",
+    "policiesAndService": "Policies and service",
+    "articleSections": "Article sections",
+    "relatedGuides": "Related guides",
+    "seeItInTahti": "See it in Tahti",
+    "screensCaptured": "Screenshots from {{date}}",
+    "screenshotOf": "Screenshot of {{path}}",
+    "openPage": "Open page"
+  },
+  "featureRequestsView": {
+    "signInWithACooperative": "Sign in with a cooperative membership account to propose and vote.",
+    "logIn": "Log in",
+    "manageMembership": "Manage membership",
+    "title": "Title",
+    "description": "Description",
+    "comment": "Comment",
+    "addAComment": "Add a comment…",
+    "featureRequests": "Feature requests"
+  },
+  "newsView": {
+    "seeWhatSNewIn": "See what's new in each release",
+    "retry": "Retry",
+    "platformNews": "Platform news",
+    "intro": "News, service updates, and posts from the Tahti team.",
+    "latest": "Latest",
+    "readMore": "Read more",
+    "couldNotRefresh": "Could not refresh the news: {{reason}}",
+    "showMore_one": "Show {{count}} more",
+    "showMore_other": "Show {{count}} more"
+  },
+  "onboardingView": {
+    "profile": "Profile",
+    "locationDomain": "Location & domain",
+    "preferNotToSay": "Prefer not to say",
+    "genres": "Genres",
+    "appearance": "Appearance",
+    "defaults": "Defaults"
+  },
+  "helpViewMore": {
+    "iWantToListen": "I want to listen",
+    "browseChannelsPlayTahtiRadio": "Browse channels, play Tahti Radio, and join the community.",
+    "iWantToBroadcast": "I want to broadcast",
+    "createAChannelAndConnect": "Create a channel and connect your broadcast software.",
+    "keyboardNavigation": "Keyboard navigation",
+    "iNeedSupport": "Feedback & support",
+    "sendTheTeamAQuestion": "Ask for more info, send Help Center feedback, or reach the board about an account issue."
+  },
+  "supportContactForm": {
+    "technical": "Technical",
+    "billingPayouts": "Billing / payouts",
+    "other": "Other",
+    "askMoreInfo": "Ask for more info",
+    "askMoreInfoSubject": "Looking for more info about Tahti",
+    "membershipGoverning": "Membership & governing",
+    "membershipGoverningSubject": "Interested in governing membership"
+  },
+  "mySupportTicketsLabels": {
+    "replyToSubject": "Reply to {{subject}}",
+    "repliesToSubject": "Replies to {{subject}}"
+  },
+  "helpViewLabels": {
+    "noHelpPageForSlug": "No help page for {{slug}}."
+  },
+  "helpHub": {
+    "hubHeading": "How can we help?",
+    "sendFeedback": "Send feedback",
+    "guidesCount_one": "{{count}} guide",
+    "guidesCount_other": "{{count}} guides",
+    "noMatchDescription": "Try another search instead of “{{query}}”.",
+    "keyboardDescription": "Global shortcuts for Listen, Radio, Library, Studio, and the tour.",
+    "inShort": "In short",
+    "openOnTahti": "Open on tahti.live{{path}}",
+    "groups": {
+      "start-here": {
+        "title": "Start here",
+        "description": "Find something to listen to or set up your artist profile."
+      },
+      "listen-and-share": {
+        "title": "Listen and share",
+        "description": "Save music, talk about moments, and share public pages."
+      },
+      "artist-tools": {
+        "title": "Artist tools",
+        "description": "Publish music, design your channel, and follow earnings."
+      },
+      "broadcasting": {
+        "title": "Broadcasting",
+        "description": "Get on air and mirror your show to other platforms."
+      },
+      "releasing": {
+        "title": "Releasing",
+        "description": "Release identifiers, catalogs, smart links, and delivery."
+      },
+      "account-support": {
+        "title": "Account and support",
+        "description": "Limits, security, shortcuts, and where to get help."
+      },
+      "admin": {
+        "title": "Admin",
+        "description": "Understand platform operations."
+      },
+      "add-ons": {
+        "title": "Add-ons",
+        "description": "Themes, imports, live mirrors, audio tools, and page widgets."
+      },
+      "build-with-tahti": {
+        "title": "Build with Tahti",
+        "description": "Make a Disco-widget for the platform."
+      }
+    }
+  },
+  "historyBackButtonText": {
+    "back": "Back"
+  },
+  "legalViewText": {
+    "whatIsTahti": "What is Tahti"
+  },
+  "featureRequestsViewStates": {
+    "cancel": "Cancel",
+    "proposeAnIdea": "Propose an idea",
+    "posting": "Posting…",
+    "postIdea": "Post idea",
+    "hideDiscussion": "Hide discussion",
+    "discussion": "Discussion"
+  },
+  "newsletterStatusViewStates": {
+    "unsubscribing": "Unsubscribing…",
+    "unsubscribe": "Unsubscribe"
+  },
+  "onboardingViewStates": {
+    "saving": "Saving…",
+    "finishSetup": "Finish setup"
+  },
+  "mySupportTicketsStates": {
+    "stillNeedHelpReplyingReopens": "Still need help? Replying reopens this request.",
+    "addAReply": "Add a reply…",
+    "sending": "Sending…",
+    "sendReply": "Send reply"
+  },
+  "supportContactFormStates": {
+    "sending": "Sending…",
+    "sendMessage": "Send message"
+  },
+  "supportContactFormText": {
+    "replyTimeWithRequests": "Expect a reply within two business days for engagement and billing questions. Replies show up under Your requests.",
+    "replyTime": "Expect a reply within two business days for engagement and billing questions."
+  },
+  "onboardingViewBatch30": {
+    "couldNotCreateChannel": "Could not create your channel.",
+    "couldNotUpdateDomain": "Could not update your domain.",
+    "couldNotSaveProfile": "Could not save your profile.",
+    "finishSetupFailed": "Something went wrong finishing setup. Please try again.",
+    "inviteBandMembersLater": "You can invite full band members later from Studio → Artist → Members.",
+    "slugHint": "lowercase letters, numbers, and -",
+    "slugChecking": "Checking…",
+    "slugAvailable": "Available",
+    "slugTaken": "Already taken",
+    "slugTooShort": "At least 3 characters",
+    "yourChannel": "Your channel:",
+    "yourEmailWillBe": "Your email will be:",
+    "pickGenres": "Pick up to {{max}} genres you make or play — helps listeners find you.",
+    "showFollowers": "Show followers",
+    "showFollowersHint": "Follower count is visible on your public profile.",
+    "showFollowing": "Show following",
+    "showFollowingHint": "Who you follow is visible on your public profile."
+  },
+  "featureRequestsViewBatch33": {
+    "ideaPosted": "Idea posted.",
+    "proposedBy_one": "Proposed by {{name}}, {{count}} comment",
+    "proposedBy_other": "Proposed by {{name}}, {{count}} comments",
+    "mergedInto": "Merged into “{{title}}”",
+    "boardNote": "Board note: {{note}}",
+    "member": "Member"
+  }
+}

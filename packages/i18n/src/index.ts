@@ -2,12 +2,16 @@ import './types';
 
 export {
   default as i18n,
+  loadAccountNamespace,
   loadAdminNamespace,
   loadChannelNamespace,
+  loadCommunityNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadHelpNamespace,
   loadLibraryNamespace,
   loadListenNamespace,
+  loadRadioNamespace,
   loadSettingsNamespace,
   loadStudioNamespace,
 } from './i18n';

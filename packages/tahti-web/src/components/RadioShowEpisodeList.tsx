@@ -20,12 +20,12 @@ function EpisodeIcon({ showType }: Pick<PublicRadioShowEpisode, 'showType'>) {
 }
 
 function EpisodeRow({ episode }: { episode: PublicRadioShowEpisode }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   const title =
     episode.title ??
     episode.recording?.title ??
     episode.note ??
-    t('radioShowEpisodeListBatch36.fallbackTitle');
+    t('radio:radioShowEpisodeListBatch36.fallbackTitle');
   const tagline = episode.note && episode.note !== title ? episode.note : null;
 
   return (
@@ -61,7 +61,7 @@ function EpisodeRow({ episode }: { episode: PublicRadioShowEpisode }) {
             params={{ id: episode.recording.soundId }}
             className="text-primary-strong mt-2 inline-block text-sm font-medium hover:underline"
           >
-            {t('radioShowEpisodeListText.listenToTheRecording')}
+            {t('radio:radioShowEpisodeListText.listenToTheRecording')}
           </Link>
         ) : null}
       </div>

@@ -19,7 +19,7 @@ function splitPath(path: string): { pathname: string; search: string } {
 /** The pages a help article is about: a recent screenshot of each, linking
  * straight to the page. */
 export function HelpScreens({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const screens = HELP_SCREENS[slug];
   if (!screens || screens.length === 0) {
     return null;
@@ -36,10 +36,10 @@ export function HelpScreens({ slug }: { slug: string }) {
           id="help-screens-title"
           className="font-display text-lg font-bold tracking-tight"
         >
-          {t('helpView.seeItInTahti')}
+          {t('help:helpView.seeItInTahti')}
         </h2>
         <p className="text-foreground-secondary text-xs">
-          {t('helpView.screensCaptured', {
+          {t('help:helpView.screensCaptured', {
             date: captured.toLocaleDateString(dateLocaleTag(), {
               day: 'numeric',
               month: 'long',
@@ -61,7 +61,7 @@ export function HelpScreens({ slug }: { slug: string }) {
               >
                 <ImageReveal
                   src={helpScreenImage(slug, index)}
-                  alt={t('helpView.screenshotOf', { path: screen.path })}
+                  alt={t('help:helpView.screenshotOf', { path: screen.path })}
                   loading="lazy"
                   className="aspect-[16/10] w-full"
                   imgClassName="h-full w-full object-cover object-top"
@@ -69,7 +69,7 @@ export function HelpScreens({ slug }: { slug: string }) {
                 <span className="border-border flex items-center justify-between gap-2 border-t-(length:--border-width) px-3 py-2 text-sm font-semibold">
                   <span className="font-mono text-xs">{screen.path}</span>
                   <span className="text-primary-strong inline-flex items-center gap-1 text-xs">
-                    {t('helpView.openPage')}
+                    {t('help:helpView.openPage')}
                     <ArrowUpRightIcon size={14} aria-hidden />
                   </span>
                 </span>

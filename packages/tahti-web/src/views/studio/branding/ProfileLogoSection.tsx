@@ -42,7 +42,7 @@ export function ProfileLogoSection({
     logoPlacement: LogoPlacement | null;
   }) => void;
 }) {
-  const { t } = useTranslation(['web', 'studio']);
+  const { t } = useTranslation(['web', 'studio', 'channel']);
   const [busy, setBusy] = useState(false);
   const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
     imageUrl: logoUrl,
@@ -147,7 +147,7 @@ export function ProfileLogoSection({
             description: t('studio:profileLogoSectionFields.pngOrWebpWithA'),
             browse: busy
               ? t('studio:profileLogoSectionStates.uploading')
-              : t('profileLogoSectionStates.chooseImage'),
+              : t('channel:profileLogoSectionStates.chooseImage'),
           }}
           accept="image/png,image/webp"
           disabled={busy}

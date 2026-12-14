@@ -21,7 +21,7 @@ export function ChannelLinksEditor({
   links: ChannelLink[];
   onChange: (links: ChannelLink[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const rows = links.length > 0 ? links : [{ label: '', url: '' }];
 
   const updateLink = (index: number, field: 'label' | 'url', value: string) => {
@@ -59,7 +59,7 @@ export function ChannelLinksEditor({
               <Input
                 aria-label={webT()('strings50n.linkLabelN', { n: i + 1 })}
                 size="sm"
-                placeholder={t('channelLinksEditor.labelEGBandcamp')}
+                placeholder={t('channel:channelLinksEditor.labelEGBandcamp')}
                 value={link.label}
                 maxLength={40}
                 onChange={(e) => updateLink(i, 'label', e.target.value)}
@@ -83,8 +83,8 @@ export function ChannelLinksEditor({
               <Tooltip
                 content={
                   hidden
-                    ? t('channelLinksEditorStates.showOnChannel')
-                    : t('channelLinksEditorStates.hideFromChannel')
+                    ? t('channel:channelLinksEditorStates.showOnChannel')
+                    : t('channel:channelLinksEditorStates.hideFromChannel')
                 }
                 side="top"
               >
@@ -94,8 +94,10 @@ export function ChannelLinksEditor({
                   variant="text"
                   aria-label={
                     hidden
-                      ? t('channelLinksEditorStates.showLinkOnChannel')
-                      : t('channelLinksEditorStates.hideLinkFromChannel')
+                      ? t('channel:channelLinksEditorStates.showLinkOnChannel')
+                      : t(
+                          'channel:channelLinksEditorStates.hideLinkFromChannel',
+                        )
                   }
                   aria-pressed={hidden}
                   onClick={() => toggleHidden(i)}
@@ -107,12 +109,15 @@ export function ChannelLinksEditor({
                   )}
                 </Button>
               </Tooltip>
-              <Tooltip content={t('channelLinksEditor.removeLink')} side="top">
+              <Tooltip
+                content={t('channel:channelLinksEditor.removeLink')}
+                side="top"
+              >
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('channelLinksEditor.removeLink')}
+                  aria-label={t('channel:channelLinksEditor.removeLink')}
                   onClick={() => removeLink(i)}
                 >
                   <Trash2Icon className="text-accent-red-strong" size={14} />
@@ -121,7 +126,7 @@ export function ChannelLinksEditor({
             </div>
             {urlInvalid ? (
               <InlineError textSize="xs" className="pl-8">
-                {t('channelLinksEditor.useAnHttpSOr')}
+                {t('channel:channelLinksEditor.useAnHttpSOr')}
               </InlineError>
             ) : null}
           </div>
@@ -130,7 +135,7 @@ export function ChannelLinksEditor({
       <Button type="button" size="sm" variant="secondary" onClick={addLink}>
         <span className="inline-flex items-center gap-1.5">
           <PlusIcon size={14} />
-          {t('channelLinksEditor.addLink')}
+          {t('channel:channelLinksEditor.addLink')}
         </span>
       </Button>
     </div>

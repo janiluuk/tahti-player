@@ -603,5 +603,302 @@
     "mosaic": "Mosaiikki",
     "edgeGlow": "Hehkuvat reunat",
     "liquid": "Neste"
+  },
+  "artistGalleryPanel": {
+    "startSlideshow": "Aloita diaesitys",
+    "removePhoto": "Poista kuva",
+    "movePhotoEarlier": "Siirrä kuva aiemmaksi",
+    "movePhotoLater": "Siirrä kuva myöhemmäksi",
+    "removeThisPhoto": "Poistetaanko tämä kuva?",
+    "thePhotoIsRemovedFrom": "Kuva poistetaan galleriastasi heti.",
+    "remove": "Poista"
+  },
+  "newsletterSubscribeToggle": {
+    "subscribeByEmailYouRe": "Tilaa sähköpostiin, et ole kirjautunut",
+    "emailAddress": "Sähköpostiosoite"
+  },
+  "timelineReactionBarLabels": {
+    "reactAtClock": "Reagoi kohdassa {{clock}}",
+    "addEmoticonAtClock": "Lisää {{emoticon}} kohtaan {{clock}}",
+    "commentAtClock": "Kommentoi kohdassa {{clock}}"
+  },
+  "newsletterSubscribeToggleLabels": {
+    "emailUpdatesFromArtistdisplayname": "Sähköpostipäivitykset: {{artistDisplayName}}"
+  },
+  "timelineReactionBarText": {
+    "logInToReact": "Kirjaudu sisään reagoidaksesi",
+    "atClock": "Kohdassa {{clock}}"
+  },
+  "profileLogoSectionStates": {
+    "chooseImage": "Valitse kuva"
+  },
+  "artistGalleryPanelStates": {
+    "photoRemoved": "Kuva poistettu.",
+    "photosRemoved": "Kuvat poistettu.",
+    "uploadingGalleryImages": "Ladataan gallerian kuvia",
+    "uploadMoreGalleryImages": "Lataa lisää gallerian kuvia",
+    "deselect": "Poista valinta",
+    "select": "Valitse",
+    "deselectPhoto": "Poista kuvan valinta",
+    "selectPhoto": "Valitse kuva",
+    "uploading": "Ladataan…",
+    "addGalleryImages": "Lisää gallerian kuvia"
+  },
+  "newsletterSubscribeToggleStates": {
+    "subscribedYoullGetNotificationsFor": "Tilattu - saat ilmoituksia uutiskirjeistä, tapahtumista ja muusta toiminnasta.",
+    "unsubscribed": "Tilaus peruttu.",
+    "subscribedYoullSeeThisArtist": "Tilattu - näet tämän artistin syötteessäsi ja ilmoituksissasi. Peru tilaus napsauttamalla.",
+    "subscribeToSeeThisArtist": "Tilaa nähdäksesi tämän artistin syötteessäsi ja ilmoituksissasi",
+    "subscribed": "Tilattu",
+    "subscribe": "Tilaa",
+    "sending": "Lähetetään…"
+  },
+  "trackAudienceStates": {
+    "playedOnce": "Soitettu kerran",
+    "playedTimes": "Soitettu {{count}}×",
+    "loading": "Ladataan…",
+    "showMore": "Näytä lisää"
+  },
+  "artistGalleryPanelLeftovers": {
+    "photoAdded": "Kuva lisätty.",
+    "photosAdded": "{{count}} kuvaa lisätty."
+  },
+  "soundEngagement": {
+    "noChannel": "Tällä kappaleella ei ole kanavaa"
+  },
+  "channelComments": {
+    "title": "Kommentit",
+    "emptyTitle": "Ei kommentteja vielä",
+    "emptyDisabled": "Kommentit on poistettu käytöstä tällä kanavalla.",
+    "logInToComment": "Kirjaudu kommentoidaksesi",
+    "writeAria": "Kirjoita kommentti",
+    "placeholder": "Kerro jotain tästä kanavasta…",
+    "removeTitle": "Poistetaanko tämä kommentti?",
+    "removeFallbackDescription": "Kommentti poistuu kanavalta.",
+    "commentPosted": "Kommentti lähetetty.",
+    "commentRemoved": "Kommentti poistettu.",
+    "ariaLabel": "Kanavan kommentit"
+  },
+  "channelLayersMenu": {
+    "oneClickLayoutsDragHide": "Asettelut yhdellä napsautuksella. Raahaa, piilota ja lisää käytön jälkeen.",
+    "applied": "Käytössä",
+    "background": "Tausta",
+    "bannerPageColorHeaderStyle": "Banneri, sivun väri, otsakkeen tyyli",
+    "playlist": "Soittolista",
+    "addAPlaylistFromYour": "Lisää soittolista kirjastostasi. Voit lisätä useamman.",
+    "addAnEmbedToThe": "Lisää upotus kanavasivulle. Osioita voi kytkeä päälle ja pois kanavan otsakkeen asetuksista.",
+    "noEmbedsToAdd": "Ei lisättäviä upotuksia.",
+    "lookControlsUnavailable": "Ulkoasun säätimet eivät ole käytettävissä.",
+    "dragToReorder": "Raahaa järjestääksesi",
+    "removeFromPage": "Poista sivulta"
+  },
+  "showEpisodeList": {
+    "showDetails": "Ohjelman tiedot",
+    "listenToRecording": "Kuuntele tallenne",
+    "greenRoom": "Green room",
+    "openGreenRoom": "Avaa green room"
+  },
+  "channelLinksEditor": {
+    "useAnHttpSOr": "Käytä http(s)- tai mailto:-linkkiä",
+    "addLink": "Lisää linkki",
+    "labelEGBandcamp": "Nimi (esim. Bandcamp)",
+    "removeLink": "Poista linkki"
+  },
+  "channelElementEditor": {
+    "channelLookEditor": "Kanavan ulkoasueditori",
+    "section": "Osio",
+    "previousSection": "Edellinen osio",
+    "nextSection": "Seuraava osio",
+    "editingLabel": "Muokataan: {{label}}"
+  },
+  "channelNavigationEditor": {
+    "addAnotherBlockToThe": "Lisää ensin sivulle toinen lohko ja liitä se sitten välilehteen tässä.",
+    "addTab": "Lisää välilehti",
+    "removeTab": "Poista välilehti"
+  },
+  "channelPlaylistPicker": {
+    "loadingPlaylists": "Ladataan soittolistoja…",
+    "playlist": "Soittolista"
+  },
+  "autoplayUnmuteNotice": {
+    "thisChannelIsPlayingMuted": "Tämä kanava soi mykistettynä.",
+    "unmute": "Poista mykistys"
+  },
+  "channelLayersMenuMore": {
+    "presets": "Esiasetukset",
+    "layers": "Tasot",
+    "settings": "Asetukset"
+  },
+  "channelLookElements": {
+    "releases": "Julkaisut",
+    "fullDiscographyOnTheArtist": "Koko diskografia artistisivulla.",
+    "tracks": "Kappaleet",
+    "latest": "Uusimmat",
+    "newestReleasesHighlightedOnThe": "Uusimmat julkaisut nostettuina musiikkivälilehdellä.",
+    "feed": "Syöte",
+    "artistUpdatesAndCreditsOn": "Artistin päivitykset ja tekijätiedot julkisella sivulla.",
+    "news": "Uutiset",
+    "pinnedChannelAnnouncements": "Kiinnitetyt kanavan tiedotteet.",
+    "player": "Soitin",
+    "liveStageVisualizerGradientAnd": "Livelava, visualisointi, liukuväri ja nyt soi -peittokuva.",
+    "bioWidgets": "Esittely ja widgetit",
+    "fullBioDiscoWidgetsAnd": "Koko esittely, disko-widgetit ja studiolinkit artistisivulla.",
+    "liveShows": "Live-ohjelmat",
+    "upcomingAndPastTahtiRadio": "Tulevat ja menneet Tahti Radion lähetykset.",
+    "gallery": "Galleria",
+    "pressKitImageGalleryTab": "Pressikitin kuvagalleria -välilehti artistisivulla.",
+    "background": "Tausta",
+    "pageBannerHeaderStyleAnd": "Sivun banneri, ylätunnisteen tyyli ja kanavan taustavärit."
+  },
+  "channelPageLayout": {
+    "releases": "Julkaisut",
+    "shows": "Ohjelmat",
+    "announcements": "Tiedotteet",
+    "minimalSolidPage": "Pelkistetty yksivärinen sivu.",
+    "liveStageForward": "Livelava edellä.",
+    "catalogUpFront": "Katalogi edellä.",
+    "onAirTahtiLook": "Tahdin lähetysilme."
+  },
+  "nowPlayingOverlayPresets": {
+    "coverThumbnailWithStackedTitle": "Kansikuva ja päällekkäin nimi ja artisti, vasemmalla alhaalla.",
+    "titleAndArtistCenteredTogether": "Nimi ja artisti keskitettyinä yhdessä kansikuvan päällä.",
+    "oneCompactLineLetsThe": "Yksi tiivis rivi — jättää tilaa kansikuvalle tai visualisoinnille.",
+    "titleBottomLeftArtistBottom": "Nimi vasemmalla alhaalla, artisti oikealla alhaalla, kansi oikealla ylhäällä."
+  },
+  "channelLayersMenuLabels": {
+    "dragLabel": "Vedä: {{label}}",
+    "removeLabelFromPage": "Poista sivulta: {{label}}"
+  },
+  "rssFeedButtonLabels": {
+    "copyTheLabel": "Kopioi: {{label}}"
+  },
+  "channelBlocksSectionText": {
+    "channelBlocks": "Kanavan lohkot",
+    "channelLogo": "Kanavan logo"
+  },
+  "entityStats": {
+    "followers_one": "Seuraaja",
+    "followers_other": "Seuraajaa",
+    "following_one": "Seurataan",
+    "following_other": "Seurataan",
+    "tracks_one": "Kappale",
+    "tracks_other": "Kappaletta",
+    "plays_one": "Kuuntelu",
+    "plays_other": "Kuuntelua",
+    "likes_one": "Tykkäys",
+    "likes_other": "Tykkäystä",
+    "downloads_one": "Lataus",
+    "downloads_other": "Latausta",
+    "playlists_one": "Soittolista",
+    "playlists_other": "Soittolistaa"
+  },
+  "channelBackdropCardText": {
+    "channelNavigation": "Kanavan navigointi"
+  },
+  "nowPlayingOverlayText": {
+    "nowPlaying": "Nyt soi"
+  },
+  "channelElementEditorStates": {
+    "hiddenFromYourPage": "Piilotettu sivultasi",
+    "visibleOnYourPage": "Näkyy sivullasi"
+  },
+  "channelLayersMenuStates": {
+    "addAPlaylistOrAnother": "Lisää sivullesi soittolista tai muu osio.",
+    "startWithALayoutThen": "Aloita asettelusta ja tee siitä omasi."
+  },
+  "channelLinksEditorStates": {
+    "showOnChannel": "Näytä kanavalla",
+    "hideFromChannel": "Piilota kanavalta",
+    "showLinkOnChannel": "Näytä linkki kanavalla",
+    "hideLinkFromChannel": "Piilota linkki kanavalta"
+  },
+  "channelPlaylistBlockStates": {
+    "thisPlaylistCouldNotBe": "Soittolistaa ei voitu ladata. Valitse toinen widgetin asetuksista.",
+    "thisPlaylistIsPrivateOr": "Tämä soittolista on yksityinen tai se on poistettu."
+  },
+  "channelBackdropCardLeftovers": {
+    "stage": "Lava",
+    "tracks": "Kappaleet",
+    "about": "Tietoja",
+    "editBackdropDesign": "Muokkaa taustan ulkoasua",
+    "editPlayerDesign": "Muokkaa soittimen ulkoasua"
+  },
+  "channelPlaylistBlockLeftovers": {
+    "couldNotLoadPlaylist": "Tätä soittolistaa ei voitu ladata."
+  },
+  "channelNavigationEditorBatch32": {
+    "singleTabHint": "Välilehtipalkki näkyy vasta, kun välilehtiä on kaksi – yhdellä ei ole mitään vaihdettavaa.",
+    "multiTabHint": "Valitse, mitkä osiot näkyvät kunkin välilehden alla. Osio, jota ei ole liitetty mihinkään välilehteen, näkyy aina valitusta välilehdestä riippumatta.",
+    "tabLabel": "Välilehden {{number}} nimi",
+    "tabLabelPlaceholder": "Välilehden {{number}} nimi (esim. Julkaisut)",
+    "tabNumber": "välilehti {{number}}",
+    "removeName": "Poista {{name}}",
+    "sectionsUnder": "Osiot kohdassa {{name}}"
+  },
+  "channelPlaylistBlockBatch35": {
+    "pickAnother": "{{error}} Valitse toinen widgetin asetuksista tai yritä uudelleen.",
+    "openPlaylist": "Avaa soittolista →"
+  },
+  "channelPageItemMeta": {
+    "hero": {
+      "label": "Live-lava",
+      "hint": "Visualisoija + nyt soi"
+    },
+    "sound": {
+      "label": "Kappaleet",
+      "hint": "Kanavan julkaistut kappaleet"
+    },
+    "about": {
+      "label": "Tietoja",
+      "hint": "Esittely ja profiililinkki"
+    },
+    "links": {
+      "label": "Linkit",
+      "hint": "Some- ja ulkoiset linkit"
+    },
+    "subscribe": {
+      "label": "Tilauskehote",
+      "hint": "Fanijäsenyyden esittely"
+    },
+    "stats": {
+      "label": "Tilastot",
+      "hint": "Julkiset luvut (seuraajat, kuuntelut, lataukset)"
+    },
+    "headerStats": {
+      "label": "Yläosan luvut",
+      "hint": "Seuraajat ja kuuntelut tiiviisti yläosassa"
+    },
+    "events": {
+      "label": "Live-lähetykset",
+      "hint": "Tulevat ja menneet lähetykset"
+    },
+    "navigation": {
+      "label": "Navigointi",
+      "hint": "Osiovälilehdet soittimen alla"
+    },
+    "programming": {
+      "label": "Ohjelmisto",
+      "hint": "Seuraavaksi + linkki koko ohjelmaan - vain radiokanavien sivuilla"
+    },
+    "embed": {
+      "label": "Ulkoinen upotus",
+      "hint": "Määritetty suoratoistosoitin"
+    },
+    "playlist": {
+      "label": "Soittolista",
+      "hint": "Kappaleita kirjastostasi"
+    },
+    "avatar": {
+      "label": "Profiilikuva",
+      "hint": "Profiilikuva taustakuvassa - kytke taustakuvan asetuksista"
+    },
+    "feed": {
+      "label": "Syöte",
+      "hint": "Artistin päivitykset suodatettavina, kappalelistana, kortteina tai molempina"
+    }
+  },
+  "artistFollow": {
+    "followFailed": "Kohdetta {{name}} ei voitu seurata: {{error}}",
+    "unfollowFailed": "Kohteen {{name}} seuraamista ei voitu lopettaa: {{error}}"
   }
 }

@@ -462,7 +462,7 @@ export function DiscoverView() {
                 content={
                   editingLayout
                     ? t('discover:discoverWidgetCard.done')
-                    : t('uxFollowupsListen.editLayout')
+                    : t('discover:uxFollowupsListen.editLayout')
                 }
                 side="top"
               >
@@ -470,7 +470,7 @@ export function DiscoverView() {
                   size="icon"
                   variant={editingLayout ? 'default' : 'secondary'}
                   aria-pressed={editingLayout}
-                  aria-label={t('uxFollowupsListen.editLayout')}
+                  aria-label={t('discover:uxFollowupsListen.editLayout')}
                   onClick={() => setEditingLayout((on) => !on)}
                   data-testid="discover-edit-layout"
                   className="md:w-auto md:gap-2 md:px-4"
@@ -483,7 +483,7 @@ export function DiscoverView() {
                   <span aria-hidden className="hidden md:inline">
                     {editingLayout
                       ? t('discover:discoverWidgetCard.done')
-                      : t('uxFollowupsListen.editLayout')}
+                      : t('discover:uxFollowupsListen.editLayout')}
                   </span>
                 </Button>
               </Tooltip>

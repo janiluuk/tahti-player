@@ -86,7 +86,7 @@ function contributionsByPlayableId(
 }
 
 export function CollectionView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const {
     data: collection,
     loading,
@@ -118,13 +118,13 @@ export function CollectionView({ slug }: { slug: string }) {
       return;
     }
     syncDocumentMetadata(window.location.pathname, {
-      title: t('collectionViewBatch33.documentTitle', {
+      title: t('community:collectionViewBatch33.documentTitle', {
         name: collection.name,
         artist: collection.user.displayName,
       }),
       description:
         collection.description ??
-        t('collectionViewBatch33.documentDescription', {
+        t('community:collectionViewBatch33.documentDescription', {
           name: collection.name,
           artist: collection.user.displayName,
         }),
@@ -172,13 +172,13 @@ export function CollectionView({ slug }: { slug: string }) {
   );
 
   if (loading) {
-    return <PageLoading label={t('collectionPage.loading')} />;
+    return <PageLoading label={t('community:collectionPage.loading')} />;
   }
 
   if (loadError && !collection) {
     return (
       <PageError
-        title={t('collectionPage.loadError')}
+        title={t('community:collectionPage.loadError')}
         description={loadError}
         onRetry={retry}
       />
@@ -189,8 +189,8 @@ export function CollectionView({ slug }: { slug: string }) {
     return (
       <PageEmpty
         headingLevel={1}
-        title={t('collectionPage.notFound')}
-        description={t('collectionPage.notFoundDescription')}
+        title={t('community:collectionPage.notFound')}
+        description={t('community:collectionPage.notFoundDescription')}
       />
     );
   }
@@ -210,7 +210,7 @@ export function CollectionView({ slug }: { slug: string }) {
       ? [
           {
             key: 'tracks',
-            label: t('collectionPage.tracks'),
+            label: t('community:collectionPage.tracks'),
             value: playables.length,
             icon: MusicIcon,
           },
@@ -220,7 +220,7 @@ export function CollectionView({ slug }: { slug: string }) {
       ? [
           {
             key: 'subscribers',
-            label: t('collectionPage.followers'),
+            label: t('community:collectionPage.followers'),
             value: subscription.subscriberCount,
             icon: UsersIcon,
           },
@@ -305,8 +305,8 @@ export function CollectionView({ slug }: { slug: string }) {
             id: 'subscribe',
             label: `${
               subscription.subscribed
-                ? t('collectionViewStates.subscribed')
-                : t('collectionViewStates.subscribe')
+                ? t('community:collectionViewStates.subscribed')
+                : t('community:collectionViewStates.subscribe')
             }${
               subscription.subscriberCount > 0
                 ? ` (${subscription.subscriberCount})`
@@ -362,7 +362,7 @@ export function CollectionView({ slug }: { slug: string }) {
           imageAlt=""
           subtitle={
             <>
-              {t('collectionViewBatch33.by')}{' '}
+              {t('community:collectionViewBatch33.by')}{' '}
               <Link
                 to="/u/$username"
                 params={{ username: collection.user.username }}
@@ -371,7 +371,7 @@ export function CollectionView({ slug }: { slug: string }) {
                 {collection.user.displayName}
               </Link>
               {collection.collaborative
-                ? ` ${t('collectionViewBatch33.collaborative')}`
+                ? ` ${t('community:collectionViewBatch33.collaborative')}`
                 : ''}
             </>
           }
@@ -501,10 +501,10 @@ export function CollectionView({ slug }: { slug: string }) {
             return line ? <CollectionContribution line={line} /> : null;
           }}
           empty={{
-            title: t('collectionPage.emptyTracksTitle'),
+            title: t('community:collectionPage.emptyTracksTitle'),
             description: isOwner
-              ? t('collectionPage.emptyTracksOwner')
-              : t('collectionPage.emptyTracksGuest'),
+              ? t('community:collectionPage.emptyTracksOwner')
+              : t('community:collectionPage.emptyTracksGuest'),
           }}
         />
 

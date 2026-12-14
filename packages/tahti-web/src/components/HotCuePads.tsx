@@ -30,7 +30,7 @@ type Props = {
 
 /** Eight hot cue pads (A-H): jump to a set cue, set an empty one at the playhead, clear with undo. */
 export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [busy, setBusy] = useState(false);
   const playhead = usePlayerStore((state) =>
     state.currentId === `local:${track.id}` ? state.currentTime : null,
@@ -43,7 +43,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
       await onChanged();
       toast.success(done, {
         action: {
-          label: t('hotCues.undo'),
+          label: t('library:hotCues.undo'),
           onClick: () => {
             void library.analysis.hotCues
               .restore(track.id, previous)
@@ -52,7 +52,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
                 toast.error(
                   failure instanceof Error
                     ? failure.message
-                    : t('hotCues.couldNotUndo'),
+                    : t('library:hotCues.couldNotUndo'),
                 ),
               );
           },
@@ -60,7 +60,9 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
       });
     } catch (failure) {
       toast.error(
-        failure instanceof Error ? failure.message : t('hotCues.couldNotSave'),
+        failure instanceof Error
+          ? failure.message
+          : t('library:hotCues.couldNotSave'),
       );
     } finally {
       setBusy(false);
@@ -81,7 +83,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
           color: '',
           source: 'user',
         }),
-      t('hotCues.set', { letter }),
+      t('library:hotCues.set', { letter }),
     );
   };
 
@@ -89,7 +91,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
     const letter = hotCueLetter(slot);
     void change(
       () => library.analysis.hotCues.remove(track.id, slot),
-      t('hotCues.cleared', { letter }),
+      t('library:hotCues.cleared', { letter }),
     );
   };
 
@@ -100,7 +102,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
   return (
     <div data-testid="hot-cues" className="mt-2">
       <h4 className="text-foreground-secondary mb-1 text-xs font-semibold">
-        {t('hotCues.title')}
+        {t('library:hotCues.title')}
       </h4>
       <ul className="grid grid-cols-2 gap-1 sm:grid-cols-4">
         {Array.from({ length: HOT_CUE_SLOTS }, (_, slot) => {
@@ -113,19 +115,19 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
                 variant="text"
                 className="w-full justify-start gap-1.5"
                 disabled={busy || playhead === null}
-                aria-label={t('hotCues.setAtPlayhead', { letter })}
+                aria-label={t('library:hotCues.setAtPlayhead', { letter })}
                 onClick={() => set(slot)}
               >
                 <span className="text-foreground-secondary font-semibold">
                   {letter}
                 </span>
-                {t('hotCues.setShort')}
+                {t('library:hotCues.setShort')}
               </Button>
             );
             return (
               <li key={slot}>
                 {playhead === null ? (
-                  <Tooltip content={t('hotCues.playToSet')} side="top">
+                  <Tooltip content={t('library:hotCues.playToSet')} side="top">
                     <span className="block">{button}</span>
                   </Tooltip>
                 ) : (
@@ -142,7 +144,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
                 variant="tertiary"
                 className="min-w-0 flex-1 gap-1.5 tabular-nums"
                 disabled={!track.available}
-                aria-label={t('hotCues.jumpTo', { letter, position })}
+                aria-label={t('library:hotCues.jumpTo', { letter, position })}
                 title={cue.label || undefined}
                 onClick={() => jump(cue)}
               >
@@ -158,7 +160,7 @@ export function HotCuePads({ library, track, cues, onChanged, onPlay }: Props) {
                 size="icon-sm"
                 variant="text"
                 disabled={busy}
-                aria-label={t('hotCues.clear', { letter })}
+                aria-label={t('library:hotCues.clear', { letter })}
                 onClick={() => clear(slot)}
               >
                 <XIcon size={14} aria-hidden />

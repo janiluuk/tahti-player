@@ -4,7 +4,7 @@ import {
   CHANNEL_PAGE_ITEM_META,
   type ChannelPageItemType,
 } from './channelPageLayout';
-import { webT } from './webT';
+import { channelT } from './webT';
 
 export type ChannelLookElementId =
   | 'releases'
@@ -29,76 +29,76 @@ export type ChannelLookElement = {
 };
 
 export function channelLookElements(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel']>,
 ): readonly ChannelLookElement[] {
   return [
     {
       id: 'releases',
-      label: t('channelLookElements.releases'),
-      hint: t('channelLookElements.fullDiscographyOnTheArtist'),
+      label: t('channel:channelLookElements.releases'),
+      hint: t('channel:channelLookElements.fullDiscographyOnTheArtist'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'tracks',
-      label: t('channelLookElements.tracks'),
+      label: t('channel:channelLookElements.tracks'),
       hint: CHANNEL_PAGE_ITEM_META.sound.hint,
       layoutType: 'sound',
       canDisable: true,
     },
     {
       id: 'latest',
-      label: t('channelLookElements.latest'),
-      hint: t('channelLookElements.newestReleasesHighlightedOnThe'),
+      label: t('channel:channelLookElements.latest'),
+      hint: t('channel:channelLookElements.newestReleasesHighlightedOnThe'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'feed',
-      label: t('channelLookElements.feed'),
-      hint: t('channelLookElements.artistUpdatesAndCreditsOn'),
+      label: t('channel:channelLookElements.feed'),
+      hint: t('channel:channelLookElements.artistUpdatesAndCreditsOn'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'news',
-      label: t('channelLookElements.news'),
-      hint: t('channelLookElements.pinnedChannelAnnouncements'),
+      label: t('channel:channelLookElements.news'),
+      hint: t('channel:channelLookElements.pinnedChannelAnnouncements'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'player',
-      label: t('channelLookElements.player'),
-      hint: t('channelLookElements.liveStageVisualizerGradientAnd'),
+      label: t('channel:channelLookElements.player'),
+      hint: t('channel:channelLookElements.liveStageVisualizerGradientAnd'),
       layoutType: 'hero',
       canDisable: true,
     },
     {
       id: 'bio',
-      label: t('channelLookElements.bioWidgets'),
-      hint: t('channelLookElements.fullBioDiscoWidgetsAnd'),
+      label: t('channel:channelLookElements.bioWidgets'),
+      hint: t('channel:channelLookElements.fullBioDiscoWidgetsAnd'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'shows',
-      label: t('channelLookElements.liveShows'),
-      hint: t('channelLookElements.upcomingAndPastTahtiRadio'),
+      label: t('channel:channelLookElements.liveShows'),
+      hint: t('channel:channelLookElements.upcomingAndPastTahtiRadio'),
       layoutType: 'events',
       canDisable: true,
     },
     {
       id: 'gallery',
-      label: t('channelLookElements.gallery'),
-      hint: t('channelLookElements.pressKitImageGalleryTab'),
+      label: t('channel:channelLookElements.gallery'),
+      hint: t('channel:channelLookElements.pressKitImageGalleryTab'),
       layoutType: null,
       canDisable: true,
     },
     {
       id: 'backdrop',
-      label: t('channelLookElements.background'),
-      hint: t('channelLookElements.pageBannerHeaderStyleAnd'),
+      label: t('channel:channelLookElements.background'),
+      hint: t('channel:channelLookElements.pageBannerHeaderStyleAnd'),
       layoutType: null,
       canDisable: false,
     },
@@ -120,7 +120,9 @@ const DEFAULT_ARTIST_LOOK_VISIBILITY: Record<ArtistLookBlockId, boolean> = {
 export function isChannelLookElementId(
   value: string | null | undefined,
 ): value is ChannelLookElementId {
-  return channelLookElements(webT()).some((element) => element.id === value);
+  return channelLookElements(channelT()).some(
+    (element) => element.id === value,
+  );
 }
 
 export function isArtistLookBlockId(
@@ -128,7 +130,7 @@ export function isArtistLookBlockId(
 ): value is ArtistLookBlockId {
   return (
     isChannelLookElementId(value) &&
-    channelLookElements(webT()).find((element) => element.id === value)
+    channelLookElements(channelT()).find((element) => element.id === value)
       ?.canDisable === true
   );
 }

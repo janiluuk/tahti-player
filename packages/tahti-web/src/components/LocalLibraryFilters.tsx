@@ -63,7 +63,7 @@ export function LocalLibraryFilters({
   roots,
   tags = [],
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [draft, setDraft] = useState(filters);
   useEffect(() => {
     if (isOpen) {
@@ -75,9 +75,11 @@ export function LocalLibraryFilters({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose}>
-      <Dialog.Title>{t('localLibraryFilters.filterTracks')}</Dialog.Title>
+      <Dialog.Title>
+        {t('library:localLibraryFilters.filterTracks')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('localLibraryFilters.narrowTheListByYear')}
+        {t('library:localLibraryFilters.narrowTheListByYear')}
       </Dialog.Description>
       <div className="flex max-h-[55vh] flex-col gap-3 overflow-y-auto py-2">
         <div className="grid grid-cols-2 gap-2">
@@ -85,7 +87,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="numeric"
             enterKeyHint="done"
-            label={t('localLibraryFilters.yearFrom')}
+            label={t('library:localLibraryFilters.yearFrom')}
             placeholder={options?.yearMin ? String(options.yearMin) : ''}
             value={text(draft.yearMin)}
             onChange={(event) => set({ yearMin: toNumber(event.target.value) })}
@@ -94,7 +96,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="numeric"
             enterKeyHint="done"
-            label={t('localLibraryFilters.yearTo')}
+            label={t('library:localLibraryFilters.yearTo')}
             placeholder={options?.yearMax ? String(options.yearMax) : ''}
             value={text(draft.yearMax)}
             onChange={(event) => set({ yearMax: toNumber(event.target.value) })}
@@ -103,7 +105,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="numeric"
             enterKeyHint="done"
-            label={t('localLibraryFilters.longerThanMinutes')}
+            label={t('library:localLibraryFilters.longerThanMinutes')}
             value={minutes(draft.durationMin)}
             onChange={(event) => {
               const value = toNumber(event.target.value);
@@ -114,7 +116,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="numeric"
             enterKeyHint="done"
-            label={t('localLibraryFilters.shorterThanMinutes')}
+            label={t('library:localLibraryFilters.shorterThanMinutes')}
             value={minutes(draft.durationMax)}
             onChange={(event) => {
               const value = toNumber(event.target.value);
@@ -125,7 +127,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="numeric"
             enterKeyHint="done"
-            label={t('localLibraryFilters.bitrateAtLeastKbps')}
+            label={t('library:localLibraryFilters.bitrateAtLeastKbps')}
             value={text(draft.bitrateMin)}
             onChange={(event) =>
               set({ bitrateMin: toNumber(event.target.value) })
@@ -133,7 +135,7 @@ export function LocalLibraryFilters({
           />
           <Input
             type="date"
-            label={t('localLibraryFilters.addedSince')}
+            label={t('library:localLibraryFilters.addedSince')}
             value={draft.addedSince ?? ''}
             onChange={(event) =>
               set({ addedSince: event.target.value || null })
@@ -145,7 +147,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="decimal"
             enterKeyHint="done"
-            label={t('localLibraryFilters.bpmFrom')}
+            label={t('library:localLibraryFilters.bpmFrom')}
             value={text(draft.bpmMin)}
             onChange={(event) => set({ bpmMin: toNumber(event.target.value) })}
           />
@@ -153,14 +155,14 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="decimal"
             enterKeyHint="done"
-            label={t('localLibraryFilters.bpmTo')}
+            label={t('library:localLibraryFilters.bpmTo')}
             value={text(draft.bpmMax)}
             onChange={(event) => set({ bpmMax: toNumber(event.target.value) })}
           />
           <Input
             autoCorrect="off"
             spellCheck={false}
-            label={t('localLibraryFilters.keyEGAmF')}
+            label={t('library:localLibraryFilters.keyEGAmF')}
             value={draft.key ?? ''}
             error={keyInputError(draft.key ?? '') ?? undefined}
             onChange={(event) =>
@@ -171,7 +173,7 @@ export function LocalLibraryFilters({
             type="number"
             inputMode="decimal"
             enterKeyHint="done"
-            label={t('localLibraryFilters.louderThanLufs')}
+            label={t('library:localLibraryFilters.louderThanLufs')}
             value={text(draft.loudnessMin)}
             onChange={(event) =>
               set({ loudnessMin: toNumber(event.target.value) })
@@ -180,16 +182,19 @@ export function LocalLibraryFilters({
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium" aria-hidden>
-            {t('localLibraryFilters.analysis')}
+            {t('library:localLibraryFilters.analysis')}
           </span>
           <FilterChips
-            aria-label={t('localLibraryFilters.analysis')}
+            aria-label={t('library:localLibraryFilters.analysis')}
             items={[
               { id: 'any', label: t('uiStringsBatch41.filterAll') },
-              { id: 'analyzed', label: t('localLibraryFiltersMore.analyzed') },
+              {
+                id: 'analyzed',
+                label: t('library:localLibraryFiltersMore.analyzed'),
+              },
               {
                 id: 'unanalyzed',
-                label: t('localLibraryFiltersMore.notAnalyzed'),
+                label: t('library:localLibraryFiltersMore.notAnalyzed'),
               },
             ]}
             selected={draft.analysis ?? 'any'}
@@ -204,10 +209,10 @@ export function LocalLibraryFilters({
         {options && options.formats.length > 0 ? (
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium" aria-hidden>
-              {t('localLibraryFilters.format')}
+              {t('library:localLibraryFilters.format')}
             </span>
             <FilterChips
-              aria-label={t('localLibraryFilters.format')}
+              aria-label={t('library:localLibraryFilters.format')}
               multiple
               items={options.formats.map((format) => ({
                 id: format,
@@ -220,17 +225,20 @@ export function LocalLibraryFilters({
         ) : null}
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium" aria-hidden>
-            {t('localLibraryFilters.availability')}
+            {t('library:localLibraryFilters.availability')}
           </span>
           <FilterChips
-            aria-label={t('localLibraryFilters.availability')}
+            aria-label={t('library:localLibraryFilters.availability')}
             items={[
               { id: 'any', label: t('uiStringsBatch41.filterAll') },
               {
                 id: 'available',
-                label: t('localLibraryFiltersMore.available'),
+                label: t('library:localLibraryFiltersMore.available'),
               },
-              { id: 'missing', label: t('localLibraryFiltersMore.missing') },
+              {
+                id: 'missing',
+                label: t('library:localLibraryFiltersMore.missing'),
+              },
             ]}
             selected={draft.availability ?? 'any'}
             onChange={(id) =>
@@ -242,10 +250,10 @@ export function LocalLibraryFilters({
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium" aria-hidden>
-            {t('localLibraryFilters.rating')}
+            {t('library:localLibraryFilters.rating')}
           </span>
           <FilterChips
-            aria-label={t('localLibraryFilters.rating')}
+            aria-label={t('library:localLibraryFilters.rating')}
             items={[
               { id: '0', label: t('uiStringsBatch41.filterAny') },
               { id: '1', label: '★ 1+' },
@@ -262,10 +270,10 @@ export function LocalLibraryFilters({
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-sm font-medium" aria-hidden>
-            {t('localLibraryFilters.colorLabel')}
+            {t('library:localLibraryFilters.colorLabel')}
           </span>
           <FilterChips
-            aria-label={t('localLibraryFilters.colorLabel')}
+            aria-label={t('library:localLibraryFilters.colorLabel')}
             items={[
               { id: 'any', label: t('uiStringsBatch41.filterAny') },
               ...TRACK_COLORS.map((color) => ({ id: color, label: color })),
@@ -276,13 +284,16 @@ export function LocalLibraryFilters({
         </div>
         {tags.length > 0 || draft.tag ? (
           <Select
-            label={t('localLibraryFiltersFields.tag')}
+            label={t('library:localLibraryFiltersFields.tag')}
             value={draft.tag ?? ANY_TAG}
             onValueChange={(name) =>
               set({ tag: name === ANY_TAG ? null : name })
             }
             options={[
-              { id: ANY_TAG, label: t('localLibraryFiltersMore.anyTag') },
+              {
+                id: ANY_TAG,
+                label: t('library:localLibraryFiltersMore.anyTag'),
+              },
               ...tags.map((tag) => ({
                 id: tag.name,
                 label: `${tag.name} (${tag.tracks})`,
@@ -292,13 +303,16 @@ export function LocalLibraryFilters({
         ) : null}
         {roots.length > 0 ? (
           <Select
-            label={t('localLibraryFilters.watchedFolder')}
+            label={t('library:localLibraryFilters.watchedFolder')}
             value={draft.rootId ?? ANY_FOLDER}
             onValueChange={(id) =>
               set({ rootId: id === ANY_FOLDER ? null : id })
             }
             options={[
-              { id: ANY_FOLDER, label: t('localLibraryFiltersMore.anyFolder') },
+              {
+                id: ANY_FOLDER,
+                label: t('library:localLibraryFiltersMore.anyFolder'),
+              },
               ...roots.map((root) => ({
                 id: root.id,
                 label: folderName(root.path),
@@ -313,9 +327,9 @@ export function LocalLibraryFilters({
           disabled={countActiveFilters(draft) === 0}
           onClick={() => setDraft(EMPTY_TRACK_FILTERS)}
         >
-          {t('localLibraryFilters.clearAll')}
+          {t('library:localLibraryFilters.clearAll')}
         </Button>
-        <Dialog.Close>{t('localLibraryFilters.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:localLibraryFilters.cancel')}</Dialog.Close>
         <Button
           disabled={keyInputError(draft.key ?? '') !== null}
           onClick={() => {
@@ -323,7 +337,7 @@ export function LocalLibraryFilters({
             onClose();
           }}
         >
-          {t('localLibraryFilters.apply')}
+          {t('library:localLibraryFilters.apply')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

@@ -69,7 +69,7 @@ async function playSmart(
 
 /** Smart playlists: saved rule sets; counts follow library changes as they happen. */
 export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [lists, setLists] = useState<NativeSmartPlaylist[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -137,11 +137,11 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
   return (
     <section
       className="flex flex-col gap-1"
-      aria-label={t('smartPlaylists.smartPlaylists')}
+      aria-label={t('library:smartPlaylists.smartPlaylists')}
     >
       <div className="flex items-center gap-1">
         <h3 className="flex-1 text-xs font-semibold">
-          {t('smartPlaylists.smartPlaylists')}
+          {t('library:smartPlaylists.smartPlaylists')}
         </h3>
         <Button
           className="gap-1.5"
@@ -150,7 +150,7 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
           onClick={() => setEditing({ id: null, definition: EMPTY_SMART })}
         >
           <PlusIcon size={14} aria-hidden />
-          {t('smartPlaylists.newSmartPlaylist')}
+          {t('library:smartPlaylists.newSmartPlaylist')}
         </Button>
       </div>
       {lists === null ? null : loadError && lists.length === 0 ? (
@@ -161,7 +161,7 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
         />
       ) : lists.length === 0 ? (
         <p className="text-foreground-secondary text-xs">
-          {t('smartPlaylistsBatch35.emptyHint')}
+          {t('library:smartPlaylistsBatch35.emptyHint')}
         </p>
       ) : (
         <ul className="flex flex-col gap-1">
@@ -179,8 +179,8 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                   {counts[list.id] === undefined
                     ? '…'
                     : counts[list.id]! < 0
-                      ? t('smartPlaylistsBatch35.rulesNeedAttention')
-                      : t('smartPlaylistsBatch35.tracksNow', {
+                      ? t('library:smartPlaylistsBatch35.rulesNeedAttention')
+                      : t('library:smartPlaylistsBatch35.tracksNow', {
                           count: counts[list.id],
                           countLabel:
                             counts[list.id]!.toLocaleString(dateLocaleTag()),
@@ -193,15 +193,18 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                   size="inline"
                   shape="circle"
                   className="mx-2"
-                  label={t('smartPlaylists.working')}
+                  label={t('library:smartPlaylists.working')}
                 />
               ) : (
                 <>
-                  <Tooltip content={t('smartPlaylists.play')} side="top">
+                  <Tooltip
+                    content={t('library:smartPlaylists.play')}
+                    side="top"
+                  >
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('smartPlaylistsLabels.playName', {
+                      aria-label={t('library:smartPlaylistsLabels.playName', {
                         name: list.name,
                       })}
                       onClick={() =>
@@ -215,13 +218,19 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                       <PlayIcon size={14} aria-hidden />
                     </Button>
                   </Tooltip>
-                  <Tooltip content={t('smartPlaylists.shuffle')} side="top">
+                  <Tooltip
+                    content={t('library:smartPlaylists.shuffle')}
+                    side="top"
+                  >
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('smartPlaylistsLabels.shuffleName', {
-                        name: list.name,
-                      })}
+                      aria-label={t(
+                        'library:smartPlaylistsLabels.shuffleName',
+                        {
+                          name: list.name,
+                        },
+                      )}
                       onClick={() =>
                         void run(
                           list.id,
@@ -234,15 +243,18 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                     </Button>
                   </Tooltip>
                   <Tooltip
-                    content={t('smartPlaylists.saveAFixedCopyAs')}
+                    content={t('library:smartPlaylists.saveAFixedCopyAs')}
                     side="top"
                   >
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('smartPlaylistsLabels.saveAFixedCopyOf', {
-                        name: list.name,
-                      })}
+                      aria-label={t(
+                        'library:smartPlaylistsLabels.saveAFixedCopyOf',
+                        {
+                          name: list.name,
+                        },
+                      )}
                       onClick={() => setSnapshotOf(list)}
                     >
                       <CopyIcon size={14} aria-hidden />
@@ -250,7 +262,7 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                   </Tooltip>
                   <EditIconButton
                     variant="text"
-                    label={t('smartPlaylistsLabels.editName', {
+                    label={t('library:smartPlaylistsLabels.editName', {
                       name: list.name,
                     })}
                     onClick={() =>
@@ -260,12 +272,15 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
                       })
                     }
                   />
-                  <Tooltip content={t('smartPlaylists.delete')} side="top">
+                  <Tooltip
+                    content={t('library:smartPlaylists.delete')}
+                    side="top"
+                  >
                     <Button
                       size="icon-sm"
                       variant="text"
                       intent="danger"
-                      aria-label={t('smartPlaylistsLabels.deleteName', {
+                      aria-label={t('library:smartPlaylistsLabels.deleteName', {
                         name: list.name,
                       })}
                       onClick={() => setDeleting(list)}
@@ -287,11 +302,13 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
       />
       <PlaylistNameDialog
         isOpen={snapshotOf !== null}
-        title={t('smartPlaylists.saveAFixedCopyDoes')}
-        confirmLabel={t('smartPlaylists.saveCopy')}
+        title={t('library:smartPlaylists.saveAFixedCopyDoes')}
+        confirmLabel={t('library:smartPlaylists.saveCopy')}
         initialName={
           snapshotOf
-            ? t('smartPlaylistsBatch35.snapshotName', { name: snapshotOf.name })
+            ? t('library:smartPlaylistsBatch35.snapshotName', {
+                name: snapshotOf.name,
+              })
             : ''
         }
         onClose={() => setSnapshotOf(null)}
@@ -304,7 +321,9 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
             name,
           );
           toastWithUndo(
-            t('playlistsBrowserBatch30.createdNamed', { name: playlist.name }),
+            t('library:playlistsBrowserBatch30.createdNamed', {
+              name: playlist.name,
+            }),
             {
               undo: async () => {
                 await library.analysis.smart.remove(playlist.id);
@@ -325,11 +344,11 @@ export function SmartPlaylists({ library, onPlaylistCreated }: Props) {
       <ConfirmDialog
         destructive
         isOpen={deleting !== null}
-        title={t('smartPlaylists.deleteThisSmartPlaylist')}
-        description={t('smartPlaylistsBatch35.deleteDescription', {
+        title={t('library:smartPlaylists.deleteThisSmartPlaylist')}
+        description={t('library:smartPlaylistsBatch35.deleteDescription', {
           name: deleting?.name ?? '',
         })}
-        confirmLabel={t('smartPlaylists.delete')}
+        confirmLabel={t('library:smartPlaylists.delete')}
         onCancel={() => setDeleting(null)}
         onConfirm={() => {
           const target = deleting;

@@ -220,7 +220,7 @@ export function TrackBody({
                 className="mt-4"
                 onClick={() => openAuth('login')}
               >
-                {t('channelComments.logInToComment')}
+                {t('channel:channelComments.logInToComment')}
               </Button>
             ) : null}
           </div>

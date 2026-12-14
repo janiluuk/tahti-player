@@ -194,5 +194,227 @@
     "unplaced_one": "{{count}} event has no known town and is not on the map.",
     "unplaced_other": "{{count}} events have no known town and are not on the map.",
     "loading": "Loading the map…"
+  },
+  "discordBotCard": {
+    "statusUnavailable": "Status unavailable",
+    "retry": "Retry",
+    "configured": "Configured",
+    "notConfigured": "Not configured",
+    "boardOnlyValuesAreStored": "Board-only. Values are stored by Tahti and pushed to the Discord bot. The token is never shown again after save.",
+    "cancel": "Cancel",
+    "restart": "Restart",
+    "restartTahtiRadioDiscordBot": "Restart Tahti Radio Discord bot",
+    "configure": "Configure",
+    "configureTahtiRadioDiscordBot": "Configure Tahti Radio Discord bot",
+    "applicationClientId": "Application / Client ID",
+    "fromDiscordDeveloperPortalGeneral": "From Discord Developer Portal → General Information.",
+    "botToken": "Bot token",
+    "restartTheDiscordBot": "Restart the Discord bot?",
+    "theBotDropsOutOf": "The bot drops out of Discord for a few seconds and reconnects. Listeners on Tahti Radio aren't affected.",
+    "storedToken": "Stored token {{hint}} — leave blank to keep it.",
+    "tokenSource": "From Discord Developer Portal → Bot → Reset Token."
+  },
+  "randomGenres": {
+    "randomTrackGenres": "Random track genres",
+    "pickTheGenresToDraw": "Pick the genres to draw from. All genres clears the others.",
+    "done": "Done",
+    "chooseGenres": "Choose genres",
+    "anotherRandomTrack": "Another random track",
+    "genres": "Genres"
+  },
+  "groupsDirectoryView": {
+    "groups": "Groups",
+    "artistCollectivesWithAShared": "Artist collectives with a shared playlist."
+  },
+  "directoryArtistsBrowser": {
+    "artistType": "Artist type",
+    "clearFilters": "Clear filters",
+    "browseArtists": "Browse artists",
+    "search": "Search",
+    "artistNameUsernameGenre": "Artist name, username, genre…",
+    "directoryControls": "Directory controls",
+    "genre": "Genre"
+  },
+  "feedView": {
+    "logIn": "Log in",
+    "discoverArtists": "Discover artists",
+    "feed": "Feed",
+    "yourFeed": "Your feed"
+  },
+  "discoWidgetManagerPanelLabels": {
+    "configureName": "Configure {{name}}",
+    "widthOfNameOnYour": "Width of {{name}} on your channel"
+  },
+  "widgetCardLabels": {
+    "configureTitle": "Configure {{title}}"
+  },
+  "directoryArtistsBrowserLabels": {
+    "allLength": "All ({{length}})"
+  },
+  "directoryArtistCardGridText": {
+    "live": "Live"
+  },
+  "discoWidgetManagerPanelFields": {
+    "addALogoBlock": "Add a logo block"
+  },
+  "directoryArtistsBrowserFields": {
+    "allTypes": "All types"
+  },
+  "discordBotAddonCardStates": {
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "feedViewStates": {
+    "discoverArtistsUnderDiscoverArtists": "Discover artists under Discover → Artists, then follow them to fill this feed.",
+    "newPostsTracksAndReleases": "New posts, tracks, and releases from artists you follow will show up here."
+  },
+  "discoWidgetManagerPanelStates": {
+    "noWidgetsAvailable": "No widgets available",
+    "noMatchingWidgets": "No matching widgets",
+    "nothingInThisStoreYet": "Nothing in this store yet.",
+    "tryADifferentSearch": "Try a different search."
+  },
+  "discoWidgetManagerPanelLeftovers": {
+    "full": "Full",
+    "half": "Half",
+    "third": "Third"
+  },
+  "feedViewBatch33": {
+    "notFollowingAnyone": "You're not following any artists yet",
+    "allQuiet": "All quiet here"
+  },
+  "eventPage": {
+    "backToEvents": "Back to events",
+    "bannerAlt": "Banner for {{title}}",
+    "viewBanner": "View the banner full screen",
+    "bannerViewer": "Banner for {{title}}",
+    "edit": "Edit event",
+    "browse": "Browse events",
+    "previousEvent": "Previous event: {{title}}",
+    "nextEvent": "Next event: {{title}}",
+    "noPreviousEvent": "No previous event",
+    "noNextEvent": "No next event",
+    "sidePanel": "Event actions and comments"
+  },
+  "widgetCardBatch34": {
+    "couldNotLoad": "Could not load {{title}}",
+    "artistProfile": "{{name}} profile",
+    "trackCount_one": "{{count}} track",
+    "trackCount_other": "{{count}} tracks"
+  },
+  "directoryArtistsBrowserBatch35": {
+    "radioHost": "Radio host",
+    "activeNow": "Active now ({{n}})",
+    "filters": "Filters",
+    "filtersWithCount": "Filters ({{n}})",
+    "showing": "Showing {{shown}} of {{total}} artists",
+    "tryAnotherFilter": "Try another filter",
+    "inGenre": " in {{genre}}"
+  },
+  "uxFollowupsListen": {
+    "editLayout": "Edit layout"
+  },
+  "venueRegister": {
+    "goToMyVenues": "Go to My venues",
+    "registerAVenue": "Register a venue",
+    "submitted": "Submitted",
+    "allVenues": "All venues",
+    "urlSlug": "URL slug",
+    "venueName": "Venue name",
+    "streetAddress": "Street address",
+    "city": "City",
+    "countryCode": "Country code",
+    "capacityOptional": "Capacity (optional)",
+    "descriptionOptional": "Description (optional)",
+    "venueImage": "Venue image",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
+    "coverArt": "Cover art",
+    "venueWebsiteOptional": "Venue website (optional)",
+    "logInLink": "Log in →"
+  },
+  "venueDetails": {
+    "cancel": "Cancel",
+    "name": "Name",
+    "streetAddress": "Street address",
+    "city": "City",
+    "capacity": "Capacity",
+    "description": "Description"
+  },
+  "myVenuesView": {
+    "publicPage": "Public page",
+    "itAppearsInTheVenue": "It appears in the venue directory once the board has verified it.",
+    "registerAVenue": "Register a venue",
+    "logIn": "Log in",
+    "clearSearch": "Clear search",
+    "myVenues": "My venues",
+    "allVenues": "All venues",
+    "searchVenues": "Search venues…",
+    "searchVenues2": "Search venues"
+  },
+  "venueDetailView": {
+    "browseVenues": "Browse venues",
+    "thisVenueHasnAposT": "This venue hasn't added a description yet.",
+    "venueWebsite": "Venue website",
+    "upcomingShows": "Upcoming shows",
+    "addToCalendar": "Add to calendar",
+    "liveNow": "Live now",
+    "allVenues": "All venues",
+    "copyCalendarFeedLink": "Copy calendar feed link"
+  },
+  "venueShowsSection": {
+    "upcomingShows": "Upcoming shows",
+    "cancelShow": "Cancel show",
+    "cancel": "Cancel",
+    "bookAShow": "Book a show",
+    "cancelThisShow": "Cancel this show?",
+    "starts": "Starts",
+    "endsOptional": "Ends (optional)",
+    "whatIsOnOptional": "What is on (optional)",
+    "stateScheduled": "Scheduled",
+    "stateLive": "Live",
+    "stateEnded": "Ended",
+    "stateCanceled": "Canceled"
+  },
+  "venueDetailViewLabels": {
+    "noVerifiedVenueMatchesSlug": "No verified venue matches \"{{slug}}\"."
+  },
+  "myVenuesViewLabels": {
+    "editName": "Edit {{name}}"
+  },
+  "venueRecordingsText": {
+    "recordedHere": "Recorded here"
+  },
+  "venueDetailViewFields": {
+    "capacity": "Capacity"
+  },
+  "venueDetailsFormStates": {
+    "saving": "Saving…",
+    "saveDetails": "Save details"
+  },
+  "venueShowsSectionStates": {
+    "booking": "Booking…",
+    "bookTheShow": "Book the show"
+  },
+  "myVenuesViewStates": {
+    "verified": "Verified",
+    "waitingForBoardVerification": "Waiting for board verification"
+  },
+  "venueRegisterViewStates": {
+    "submitting": "Submitting…",
+    "submitForReview": "Submit for review"
+  },
+  "venueDetailViewBatch33": {
+    "loadError": "Could not load this venue.",
+    "feedCopied": "Calendar feed link copied. Subscribe to it in your calendar app to keep it up to date."
+  },
+  "myVenuesViewBatch33": {
+    "noMatch": "No venues match “{{query}}”"
+  },
+  "venueShowsSectionBatch34": {
+    "chooseStart": "Choose when the show starts.",
+    "endAfterStart": "The show must end after it starts.",
+    "cancelShowOn": "Cancel show on {{when}}",
+    "cancelDescription": "{{when}} will be taken off the venue page and its calendar feed. If an artist booked it, they are notified.",
+    "keepIt": "Keep it"
   }
 }

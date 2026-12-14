@@ -15,15 +15,15 @@ export function ListeningPartyTracklist({
   tracks: ListeningPartyTrack[];
   clock: ListeningPartyClock;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const ordered = [...tracks].sort((a, b) => a.position - b.position);
   const current = clock.nowPlaying;
   return (
     <section
-      aria-label={t('listeningPartyTracklist.tracklist')}
+      aria-label={t('community:listeningPartyTracklist.tracklist')}
       className="flex flex-col gap-3"
     >
-      <Eyebrow>{t('listeningPartyTracklist.tracklist')}</Eyebrow>
+      <Eyebrow>{t('community:listeningPartyTracklist.tracklist')}</Eyebrow>
       <ol className="border-border divide-border divide-y overflow-hidden rounded-xl border">
         {ordered.map((track) => {
           const playing = current?.trackId === track.id;
@@ -48,7 +48,7 @@ export function ListeningPartyTracklist({
               </span>
               {playing ? (
                 <Badge variant="pill" color="green">
-                  {t('listeningPartyTracklist.nowPlaying')}
+                  {t('community:listeningPartyTracklist.nowPlaying')}
                 </Badge>
               ) : null}
               <span className="text-foreground-secondary shrink-0 text-xs tabular-nums">

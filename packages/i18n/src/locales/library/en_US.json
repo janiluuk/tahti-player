@@ -627,5 +627,606 @@
     "notFoundPrefix": "Not found:",
     "notFoundExamples": "Not found, for example:",
     "restore": "Restore"
+  },
+  "playHistory": {
+    "clearTitle": "Clear the listening history?",
+    "clearDescription": "The list of past listens is deleted. Each track keeps its play count and last-played date.",
+    "clearAria": "Clear history"
+  },
+  "smartPlaylist": {
+    "aSmartPlaylistFollowsYour": "A smart playlist follows your rules: it updates by itself as ratings, plays, tags and analysis change.",
+    "includeTracksThatMatch": "Include tracks that match",
+    "addRule": "Add rule",
+    "cancel": "Cancel",
+    "name": "Name",
+    "rules": "Rules",
+    "field": "Field",
+    "condition": "Condition",
+    "value": "Value",
+    "sortBy": "Sort by",
+    "order": "Order",
+    "limitToFirstTracksOptional": "Limit to first … tracks (optional)"
+  },
+  "organizeFiles": {
+    "organizeFiles": "Organize files",
+    "putsTheSelectedTracksInto": "Puts the selected tracks into a folder layout built from their tags. Nothing changes until you confirm, existing files are never overwritten, and the library keeps each track’s playlists and edits.",
+    "choose": "Choose…",
+    "checking": "Checking…",
+    "cancel": "Cancel",
+    "destinationFolder": "Destination folder",
+    "chooseAFolder": "Choose a folder…",
+    "layout": "Layout",
+    "moveFilesInsteadOfCopying": "Move files instead of copying (changes your originals)",
+    "ifAFileAlreadyExists": "If a file already exists, keep both (otherwise skip it)",
+    "moveTheseFiles": "Move these files?",
+    "moveFiles": "Move files"
+  },
+  "localLibraryFilters": {
+    "filterTracks": "Filter tracks",
+    "narrowTheListByYear": "Narrow the list by year, length, format and more. Filters combine with search and the group you are browsing.",
+    "analysis": "Analysis",
+    "format": "Format",
+    "availability": "Availability",
+    "rating": "Rating",
+    "colorLabel": "Color label",
+    "clearAll": "Clear all",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "yearFrom": "Year from",
+    "yearTo": "Year to",
+    "longerThanMinutes": "Longer than (minutes)",
+    "shorterThanMinutes": "Shorter than (minutes)",
+    "bitrateAtLeastKbps": "Bitrate at least (kbps)",
+    "addedSince": "Added since",
+    "bpmFrom": "BPM from",
+    "bpmTo": "BPM to",
+    "keyEGAmF": "Key (e.g. Am, F#, 8A)",
+    "louderThanLufs": "Louder than (LUFS)",
+    "watchedFolder": "Watched folder"
+  },
+  "trackAnalysis": {
+    "analysis": "Analysis",
+    "status": "Status",
+    "bpmAndKeyAreEstimates": "BPM and key are estimates and can be wrong (half or double tempo, relative major/minor). Correct them below; corrections are never overwritten by re-analysis.",
+    "waveform": "Waveform",
+    "yourBpm": "Your BPM",
+    "yourKey": "Your key",
+    "tapAlongWithTheBeat": "Tap along with the beat",
+    "tapTempo": "Tap tempo"
+  },
+  "mixableTracks": {
+    "mixesWellWith": "Mixes well with",
+    "analyzeThisTrackOrSet": "Analyze this track or set its BPM and key first. Matches need at least one of them.",
+    "couldNotLookForMixable": "Could not look for mixable tracks.",
+    "nothingInYourLibraryMatches": "Nothing in your library matches yet. Widen the tempo range or analyze more tracks.",
+    "queue": "Queue",
+    "play": "Play",
+    "addToQueue": "Add to queue",
+    "addToThePreparePlaylist": "Add to the Prepare playlist",
+    "hint": "Tracks in a neighbouring key on the Camelot wheel, within ±{{tolerance}}% of {{tempo}}. Change this under DJ settings above the track list.",
+    "hintHalfDouble": "Tracks in a neighbouring key on the Camelot wheel, within ±{{tolerance}}% of {{tempo}}, counting half and double tempo. Change this under DJ settings above the track list.",
+    "thisTempo": "this tempo"
+  },
+  "trackInspector": {
+    "play": "Play",
+    "addToQueue": "Add to queue",
+    "addToPrepare": "Add to Prepare",
+    "revealInFolder": "Reveal in folder",
+    "locateFile": "Locate file",
+    "remove": "Remove",
+    "close": "Close"
+  },
+  "writeTags": {
+    "writeTagsToFiles": "Write tags to files",
+    "savesYourEditedFieldsInto": "Saves your edited fields into the audio files themselves, so other players see them too. Tracks with no edits are left alone. Each file is tagged on a copy and checked before it replaces the original.",
+    "checking": "Checking…",
+    "skipped": "Skipped",
+    "cancel": "Cancel",
+    "keepABackupCopyOf": "Keep a backup copy of each original next to it"
+  },
+  "trackEditorDialog": {
+    "changesAreKeptInYour": "Changes are kept in your library and survive rescans; the audio files are not modified. Leave a field alone to keep each track’s own value.",
+    "cancel": "Cancel",
+    "loading": "Loading…"
+  },
+  "playlistNameDialog": {
+    "cancel": "Cancel",
+    "name": "Name"
+  },
+  "playlistExportDialog": {
+    "savesAnM3u8FileUtf": "Saves an M3U8 file (UTF-8) with every entry in order, repeats included. Entries whose file is missing are kept with their last known path.",
+    "filePaths": "File paths",
+    "cancel": "Cancel"
+  },
+  "localLibraryAnalysis": {
+    "audioAnalysis": "Audio analysis",
+    "stop": "Stop",
+    "starting": "Starting"
+  },
+  "localLibraryBrowse": {
+    "browseLocalLibrary": "Browse local library",
+    "addToPlaylist": "Add to playlist"
+  },
+  "smartPlaylists": {
+    "smartPlaylists": "Smart playlists",
+    "newSmartPlaylist": "New smart playlist",
+    "working": "Working",
+    "play": "Play",
+    "shuffle": "Shuffle",
+    "saveAFixedCopyAs": "Save a fixed copy as a playlist",
+    "delete": "Delete",
+    "saveAFixedCopyDoes": "Save a fixed copy (does not update)",
+    "saveCopy": "Save copy",
+    "deleteThisSmartPlaylist": "Delete this smart playlist?"
+  },
+  "addToPlaylistDialog": {
+    "addToPlaylist": "Add to playlist",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "newPlaylist": "New playlist",
+    "playlistName": "Playlist name"
+  },
+  "playHistoryDialog": {
+    "listeningHistory": "Listening history",
+    "localFilesYouHaveListened": "Local files you have listened to, newest first. Kept on this device only.",
+    "resume": "Resume"
+  },
+  "localLibraryFiltersMore": {
+    "analyzed": "Analyzed",
+    "notAnalyzed": "Not analyzed",
+    "available": "Available",
+    "missing": "Missing",
+    "anyTag": "Any tag",
+    "anyFolder": "Any folder"
+  },
+  "smartPlaylistDialog": {
+    "allOfTheRules": "All of the rules",
+    "anyOfTheRules": "Any of the rules",
+    "ascending": "Ascending",
+    "descending": "Descending"
+  },
+  "smartPlaylistRules": {
+    "title": "Title",
+    "artist": "Artist",
+    "album": "Album",
+    "composer": "Composer",
+    "rating": "Rating",
+    "playCount": "Play count",
+    "lastPlayed": "Last played",
+    "dateAdded": "Date added",
+    "year": "Year",
+    "length": "Length",
+    "loudness": "Loudness",
+    "energy": "Energy",
+    "key": "Key"
+  },
+  "trackEditorDialogMore": {
+    "title": "Title",
+    "artist": "Artist",
+    "albumArtist": "Album artist",
+    "album": "Album",
+    "genre": "Genre",
+    "composer": "Composer",
+    "year": "Year",
+    "track": "Track #",
+    "disc": "Disc #",
+    "comment": "Comment"
+  },
+  "localLibraryBrowseMore": {
+    "tracks": "Tracks",
+    "artists": "Artists",
+    "albums": "Albums",
+    "genres": "Genres",
+    "composers": "Composers",
+    "folders": "Folders",
+    "playlists": "Playlists"
+  },
+  "smartPlaylistsLabels": {
+    "playName": "Play {{name}}",
+    "shuffleName": "Shuffle {{name}}",
+    "saveAFixedCopyOf": "Save a fixed copy of {{name}}",
+    "editName": "Edit {{name}}",
+    "deleteName": "Delete {{name}}"
+  },
+  "mixableTracksSectionLabels": {
+    "playTitle": "Play {{title}}",
+    "queueTitle": "Queue {{title}}",
+    "addTitleToPrepare": "Add {{title}} to Prepare"
+  },
+  "nativeTrackColumnsText": {
+    "missing": "Missing",
+    "originalFileIsMissing": "Original file is missing"
+  },
+  "playlistExportDialogFields": {
+    "relativeToTheSavedFile": "Relative to the saved file",
+    "fullPaths": "Full paths"
+  },
+  "trackEditorDialogFields": {
+    "undo": "Undo"
+  },
+  "playHistoryDialogFields": {
+    "playCountsOnTracksAre": "Play counts on tracks are unchanged."
+  },
+  "trackAnalysisSectionFields": {
+    "undo": "Undo"
+  },
+  "trackAnalysisSectionStates": {
+    "reAnalyze": "Re-analyze",
+    "analyze": "Analyze"
+  },
+  "localLibraryAnalysisStates": {
+    "analyzeLibrary": "Analyze library",
+    "analyzeRemaining": "Analyze {{remaining}} remaining",
+    "resume": "Resume",
+    "pause": "Pause",
+    "pausedProgress": "Paused {{done}} of {{total}}",
+    "analyzingProgress": "Analyzing {{done}} of {{total}}",
+    "analyzedSummary": "{{done}} of {{total}} tracks analyzed (waveform, loudness, BPM, key)",
+    "idleSummary": "Waveform, loudness, BPM and key"
+  },
+  "organizeFilesDialogStates": {
+    "moveFiles": "Move files",
+    "copyFiles": "Copy files",
+    "movedFiles_one": "Moved {{count}} file.",
+    "movedFiles_other": "Moved {{count}} files.",
+    "copiedFiles_one": "Copied {{count}} file.",
+    "copiedFiles_other": "Copied {{count}} files."
+  },
+  "playlistExportDialogStates": {
+    "bestForSharingOrMoving": "Best for sharing or moving: the list keeps working if the file and the music move together. Files outside the folder you save to are written with ../ and only resolve if that layout is the same on the other side; files on another drive fall back to full paths.",
+    "worksOnThisComputerAs": "Works on this computer as it is, but not on another with a different folder layout."
+  },
+  "smartPlaylistDialogStates": {
+    "invalidRule": "Invalid rule.",
+    "editSmartPlaylist": "Edit smart playlist",
+    "newSmartPlaylist": "New smart playlist"
+  },
+  "trackAnalysisText": {
+    "saveCorrection": "Save correction"
+  },
+  "localLibraryFiltersFields": {
+    "tag": "Tag"
+  },
+  "addToPlaylistDialogText": {
+    "createAndAdd": "Create and add"
+  },
+  "writeTagsDialogText": {
+    "writeToFiles": "Write to files"
+  },
+  "playlistExportDialogText": {
+    "chooseWhereToSave": "Choose where to save…"
+  },
+  "trackAnalysisSectionMore": {
+    "bpm": "BPM",
+    "key": "Key",
+    "replayGainTrack": "ReplayGain (track)",
+    "replayGainAlbum": "ReplayGain (album)",
+    "loudness": "Loudness",
+    "truePeak": "True peak",
+    "yourCorrection": "{{value}} (your correction)",
+    "fromFileTag": "{{value}} (from the file's tag)",
+    "estimate": "{{value}} (estimate{{confidence}})",
+    "percentSure": " ({{percent}}% sure)",
+    "peakSuffix": ", peak {{peak}}",
+    "couldNotUndo": "Could not undo.",
+    "couldNotSave": "Could not save.",
+    "tapAlongHint": "Tap along with the beat to set the BPM.",
+    "keepTapping": "Keep tapping…",
+    "bpmFromTaps": "{{bpm}} BPM from {{count}} taps",
+    "halfTempo": "Half tempo",
+    "halfTempoBpm": "Half tempo, {{bpm}} BPM",
+    "doubleTempo": "Double tempo",
+    "doubleTempoBpm": "Double tempo, {{bpm}} BPM"
+  },
+  "trackEditorDialogLeftovers": {
+    "couldNotLoadTags": "Could not load tags.",
+    "couldNotSaveEdit": "Could not save the edit."
+  },
+  "smartRuleValueInputLeftovers": {
+    "major": "{{note}} major",
+    "minor": "{{note}} minor",
+    "camelotLabel": "{{code}} · {{label}}",
+    "days": "Days",
+    "and": "and",
+    "date": "Date",
+    "star_one": "{{count}} star",
+    "star_other": "{{count}} stars",
+    "andDuration": "and (m:ss)",
+    "length": "Length (m:ss)"
+  },
+  "localLibraryAnalysisLeftovers": {
+    "couldNotAnalyze": "Could not analyze.",
+    "couldNotPause": "Could not pause."
+  },
+  "addToPlaylistDialogLeftovers": {
+    "couldNotAdd": "Could not add to playlist."
+  },
+  "organizeFilesDialogLeftovers": {
+    "couldNotPickFolder": "Could not pick a folder."
+  },
+  "playHistoryDialogLeftovers": {
+    "couldNotClearHistory": "Could not clear history."
+  },
+  "playlistExportDialogLeftovers": {
+    "exportFailed": "Export failed."
+  },
+  "playlistNameDialogLeftovers": {
+    "couldNotSave": "Could not save."
+  },
+  "trackEditorDialogBatch30": {
+    "nothingNeededChanging": "Nothing needed changing.",
+    "updatedTracks_one": "Updated {{formattedCount}} track.",
+    "updatedTracks_other": "Updated {{formattedCount}} tracks.",
+    "couldNotUndo": "Could not undo.",
+    "editTags": "Edit tags",
+    "editTracks_one": "Edit {{formattedCount}} track",
+    "editTracks_other": "Edit {{formattedCount}} tracks",
+    "willRevertToFileTag": "Will go back to the file’s tag",
+    "mixedValues": "Mixed values",
+    "discardChangeTo": "Discard change to {{label}}",
+    "putBackToFileTag": "Put {{label}} back to the file’s tag",
+    "discard": "Discard",
+    "revertCount": "Revert ({{edited}})",
+    "revertToFileTag": "Revert to file tag",
+    "noTrackWouldChange": "No track would change.",
+    "tracksWillChange_one": "{{formattedCount}} track will change.",
+    "tracksWillChange_other": "{{formattedCount}} tracks will change.",
+    "tracksWillChangeSomeMatch_one": "{{formattedCount}} track will change, {{matching}} already match.",
+    "tracksWillChangeSomeMatch_other": "{{formattedCount}} tracks will change, {{matching}} already match.",
+    "empty": "(empty)",
+    "apply": "Apply"
+  },
+  "playlistsBrowserBatch30": {
+    "couldNotReadFile": "Could not read that file.",
+    "couldNotLoad": "Could not load playlists.",
+    "import": "Import…",
+    "couldNotPlay": "Could not play playlist.",
+    "createdNamed": "Created “{{name}}”.",
+    "couldNotDuplicate": "Could not duplicate playlist.",
+    "deleteDescription_one": "“{{name}}” and its {{count}} entry will be deleted. The tracks stay in your library.",
+    "deleteDescription_other": "“{{name}}” and its {{count}} entries will be deleted. The tracks stay in your library.",
+    "couldNotDelete": "Could not delete playlist."
+  },
+  "playHistoryDialogBatch31": {
+    "couldNotLoadHistory": "Could not load history.",
+    "couldNotPlaySession": "Could not play this session.",
+    "showMoreOlder": "Show more ({{n}} older)",
+    "lastSession_one": "Your last session is {{count}} track with no break longer than {{minutes}} minutes.",
+    "lastSession_other": "Your last session is {{count}} tracks with no break longer than {{minutes}} minutes."
+  },
+  "trackAnalysisSectionBatch32": {
+    "notAnalyzedYet": "Not analyzed yet",
+    "outOfDate": "Out of date — the file or the analysis changed",
+    "analyzedAt": "Analyzed {{date}} UTC",
+    "tap": "Tap"
+  },
+  "playlistExportDialogBatch32": {
+    "title": "Export “{{name}}”",
+    "exported_one": "Exported {{count}} track to {{path}}",
+    "exported_other": "Exported {{count}} tracks to {{path}}",
+    "absoluteNote": "Full paths were written, so the list works on this computer but not on one with a different folder layout.",
+    "outsideRoot_one": "{{count}} file is outside the folder you saved to and is written with ../ — it only resolves if that folder layout is the same elsewhere.",
+    "outsideRoot_other": "{{count}} files are outside the folder you saved to and are written with ../ — they only resolve if that folder layout is the same elsewhere.",
+    "otherDrive_one": "{{count}} file is on another drive and was written as full paths.",
+    "otherDrive_other": "{{count}} files are on another drive and were written as full paths.",
+    "relativeNote": "Every file sits inside the folder you saved to, so the list keeps working if you move it together with the music."
+  },
+  "writeTagsDialogBatch34": {
+    "failedNote": "{{n}} failed ({{reason}})",
+    "skippedNote": "{{n}} skipped",
+    "fieldsUnsupported_one": "{{n}} edited field has no place in the file format and stays in the library only",
+    "fieldsUnsupported_other": "{{n}} edited fields have no place in the file format and stay in the library only",
+    "wroteTags_one": "Wrote tags to {{n}} file.",
+    "wroteTags_other": "Wrote tags to {{n}} files.",
+    "willBeWritten_one": "{{n}} file will be written",
+    "willBeWritten_other": "{{n}} files will be written",
+    "noEditsNote": "; {{n}} have no edits",
+    "supportedFormats": "Supported formats: {{formats}}. WAV stores no album artist or disc number; those edits stay in the library only."
+  },
+  "organizeFilesDialogBatch35": {
+    "leftAlone": "{{value}} left alone",
+    "failed": "{{value}} failed ({{error}})",
+    "couldNotOrganize": "Could not organize files.",
+    "layoutHint": "Use {{tokens}}; “/” starts a folder. The file extension is kept.",
+    "planCopy_one": "{{value}} file will be copied",
+    "planCopy_other": "{{value}} files will be copied",
+    "planMove_one": "{{value}} file will be moved",
+    "planMove_other": "{{value}} files will be moved",
+    "planUnchanged": "; {{value}} already in place",
+    "planCollisions": "; {{value}} skipped (name taken)",
+    "planMissing": "; {{value}} missing on disk",
+    "originalsWatched_one": "{{value}} original sits in a watched folder and will be added again as a new track by the next scan.",
+    "originalsWatched_other": "{{value}} originals sit in a watched folder and will be added again as new tracks by the next scan.",
+    "moveConfirm_one": "This moves {{value}} file out of its current folder into {{destination}}. Other programs that use the old location will no longer find it.",
+    "moveConfirm_other": "This moves {{value}} files out of their current folders into {{destination}}. Other programs that use the old locations will no longer find them."
+  },
+  "addToPlaylistDialogBatch35": {
+    "added_one": "Added {{value}} track to “{{name}}”.",
+    "added_other": "Added {{value}} tracks to “{{name}}”.",
+    "notAdded_one": "{{count}} could not be added because it is no longer in the library.",
+    "notAdded_other": "{{count}} could not be added because they are no longer in the library.",
+    "description": "{{summary}}. Tracks are added to the end; the same track can appear more than once."
+  },
+  "smartPlaylistsBatch35": {
+    "emptyHint": "Rules like “house, 120–128 BPM, rating 4+, not played in 30 days” keep themselves up to date.",
+    "rulesNeedAttention": "Rules need attention",
+    "tracksNow_one": "{{countLabel}} track now",
+    "tracksNow_other": "{{countLabel}} tracks now",
+    "snapshotName": "{{name}} (snapshot)",
+    "deleteDescription": "“{{name}}” will be deleted. Only the rules go; your tracks and files are not touched."
+  },
+  "hotCues": {
+    "title": "Hot cues",
+    "undo": "Undo",
+    "couldNotUndo": "Could not undo.",
+    "couldNotSave": "Could not save the hot cue.",
+    "set": "Hot cue {{letter}} set.",
+    "cleared": "Hot cue {{letter}} cleared.",
+    "setAtPlayhead": "Set hot cue {{letter}} at the playhead",
+    "setShort": "Set",
+    "playToSet": "Play this track to set a cue at the playhead",
+    "jumpTo": "Jump to hot cue {{letter}} at {{position}}",
+    "clear": "Clear hot cue {{letter}}"
+  },
+  "beatgrid": {
+    "energy": "Energy",
+    "energyValue": "{{value}}/10 (estimate)",
+    "firstBeat": "First beat",
+    "seconds": "{{value}} s",
+    "estimated": "{{value}} (estimate)",
+    "notASecond": "Enter seconds, 0 or more",
+    "pastTheEnd": "That is past the end of the track",
+    "saved": "Beatgrid saved.",
+    "undo": "Undo",
+    "couldNotUndo": "Could not undo.",
+    "couldNotSave": "Could not save the beatgrid.",
+    "yourFirstBeat": "Your first beat (s)",
+    "usePlayhead": "Use playhead",
+    "save": "Save beatgrid"
+  },
+  "organizeTrackLayout": {
+    "layoutFor": "Layout for {{name}}",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "ownLayout": "own layout",
+    "editLayoutFor": "Edit the layout for {{name}}",
+    "more_one": "{{count}} more track uses the shared layout.",
+    "more_other": "{{count}} more tracks use the shared layout."
+  },
+  "nativePlayback": {
+    "missingSkipped_one": "1 file is missing and was skipped.",
+    "missingSkipped_other": "{{count}} files are missing and were skipped.",
+    "limited": "Only the first {{used}} of {{total}} tracks were used."
+  },
+  "memoryCues": {
+    "title": "Memory cues and loops",
+    "empty": "No memory cues or loops yet. Add one at the playhead, or import them from Rekordbox, Traktor or Serato.",
+    "addAtPlayhead": "Add memory cue at the playhead",
+    "add": "Add memory cue",
+    "playToAdd": "Play this track to add a cue at the playhead",
+    "added": "Memory cue added.",
+    "removed": "Removed {{name}}.",
+    "undo": "Undo",
+    "couldNotUndo": "Could not undo.",
+    "couldNotSave": "Could not save the cue.",
+    "cue": "Memory cue",
+    "loop": "Loop",
+    "loopRange": "{{start}} to {{end}}",
+    "jumpTo": "Jump to {{name}} at {{position}}",
+    "playLoop": "Play loop {{name}} ({{range}})",
+    "exitLoop": "Exit loop {{name}}",
+    "remove": "Remove {{name}}",
+    "looping": "Looping {{range}}"
+  },
+  "trackInspectorRows": {
+    "Tags": "Tags",
+    "File": "File",
+    "Title": "Title",
+    "Artist": "Artist",
+    "Album artist": "Album artist",
+    "Album": "Album",
+    "Track": "Track",
+    "Disc": "Disc",
+    "Year": "Year",
+    "Genre": "Genre",
+    "Composer": "Composer",
+    "Comment": "Comment",
+    "Path": "Path",
+    "Format": "Format",
+    "Duration": "Duration",
+    "Sample rate": "Sample rate",
+    "Channels": "Channels",
+    "Bit depth": "Bit depth",
+    "Bitrate": "Bitrate",
+    "Size": "Size",
+    "Added": "Added",
+    "Status": "Status"
+  },
+  "trackInspectorText": {
+    "available": "Available",
+    "missingSince": "Missing since {{date}}",
+    "unknown": "unknown",
+    "coverOf": "Cover of {{name}}",
+    "editedFileSays": "Edited · file says {{value}}",
+    "empty": "(empty)"
+  },
+  "smartRuleFields": {
+    "genre": "Genre",
+    "artist": "Artist",
+    "album": "Album",
+    "composer": "Composer",
+    "title": "Title",
+    "format": "Format",
+    "tag": "Tag",
+    "rating": "Rating (stars)",
+    "playCount": "Play count",
+    "lastPlayed": "Last played",
+    "added": "Date added",
+    "year": "Year",
+    "duration": "Length (seconds)",
+    "bpm": "BPM",
+    "key": "Key",
+    "loudness": "Loudness (LUFS)",
+    "energy": "Energy (1-10)",
+    "analyzed": "Analysis"
+  },
+  "smartRuleOps": {
+    "is": "is",
+    "isNot": "is not",
+    "contains": "contains",
+    "notContains": "does not contain",
+    "atLeast": "is at least",
+    "atMost": "is at most",
+    "above": "is more than",
+    "below": "is less than",
+    "startsWith": "starts with",
+    "between": "is between",
+    "inLastDays": "is within the last … days",
+    "notInLastDays": "is not within the last … days",
+    "before": "is before",
+    "after": "is after",
+    "isSet": "has a value",
+    "isNotSet": "has no value",
+    "analyzed": "has been analyzed",
+    "notAnalyzed": "has not been analyzed"
+  },
+  "smartRuleSummary": {
+    "everyTrack": "Every track",
+    "and": " and ",
+    "or": " or ",
+    "range": "{{from}} and {{to}}",
+    "matches_one": "{{n}} track matches right now",
+    "matches_other": "{{n}} tracks match right now",
+    "checking": "Checking…"
+  },
+  "analysisResult30j": {
+    "analyzed": "{{count}} analyzed",
+    "reused": "{{count}} already done",
+    "failed": "{{count}} could not be read"
+  },
+  "nativeColumns": {
+    "title": "Title",
+    "artist": "Artist",
+    "album": "Album",
+    "albumArtist": "Album artist",
+    "year": "Year",
+    "genre": "Genre",
+    "composer": "Composer",
+    "trackNo": "Track #",
+    "time": "Time",
+    "format": "Format",
+    "bitrate": "Bitrate",
+    "size": "Size",
+    "rating": "Rating",
+    "label": "Label",
+    "bpm": "BPM",
+    "key": "Key",
+    "loudness": "Loudness",
+    "energy": "Energy",
+    "plays": "Plays",
+    "skips": "Skips",
+    "lastPlayed": "Last played",
+    "added": "Date added",
+    "bpmSourceHint": "Your correction, else the file's tag, else an estimate"
   }
 }
