@@ -3155,6 +3155,8 @@
       "sharedTrack": "{{name}} shared a new track, “{{title}}”.",
       "releasedSomething": "{{name}} released “{{title}}”.",
       "playOrOpen": "Play it here, add it to your queue, or open it for everything that goes with it.",
+      "repostedTrack": "{{name}} reposted “{{title}}” by {{artist}}.",
+      "repostedSet": "{{name}} reposted the set “{{title}}” by {{artist}}.",
       "news": "News",
       "sources": "Sources",
       "moreNews": "more News",
@@ -4292,6 +4294,8 @@
       "releasedRemix": "released a remix",
       "releasedMusic": "released new music",
       "releasedTrack": "released a track",
+      "repostedTrack": "reposted a track",
+      "repostedSet": "reposted a set",
       "kindTrack": "Track",
       "authorsStory": "{{name}}’s story",
       "stories": "Stories",
@@ -5405,6 +5409,11 @@
     "radioShows": {
       "comingUp": "Coming up on Tahti Radio",
       "show": "Show:"
+    },
+    "recentReposts": {
+      "title": "Recently reposted",
+      "byArtist": "by {{artist}}",
+      "repostedBy": "Reposted by {{name}}"
     }
   },
   "studioEditor": {

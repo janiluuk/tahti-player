@@ -44,7 +44,27 @@ export type FeedItem =
       /** Presigned 640 px copy of `artworkUrl` for cards. */
       artworkThumbUrl?: string | null;
       smartLinkSlug: string | null;
+    }
+  | {
+      kind: 'repost';
+      /** `<reposter id>:<sound id>`. */
+      id: string;
+      soundId: string;
+      date: string;
+      /** Who reposted it. */
+      artist: FeedArtist;
+      title: string;
+      /** TRACK, DJ_SET, … */
+      contentType: string;
+      bannerUrl: string | null;
+      channelSlug: string;
+      /** Whose track it is. */
+      trackArtist: FeedArtist;
+      audioUrl?: string | null;
+      peaks?: number[] | null;
     };
+
+export type RepostFeedItem = Extract<FeedItem, { kind: 'repost' }>;
 
 export type FeedResponse = {
   items: FeedItem[];

@@ -49,6 +49,11 @@ function feedActivity(item: FeedItem, t: TFunction<'web'>): string {
   if (item.kind === 'track') {
     return t('postLabels.releasedTrack');
   }
+  if (item.kind === 'repost') {
+    return item.contentType === 'DJ_SET'
+      ? t('postLabels.repostedSet')
+      : t('postLabels.repostedTrack');
+  }
   return releaseActivityLabel(item.releaseType, t);
 }
 
@@ -72,6 +77,27 @@ function feedStory(item: FeedItem, t: TFunction<'web'>): FeedStory {
       linkLabel: item.linkLabel ?? undefined,
     };
   }
+  if (item.kind === 'repost') {
+    const values = {
+      name,
+      title: item.title,
+      artist: item.trackArtist.displayName || item.trackArtist.username,
+    };
+    return {
+      id: item.id,
+      kind: t('actions.reposted'),
+      title: item.title,
+      publishedAt: item.date,
+      author,
+      imageUrl: item.bannerUrl,
+      paragraphs: [
+        item.contentType === 'DJ_SET'
+          ? t('feedStory.repostedSet', values)
+          : t('feedStory.repostedTrack', values),
+        t('feedStory.playOrOpen'),
+      ],
+    };
+  }
   return {
     id: item.id,
     kind:
@@ -89,6 +115,18 @@ function feedStory(item: FeedItem, t: TFunction<'web'>): FeedStory {
       t('feedStory.playOrOpen'),
     ],
   };
+}
+
+type SoundFeedItem = Extract<FeedItem, { kind: 'track' | 'repost' }>;
+
+function soundId(item: SoundFeedItem): string {
+  return item.kind === 'repost' ? item.soundId : item.id;
+}
+
+function soundOwner(item: SoundFeedItem): string {
+  return item.kind === 'repost'
+    ? item.trackArtist.username
+    : item.artist.username;
 }
 
 const NO_ITEMS: FeedItem[] = [];
@@ -125,12 +163,10 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
     }
     let cancelled = false;
     const tracks = items.filter(
-      (item): item is Extract<FeedItem, { kind: 'track' }> =>
-        item.kind === 'track' && !item.audioUrl,
+      (item): item is SoundFeedItem =>
+        (item.kind === 'track' || item.kind === 'repost') && !item.audioUrl,
     );
-    const trackUsernames = [
-      ...new Set(tracks.map((item) => item.artist.username)),
-    ];
+    const trackUsernames = [...new Set(tracks.map(soundOwner))];
     // One playables fetch per artist, then map each track — avoids N+1.
     void Promise.all(
       trackUsernames.map(async (username) => {
@@ -145,10 +181,10 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
       setFeedPlayables(
         Object.fromEntries(
           tracks.flatMap((item) => {
-            const catalog = byUsername.get(item.artist.username) ?? [];
+            const catalog = byUsername.get(soundOwner(item)) ?? [];
             const playable =
               catalog.find(
-                (candidate) => candidate.id === `sound:${item.id}`,
+                (candidate) => candidate.id === `sound:${soundId(item)}`,
               ) ?? catalog.find((candidate) => candidate.title === item.title);
             return playable ? [[item.id, playable]] : [];
           }),
@@ -247,7 +283,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
   const feedTarget = (item: FeedItem) =>
     item.kind === 'release' && item.smartLinkSlug
       ? { to: '/r/$slug' as const, params: { slug: item.smartLinkSlug } }
-      : item.kind === 'track'
+      : item.kind === 'track' || item.kind === 'repost'
         ? {
             to: '/channel/$slug' as const,
             params: { slug: item.channelSlug },
@@ -257,15 +293,16 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
             params: { username: item.artist.username },
           };
 
-  const trackPlayable = (
-    item: Extract<FeedItem, { kind: 'track' }>,
-  ): TahtiPlayable | null =>
+  const trackPlayable = (item: SoundFeedItem): TahtiPlayable | null =>
     item.audioUrl
       ? {
-          id: `sound:${item.id}`,
+          id: `sound:${soundId(item)}`,
           kind: 'sound',
           title: item.title,
-          artist: item.artist.displayName,
+          artist:
+            item.kind === 'repost'
+              ? item.trackArtist.displayName || item.trackArtist.username
+              : item.artist.displayName,
           coverUrl: item.bannerUrl ?? undefined,
           peaks: item.peaks ?? null,
           streamUrl: item.audioUrl,
@@ -278,14 +315,14 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
     if (item.kind === 'post') {
       return undefined;
     }
-    if (item.kind === 'track') {
+    if (item.kind === 'track' || item.kind === 'repost') {
       const playable = trackPlayable(item);
       return (
         <MediaArtwork
           size="fill"
           src={item.bannerUrl}
           alt=""
-          seed={item.id}
+          seed={soundId(item)}
           onArtworkClick={() => setOpenItem(item)}
           onPlay={playable ? () => play(playable) : undefined}
           playDisabled={!playable}
@@ -327,7 +364,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
 
   const storyActions = (item: FeedItem): ReactNode => {
     let play_: ReactNode = null;
-    if (item.kind === 'track') {
+    if (item.kind === 'track' || item.kind === 'repost') {
       const playable = trackPlayable(item);
       play_ = playable ? (
         <Button variant="secondary" onClick={() => play(playable)}>
@@ -353,7 +390,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
         <ButtonLink {...feedTarget(item)} variant="secondary">
           {item.kind === 'post'
             ? t('trackInfo.artistPage')
-            : item.kind === 'track'
+            : item.kind === 'track' || item.kind === 'repost'
               ? t('actions.openChannel')
               : t('feedStory.openRelease')}
         </ButtonLink>
