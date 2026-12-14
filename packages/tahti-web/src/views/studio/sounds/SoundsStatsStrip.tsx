@@ -43,7 +43,7 @@ function StatPill({
         type="button"
         variant="plain"
         size="flexible"
-        className="rounded-full p-0 active:scale-100"
+        className="min-h-8 rounded-full p-0 active:scale-100 md:min-h-0"
         onClick={onClick}
       >
         {pill}

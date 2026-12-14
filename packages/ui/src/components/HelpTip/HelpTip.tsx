@@ -34,7 +34,7 @@ export const HelpTip: FC<HelpTipProps> = ({
           aria-describedby={descriptionId}
           data-testid="help-tip"
           className={cn(
-            'text-foreground-secondary hover:text-foreground focus-visible:ring-primary inline-flex size-5 shrink-0 cursor-help items-center justify-center rounded-full outline-none focus-visible:ring-2',
+            'text-foreground-secondary hover:text-foreground focus-visible:ring-primary -m-2 inline-flex size-9 shrink-0 cursor-help items-center justify-center rounded-full outline-none focus-visible:ring-2 md:m-0 md:size-5',
             className,
           )}
         >

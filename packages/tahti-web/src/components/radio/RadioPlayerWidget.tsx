@@ -69,7 +69,7 @@ export function RadioPlayerWidget({
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="relative pb-4">
+    <div className="relative pb-5 md:pb-4">
       <Box
         variant="secondary"
         className="relative flex flex-col overflow-hidden rounded-xl p-0"
@@ -130,7 +130,7 @@ export function RadioPlayerWidget({
           aria-label={toggleLabel}
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
-          className="border-border bg-background text-foreground-secondary hover:text-foreground focus-visible:ring-focus-ring absolute bottom-0 left-1/2 z-20 inline-flex h-7 w-12 -translate-x-1/2 items-center justify-center rounded-full border p-0 shadow-sm transition-colors focus-visible:ring-2 active:scale-100"
+          className="border-border bg-background text-foreground-secondary hover:text-foreground focus-visible:ring-focus-ring absolute bottom-0 left-1/2 z-20 inline-flex h-10 w-14 -translate-x-1/2 items-center justify-center rounded-full border p-0 shadow-sm transition-colors focus-visible:ring-2 active:scale-100 md:h-7 md:w-12"
         >
           <ToggleIcon size={16} aria-hidden />
         </Button>

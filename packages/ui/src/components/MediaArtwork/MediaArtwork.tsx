@@ -621,7 +621,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
                     aria-label={action.label}
                     aria-pressed={action.active}
                     data-testid={`media-artwork-${action.id}`}
-                    className="pointer-events-auto size-7 rounded-full bg-black/55 text-white shadow-sm backdrop-blur-sm"
+                    className="pointer-events-auto size-9 rounded-full bg-black/55 text-white shadow-sm backdrop-blur-sm md:size-7"
                     onClick={(e) => {
                       stop(e);
                       action.onClick();
