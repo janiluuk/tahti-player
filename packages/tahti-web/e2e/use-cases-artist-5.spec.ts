@@ -130,7 +130,13 @@ test('artist sets a release cover from the artwork presets', async ({
   const dialog = page.getByRole('dialog', { name: 'Release artwork' });
   await dialog.getByRole('button', { name: 'Use artwork 3' }).click();
   const apply = page.getByRole('button', { name: 'Use this image' });
-  if (await apply.isEnabled().catch(() => false)) {
+  const cropReady = () => apply.isEnabled({ timeout: 500 }).catch(() => false);
+  await expect
+    .poll(async () => (await cropReady()) || (await cover()) !== before, {
+      timeout: 20000,
+    })
+    .toBe(true);
+  if (await cropReady()) {
     await apply.click();
   }
   await expect(
