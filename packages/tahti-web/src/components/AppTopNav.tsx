@@ -71,7 +71,7 @@ export function AppTopNav() {
           <ProcessingIndicator nav={nav} />
         ) : null}
         {desktopApp ? (
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="flex items-center gap-1">
             <BackButton
               disabled={!canGoBack}
               title={t('nav.goBack')}

@@ -675,6 +675,8 @@
       "logOut": "Kirjaudu ulos",
       "goBack": "Takaisin",
       "goForward": "Eteenpäin",
+      "desktopOfflineNotice": "Olet offline-tilassa. Paikalliset tiedostot ovat edelleen käytettävissä.",
+      "openLocalFiles": "Avaa paikalliset tiedostot",
       "notifications": "Ilmoitukset",
       "messages": "Viestit",
       "myArtistProfile": "Oma artistiprofiili",

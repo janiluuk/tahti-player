@@ -675,6 +675,8 @@
       "logOut": "Log out",
       "goBack": "Go back",
       "goForward": "Go forward",
+      "desktopOfflineNotice": "You are offline. Local files remain available.",
+      "openLocalFiles": "Open local files",
       "notifications": "Notifications",
       "messages": "Messages",
       "myArtistProfile": "My artist profile",
