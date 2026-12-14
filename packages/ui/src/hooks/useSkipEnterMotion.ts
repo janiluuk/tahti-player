@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'motion/react';
+import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 export const SKIP_ENTER_MOTION_ATTRIBUTE = 'data-skip-enter-motion';
 
@@ -12,6 +12,6 @@ const skipEnterRequested = () =>
  * on first paint: the play runner marks `<html>` with
  * `data-skip-enter-motion`, the Storybook UI has `#storybook-root`. */
 export function useSkipEnterMotion(): boolean {
-  const reducedMotion = useReducedMotion();
-  return reducedMotion === true || skipEnterRequested();
+  const reducedMotion = usePrefersReducedMotion();
+  return reducedMotion || skipEnterRequested();
 }

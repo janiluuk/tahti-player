@@ -48,7 +48,6 @@ export * from './Loader';
 export * from './Meter';
 export * from './Masonry';
 export * from './Mosaic';
-export * from './MotionProvider';
 export * from './NavLinks';
 export * from './SegmentedControl';
 export * from './TahtiJam';

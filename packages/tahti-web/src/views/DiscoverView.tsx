@@ -6,7 +6,7 @@ import {
   PlusIcon,
   SlidersHorizontalIcon,
 } from 'lucide-react';
-import { m } from 'motion/react';
+import { motion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -674,7 +674,7 @@ export function DiscoverView() {
             {columnWidgets.map((id, index) => {
               const widgetData = data[id];
               return (
-                <m.div
+                <motion.div
                   key={id}
                   data-widget-id={id}
                   className="min-w-0"
@@ -741,7 +741,7 @@ export function DiscoverView() {
                       ) : undefined
                     }
                   />
-                </m.div>
+                </motion.div>
               );
             })}
             <DiscoverPartiesRow />

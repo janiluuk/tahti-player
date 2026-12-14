@@ -44,15 +44,17 @@ exports[`Popover > (Snapshot) renders menu with a section and a footer 1`] = `
         type="button"
       />
       <div
-        animate="[object Object]"
-        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-y-0"
+        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none [transform:translateY(8px)] transition duration-150 ease-out data-closed:[transform:translateY(4px)_scale(0.98)] data-closed:opacity-0 motion-reduce:transition-none translate-y-0"
         data-anchor="bottom center"
+        data-closed=""
+        data-enter=""
         data-floating-ui-focusable=""
         data-headlessui-state="open"
         data-open=""
-        exit="[object Object]"
-        initial="[object Object]"
-        style="overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        data-transition=""
+        id="headlessui-popover-panel-:rn:"
+        style="position: absolute; left: 0px; top: 0px; --button-width: 0px; overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        tabindex="-1"
       >
         <div
           class="flex min-w-48 flex-col overflow-hidden"
@@ -158,15 +160,17 @@ exports[`Popover > (Snapshot) renders menu with items 1`] = `
         type="button"
       />
       <div
-        animate="[object Object]"
-        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-y-0"
+        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none [transform:translateY(8px)] transition duration-150 ease-out data-closed:[transform:translateY(4px)_scale(0.98)] data-closed:opacity-0 motion-reduce:transition-none translate-y-0"
         data-anchor="bottom center"
+        data-closed=""
+        data-enter=""
         data-floating-ui-focusable=""
         data-headlessui-state="open"
         data-open=""
-        exit="[object Object]"
-        initial="[object Object]"
-        style="overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        data-transition=""
+        id="headlessui-popover-panel-:rh:"
+        style="position: absolute; left: 0px; top: 0px; --button-width: 0px; overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        tabindex="-1"
       >
         <div
           class="flex min-w-48 flex-col overflow-hidden"
@@ -259,15 +263,17 @@ exports[`Popover > (Snapshot) renders with all props 1`] = `
         type="button"
       />
       <div
-        animate="[object Object]"
-        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none translate-x-2 -translate-y-2"
+        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none [transform:translateY(8px)] transition duration-150 ease-out data-closed:[transform:translateY(4px)_scale(0.98)] data-closed:opacity-0 motion-reduce:transition-none translate-x-2 -translate-y-2"
         data-anchor="left center"
+        data-closed=""
+        data-enter=""
         data-floating-ui-focusable=""
         data-headlessui-state="open"
         data-open=""
-        exit="[object Object]"
-        initial="[object Object]"
-        style="overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        data-transition=""
+        id="headlessui-popover-panel-:r4:"
+        style="position: absolute; left: 0px; top: 0px; --button-width: 0px; overflow: auto; max-width: -16px; max-height: min(var(--anchor-max-height, 100vh), 0px);"
+        tabindex="-1"
       >
         Popover Content
       </div>
@@ -330,12 +336,15 @@ exports[`Popover > (Snapshot) renders with backdrop 1`] = `
         type="button"
       />
       <div
-        animate="[object Object]"
-        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none"
+        class="text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none [transform:translateY(8px)] transition duration-150 ease-out data-closed:[transform:translateY(4px)_scale(0.98)] data-closed:opacity-0 motion-reduce:transition-none"
+        data-closed=""
+        data-enter=""
         data-headlessui-state="open"
         data-open=""
-        exit="[object Object]"
-        initial="[object Object]"
+        data-transition=""
+        id="headlessui-popover-panel-:rb:"
+        style="--button-width: 0px;"
+        tabindex="-1"
       >
         Popover Content
       </div>

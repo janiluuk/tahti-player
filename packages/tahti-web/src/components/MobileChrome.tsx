@@ -6,11 +6,15 @@ import {
   ListMusicIcon,
   XIcon,
 } from 'lucide-react';
-import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Tooltip, useSkipEnterMotion } from '@tahti-player/ui';
+import {
+  Button,
+  Tooltip,
+  usePresence,
+  useSkipEnterMotion,
+} from '@tahti-player/ui';
 
 import { hasAccountRole } from '../lib/accountRoles';
 import { cn } from '../lib/cn';
@@ -22,7 +26,7 @@ import {
 import { navigationPathname } from '../lib/navigationPathname';
 import { useAuthStore } from '../stores/authStore';
 
-const DRAWER_SPRING = { type: 'spring', stiffness: 420, damping: 40 } as const;
+const DRAWER_EXIT_MS = 200;
 
 export const MOBILE_PRIMARY_TABS = [
   {
@@ -200,7 +204,10 @@ export function MobileDrawer({
   const panelRef = useRef<HTMLDivElement>(null);
   const [closeTooltipArmed, setCloseTooltipArmed] = useState(false);
   const reducedMotion = useSkipEnterMotion();
-  const offScreenX = side === 'left' ? '-100%' : '100%';
+  const { mounted, closing } = usePresence(
+    open,
+    reducedMotion ? 0 : DRAWER_EXIT_MS,
+  );
 
   useEffect(() => {
     if (!open) {
@@ -256,87 +263,87 @@ export function MobileDrawer({
     };
   }, [open, onClose]);
 
-  return (
-    <AnimatePresence>
-      {open ? (
-        <div
-          key="mobile-drawer"
-          className="fixed inset-0 z-50 md:hidden"
-          role="dialog"
-          aria-modal
-          aria-label={title}
-          data-testid="mobile-drawer"
-        >
-          <m.div
-            className="absolute inset-0"
-            initial={{ opacity: reducedMotion ? 1 : 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: reducedMotion ? 1 : 0 }}
-            transition={
-              reducedMotion
-                ? { duration: 0 }
-                : { duration: 0.18, ease: 'easeOut' }
-            }
+  return mounted ? (
+    <div
+      className={cn(
+        'fixed inset-0 z-50 md:hidden',
+        closing && 'pointer-events-none',
+      )}
+      role="dialog"
+      aria-modal
+      aria-label={title}
+      data-testid="mobile-drawer"
+      data-state={closing ? 'closing' : 'open'}
+    >
+      <div
+        className={cn(
+          'absolute inset-0',
+          !reducedMotion &&
+            (closing
+              ? 'animate-out fade-out-0 fill-mode-forwards duration-180 ease-out'
+              : 'animate-in fade-in-0 duration-180 ease-out'),
+        )}
+      >
+        <Button
+          variant="plain"
+          size="flexible"
+          tabIndex={-1}
+          aria-hidden
+          data-testid="mobile-drawer-scrim"
+          className="absolute inset-0 rounded-none bg-black/50 active:scale-100"
+          onClick={onClose}
+        />
+      </div>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className={cn(
+          'border-border bg-background absolute inset-y-0 flex flex-col border pt-[env(safe-area-inset-top)] shadow-lg outline-none',
+          fullScreen
+            ? 'inset-x-0 w-full'
+            : cn('w-[min(100%,20rem)]', side === 'left' ? 'left-0' : 'right-0'),
+          !reducedMotion &&
+            (closing
+              ? cn(
+                  'animate-out fade-out-98 fill-mode-forwards duration-200 ease-in',
+                  side === 'left' ? 'slide-out-to-left' : 'slide-out-to-right',
+                )
+              : cn(
+                  'animate-in fade-in-98 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  side === 'left'
+                    ? 'slide-in-from-left'
+                    : 'slide-in-from-right',
+                )),
+        )}
+      >
+        <div className="border-border flex items-center justify-between border-b px-3 py-2">
+          {title ? (
+            <h2 className="font-display text-sm font-bold tracking-tight">
+              {title}
+            </h2>
+          ) : (
+            <span />
+          )}
+          <Tooltip
+            content={t('actions.close')}
+            side="top"
+            disabled={!closeTooltipArmed}
           >
             <Button
-              variant="plain"
-              size="flexible"
-              tabIndex={-1}
-              aria-hidden
-              data-testid="mobile-drawer-scrim"
-              className="absolute inset-0 rounded-none bg-black/50 active:scale-100"
+              size="icon"
+              variant="text"
               onClick={onClose}
-            />
-          </m.div>
-          <m.div
-            ref={panelRef}
-            tabIndex={-1}
-            className={cn(
-              'border-border bg-background absolute inset-y-0 flex flex-col border pt-[env(safe-area-inset-top)] shadow-lg outline-none',
-              fullScreen
-                ? 'inset-x-0 w-full'
-                : cn(
-                    'w-[min(100%,20rem)]',
-                    side === 'left' ? 'left-0' : 'right-0',
-                  ),
-            )}
-            initial={reducedMotion ? false : { x: offScreenX, opacity: 0.98 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={
-              reducedMotion ? { opacity: 0 } : { x: offScreenX, opacity: 0.98 }
-            }
-            transition={reducedMotion ? { duration: 0 } : DRAWER_SPRING}
-          >
-            <div className="border-border flex items-center justify-between border-b px-3 py-2">
-              {title ? (
-                <h2 className="font-display text-sm font-bold tracking-tight">
-                  {title}
-                </h2>
-              ) : (
-                <span />
-              )}
-              <Tooltip
-                content={t('actions.close')}
-                side="top"
-                disabled={!closeTooltipArmed}
-              >
-                <Button
-                  size="icon"
-                  variant="text"
-                  onClick={onClose}
-                  aria-label={t('actions.close')}
-                  className="size-11"
-                >
-                  <XIcon size={16} />
-                </Button>
-              </Tooltip>
-            </div>
-            <div className="tahti-hide-scrollbar min-h-0 flex-1 overflow-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-              {children}
-            </div>
-          </m.div>
+              aria-label={t('actions.close')}
+              className="size-11"
+            >
+              <XIcon size={16} />
+            </Button>
+          </Tooltip>
         </div>
-      ) : null}
-    </AnimatePresence>
-  );
+        <div className="tahti-hide-scrollbar min-h-0 flex-1 overflow-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          {children}
+        </div>
+      </div>
+    </div>
+  ) : null;
 }

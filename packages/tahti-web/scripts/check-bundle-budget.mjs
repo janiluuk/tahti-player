@@ -43,29 +43,6 @@ export function initialChunkKeys(manifest) {
 }
 
 /**
- * Async LazyMotion / domMax feature chunk (off the critical path).
- *
- * @param {Record<string, {file: string, name?: string, src?: string}>} manifest
- * @returns {string | null} manifest key
- */
-export function lazyMotionChunkKey(manifest) {
-  for (const [key, chunk] of Object.entries(manifest)) {
-    const name = chunk.name ?? '';
-    const src = chunk.src ?? '';
-    const file = chunk.file ?? '';
-    if (
-      name === 'domMaxFeatures' ||
-      /domMaxFeatures/i.test(src) ||
-      /domMaxFeatures/i.test(file) ||
-      /domMaxFeatures/i.test(key)
-    ) {
-      return key;
-    }
-  }
-  return null;
-}
-
-/**
  * Lazy `listen` locale catalog chunk (off the critical path; loads with Listen).
  *
  * @param {Record<string, {file: string, name?: string, src?: string}>} manifest
@@ -134,11 +111,6 @@ function main() {
   const gzip = rows.reduce((sum, row) => sum + row.gzip, 0);
   const over = gzip > budgetKb * 1024;
 
-  const lazyKey = lazyMotionChunkKey(manifest);
-  const lazyRow =
-    lazyKey && manifest[lazyKey]?.file?.endsWith('.js')
-      ? measureFile(dist, manifest[lazyKey].file)
-      : null;
   const listenKey = listenLocaleChunkKey(manifest);
   const listenRow =
     listenKey && manifest[listenKey]?.file?.endsWith('.js')
@@ -151,13 +123,6 @@ function main() {
       (row) => `  ${row.file}  ${kb(row.raw)} KB / ${kb(row.gzip)} KB gzip`,
     ),
   ];
-  if (lazyRow) {
-    lines.push(
-      `LazyMotion domMax (async, not in initial): ${lazyRow.file}  ${kb(lazyRow.raw)} KB / ${kb(lazyRow.gzip)} KB gzip`,
-    );
-  } else {
-    lines.push('LazyMotion domMax: not found in manifest');
-  }
   if (listenRow) {
     lines.push(
       `Listen locale (async, not in initial): ${listenRow.file}  ${kb(listenRow.raw)} KB / ${kb(listenRow.gzip)} KB gzip`,
@@ -174,9 +139,6 @@ function main() {
         '### tahti-web initial JS for /',
         '',
         `${kb(gzip)} KB gzip (${kb(raw)} KB raw) in ${rows.length} chunks; budget ${budgetKb} KB gzip.`,
-        lazyRow
-          ? `LazyMotion domMax (async): ${kb(lazyRow.gzip)} KB gzip.`
-          : 'LazyMotion domMax: not found in manifest.',
         listenRow
           ? `Listen locale (async): ${kb(listenRow.gzip)} KB gzip.`
           : 'Listen locale chunk: not found in manifest.',
@@ -186,9 +148,6 @@ function main() {
         ...rows.map(
           (row) => `| ${row.file} | ${kb(row.raw)} | ${kb(row.gzip)} |`,
         ),
-        lazyRow
-          ? `| ${lazyRow.file} (LazyMotion async) | ${kb(lazyRow.raw)} | ${kb(lazyRow.gzip)} |`
-          : '',
         listenRow
           ? `| ${listenRow.file} (listen locale async) | ${kb(listenRow.raw)} | ${kb(listenRow.gzip)} |`
           : '',

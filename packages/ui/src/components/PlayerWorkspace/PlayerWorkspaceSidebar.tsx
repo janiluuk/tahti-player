@@ -1,5 +1,4 @@
 import { PanelLeft, PanelRight } from 'lucide-react';
-import { m } from 'motion/react';
 import { FC, ReactNode, useRef } from 'react';
 
 import { cn } from '../../utils';
@@ -48,11 +47,13 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
   const toggleLabel = `${isCollapsed ? 'Expand' : 'Collapse'} ${side} panel`;
 
   return (
-    <m.div
+    <div
       ref={sidebarRef}
-      initial={false}
+      style={{ width: currentWidth }}
       className={cn(
         'bg-background-secondary border-border relative flex flex-col overflow-hidden',
+        !isResizingState &&
+          'transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
         {
           'border-r-(length:--border-width)': side === 'left',
           'border-l-(length:--border-width)': side === 'right',
@@ -60,17 +61,6 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
         },
         className,
       )}
-      animate={{ width: currentWidth }}
-      transition={
-        isResizingState
-          ? { duration: 0 }
-          : {
-              type: 'spring',
-              stiffness: 300,
-              damping: 30,
-              mass: 0.8,
-            }
-      }
     >
       <span
         className={cn('flex shrink-0 flex-row items-center', {
@@ -134,6 +124,6 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
           onMouseDown={handleMouseDown}
         />
       )}
-    </m.div>
+    </div>
   );
 };

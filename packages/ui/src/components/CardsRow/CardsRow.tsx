@@ -6,7 +6,6 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { AnimatePresence, useReducedMotion } from 'motion/react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
 import { cn } from '../../utils';
@@ -216,21 +215,6 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
     (items.length >= filterMinItems || !isEmpty(filterText.trim()));
 
   const itemsEmpty = isEmpty(filteredItems);
-  const reduceMotion = useReducedMotion();
-  const [showEmpty, setShowEmpty] = useState(itemsEmpty);
-  useEffect(() => {
-    if (!itemsEmpty) {
-      setShowEmpty(false);
-      return;
-    }
-    // Reduced-motion / test mocks skip exit callbacks — flip empty immediately.
-    if (reduceMotion) {
-      setShowEmpty(true);
-      return;
-    }
-    const timer = window.setTimeout(() => setShowEmpty(true), 280);
-    return () => window.clearTimeout(timer);
-  }, [itemsEmpty, reduceMotion]);
 
   return (
     <div
@@ -366,7 +350,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
         </div>
       </div>
 
-      {showEmpty ? (
+      {itemsEmpty ? (
         <EmptyState
           data-testid="cards-row-nothing-found"
           size="sm"
@@ -390,52 +374,42 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
           data-testid="cards-row-list"
           className="border-border text-foreground border-(length:--border-width) [&>li:last-child]:border-b-0"
         >
-          <AnimatePresence
-            initial={false}
-            mode="popLayout"
-            onExitComplete={() => {
-              if (itemsEmpty) {
-                setShowEmpty(true);
-              }
-            }}
-          >
-            {filteredItems.map((item, index) => (
-              <CardsRowItemMotion
-                key={item.id}
-                itemId={item.id}
-                as="li"
-                className={cn('list-none', trackRowClass(index, false))}
-              >
-                {renderItem ? (
-                  <CardLayoutContext.Provider value="row">
-                    <div className="*:w-full">{renderItem(item)}</div>
-                  </CardLayoutContext.Provider>
-                ) : item.onClick ? (
-                  <button
-                    type="button"
-                    data-testid="cards-row-list-item"
-                    className={cn(
-                      'flex w-full cursor-pointer items-center gap-2 pr-2 text-left',
-                      trackRowMinHeightClass,
-                    )}
-                    onClick={item.onClick}
-                  >
-                    <ListItemBody item={item} />
-                  </button>
-                ) : (
-                  <div
-                    data-testid="cards-row-list-item"
-                    className={cn(
-                      'flex w-full items-center gap-2 pr-2 text-left',
-                      trackRowMinHeightClass,
-                    )}
-                  >
-                    <ListItemBody item={item} />
-                  </div>
-                )}
-              </CardsRowItemMotion>
-            ))}
-          </AnimatePresence>
+          {filteredItems.map((item, index) => (
+            <CardsRowItemMotion
+              key={item.id}
+              itemId={item.id}
+              as="li"
+              className={cn('list-none', trackRowClass(index, false))}
+            >
+              {renderItem ? (
+                <CardLayoutContext.Provider value="row">
+                  <div className="*:w-full">{renderItem(item)}</div>
+                </CardLayoutContext.Provider>
+              ) : item.onClick ? (
+                <button
+                  type="button"
+                  data-testid="cards-row-list-item"
+                  className={cn(
+                    'flex w-full cursor-pointer items-center gap-2 pr-2 text-left',
+                    trackRowMinHeightClass,
+                  )}
+                  onClick={item.onClick}
+                >
+                  <ListItemBody item={item} />
+                </button>
+              ) : (
+                <div
+                  data-testid="cards-row-list-item"
+                  className={cn(
+                    'flex w-full items-center gap-2 pr-2 text-left',
+                    trackRowMinHeightClass,
+                  )}
+                >
+                  <ListItemBody item={item} />
+                </div>
+              )}
+            </CardsRowItemMotion>
+          ))}
         </ul>
       ) : isFull ? (
         <CardLayoutContext.Provider value="full">
@@ -447,69 +421,17 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
                 : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
             }
           >
-            <AnimatePresence
-              initial={false}
-              mode="popLayout"
-              onExitComplete={() => {
-                if (itemsEmpty) {
-                  setShowEmpty(true);
-                }
-              }}
-            >
-              {filteredItems.map((item) =>
-                renderItem ? (
-                  <CardsRowItemMotion
-                    key={item.id}
-                    itemId={item.id}
-                    className="min-w-0 *:w-full"
-                  >
-                    {renderItem(item)}
-                  </CardsRowItemMotion>
-                ) : (
-                  <CardsRowItemMotion key={item.id} itemId={item.id}>
-                    <Card
-                      src={item.imageUrl}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      onClick={item.onClick}
-                      surface={cardSurface}
-                    />
-                  </CardsRowItemMotion>
-                ),
-              )}
-            </AnimatePresence>
-          </div>
-        </CardLayoutContext.Provider>
-      ) : (
-        <div
-          ref={scrollContainerRef}
-          className="scrollbar-hide flex gap-2 overflow-x-auto overflow-y-visible [scroll-behavior:smooth] pr-1 pb-2"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          <AnimatePresence
-            initial={false}
-            mode="popLayout"
-            onExitComplete={() => {
-              if (itemsEmpty) {
-                setShowEmpty(true);
-              }
-            }}
-          >
             {filteredItems.map((item) =>
               renderItem ? (
                 <CardsRowItemMotion
                   key={item.id}
                   itemId={item.id}
-                  className={OFFSCREEN_CARD_CLASS}
+                  className="min-w-0 *:w-full"
                 >
                   {renderItem(item)}
                 </CardsRowItemMotion>
               ) : (
-                <CardsRowItemMotion
-                  key={item.id}
-                  itemId={item.id}
-                  className={OFFSCREEN_CARD_CLASS}
-                >
+                <CardsRowItemMotion key={item.id} itemId={item.id}>
                   <Card
                     src={item.imageUrl}
                     title={item.title}
@@ -520,7 +442,39 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
                 </CardsRowItemMotion>
               ),
             )}
-          </AnimatePresence>
+          </div>
+        </CardLayoutContext.Provider>
+      ) : (
+        <div
+          ref={scrollContainerRef}
+          className="scrollbar-hide flex gap-2 overflow-x-auto overflow-y-visible [scroll-behavior:smooth] pr-1 pb-2"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {filteredItems.map((item) =>
+            renderItem ? (
+              <CardsRowItemMotion
+                key={item.id}
+                itemId={item.id}
+                className={OFFSCREEN_CARD_CLASS}
+              >
+                {renderItem(item)}
+              </CardsRowItemMotion>
+            ) : (
+              <CardsRowItemMotion
+                key={item.id}
+                itemId={item.id}
+                className={OFFSCREEN_CARD_CLASS}
+              >
+                <Card
+                  src={item.imageUrl}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  onClick={item.onClick}
+                  surface={cardSurface}
+                />
+              </CardsRowItemMotion>
+            ),
+          )}
         </div>
       )}
     </div>
