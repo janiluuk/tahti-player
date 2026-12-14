@@ -53,6 +53,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Artist cards on Discover always fall back cleanly to default artwork if an avatar fails to load, and channel pages keep an accessible page heading even when the hero banner is hidden.',
           'Buttons on phones are easier to tap: radio expand, favorite, queue, help tips and Studio track filter pills have larger touch targets on small screens.',
           'When a listening party is on the host’s own station, joining the party plays that station, so everyone hears the same thing at the same moment and the party keeps playing on the channel page too.',
+          'Phones can now install Tahti to the home screen with a proper web app manifest and matching browser bar color.',
           'NRJ, Radio Nova, Radio Rock and Radio Suomipop station pages now list the shows coming up next with their times too, from the stations’ own schedules.',
           'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',
