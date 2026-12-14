@@ -62,6 +62,7 @@ import { ArtistSiteHeader } from './ArtistSiteHeader';
 import { AudioEngine } from './AudioEngine';
 import { ConnectedPlayerBar } from './ConnectedPlayerBar';
 import { ConnectedStatusBar } from './ConnectedStatusBar';
+import { DesktopOfflineBanner } from './DesktopOfflineBanner';
 import { HearthisEmbedHostProvider } from './HearthisEmbedHost';
 import { ListenHeartbeat } from './ListenHeartbeat';
 import { LiveTranslation } from './LiveTranslation';
@@ -547,6 +548,7 @@ export function AppShell() {
           />
         )}
         {!fullScreenPlayerOpen && !artistSite && <AppTopNav />}
+        {!fullScreenPlayerOpen && !artistSite && <DesktopOfflineBanner />}
         <AmbientBackground />
         <NotificationToasts />
 

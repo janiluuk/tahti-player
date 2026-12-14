@@ -133,6 +133,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'The events map puts each show at its own venue instead of one pin in the middle of Helsinki, Espoo or Vantaa, so you can see what is on near you and zoom straight to a club.',
           'Discover → Events now lists club nights from Konekellari and Klubitus.org all over Finland, each with a link to its page there, and the city calendars only bring in shows for listeners 15 and over, so children’s concerts and family sing-alongs stay out.',
           'Tahti Radio sits in the Stations row with the other stations, the radio card names the station you are listening to instead of saying “On another station”, and one Add station button finds a station in the directory or adds one by its address.',
+          'In the desktop app, back and forward buttons stay reachable even in narrow windows, and an offline bar lets you jump straight to your local files when the connection drops.',
         ],
       },
       {
