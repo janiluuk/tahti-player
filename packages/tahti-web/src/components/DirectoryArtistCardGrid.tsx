@@ -11,6 +11,7 @@ import {
   type TahtiPlayable,
 } from '../api/types';
 import { DIRECTORY_CARD_GRID } from '../lib/directoryCardGrid';
+import { sameOriginArtworkSrc } from '../lib/imageRenditions';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
@@ -29,7 +30,10 @@ type DirectoryArtistCardGridProps = {
 function GridAmbientWash({ artists }: { artists: ChannelDirectoryItem[] }) {
   const sources = artists.slice(0, 12).map((artist) => ({
     slug: artist.slug,
-    src: artist.avatarUrl ?? placeholderArtworkUrl(artist.username),
+    fallback: placeholderArtworkUrl(artist.username),
+    src: sameOriginArtworkSrc(
+      artist.avatarUrl ?? placeholderArtworkUrl(artist.username),
+    ),
   }));
   if (sources.length === 0) {
     return null;
@@ -44,6 +48,15 @@ function GridAmbientWash({ artists }: { artists: ChannelDirectoryItem[] }) {
           key={item.slug}
           src={item.src}
           alt=""
+          onError={(event) => {
+            const img = event.currentTarget;
+            if (img.dataset.fallbackApplied) {
+              img.style.display = 'none';
+              return;
+            }
+            img.dataset.fallbackApplied = '1';
+            img.src = item.fallback;
+          }}
           className="absolute size-48 rounded-full object-cover opacity-35 blur-3xl saturate-150"
           style={{
             left: `${(index % 4) * 28}%`,
@@ -141,6 +154,7 @@ export function DirectoryArtistCardGrid({
                   )
                 }
                 src={artist.avatarUrl ?? placeholderArtworkUrl(artist.username)}
+                seed={artist.username}
                 onPlay={() => void playArtist(artist.username)}
                 onQueue={() =>
                   void queueArtist(artist.username, artist.displayName)
