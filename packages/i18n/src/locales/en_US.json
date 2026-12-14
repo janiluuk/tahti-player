@@ -788,7 +788,6 @@
       "downloadItem": "Download {{title}}",
       "preparingDownload": "Preparing download",
       "preparingDownloadOf": "Preparing download of {{title}}",
-      "preparing": "Preparing…",
       "back": "Back",
       "shareItem": "Share {{title}}",
       "backTo": "Back to {{name}}",
@@ -850,8 +849,6 @@
       "noAssociationDetails": "The board has not entered the association's details yet.",
       "noAuditor": "No auditor or operations inspector is serving.",
       "noBoardTerms": "No board terms are recorded yet.",
-      "noComments": "No comments yet.",
-      "noChatActivity": "No chat activity in the last 24 hours.",
       "noPayouts": "No payouts yet.",
       "noMembershipInvoices": "No membership invoices yet. Invoices appear here once you pay through Stripe checkout.",
       "noBlockedAccounts": "You haven't blocked anyone",
@@ -942,7 +939,6 @@
       "theHostRemovedYouFromThe": "The host removed you from the session.",
       "noFeatureRequestsYet": "No feature requests yet",
       "beTheFirstToProposeAn": "Be the first to propose an idea for Tahti.",
-      "beTheFirstToComment": "Be the first to comment.",
       "signInToInstallDiscoverAdd": "Sign in to install Discover add-ons",
       "addOnsOnYourListenAnd": "Add-ons on your Listen and Discover pages need an account.",
       "setUpAChannelFirst": "Set up a channel first",
@@ -1114,7 +1110,6 @@
       "restorePlayer": "Show full player"
     },
     "listen": {
-      "sections": "Listen sections",
       "recentlyPlayed": "Recently played",
       "newReleases": "New releases",
       "playAllNewReleases": "Play all new releases",
@@ -1406,7 +1401,6 @@
       "setupSubmit": "Set password",
       "emailTaken": "An account with this email already exists. Log in instead, or use Forgot password.",
       "usernameReserved": "That handle is reserved. Choose another.",
-      "createAccountNeeds": "Before you can create the account: {{reason}}",
       "captchaRequired": "Complete the captcha check first.",
       "emailNotVerified": "Your email is not verified yet. Open the link we sent to {{email}}, or send a new one.",
       "registrationSuccessNoEmail": "No email after a few minutes? Check your spam folder, or send the link again.",
@@ -1833,8 +1827,6 @@
     },
     "trackDetail": {
       "processing": "Processing. The player appears here when the track is ready.",
-      "commentsEmptyTitle": "No comments yet.",
-      "commentsEmptyDescription": "Be the first to comment.",
       "genre": "Genre",
       "genres": "Genres",
       "tag": "Tag",
@@ -1972,14 +1964,10 @@
     "channelComments": {
       "title": "Comments",
       "emptyTitle": "No comments yet",
-      "emptyFirstSignedIn": "Be the first to leave a note for this channel.",
-      "emptyFirstGuest": "Log in to be the first to leave a note.",
       "emptyDisabled": "Comments are off for this channel.",
       "logInToComment": "Log in to comment",
       "writeAria": "Write a comment",
       "placeholder": "Say something about this channel…",
-      "posting": "Posting…",
-      "post": "Post comment",
       "removeTitle": "Remove this comment?",
       "removeFallbackDescription": "The comment leaves this channel.",
       "commentPosted": "Comment posted.",
@@ -2104,8 +2092,6 @@
       "loadingYourAccount": "Loading your account…",
       "loadingYourChannel": "Loading your channel…",
       "loadingEmbed": "Loading embed…",
-      "loadingChannels": "Loading channels…",
-      "checkingChatRooms": "Checking chat rooms…",
       "loading": "Loading…",
       "loadingPlaylists": "Loading playlists…",
       "loadingReleases": "Loading releases…",
@@ -2239,8 +2225,7 @@
       "addFirstModerator": "Add your first moderator",
       "bookShow": "Book a show",
       "browseAddons": "Browse add-ons",
-      "beFirstToReply": "Be the first to reply",
-      "beFirstToComment": "Be the first to comment"
+      "beFirstToReply": "Be the first to reply"
     },
     "eventCreate": {
       "lineup": "Lineup",
@@ -2757,10 +2742,6 @@
       "genres": "Genres"
     },
     "addStations": {
-      "browseStations": "Browse stations",
-      "yourStations": "Your stations",
-      "addAStationByIts": "Add a station by its stream URL. It plays straight from the station.",
-      "addNew": "Add new",
       "addStation": "Add station"
     },
     "streamPanelHeader": {
@@ -2846,11 +2827,9 @@
     },
     "supportContact": {
       "weReceivedYourMessage": "We received your message.",
-      "contactSupport": "Contact support",
       "feedbackTitle": "Feedback & questions",
       "feedbackBlurb": "Ask for more info, membership, governing roles, or anything else — the board reads these in the admin inbox.",
       "yourEmail": "Your email",
-      "category": "Category",
       "topic": "What is this about?",
       "subject": "Subject",
       "message": "Message"
@@ -3237,7 +3216,6 @@
       "signInWithACooperative": "Sign in with a cooperative membership account to propose and vote.",
       "logIn": "Log in",
       "manageMembership": "Manage membership",
-      "post": "Post",
       "title": "Title",
       "description": "Description",
       "comment": "Comment",
@@ -3453,17 +3431,10 @@
       "settingsDescription": "Choose what your channel plays automatically when you are not live."
     },
     "chatView": {
-      "openChat": "Open chat",
-      "activityInTheLast24": "Activity in the last 24 hours",
-      "chat": "Chat",
       "communityChat": "Community chat",
       "generalRoom": "Tahti - Yleinen",
       "activeRooms": "Active chat rooms",
       "unreadMessages": "{{count}} new",
-      "pickAChannelToJoin": "Pick a channel to join its chat room.",
-      "channel": "Channel",
-      "chatPicker": "Chat picker",
-      "lastMessage": "Last message {{when}}",
       "publicRooms": "Public rooms",
       "myChats": "My chats",
       "myChatsEmpty": "Rooms you open show up here, with how many new messages came in since you were last there.",
@@ -3992,7 +3963,6 @@
       "titleBottomLeftArtistBottom": "Title bottom-left, artist bottom-right, cover top-right."
     },
     "supportContactForm": {
-      "engagementUnits": "Engagement units",
       "technical": "Technical",
       "billingPayouts": "Billing / payouts",
       "other": "Other",
@@ -4286,9 +4256,6 @@
     "nativeTrackColumnsText": {
       "missing": "Missing",
       "originalFileIsMissing": "Original file is missing"
-    },
-    "releaseTrackDownloadsText": {
-      "downloads": "Downloads"
     },
     "releaseTrackDownloadsFields": {
       "unlockOnTheTrackPage": "Unlock on the track page"
@@ -6232,9 +6199,6 @@
     },
     "eventComments": {
       "title": "Discussion",
-      "emptyTitle": "No comments yet",
-      "emptyFirstSignedIn": "Be the first to leave a note for this event.",
-      "emptyFirstGuest": "Log in to be the first to leave a note.",
       "emptyDisabled": "Comments are off for this event.",
       "logInToComment": "Log in to comment",
       "writeAria": "Write a comment",
