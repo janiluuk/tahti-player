@@ -26,6 +26,7 @@ export * from './admin/admin-workers';
 export * from './admin/admin-queue-jobs';
 
 export * from './admin/admin-support';
+export * from './admin/admin-rights';
 export * from './admin/admin-mail';
 
 export * from './admin/admin-storage';

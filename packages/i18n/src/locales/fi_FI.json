@@ -6892,6 +6892,10 @@
       "trackOptions": "Kappaleen valinnat",
       "removeFromList": "Poista listalta"
     },
+    "rightsErrors": {
+      "held": "Ei julkaistu: kappale vastaa jo julkaistua äänitettä. Jos se on sinun, pyydä hallitusta tarkistamaan se kohdasta Ohje → Tuki.",
+      "checking": "Ääntä tarkistetaan vielä tekijänoikeuksien osalta. Yritä uudelleen muutaman minuutin päästä."
+    },
     "apiErrors": {
       "createFailed": "Luonti epäonnistui",
       "updateFailed": "Päivitys epäonnistui",

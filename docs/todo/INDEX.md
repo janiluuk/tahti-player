@@ -109,6 +109,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| partial | [copyright-upload-screening.md](copyright-upload-screening.md) | New tracks held until the copyright check passes (AcoustID strict + optional ACRCloud samples, tag clues), board Rights review, release/version gates (rights-scan); left: claim form, ISRC owner lookup, staydown index, notices/strikes, backfill, DJ-set tracklists; needs provider/legal decisions |
 | blocked | [dead-end-leftovers.md](dead-end-leftovers.md) | OAuth app credentials (ops), Bandcamp API approval, Google Drive Picker, governance Retry |
 | blocked | [channel-page-redesign.md](channel-page-redesign.md) | 3 mockup directions published 2026-12-05, waiting on the user's pick; 5 live bugs listed |
 | blocked | [ui-nav-audit.md](ui-nav-audit.md) | Channel visual redesign open (design/product) |

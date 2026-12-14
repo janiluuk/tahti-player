@@ -6892,6 +6892,10 @@
       "trackOptions": "Track options",
       "removeFromList": "Remove from list"
     },
+    "rightsErrors": {
+      "held": "Not published: a track matches a recording that is already out. If it is yours, ask the board to review it through Help → Support.",
+      "checking": "This audio is still being checked for copyright. Try again in a few minutes."
+    },
     "apiErrors": {
       "createFailed": "Create failed",
       "updateFailed": "Update failed",

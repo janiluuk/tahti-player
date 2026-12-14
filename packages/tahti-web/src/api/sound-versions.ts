@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { rightsErrorMessage } from '../lib/rightsErrors';
 import type { FetchMeta } from './client';
 import { getMockUploadedSound } from './mock-uploads';
 import { failMeta, isForceMock } from './mode';
@@ -168,9 +169,10 @@ export async function activateSoundVersion(
     return {
       ok: false,
       error:
-        err instanceof Error
+        rightsErrorMessage(err) ??
+        (err instanceof Error
           ? err.message
-          : i18n.t('web:batch55.couldNotSwitchVersion'),
+          : i18n.t('web:batch55.couldNotSwitchVersion')),
     };
   }
 }

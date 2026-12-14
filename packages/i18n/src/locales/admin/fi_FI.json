@@ -152,8 +152,46 @@
     "contentReports": "Sisältöilmoitukset",
     "featureRequests": "Ominaisuustoiveet",
     "missedShows": "Myöhästyneet ohjelmat",
+    "rights": "Oikeudet",
     "themes": "Teemat",
     "appeals": "Valitukset"
+  },
+  "adminRights": {
+    "viewAria": "Näytettävät oikeustarkistukset",
+    "view": {
+      "held": "Pidätetyt",
+      "review": "Tarkistettavat",
+      "all": "Kaikki tarkistukset"
+    },
+    "summary": "Viimeiset 30 päivää: {{clean}} puhdasta, {{matched}} osumaa, {{clues}} vihjeellistä, {{failed}} epäonnistunutta · {{held}} pidätettynä, {{checking}} tarkistuksessa",
+    "queueTitle": "Oikeustarkistukset ({{count}})",
+    "loading": "Ladataan oikeustarkistuksia…",
+    "empty": {
+      "held": "Mitään ei ole pidätetty. Jokainen uusi kappale läpäisi tekijänoikeustarkistuksen.",
+      "review": "Ei osumia tai vihjeitä tarkistettavaksi.",
+      "all": "Kappaleita ei ole vielä tarkistettu."
+    },
+    "outcome": {
+      "CLEAN": "Puhdas",
+      "MATCH": "Vastaa äänitettä",
+      "SIGNALS": "Vihjeitä tarkistettavaksi",
+      "UNCHECKED": "Ei tarkistettu",
+      "ERROR": "Tarkistus epäonnistui"
+    },
+    "subject": {
+      "SOUND": "Kappaleen lataus",
+      "SOUND_VERSION": "Korvaava ääni",
+      "RELEASE_TRACK": "Julkaisun kappale"
+    },
+    "cleared": "Vapautettu",
+    "matches": "Vastaa: {{match}}",
+    "matchesScore": "Vastaa: {{match}} ({{score}} %)",
+    "clues": "Vihjeet: {{clues}}",
+    "isrc": "ISRC {{isrc}}",
+    "label": "Levymerkki {{label}}",
+    "release": "Julkaise",
+    "clear": "Vapauta",
+    "clearTitle": "Vapauta kappaleen {{title}} pidätys"
   },
   "adminMissedShows": {
     "filterAll": "Kaikki",
