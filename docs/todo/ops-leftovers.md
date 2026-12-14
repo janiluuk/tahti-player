@@ -6,9 +6,10 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 
 ## Mail and monitoring
 
+- [ ] Check `~/infra/mail/mail-logs/cert-renew.log` on vimage6 after the 2026-12-15 03:17 cron run (the cert had expired 2026-09-03 because the log folder was not writable; renewed by hand to 2027-03-14).
+- [ ] `ops/EMAIL.md` still lists the old home IP (91.154.165.175); MX resolves to 91.152.4.230.
 - [ ] DKIM: `mailo` / `k1` / `default` `._domainkey` CNAME to the apex (only `mail._domainkey` has a key) with DMARC `p=quarantine`; point the Mailgun selector at Mailgun's DKIM host, then send one real signup to Gmail and Outlook.
-- [ ] grafana.tahti.live answers 502 (2026-12-14).
-- [ ] Support inbox: apply the mail aliases on vimage6, set `SUPPORT_IMAP_*` on the API host, redeploy, read and reply from `/admin/moderation/mail`.
+- [ ] Support inbox: set `SUPPORT_IMAP_*` on the API host to the `jani@tahti.live` mailbox password the owner set on 2026-12-14, redeploy, read and reply from `/admin/moderation/mail`. (All 13 public @tahti.live aliases exist on vimage6 since 2026-12-14.)
 - [ ] Log retention: Docker json-file logs are size-capped (5 × 20 MB per container) with no age limit, and Loki retention on vimage6 is unchecked; the privacy page promises 30 days for server logs.
 
 ## Storage and backups
@@ -17,7 +18,7 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 - [ ] `MINIO_PUBLIC_COLLECTION_COVERS=1` + `migrate:public-collection-covers --apply` (also makes DJ-set covers stop expiring in cached pages, OG images and RSS).
 - [ ] MinIO CORS assert on prod needs `mc` (`tahti-ops check minio-cors`).
 - [ ] `EVENT_RETENTION_APPLY=1` after a dry run shows sane counts.
-- [ ] vimage7 back (or keep the temp transcode worker) so the encode lane has no one-off container.
+- [ ] vimage7 is back (2026-12-14: nvidia-container-toolkit installed, stem separator on the GPU, transcode worker taking jobs); remove the temporary transcode worker on vimage.
 
 ## Secrets and sign-in
 
