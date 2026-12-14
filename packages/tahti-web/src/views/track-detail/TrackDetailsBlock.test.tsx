@@ -70,6 +70,19 @@ describe('TrackDetailsBlock', () => {
     expect(screen.queryByText('Licence')).not.toBeInTheDocument();
   });
 
+  it('turns links in the artist commentary into links', () => {
+    render(
+      <TrackDetailsBlock
+        detail={detail({
+          commentary: 'Stems are on https://example.org/stems for anyone.',
+        })}
+      />,
+    );
+    expect(
+      screen.getByRole('link', { name: /https:\/\/example\.org\/stems/ }),
+    ).toHaveAttribute('href', 'https://example.org/stems');
+  });
+
   it('links the recorded-at venue to its page', () => {
     render(
       <TrackDetailsBlock
