@@ -788,7 +788,6 @@
       "downloadItem": "Lataa {{title}}",
       "preparingDownload": "Valmistellaan latausta",
       "preparingDownloadOf": "Valmistellaan kohteen {{title}} latausta",
-      "preparing": "Valmistellaan…",
       "back": "Takaisin",
       "shareItem": "Jaa {{title}}",
       "backTo": "Takaisin: {{name}}",
@@ -850,8 +849,6 @@
       "noAssociationDetails": "Hallitus ei ole vielä syöttänyt yhdistyksen tietoja.",
       "noAuditor": "Tilintarkastajaa tai toiminnantarkastajaa ei ole.",
       "noBoardTerms": "Hallituskausia ei ole vielä kirjattu.",
-      "noComments": "Ei vielä kommentteja.",
-      "noChatActivity": "Ei chat-toimintaa viimeiseen 24 tuntiin.",
       "noPayouts": "Ei vielä maksuja.",
       "noMembershipInvoices": "Ei vielä jäsenyyslaskuja. Laskut näkyvät täällä, kun maksat Stripe-kassan kautta.",
       "noBlockedAccounts": "Et ole estänyt ketään",
@@ -942,7 +939,6 @@
       "theHostRemovedYouFromThe": "Isäntä poisti sinut sessiosta.",
       "noFeatureRequestsYet": "Ei vielä ominaisuustoiveita",
       "beTheFirstToProposeAn": "Ehdota ensimmäisenä ideaa Tahdille.",
-      "beTheFirstToComment": "Kommentoi ensimmäisenä.",
       "signInToInstallDiscoverAdd": "Kirjaudu sisään asentaaksesi Löydä-lisäosia",
       "addOnsOnYourListenAnd": "Kuuntele- ja Löydä-sivujen lisäosat vaativat tilin.",
       "setUpAChannelFirst": "Luo ensin kanava",
@@ -1114,7 +1110,6 @@
       "restorePlayer": "Näytä koko soitin"
     },
     "listen": {
-      "sections": "Kuuntele-osiot",
       "recentlyPlayed": "Viimeksi kuunnellut",
       "newReleases": "Uudet julkaisut",
       "playAllNewReleases": "Soita kaikki uudet julkaisut",
@@ -1406,7 +1401,6 @@
       "setupSubmit": "Aseta salasana",
       "emailTaken": "Tällä sähköpostilla on jo tili. Kirjaudu sisään tai käytä Unohtuiko salasana -toimintoa.",
       "usernameReserved": "Tämä tunnus on varattu. Valitse toinen.",
-      "createAccountNeeds": "Ennen kuin voit luoda tilin: {{reason}}",
       "captchaRequired": "Tee ensin captcha-tarkistus.",
       "emailNotVerified": "Sähköpostiosoitettasi ei ole vielä vahvistettu. Avaa linkki, jonka lähetimme osoitteeseen {{email}}, tai pyydä uusi.",
       "registrationSuccessNoEmail": "Eikö viestiä ole tullut muutamassa minuutissa? Katso roskapostikansio tai lähetä linkki uudelleen.",
@@ -1833,8 +1827,6 @@
     },
     "trackDetail": {
       "processing": "Käsitellään. Soitin ilmestyy tähän, kun kappale on valmis.",
-      "commentsEmptyTitle": "Ei vielä kommentteja.",
-      "commentsEmptyDescription": "Ole ensimmäinen kommentoija.",
       "genre": "Tyylilaji",
       "genres": "Genret",
       "tag": "Tagi",
@@ -1972,14 +1964,10 @@
     "channelComments": {
       "title": "Kommentit",
       "emptyTitle": "Ei kommentteja vielä",
-      "emptyFirstSignedIn": "Ole ensimmäinen, joka jättää viestin tälle kanavalle.",
-      "emptyFirstGuest": "Kirjaudu sisään jättääksesi ensimmäisen viestin.",
       "emptyDisabled": "Kommentit on poistettu käytöstä tällä kanavalla.",
       "logInToComment": "Kirjaudu kommentoidaksesi",
       "writeAria": "Kirjoita kommentti",
       "placeholder": "Kerro jotain tästä kanavasta…",
-      "posting": "Lähetetään…",
-      "post": "Lähetä kommentti",
       "removeTitle": "Poistetaanko tämä kommentti?",
       "removeFallbackDescription": "Kommentti poistuu kanavalta.",
       "commentPosted": "Kommentti lähetetty.",
@@ -2104,8 +2092,6 @@
       "loadingYourAccount": "Ladataan tiliäsi…",
       "loadingYourChannel": "Ladataan kanavaasi…",
       "loadingEmbed": "Ladataan upotusta…",
-      "loadingChannels": "Ladataan kanavia…",
-      "checkingChatRooms": "Tarkistetaan chat-huoneita…",
       "loading": "Ladataan…",
       "loadingPlaylists": "Ladataan soittolistoja…",
       "loadingReleases": "Ladataan julkaisuja…",
@@ -2239,8 +2225,7 @@
       "addFirstModerator": "Lisää ensimmäinen moderaattori",
       "bookShow": "Varaa lähetys",
       "browseAddons": "Selaa lisäosia",
-      "beFirstToReply": "Vastaa ensimmäisenä",
-      "beFirstToComment": "Kommentoi ensimmäisenä"
+      "beFirstToReply": "Vastaa ensimmäisenä"
     },
     "eventCreate": {
       "lineup": "Esiintyjät",
@@ -2757,10 +2742,6 @@
       "genres": "Tyylilajit"
     },
     "addStations": {
-      "browseStations": "Selaa asemia",
-      "yourStations": "Omat asemasi",
-      "addAStationByIts": "Lisää asema sen striimin osoitteella. Se soi suoraan asemalta.",
-      "addNew": "Lisää uusi",
       "addStation": "Lisää asema"
     },
     "streamPanelHeader": {
@@ -2846,11 +2827,9 @@
     },
     "supportContact": {
       "weReceivedYourMessage": "Saimme viestisi.",
-      "contactSupport": "Ota yhteyttä tukeen",
       "feedbackTitle": "Palaute ja kysymykset",
       "feedbackBlurb": "Kysy lisätietoja, jäsenyydestä, hallituksesta tai muusta — hallitus lukee nämä admin-postilaatikosta.",
       "yourEmail": "Sähköpostisi",
-      "category": "Luokka",
       "topic": "Mistä on kyse?",
       "subject": "Aihe",
       "message": "Viesti"
@@ -3237,7 +3216,6 @@
       "signInWithACooperative": "Kirjaudu osuuskunnan jäsentilillä ehdottaaksesi ja äänestääksesi.",
       "logIn": "Kirjaudu sisään",
       "manageMembership": "Hallitse jäsenyyttä",
-      "post": "Julkaise",
       "title": "Otsikko",
       "description": "Kuvaus",
       "comment": "Kommentoi",
@@ -3453,17 +3431,10 @@
       "settingsDescription": "Valitse, mitä kanavallasi soi automaattisesti silloin, kun et ole livessä."
     },
     "chatView": {
-      "openChat": "Avaa keskustelu",
-      "activityInTheLast24": "Aktiivisuus viimeisen 24 tunnin aikana",
-      "chat": "Keskustelu",
       "communityChat": "Yhteisökeskustelu",
       "generalRoom": "Tahti - Yleinen",
       "activeRooms": "Aktiiviset keskustelut",
       "unreadMessages": "{{count}} uutta",
-      "pickAChannelToJoin": "Valitse kanava liittyäksesi sen keskusteluun.",
-      "channel": "Kanava",
-      "chatPicker": "Keskustelun valitsin",
-      "lastMessage": "Viimeisin viesti {{when}}",
       "publicRooms": "Julkiset huoneet",
       "myChats": "Omat chatit",
       "myChatsEmpty": "Avaamasi huoneet näkyvät täällä, ja niiden perässä uusien viestien määrä viime käynnin jälkeen.",
@@ -3992,7 +3963,6 @@
       "titleBottomLeftArtistBottom": "Nimi vasemmalla alhaalla, artisti oikealla alhaalla, kansi oikealla ylhäällä."
     },
     "supportContactForm": {
-      "engagementUnits": "Sitoutumisyksiköt",
       "technical": "Tekninen",
       "billingPayouts": "Laskutus / maksut",
       "other": "Muu",
@@ -4286,9 +4256,6 @@
     "nativeTrackColumnsText": {
       "missing": "Puuttuu",
       "originalFileIsMissing": "Alkuperäinen tiedosto puuttuu"
-    },
-    "releaseTrackDownloadsText": {
-      "downloads": "Lataukset"
     },
     "releaseTrackDownloadsFields": {
       "unlockOnTheTrackPage": "Avaa kappaleen sivulla"
@@ -6232,9 +6199,6 @@
     },
     "eventComments": {
       "title": "Keskustelu",
-      "emptyTitle": "Ei kommentteja vielä",
-      "emptyFirstSignedIn": "Ole ensimmäinen, joka jättää viestin tähän tapahtumaan.",
-      "emptyFirstGuest": "Kirjaudu sisään jättääksesi ensimmäisen viestin.",
       "emptyDisabled": "Kommentit on poistettu käytöstä tässä tapahtumassa.",
       "logInToComment": "Kirjaudu kommentoidaksesi",
       "writeAria": "Kirjoita kommentti",
