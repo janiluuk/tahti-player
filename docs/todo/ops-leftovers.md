@@ -10,7 +10,7 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 - [ ] `ops/EMAIL.md` still lists the old home IP (91.154.165.175); MX resolves to 91.152.4.230.
 - [ ] DKIM: `mailo` / `k1` / `default` `._domainkey` CNAME to the apex (only `mail._domainkey` has a key) with DMARC `p=quarantine`; point the Mailgun selector at Mailgun's DKIM host, then send one real signup to Gmail and Outlook.
 - [ ] Support inbox: set `SUPPORT_IMAP_*` on the API host to the `jani@tahti.live` mailbox password the owner set on 2026-12-14, redeploy, read and reply from `/admin/moderation/mail`. (All 13 public @tahti.live aliases exist on vimage6 since 2026-12-14.)
-- [ ] Log retention: Docker json-file logs are size-capped (5 × 20 MB per container) with no age limit. Loki on vimage6 (`monitoring-loki`, config `/opt/monitoring/loki/config/loki.yml`) has no retention at all (checked 2026-12-15: no `compactor`, no `retention_period`; 985 MB in `/opt/monitoring/loki/data`), while the privacy page promises 30 days for server logs. Fix: `compactor: { working_directory: /loki/compactor, retention_enabled: true, delete_request_store: filesystem }` and `limits_config.retention_period: 720h`, then restart Loki; this deletes everything older than 30 days, so it waits for the owner's go-ahead.
+- [ ] Log retention: Loki on vimage6 keeps 30 days since 2026-12-15 (`compactor.retention_enabled` + `limits_config.retention_period: 720h`; old config in `loki.yml.bak-20261215`). Docker json-file logs are still only size-capped (5 × 20 MB per container), with no age limit.
 
 ## Storage and backups
 
