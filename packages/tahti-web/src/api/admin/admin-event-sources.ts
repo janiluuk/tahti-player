@@ -28,7 +28,7 @@ const MOCK_SOURCES: AdminEventSource[] = [
   {
     kind: 'discord-server',
     id: '111111111111111111',
-    label: 'Helsinki club nights',
+    label: 'clubnights',
     configured: true,
     total: 18,
     upcoming: 5,
