@@ -2886,5 +2886,22 @@
       "sat": "Saturday",
       "sun": "Sunday"
     }
+  },
+  "adminEventSources": {
+    "title": "Event sources",
+    "description": "Where imported events come from: the city directories, Discord servers and channels, and calendar feeds set up for the importer. Sources are added in the server settings.",
+    "loading": "Loading event sources…",
+    "couldNotLoad": "Could not load the event sources",
+    "none": "No event sources are set up yet.",
+    "removed": "No longer set up",
+    "lastAdded": "last added",
+    "counts_one": "{{count}} event, {{upcoming}} upcoming",
+    "counts_other": "{{count}} events, {{upcoming}} upcoming",
+    "kind": {
+      "directory": "City directory",
+      "discord-server": "Discord server",
+      "discord-channel": "Discord channel",
+      "calendar": "Calendar feed"
+    }
   }
 }

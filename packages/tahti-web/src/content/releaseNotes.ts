@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.634',
+    version: '0.0.628',
     sections: [
       {
         id: 'listen',
@@ -196,6 +196,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Venues in Admin now list every event source, Discord servers and channels, calendar feeds and city directories, with how many events each brought in and when it last added one, so a quiet source stands out.',
           'The board hears right away when a member asks for their account to be deleted, so the request is handled before it sits unseen in the support queue.',
           'A track that comes back to Radio submissions shows why, such as its audio file having gone missing, so the board knows what to check before approving it again.',
           'Radio shows can also pick tracks by tag and by a tempo range, so a late-night show can air every chill track between 90 and 110 BPM without hand-picking each one.',

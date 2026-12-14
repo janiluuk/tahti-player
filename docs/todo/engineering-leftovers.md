@@ -16,4 +16,5 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each is a slic
 - [ ] AI DJ: LLM event classification if the keyword filter lets non-music listings through.
 - [ ] Events: no venue or promoter has an ICS feed in `EVENTS_ICS_FEEDS` yet (the importer is in, tahti-org#1267); Turku and Tampere have no open events API.
 - [ ] Optional: admin view of configured Discord event channels and the last import count; a Library sidebar entry for artist groups.
+- [ ] Optional: a Library sidebar entry for artist groups.
 - [ ] Desktop: the peaks-only waveform embed (deferred by wavesurfer decision 6).

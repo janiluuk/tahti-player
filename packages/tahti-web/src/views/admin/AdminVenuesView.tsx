@@ -16,6 +16,7 @@ import { ListingDate } from '../../components/ListingDate';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
+import { AdminEventSourcesPanel } from './AdminEventSourcesPanel';
 
 export function AdminVenuesView() {
   const { t } = useTranslation(['web', 'admin']);
@@ -179,6 +180,7 @@ export function AdminVenuesView() {
                   )}
                 </div>
               </StudioPanel>
+              <AdminEventSourcesPanel />
             </ViewShell>
           </div>
         </AdminPageLayout>
