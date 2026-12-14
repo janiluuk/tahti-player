@@ -1,6 +1,6 @@
 import type { TFunction } from '@tahti-player/i18n';
 
-import { webT } from './webT';
+import { channelT } from './webT';
 
 /** Composable blocks on the public channel page (owner design mode). */
 
@@ -84,10 +84,10 @@ export const CHANNEL_PAGE_ITEM_META = Object.fromEntries(
     type,
     {
       get label() {
-        return webT()(`channelPageItemMeta.${type}.label`);
+        return channelT()(`channel:channelPageItemMeta.${type}.label`);
       },
       get hint() {
-        return webT()(`channelPageItemMeta.${type}.hint`);
+        return channelT()(`channel:channelPageItemMeta.${type}.hint`);
       },
     },
   ]),
@@ -100,12 +100,12 @@ export const CHANNEL_PAGE_ITEM_META = Object.fromEntries(
  * placeholder categories the config UI offers until a real backend feed
  * exists to filter. */
 export function feedFilterOptions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel']>,
 ): { id: string; label: string }[] {
   return [
-    { id: 'release', label: t('channelPageLayout.releases') },
-    { id: 'show', label: t('channelPageLayout.shows') },
-    { id: 'announcement', label: t('channelPageLayout.announcements') },
+    { id: 'release', label: t('channel:channelPageLayout.releases') },
+    { id: 'show', label: t('channel:channelPageLayout.shows') },
+    { id: 'announcement', label: t('channel:channelPageLayout.announcements') },
   ];
 }
 
@@ -145,13 +145,13 @@ function item(
 
 /** Named one-click page layouts (order + visibility + matching look). */
 export function channelLayoutPresets(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel']>,
 ): ChannelLayoutPreset[] {
   return [
     {
       id: 'subtle',
       name: 'Subtle / Solid',
-      description: t('channelPageLayout.minimalSolidPage'),
+      description: t('channel:channelPageLayout.minimalSolidPage'),
       items: [
         item('hero', true),
         item('about', true),
@@ -177,7 +177,7 @@ export function channelLayoutPresets(
     {
       id: 'stage',
       name: 'Stage / Live',
-      description: t('channelPageLayout.liveStageForward'),
+      description: t('channel:channelPageLayout.liveStageForward'),
       items: [
         item('hero', true),
         item('subscribe', true),
@@ -203,7 +203,7 @@ export function channelLayoutPresets(
     {
       id: 'full',
       name: 'Archive-first',
-      description: t('channelPageLayout.catalogUpFront'),
+      description: t('channel:channelPageLayout.catalogUpFront'),
       items: [
         item('sound', true),
         item('hero', true),
@@ -229,7 +229,7 @@ export function channelLayoutPresets(
     {
       id: 'tahti',
       name: 'Tahti / On Air',
-      description: t('channelPageLayout.onAirTahtiLook'),
+      description: t('channel:channelPageLayout.onAirTahtiLook'),
       items: [
         item('hero', true),
         item('subscribe', true),
@@ -258,7 +258,7 @@ export function channelLayoutPresets(
 export function getLayoutPreset(
   id: string | null | undefined,
 ): ChannelLayoutPreset | undefined {
-  return channelLayoutPresets(webT()).find((p) => p.id === id);
+  return channelLayoutPresets(channelT()).find((p) => p.id === id);
 }
 
 export function defaultChannelPageLayout(): Array<{

@@ -42,14 +42,14 @@ function NotificationText({
   notification: TahtiNotification;
   linkChannel?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const text = (value: string) =>
     linkChannel ? <NotificationChannelText text={value} /> : value;
   return (
     <>
       {notification.type === 'BACKGROUND_JOB_FAILED' ? (
         <Badge variant="pill" color="red" className="mr-1.5 align-middle">
-          {t('notificationsPage.failedBadge')}
+          {t('community:notificationsPage.failedBadge')}
         </Badge>
       ) : null}
       <span className="font-semibold">{text(notification.title)}</span>
@@ -63,14 +63,14 @@ function NotificationText({
 }
 
 export function NotificationsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const ownChannelSlug = useOwnChannelSlug();
   const kindLabels: Record<NotificationKind, string> = {
-    social: t('notificationsPage.kindSocial'),
-    music: t('notificationsPage.kindMusic'),
-    money: t('notificationsPage.kindMoney'),
-    governance: t('notificationsPage.kindGovernance'),
-    other: t('notificationsPage.kindOther'),
+    social: t('community:notificationsPage.kindSocial'),
+    music: t('community:notificationsPage.kindMusic'),
+    money: t('community:notificationsPage.kindMoney'),
+    governance: t('community:notificationsPage.kindGovernance'),
+    other: t('community:notificationsPage.kindOther'),
   };
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
@@ -132,7 +132,7 @@ export function NotificationsView() {
     setLoadingOlder(true);
     const result = await fetchNotifications(oldest.id, kindParam);
     if (result.meta.source === 'api' && result.meta.reason) {
-      setActionError(t('notificationsPage.olderError'));
+      setActionError(t('community:notificationsPage.olderError'));
     } else {
       setItems((current) => [...current, ...result.data]);
       setHasMore(result.hasMore);
@@ -149,7 +149,7 @@ export function NotificationsView() {
       );
       setUnreadCount((count) => Math.max(0, count - 1));
     } catch {
-      setActionError(t('notificationsPage.markReadError'));
+      setActionError(t('community:notificationsPage.markReadError'));
     }
   };
 
@@ -166,7 +166,7 @@ export function NotificationsView() {
         items.filter((item) => item.sticky && !item.readAt).length,
       );
     } catch {
-      setActionError(t('notificationsPage.markAllReadError'));
+      setActionError(t('community:notificationsPage.markAllReadError'));
     }
   };
 
@@ -175,7 +175,7 @@ export function NotificationsView() {
       await removeNotification(id);
       setItems((current) => current.filter((item) => item.id !== id));
     } catch {
-      setActionError(t('notificationsPage.removeError'));
+      setActionError(t('community:notificationsPage.removeError'));
     }
   };
 
@@ -184,7 +184,7 @@ export function NotificationsView() {
       await clearReadNotifications();
       setItems((current) => current.filter((item) => !item.readAt));
     } catch {
-      setActionError(t('notificationsPage.clearReadError'));
+      setActionError(t('community:notificationsPage.clearReadError'));
     }
   };
 
@@ -193,13 +193,13 @@ export function NotificationsView() {
   if (hydrated && !user) {
     return (
       <ViewShell
-        title={t('notificationsPage.title')}
+        title={t('community:notificationsPage.title')}
         classes={{ root: 'px-0 pt-0' }}
       >
         <PageEmpty
           icon="inbox"
-          title={t('notificationsPage.signInTitle')}
-          description={t('notificationsPage.signInDescription')}
+          title={t('community:notificationsPage.signInTitle')}
+          description={t('community:notificationsPage.signInDescription')}
           action={
             <Button onClick={() => useAuthModalStore.getState().open('login')}>
               {t('actions.signIn')}
@@ -212,15 +212,17 @@ export function NotificationsView() {
 
   return (
     <ViewShell
-      title={t('notificationsPage.title')}
+      title={t('community:notificationsPage.title')}
       classes={{ root: 'px-0 pt-0' }}
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p role="status" className="text-foreground-secondary text-sm">
             {unreadCount === 0
-              ? t('notificationsPage.allCaughtUp')
-              : t('notificationsPage.unreadCount', { count: unreadCount })}
+              ? t('community:notificationsPage.allCaughtUp')
+              : t('community:notificationsPage.unreadCount', {
+                  count: unreadCount,
+                })}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -229,7 +231,7 @@ export function NotificationsView() {
               disabled={unreadCount === 0}
               onClick={() => void markAllRead()}
             >
-              {t('notificationsPage.markAllRead')}
+              {t('community:notificationsPage.markAllRead')}
             </Button>
             <Button
               size="sm"
@@ -237,13 +239,13 @@ export function NotificationsView() {
               disabled={!hasRead}
               onClick={() => void clearRead()}
             >
-              {t('notificationsPage.clearRead')}
+              {t('community:notificationsPage.clearRead')}
             </Button>
           </div>
         </div>
         <FilterChips
           items={[
-            { id: 'all', label: t('notificationsPage.filterAll') },
+            { id: 'all', label: t('community:notificationsPage.filterAll') },
             ...NOTIFICATION_KINDS.map((item) => {
               const unread = counts?.byKind[item.id] ?? 0;
               const label = kindLabels[item.id];
@@ -255,12 +257,12 @@ export function NotificationsView() {
           ]}
           selected={kind}
           onChange={(id) => setKind(id as 'all' | NotificationKind)}
-          aria-label={t('notificationsPage.filterAria')}
+          aria-label={t('community:notificationsPage.filterAria')}
         />
         {actionError ? <InlineError>{actionError}</InlineError> : null}
         {error && items.length === 0 ? (
           <PageError
-            title={t('notificationsPage.loadError')}
+            title={t('community:notificationsPage.loadError')}
             description={error}
             onRetry={() => void load()}
           />
@@ -268,20 +270,20 @@ export function NotificationsView() {
           kind === 'all' ? (
             <PageEmpty
               icon="inbox"
-              title={t('notificationsPage.emptyTitle')}
-              description={t('notificationsPage.emptyDescription')}
+              title={t('community:notificationsPage.emptyTitle')}
+              description={t('community:notificationsPage.emptyDescription')}
             />
           ) : (
             <PageEmpty
               icon="inbox"
-              title={t('notificationsPage.emptyKindTitle')}
+              title={t('community:notificationsPage.emptyKindTitle')}
               action={
                 <Button
                   size="sm"
                   variant="secondary"
                   onClick={() => setKind('all')}
                 >
-                  {t('notificationsPage.showAll')}
+                  {t('community:notificationsPage.showAll')}
                 </Button>
               }
             />
@@ -289,7 +291,7 @@ export function NotificationsView() {
         ) : (
           <ul
             className="flex flex-col gap-2"
-            aria-label={t('notificationsViewText.notifications')}
+            aria-label={t('community:notificationsViewText.notifications')}
           >
             {items.map((notification) => {
               const unread = !notification.readAt;
@@ -311,7 +313,7 @@ export function NotificationsView() {
                     ) : null}
                     {needsAck ? (
                       <Badge variant="pill" color="yellow" className="mb-1">
-                        {t('notificationsPage.needsAck')}
+                        {t('community:notificationsPage.needsAck')}
                       </Badge>
                     ) : null}
                     {notification.url &&
@@ -362,29 +364,32 @@ export function NotificationsView() {
                       variant="secondary"
                       onClick={() => void markRead(notification.id)}
                     >
-                      {t('notificationsPage.acknowledge')}
+                      {t('community:notificationsPage.acknowledge')}
                     </Button>
                   ) : unread ? (
                     <Button
                       size="xs"
                       variant="text"
-                      aria-label={t('notificationsPage.markReadAria', {
-                        title: notification.title,
-                      })}
+                      aria-label={t(
+                        'community:notificationsPage.markReadAria',
+                        {
+                          title: notification.title,
+                        },
+                      )}
                       onClick={() => void markRead(notification.id)}
                     >
-                      {t('notificationsPage.markRead')}
+                      {t('community:notificationsPage.markRead')}
                     </Button>
                   ) : (
                     <Button
                       size="xs"
                       variant="text"
-                      aria-label={t('notificationsPage.removeAria', {
+                      aria-label={t('community:notificationsPage.removeAria', {
                         title: notification.title,
                       })}
                       onClick={() => void removeOne(notification.id)}
                     >
-                      {t('notificationsPage.remove')}
+                      {t('community:notificationsPage.remove')}
                     </Button>
                   )}
                 </li>
@@ -401,8 +406,8 @@ export function NotificationsView() {
             onClick={() => void loadOlder()}
           >
             {loadingOlder
-              ? t('notificationsViewStates.loading')
-              : t('notificationsViewStates.showOlder')}
+              ? t('community:notificationsViewStates.loading')
+              : t('community:notificationsViewStates.showOlder')}
           </Button>
         ) : null}
       </div>

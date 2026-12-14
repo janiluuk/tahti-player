@@ -13,7 +13,7 @@ export function VenueRecordings({
 }: {
   recordings: VenueRecording[] | undefined;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   if (!recordings || recordings.length === 0) {
     return null;
   }
@@ -26,7 +26,7 @@ export function VenueRecordings({
         id="venue-recordings-title"
         className="font-display text-lg font-bold"
       >
-        {t('venueRecordingsText.recordedHere')}
+        {t('discover:venueRecordingsText.recordedHere')}
       </h2>
       <ul className="mt-2 flex flex-col gap-1">
         {recordings.map((track) => (

@@ -1,0 +1,302 @@
+{
+  "notificationsPage": {
+    "title": "Ilmoitukset",
+    "signInTitle": "Kirjaudu nähdäksesi ilmoitukset",
+    "signInDescription": "Uudet seuraajat, seuraamiesi artistien julkaisut, vastaukset ja maksut näkyvät täällä.",
+    "allCaughtUp": "Kaikki ajan tasalla",
+    "unreadCount": "{{count}} lukematonta",
+    "markAllRead": "Merkitse kaikki luetuiksi",
+    "clearRead": "Tyhjennä luetut",
+    "filterAll": "Kaikki",
+    "filterAria": "Suodata ilmoituksia tyypin mukaan",
+    "loadError": "Ilmoituksia ei voitu ladata",
+    "emptyTitle": "Ei vielä ilmoituksia",
+    "emptyDescription": "Seuraa artisteja ja osallistu keskusteluun; tapahtumat näkyvät täällä.",
+    "emptyKindTitle": "Ei tämän tyyppisiä",
+    "showAll": "Näytä kaikki",
+    "needsAck": "Vaatii kuittausta",
+    "acknowledge": "Kuittaa",
+    "markRead": "Merkitse luetuksi",
+    "remove": "Poista",
+    "markReadAria": "Merkitse luetuksi: {{title}}",
+    "removeAria": "Poista: {{title}}",
+    "failedBadge": "Epäonnistui",
+    "kindSocial": "Sosiaalinen",
+    "kindMusic": "Musiikki",
+    "kindMoney": "Raha",
+    "kindGovernance": "Hallinto",
+    "kindOther": "Muu",
+    "olderError": "Vanhempia ilmoituksia ei voitu ladata.",
+    "markReadError": "Ilmoitusta ei voitu merkitä luetuksi.",
+    "markAllReadError": "Ilmoituksia ei voitu merkitä luetuiksi.",
+    "removeError": "Ilmoitusta ei voitu poistaa.",
+    "clearReadError": "Luettuja ilmoituksia ei voitu tyhjentää."
+  },
+  "collectionPage": {
+    "tracks": "Kappaleet",
+    "followers": "Seuraajat",
+    "emptyTracksTitle": "Ei kappaleita tällä soittolistalla",
+    "emptyTracksOwner": "Lisää kappaleita hakutuloksista tai kirjastostasi.",
+    "emptyTracksGuest": "Tällä soittolistalla ei ole vielä kappaleita.",
+    "loading": "Ladataan kokoelmaa…",
+    "loadError": "Tätä kokoelmaa ei voitu ladata",
+    "notFound": "Kokoelmaa ei löytynyt",
+    "notFoundDescription": "Kokoelma on ehkä poistettu tai se ei ole saatavilla."
+  },
+  "collaborativePlaylist": {
+    "title": "Lisää tälle soittolistalle",
+    "signedInHint": "Kuka tahansa kirjautunut voi lisätä julkisen kappaleen tälle yhteisölliselle soittolistalle. Omistaja saa ilmoituksen.",
+    "noteLabel": "Muistiinpano (valinnainen)",
+    "notePlaceholder": "Miksi tämä kappale?",
+    "signInPrompt": "lisätäksesi kappaleita tälle yhteisölliselle soittolistalle."
+  },
+  "dm": {
+    "block": "Estä",
+    "unblock": "Poista esto",
+    "blockedNamed": "Estetty {{name}}.",
+    "unblockedNamed": "Esto poistettu: {{name}}.",
+    "blockConfirmTitle": "Estetäänkö {{name}}?",
+    "blockConfirmDescription": "Ette voi lähettää viestejä toisillenne, ennen kuin poistat eston. Heille ei kerrota, että estit heidät."
+  },
+  "greenRoom": {
+    "checkAgain": "Tarkista uudelleen",
+    "logIn": "Kirjaudu",
+    "tuneIn": "Kuuntele",
+    "youAposReInThe": "Olet odotushuoneessa — kuuntele esikatselulähetystä ennen kuin ohjelma tulee julkiseksi.",
+    "playPreviewStream": "Soita esikatselulähetys",
+    "greenRoom": "Odotushuone"
+  },
+  "discussionTopic": {
+    "cancel": "Peruuta",
+    "signIn": "Kirjaudu",
+    "closed": "Suljettu",
+    "remove": "Poista",
+    "theBoardClosedThisTopic": "Hallitus sulki tämän aiheen; siihen ei voi enää vastata.",
+    "yourReply": "Vastauksesi",
+    "useUsernameToMentionA": "Mainitse jäsen kirjoittamalla @käyttäjänimi; hän saa ilmoituksen.",
+    "editYourReply": "Muokkaa vastaustasi",
+    "discussions": "Keskustelut",
+    "replies": "Vastaukset",
+    "removeThisReply": "Poistetaanko tämä vastaus?"
+  },
+  "messagesPage": {
+    "signInToReadDms": "Kirjaudu lukeaksesi yksityisviestejä.",
+    "logIn": "Kirjaudu",
+    "message": "Viesti",
+    "browseArtists": "Selaa artisteja",
+    "youBlockedThisAccountUnblock": "Olet estänyt tämän tilin. Poista esto, jotta voitte taas viestiä keskenänne.",
+    "send": "Lähetä",
+    "messages": "Viestit",
+    "findOrMessage": "Etsi tai viestitä @",
+    "writeAMessage": "Kirjoita viesti…"
+  },
+  "discussionsPage": {
+    "closed": "Suljettu",
+    "muted": "Mykistetty",
+    "topicsTheBoardOpenedFor": "Hallituksen jäsenille avaamia keskusteluaiheita. Mikään tässä ei ole äänestys; vastaaminen seuraa aihetta, joten kuulet uusista vastauksista.",
+    "markAllRead": "Merkitse kaikki luetuiksi",
+    "signIn": "Kirjaudu",
+    "showAll": "Näytä kaikki",
+    "pinned": "Kiinnitetty",
+    "discussions": "Keskustelut",
+    "governance": "Hallinto",
+    "filterDiscussions": "Suodata keskusteluja",
+    "discussionTopics": "Keskusteluaiheet"
+  },
+  "jamPage": {
+    "logIn": "Kirjaudu",
+    "backToListen": "Takaisin Kuuntele-sivulle",
+    "code": "Koodi",
+    "pauseForEveryone": "Tauko kaikille",
+    "playForEveryone": "Soita kaikille",
+    "playAlong": "Kuuntele mukana",
+    "endJamForEveryone": "Lopeta Jam kaikilta",
+    "leaveJam": "Poistu Jamista",
+    "theyStopHearingTheJam": "Hän ei enää kuule Jamia eikä voi liittyä takaisin tällä linkillä.",
+    "remove": "Poista"
+  },
+  "listeningPartyHero": {
+    "startsIn": "Alkaa",
+    "playingNow": "Soi nyt",
+    "openTheRelease": "Avaa julkaisu",
+    "theArtistCanceledThisListening": "Artisti perui tämän kuuntelujuhlan.",
+    "preRelease": "Ennakkojulkaisu",
+    "listeningParty": "Kuuntelujuhla"
+  },
+  "listeningPartyLinerNotes": {
+    "linerNotes": "Kansiteksti",
+    "credits": "Tekijät",
+    "releaseCredits": "Julkaisun tekijät"
+  },
+  "listeningPartyTracklist": {
+    "tracklist": "Kappalelista",
+    "nowPlaying": "Nyt soi"
+  },
+  "jamParticipantList": {
+    "host": "Isäntä",
+    "canControl": "Voi ohjata"
+  },
+  "chatView": {
+    "communityChat": "Yhteisökeskustelu",
+    "generalRoom": "Tahti - Yleinen",
+    "activeRooms": "Aktiiviset keskustelut",
+    "unreadMessages": "{{count}} uutta",
+    "publicRooms": "Julkiset huoneet",
+    "myChats": "Omat chatit",
+    "myChatsEmpty": "Avaamasi huoneet näkyvät täällä, ja niiden perässä uusien viestien määrä viime käynnin jälkeen.",
+    "signInToChat": "Julkisia huoneita voi lukea ilman tiliä. Kirjaudu sisään, niin voit chatata ja huoneesi pysyvät Omissa chateissa.",
+    "signIn": "Kirjaudu sisään"
+  },
+  "jamView": {
+    "joiningTheJam": "Liitytään Jamiin…",
+    "syncingWithTheHost": "Synkronoidaan isännän kanssa"
+  },
+  "jamParticipantListLabels": {
+    "letNameControlPlayback": "Anna toiston hallinta: {{name}}",
+    "removeNameFromTheJam": "Poista Jamista: {{name}}"
+  },
+  "greenRoomViewLabels": {
+    "youAreNotOnThe": "Et ole artistin {{artistDisplayName}} green roomin vieraslistalla.",
+    "theGreenRoomOpensWhen": "Green room aukeaa, kun {{artistDisplayName}} aloittaa esikatselustriiminsä."
+  },
+  "discussionTopicViewLabels": {
+    "removeTheReplyByAuthor": "Poista vastaus käyttäjältä: {{author}}"
+  },
+  "messageContactsLabels": {
+    "messageDisplayname": "Lähetä viesti: {{displayName}}"
+  },
+  "listeningPartyLinerNotesLabels": {
+    "creditsForTitle": "Tekijätiedot: {{title}}"
+  },
+  "listeningPartyViewText": {
+    "listeningParty": "Kuuntelujuhlat"
+  },
+  "notificationsViewText": {
+    "notifications": "Ilmoitukset"
+  },
+  "messageContactsText": {
+    "yourContacts": "Yhteystietosi"
+  },
+  "listeningPartyJoinButtonText": {
+    "leave": "Poistu"
+  },
+  "listeningPartyChatText": {
+    "partyChat": "Juhlien chat",
+    "slowMode": "Hidas tila",
+    "slowModeOff": "Pois",
+    "slowModeSeconds": "{{seconds}} s",
+    "slowModeHint": "Kuinka kauan kuulijat odottavat viestien välillä, kun juhlat ovat käynnissä. Sinua ja moderaattoreitasi se ei koske.",
+    "slowModeNotSaved": "Hitaan tilan muuttaminen ei onnistunut."
+  },
+  "dmThreadMessagesText": {
+    "couldNotLoadOlderMessages": "Vanhempia viestejä ei voitu ladata."
+  },
+  "discussionTopicViewStates": {
+    "posting": "Lähetetään…",
+    "postReply": "Lähetä vastaus",
+    "saving": "Tallennetaan…",
+    "save": "Tallenna",
+    "youNoLongerFollowThis": "Et enää seuraa tätä aihetta.",
+    "youFollowThisTopicNew": "Seuraat tätä aihetta; saat ilmoituksen uusista vastauksista.",
+    "unfollow": "Lopeta seuraaminen",
+    "follow": "Seuraa",
+    "repliesNotifyYouAgain": "Saat taas ilmoituksen vastauksista.",
+    "mutedYouStillFollowIt": "Mykistetty: seuraat aihetta edelleen, mutta ilman ilmoituksia.",
+    "unmute": "Poista mykistys",
+    "muteNotifications": "Mykistä ilmoitukset",
+    "loading": "Ladataan…",
+    "showEarlierReplies": "Näytä aiemmat vastaukset",
+    "itIsDeletedForEvery": "Se poistetaan kaikilta jäseniltä, ja poisto kirjataan lokiin.",
+    "itIsDeletedForEvery2": "Se poistetaan kaikilta jäseniltä."
+  },
+  "listeningPartyJoinButtonStates": {
+    "listeningAlong": "Kuuntelet mukana",
+    "youAreInPlaybackStarts": "Olet mukana; toisto alkaa alkamisajankohtana",
+    "joinTheParty": "Liity juhlaan",
+    "joinAtTheStart": "Liity alussa"
+  },
+  "collectionViewStates": {
+    "subscribed": "Tilattu",
+    "subscribe": "Tilaa"
+  },
+  "jamViewStates": {
+    "reconnecting": "Yhdistetään uudelleen…",
+    "connecting": "Yhdistetään…"
+  },
+  "messagesViewStates": {
+    "searchForSomeoneAboveOr": "Hae jotakuta yltä tai etsi artisteja Löydä-sivulta.",
+    "pickAThreadFromThe": "Valitse keskustelu listalta lukeaksesi ja vastataksesi."
+  },
+  "notificationsViewStates": {
+    "loading": "Ladataan…",
+    "showOlder": "Näytä vanhemmat"
+  },
+  "dmThreadMessagesStates": {
+    "tryAgain": "Yritä uudelleen",
+    "loadOlderMessages": "Lataa vanhempia viestejä"
+  },
+  "messageContactsStates": {
+    "followsYou": "Seuraa sinua",
+    "youFollow": "Seuraat"
+  },
+  "messagesView": {
+    "noMessagesYet": "Ei vielä viestejä"
+  },
+  "jamViewText": {
+    "controlGivenUnlocked": "Isäntä on antanut sinulle toiston hallinnan - kun pysäytät tai jatkat soitintasi, se tapahtuu kaikille.",
+    "controlGiven": "Isäntä on antanut sinulle toiston hallinnan."
+  },
+  "listeningPartyHeroText": {
+    "ended": "Tämä kuuntelujuhla on päättynyt. Kiitos kuuntelusta."
+  },
+  "discussionsViewBatch30": {
+    "newReplyCount_one": "{{count}} uusi vastaus",
+    "newReplyCount_other": "{{count}} uutta vastausta",
+    "following": "Seuraat",
+    "startedBy": "Aloittaja: {{name}}",
+    "lastReplyBy": "viimeisin vastaus: {{name}}",
+    "lastActivity": "viimeisin toiminta",
+    "replyCount_one": "{{count}} vastaus",
+    "replyCount_other": "{{count}} vastausta",
+    "filterAll": "Kaikki",
+    "filterOpen": "Avoimet",
+    "filterClosed": "Suljetut"
+  },
+  "discussionTopicViewBatch30": {
+    "openedBy": "Avaaja:",
+    "replyCount_one": "{{count}} vastaus",
+    "replyCount_other": "{{count}} vastausta",
+    "edited": "(muokattu)",
+    "theReplyBy": "käyttäjän {{author}} vastaus"
+  },
+  "jamViewBatch31": {
+    "invalidLink": "Tämä Jam-linkki on virheellinen tai Jam on päättynyt.",
+    "notOpenJam": "Koodilla ei löydy avointa Jamia. Tarkista linkki tai palaa Kuuntele-sivulle.",
+    "documentTitle": "Jam: {{name}} · Tahti",
+    "live": "Suora"
+  },
+  "messagesViewBatch33": {
+    "noAccountFound": "Tiliä ”{{query}}” ei löytynyt.",
+    "usernamePlaceholder": "käyttäjänimi"
+  },
+  "collectionViewBatch33": {
+    "documentTitle": "{{name}} – {{artist}} Tahdissa",
+    "documentDescription": "Kuuntele kokoelmaa {{name}} ({{artist}}) Tahdissa.",
+    "by": "tekijä",
+    "collaborative": "(yhteinen)"
+  },
+  "chatActivity": {
+    "none": "Ei viestejä",
+    "messages_one": "{{count}} viesti",
+    "messages_other": "{{count}} viestiä",
+    "atLeast_one": "{{count}}+ viestiä",
+    "atLeast_other": "{{count}}+ viestiä"
+  },
+  "greenRoom30j": {
+    "preShowPreview": "{{name}}: esikatselu ennen lähetystä",
+    "inviteOnly": "Vain kutsutuille: esikatselu ennen lähetystä",
+    "notOpened": "{{name}} ei ole vielä avannut tämän lähetyksen green roomia.",
+    "nowLive": "{{name}} on nyt suorana — lähetys on siirtynyt julkiselle kanavalle.",
+    "previewTitle": "{{name}} — green roomin esikatselu"
+  }
+}

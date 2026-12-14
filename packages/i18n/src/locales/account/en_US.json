@@ -1,0 +1,98 @@
+{
+  "verifyView": {
+    "join": "Join"
+  },
+  "forgotPasswordView": {
+    "resetYourPassword": "Reset your password",
+    "enterTheEmailOnYour": "Enter the email on your account and we'll send a link to choose a new password.",
+    "logIn": "Log in",
+    "email": "Email"
+  },
+  "subscribeView": {
+    "supportThisArtistOnTahti": "Support this artist on Tahti with a fan subscription.",
+    "youHavenTBeenCharged": "You haven't been charged. Pick a tier whenever you're ready.",
+    "thisArtistIsnTSet": "This artist isn't set up to take payments yet, so subscribing might not work right now.",
+    "logInOrJoinTahti": "Log in or join Tahti to subscribe.",
+    "logIn": "Log in",
+    "join": "Join",
+    "thanksForSubscribing": "Thanks for subscribing!",
+    "checkoutCancelled": "Checkout cancelled",
+    "billingTerms": "Billed monthly through Stripe until you cancel. Cancel any time in Settings → Account → Subs & purchases; your fan access lasts to the end of the month you paid for.",
+    "immediateStartConsent": "Start my fan access now. I understand that this ends my 14-day right to withdraw from the subscription.",
+    "termsLink": "Terms of use"
+  },
+  "subscribeViewLabels": {
+    "subscribeToNameTahti": "Subscribe to {{name}} · Tahti",
+    "subscribeToDisplayname": "Subscribe to {{displayName}}"
+  },
+  "emailChangeViewText": {
+    "confirmingYourNewAddress": "Confirming your new address…"
+  },
+  "currentFanSubscriptionCardText": {
+    "manageSubscription": "Manage subscription",
+    "subscribedTo": "You're subscribed: {{tier}}",
+    "perMonth": "{{amount}}/mo",
+    "renews": "renews"
+  },
+  "emailChangeViewStates": {
+    "emailChanged": "Email changed",
+    "confirmNewEmail": "Confirm new email",
+    "backToSettings": "Back to Settings",
+    "signIn": "Sign in"
+  },
+  "forgotPasswordViewStates": {
+    "sending": "Sending…",
+    "sendResetLink": "Send reset link"
+  },
+  "signupPaymentViewStates": {
+    "starting": "Starting…",
+    "pay40Year": "Pay €40 / year"
+  },
+  "subscribeViewStates": {
+    "starting": "Starting…",
+    "subscribe": "Subscribe",
+    "checkoutNotStripe": "Checkout URL was not from Stripe",
+    "takingYouToCheckout": "Taking you to checkout…"
+  },
+  "verifyViewStates": {
+    "emailVerified": "Email verified",
+    "verifyEmail": "Verify email",
+    "verifying": "Verifying…"
+  },
+  "subscribeViewBatch30": {
+    "supportGoesStraightTo": "Your support goes straight to {{name}}. It can take a moment for the subscription to show up here.",
+    "pricePerMonth": "{{price}}/mo"
+  },
+  "emailChangeViewBatch33": {
+    "noToken": "This link has no token. Open the link from the email again.",
+    "linksExpire": "Links work once and expire after 24 hours. Ask for a new one in Settings → Security."
+  },
+  "signupPaymentViewBatch33": {
+    "signInToPurchase": "Sign in to purchase Tahti ry membership (€40/year).",
+    "logIn": "Log in →",
+    "membershipActive": "Membership is active.",
+    "membershipActiveNumber": "Membership is active — member #{{number}}.",
+    "accountSettings": "Account settings →",
+    "activated": "Membership activated.",
+    "activatedNumber": "Membership activated — member #{{number}}."
+  },
+  "verifyFlow": {
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "Open the link in the email we sent you to verify your address. No email? Send a new link below.",
+    "verifiedBody": "Your email address is verified. Log in to continue.",
+    "alreadyVerifiedTitle": "Email already verified",
+    "alreadyVerifiedBody": "This link has already been used and your email address is verified. Log in to continue.",
+    "invalidTitle": "This link has expired",
+    "invalidBody": "The verification link is expired or not valid. Enter your email address and we will send you a new one.",
+    "failedTitle": "Could not verify your email",
+    "tryAgain": "Try again",
+    "logIn": "Log in",
+    "emailLabel": "Email address",
+    "resend": "Send a new link",
+    "resendSending": "Sending…",
+    "resendSent": "If that address has an account waiting for verification, a new link is on its way. Check your inbox and spam folder.",
+    "enterCodeManually": "Enter code manually",
+    "manualCodeLabel": "Verification code",
+    "needAccount": "Need an account?"
+  }
+}

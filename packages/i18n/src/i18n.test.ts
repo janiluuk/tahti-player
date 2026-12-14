@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
 import i18n, {
+  loadAccountNamespace,
   loadAdminNamespace,
   loadChannelNamespace,
+  loadCommunityNamespace,
+  loadHelpNamespace,
   loadLibraryNamespace,
   loadListenNamespace,
+  loadRadioNamespace,
   loadSettingsNamespace,
   loadStudioNamespace,
 } from './i18n';
@@ -15,6 +19,8 @@ import admin_fi_FI from './locales/admin/fi_FI.json';
 import channel_en_US from './locales/channel/en_US.json';
 import channel_fi_FI from './locales/channel/fi_FI.json';
 import fi_FI from './locales/fi_FI.json';
+import help_en_US from './locales/help/en_US.json';
+import help_fi_FI from './locales/help/fi_FI.json';
 import library_en_US from './locales/library/en_US.json';
 import library_fi_FI from './locales/library/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
@@ -150,5 +156,30 @@ describe('lazy locale loading', () => {
     expect(i18n.t('channel:channelPage.editDesign')).toBe(
       channel_en_US.channelPage.editDesign,
     );
+  });
+  it('loads the help namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'help')).toBe(false);
+    await loadHelpNamespace();
+    expect(i18n.t('help:helpHub.hubHeading')).toBe(
+      help_en_US.helpHub.hubHeading,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('help:helpHub.hubHeading')).toBe(
+      help_fi_FI.helpHub.hubHeading,
+    );
+  });
+
+  it('keeps community, radio and account strings apart until requested', async () => {
+    for (const namespace of ['community', 'radio', 'account']) {
+      expect(i18n.hasResourceBundle(DEFAULT_LOCALE, namespace)).toBe(false);
+    }
+    await Promise.all([
+      loadCommunityNamespace(),
+      loadRadioNamespace(),
+      loadAccountNamespace(),
+    ]);
+    for (const namespace of ['community', 'radio', 'account']) {
+      expect(i18n.hasResourceBundle(DEFAULT_LOCALE, namespace)).toBe(true);
+    }
   });
 });

@@ -197,16 +197,16 @@ export function ChannelBackdropCard({
   leading,
   className,
 }: ChannelBackdropCardProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const backdropLinks = shownBackdropLinks(links, showOffFeatures);
   const defaultNavItems: ChannelBackdropNavItem[] = [
     {
       id: 'home',
-      label: t('channelBackdropCardLeftovers.stage'),
+      label: t('channel:channelBackdropCardLeftovers.stage'),
       active: true,
     },
-    { id: 'tracks', label: t('channelBackdropCardLeftovers.tracks') },
-    { id: 'about', label: t('channelBackdropCardLeftovers.about') },
+    { id: 'tracks', label: t('channel:channelBackdropCardLeftovers.tracks') },
+    { id: 'about', label: t('channel:channelBackdropCardLeftovers.about') },
   ];
   const navItems = navItemsProp ?? defaultNavItems;
   const NameTag = nameAsHeading ? 'h1' : 'div';
@@ -354,12 +354,12 @@ export function ChannelBackdropCard({
               tabIndex={onEditIdentity ? 0 : undefined}
               aria-label={
                 onEditIdentity
-                  ? t('channelBackdropCardLeftovers.editBackdropDesign')
+                  ? t('channel:channelBackdropCardLeftovers.editBackdropDesign')
                   : undefined
               }
               title={
                 onEditIdentity
-                  ? t('channelBackdropCardLeftovers.editBackdropDesign')
+                  ? t('channel:channelBackdropCardLeftovers.editBackdropDesign')
                   : undefined
               }
               onClick={
@@ -464,7 +464,7 @@ export function ChannelBackdropCard({
         </div>
         {navItems.length > 0 ? (
           <nav
-            aria-label={t('channelBackdropCardText.channelNavigation')}
+            aria-label={t('channel:channelBackdropCardText.channelNavigation')}
             className="relative mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-xs font-semibold uppercase opacity-90"
           >
             {navItems.map((navItem) =>
@@ -522,12 +522,12 @@ export function ChannelBackdropCard({
           tabIndex={onEditBackground ? 0 : undefined}
           aria-label={
             onEditBackground
-              ? t('channelBackdropCardLeftovers.editPlayerDesign')
+              ? t('channel:channelBackdropCardLeftovers.editPlayerDesign')
               : undefined
           }
           title={
             onEditBackground
-              ? t('channelBackdropCardLeftovers.editPlayerDesign')
+              ? t('channel:channelBackdropCardLeftovers.editPlayerDesign')
               : undefined
           }
           onClick={

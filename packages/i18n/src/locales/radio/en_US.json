@@ -1,0 +1,83 @@
+{
+  "radioSchedule": {
+    "yourNextTwoWeeks": "Your next two weeks",
+    "thisWeek": "This week",
+    "cancel": "Cancel",
+    "signIn": "Sign in",
+    "setUpAChannel": "Set up a channel",
+    "cancelThisBooking": "Cancel this booking?",
+    "keepBooking": "Keep booking",
+    "close": "Close",
+    "cancelBooking": "Cancel booking",
+    "schedule": "Schedule",
+    "greenRoom": "Green room",
+    "previousWeek": "Previous week",
+    "nextWeek": "Next week",
+    "weeklySchedule": "Weekly schedule",
+    "showType": "Show type",
+    "note": "Note",
+    "saveChanges": "Save changes",
+    "legendYours": "Your shows"
+  },
+  "radioShowView": {
+    "onAir": "On air",
+    "upNext": "Up next",
+    "nowPlaying": "Now playing",
+    "radio": "Radio",
+    "greenRoom": "Green room",
+    "openGreenRoom": "Open green room",
+    "episodes": "Episodes",
+    "noUpcomingSlotsBookedRight": "No upcoming slots booked right now.",
+    "nothingHasAiredYet": "Nothing has aired yet.",
+    "refreshError": "Could not refresh this show; showing the last loaded schedule."
+  },
+  "radioShowViewMore": {
+    "upcoming": "Upcoming",
+    "pastEpisodes": "Past episodes"
+  },
+  "radioScheduleView": {
+    "liveSet": "Live set",
+    "talk": "Talk"
+  },
+  "radioScheduleViewLabels": {
+    "openDisplaynameSGreenRoom": "Open {{displayName}}'s green room"
+  },
+  "radioShowEpisodeListText": {
+    "listenToTheRecording": "Listen to the recording"
+  },
+  "radioShowViewStates": {
+    "couldNotRefreshNowPlaying": "Could not refresh now playing",
+    "couldNotLoadNowPlaying": "Could not load now playing"
+  },
+  "radioScheduleViewLeftovers": {
+    "show": "Show:",
+    "episodeNumber": "— Episode #{{number}}"
+  },
+  "radioStationViewBatch33": {
+    "logoAlt": "{{name}} logo",
+    "website": "{{name}} website",
+    "programmeGuide": "{{name}} program guide",
+    "noStationsMatch": "No stations match that filter."
+  },
+  "radioScheduleViewBatch33": {
+    "bookingCancelled": "Booking cancelled.",
+    "bookingUpdated": "Booking updated.",
+    "slotBooked": "Slot booked.",
+    "byNameLiveNow": "by {{name}} — live now",
+    "byNameStartingSoon": "by {{name}} — starting soon",
+    "bookedCell": "{{title}} by {{name}}",
+    "bookedCellMine": "{{title}} by {{name}} — click to view",
+    "slotAvailable": "{{date}} at {{time}} — available",
+    "slotUnavailable": "{{date}} at {{time}} — unavailable",
+    "addHour": "+1 hour",
+    "notePlaceholderTalk": "Note (optional) — topic or guests",
+    "notePlaceholderSet": "Note (optional) — what you're playing",
+    "editNoteTalk": "Note — topic or guests",
+    "editNoteSet": "Note — what you're playing",
+    "toBookSlot": "to book a slot on Tahti Radio.",
+    "cancelDescription": "This removes your {{time}} slot on {{date}}. This can't be undone."
+  },
+  "radioShowEpisodeListBatch36": {
+    "fallbackTitle": "Tahti Radio show"
+  }
+}

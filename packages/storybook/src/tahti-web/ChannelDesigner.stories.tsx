@@ -6,7 +6,7 @@ import {
   type ChannelLookElementId,
 } from '@tahti-web/lib/channelLookElements';
 import type { ChannelPageItem } from '@tahti-web/lib/channelPageLayout';
-import { webT } from '@tahti-web/lib/webT';
+import { channelT } from '@tahti-web/lib/webT';
 import { useRightRailOverrideStore } from '@tahti-web/stores/rightRailOverrideStore';
 import { useState, type ComponentProps } from 'react';
 import {
@@ -163,13 +163,17 @@ export const FullEverySection: Story = {
     const section = canvas.getByRole('button', { name: 'Section' });
     await expect(section).toHaveTextContent('Background');
 
-    for (let step = 0; step < channelLookElements(webT()).length; step += 1) {
-      const current = channelLookElements(webT()).findIndex(
+    for (
+      let step = 0;
+      step < channelLookElements(channelT()).length;
+      step += 1
+    ) {
+      const current = channelLookElements(channelT()).findIndex(
         (element) => section.textContent?.includes(element.label) ?? false,
       );
       const next =
-        channelLookElements(webT())[
-          (current + 1) % channelLookElements(webT()).length
+        channelLookElements(channelT())[
+          (current + 1) % channelLookElements(channelT()).length
         ];
       await userEvent.click(
         canvas.getByRole('button', { name: 'Next section' }),
@@ -464,15 +468,15 @@ export const LookOnlyShell: Story = {
   },
 };
 
-/** One story per channelLookElements(webT()) id: select that panel in look-only mode. */
+/** One story per channelLookElements(channelT()) id: select that panel in look-only mode. */
 function lookElementStory(id: ChannelLookElementId): Story {
-  const metaRow = channelLookElements(webT()).find(
-    (element) => element.id === id,
-  );
   return {
-    name: metaRow ? `${metaRow.label} (${id})` : id,
+    name: `${id.charAt(0).toUpperCase()}${id.slice(1)} (${id})`,
     args: { lookOnly: true, lookOpenSection: id },
     play: async ({ canvasElement }) => {
+      const metaRow = channelLookElements(channelT()).find(
+        (element) => element.id === id,
+      );
       await expect(
         await within(canvasElement).findByRole('button', { name: 'Section' }),
       ).toHaveTextContent(metaRow?.label ?? id);

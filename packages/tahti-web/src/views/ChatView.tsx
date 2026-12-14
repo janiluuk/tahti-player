@@ -90,7 +90,7 @@ function ChatRoomTab({
   unread: number;
   onSelect: (slug: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   return (
     <button
       type="button"
@@ -110,7 +110,7 @@ function ChatRoomTab({
       {unread > 0 && !active ? (
         <span
           className="bg-foreground/15 text-foreground-secondary min-w-4 rounded-full px-1 text-center text-[10px] leading-4 font-semibold tabular-nums"
-          aria-label={t('chatView.unreadMessages', { count: unread })}
+          aria-label={t('community:chatView.unreadMessages', { count: unread })}
         >
           {unread > 99 ? '99+' : unread}
         </span>
@@ -130,11 +130,11 @@ function MyChatsList({
   onSelect: (slug: string) => void;
   selectsLabel: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   if (rows.length === 0) {
     return (
       <p className="text-foreground-secondary text-sm">
-        {t('chatView.myChatsEmpty')}
+        {t('community:chatView.myChatsEmpty')}
       </p>
     );
   }
@@ -166,7 +166,7 @@ function MyChatsList({
 }
 
 export function ChatView({ slug }: { slug: string }) {
-  const { t } = useTranslation(['web', 'listen']);
+  const { t } = useTranslation(['web', 'listen', 'community']);
   const navigate = useNavigate();
   const [channels, setChannels] = useState<ChannelDirectoryItem[] | null>(null);
   const { rows, refreshRead } = useChatActivity(channels);
@@ -201,7 +201,7 @@ export function ChatView({ slug }: { slug: string }) {
       fromDirectory ?? {
         slug: TAHTI_SELECTS_SLUG,
         username: TAHTI_SELECTS_SLUG,
-        displayName: t('chatView.generalRoom'),
+        displayName: t('community:chatView.generalRoom'),
         avatarUrl: null,
         genres: [],
       }
@@ -234,7 +234,7 @@ export function ChatView({ slug }: { slug: string }) {
   const selectsUnread =
     rows?.find((row) => row.channel.slug === TAHTI_SELECTS_SLUG)?.unread ?? 0;
 
-  const generalRoom = t('chatView.generalRoom');
+  const generalRoom = t('community:chatView.generalRoom');
   const activeLabel =
     slug === TAHTI_SELECTS_SLUG
       ? generalRoom
@@ -254,7 +254,7 @@ export function ChatView({ slug }: { slug: string }) {
   const roomTabs = (
     <div
       role="tablist"
-      aria-label={t('chatView.activeRooms')}
+      aria-label={t('community:chatView.activeRooms')}
       data-testid="chat-room-tabs"
       className="flex min-w-0 flex-wrap items-center gap-1.5"
     >
@@ -280,7 +280,7 @@ export function ChatView({ slug }: { slug: string }) {
 
   return (
     <ViewShell
-      title={t('chatView.communityChat')}
+      title={t('community:chatView.communityChat')}
       subtitle={activeLabel}
       classes={{
         root: 'px-0 pt-0 h-full min-h-0',
@@ -307,15 +307,15 @@ export function ChatView({ slug }: { slug: string }) {
           items={[
             {
               id: 'rooms',
-              label: t('chatView.publicRooms'),
+              label: t('community:chatView.publicRooms'),
               content: roomTabs,
             },
             {
               id: 'mine',
               label:
                 myChatsUnread > 0
-                  ? `${t('chatView.myChats')} (${myChatsUnread})`
-                  : t('chatView.myChats'),
+                  ? `${t('community:chatView.myChats')} (${myChatsUnread})`
+                  : t('community:chatView.myChats'),
               content: (
                 <MyChatsList
                   rows={myChats}
@@ -336,10 +336,10 @@ export function ChatView({ slug }: { slug: string }) {
             className="flex-wrap items-center justify-between gap-3"
           >
             <p className="text-foreground-secondary text-sm">
-              {t('chatView.signInToChat')}
+              {t('community:chatView.signInToChat')}
             </p>
             <ButtonLink to="/login" size="sm">
-              {t('chatView.signIn')}
+              {t('community:chatView.signIn')}
             </ButtonLink>
           </Box>
         </>

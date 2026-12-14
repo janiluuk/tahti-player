@@ -1702,16 +1702,6 @@
       "controlsAria": "Station controls",
       "otherStations": "Other stations"
     },
-    "supportTickets": {
-      "yourRequests": "Your requests",
-      "loadError": "Could not load your requests",
-      "emptyTitle": "No support requests yet",
-      "emptyDescription": "Requests you send below while signed in, and our replies, appear here.",
-      "noReply": "No reply yet.",
-      "sent": "Sent",
-      "markResolved": "Mark resolved",
-      "loading": "Loading…"
-    },
     "transparency": {
       "noLedger": "No ledger entries yet",
       "ledgerLoadError": "Could not load the ledger",
@@ -1791,39 +1781,6 @@
         "signInHintSuffix": "to edit artist profile.",
         "socialLinksTitle": "Social links"
       }
-    },
-    "notificationsPage": {
-      "title": "Notifications",
-      "signInTitle": "Sign in to see your notifications",
-      "signInDescription": "New followers, releases from artists you follow, replies and payouts show up here.",
-      "allCaughtUp": "All caught up",
-      "unreadCount": "{{count}} unread",
-      "markAllRead": "Mark all read",
-      "clearRead": "Clear read",
-      "filterAll": "All",
-      "filterAria": "Filter notifications by kind",
-      "loadError": "Could not load notifications",
-      "emptyTitle": "No notifications yet",
-      "emptyDescription": "Follow artists and join the conversation; what happens shows up here.",
-      "emptyKindTitle": "Nothing of this kind",
-      "showAll": "Show all",
-      "needsAck": "Needs acknowledgement",
-      "acknowledge": "Acknowledge",
-      "markRead": "Mark read",
-      "remove": "Remove",
-      "markReadAria": "Mark read: {{title}}",
-      "removeAria": "Remove: {{title}}",
-      "failedBadge": "Failed",
-      "kindSocial": "Social",
-      "kindMusic": "Music",
-      "kindMoney": "Money",
-      "kindGovernance": "Governance",
-      "kindOther": "Other",
-      "olderError": "Could not load older notifications.",
-      "markReadError": "Could not mark the notification read.",
-      "markAllReadError": "Could not mark notifications read.",
-      "removeError": "Could not remove the notification.",
-      "clearReadError": "Could not clear read notifications."
     },
     "trackDetail": {
       "processing": "Processing. The player appears here when the track is ready.",
@@ -1914,24 +1871,6 @@
       "deleteTitleNamed": "Delete \"{{filename}}\"?",
       "deleteDescription": "This removes the file from your stash."
     },
-    "collectionPage": {
-      "tracks": "Tracks",
-      "followers": "Followers",
-      "emptyTracksTitle": "No tracks in this playlist",
-      "emptyTracksOwner": "Add tracks from search results or your library.",
-      "emptyTracksGuest": "This playlist doesn't have any tracks yet.",
-      "loading": "Loading collection…",
-      "loadError": "Could not load this collection",
-      "notFound": "Collection not found",
-      "notFoundDescription": "This collection may have been removed or is not available."
-    },
-    "collaborativePlaylist": {
-      "title": "Add to this playlist",
-      "signedInHint": "Anyone signed in can add a public track to this collaborative playlist. The owner gets a notification.",
-      "noteLabel": "Note (optional)",
-      "notePlaceholder": "Why this track?",
-      "signInPrompt": "to add tracks to this collaborative playlist."
-    },
     "trackInfo": {
       "title": "Track info",
       "artistPage": "Artist page"
@@ -1947,27 +1886,6 @@
       "useArtwork": "Use artwork {{n}}",
       "recrop": "Re-crop",
       "recropFailed": "Could not open the original image"
-    },
-    "dm": {
-      "block": "Block",
-      "unblock": "Unblock",
-      "blockedNamed": "Blocked {{name}}.",
-      "unblockedNamed": "Unblocked {{name}}.",
-      "blockConfirmTitle": "Block {{name}}?",
-      "blockConfirmDescription": "You won't be able to message each other until you unblock them. They aren't told you blocked them."
-    },
-    "channelComments": {
-      "title": "Comments",
-      "emptyTitle": "No comments yet",
-      "emptyDisabled": "Comments are off for this channel.",
-      "logInToComment": "Log in to comment",
-      "writeAria": "Write a comment",
-      "placeholder": "Say something about this channel…",
-      "removeTitle": "Remove this comment?",
-      "removeFallbackDescription": "The comment leaves this channel.",
-      "commentPosted": "Comment posted.",
-      "commentRemoved": "Comment removed.",
-      "ariaLabel": "Channel comments"
     },
     "multistream": {
       "removeTitle": "Remove destination?"
@@ -2181,27 +2099,6 @@
       "audioReactive": "Audio reactive",
       "preview": "Preview"
     },
-    "keyboardHelp": {
-      "pageTour": "Page tour",
-      "tourToggle": "Open or close the guided page tour",
-      "tourPrevious": "Previous tour step",
-      "tourNext": "Next tour step",
-      "tourClose": "Close the tour",
-      "tourNote": "The sidebar is explained everywhere; the top bar only on the homepage; Studio and Admin panel items while you’re inside those sections.",
-      "navigation": "Navigation",
-      "listen": "Listen",
-      "radio": "Radio",
-      "feed": "Feed",
-      "library": "My Library",
-      "studio": "Studio",
-      "player": "Player",
-      "playPause": "Play / pause (when a track is loaded)",
-      "fullScreen": "Toggle the full-screen player (when a track is loaded)",
-      "skipBack": "Skip backward (Settings → Playback sets the duration)",
-      "skipForward": "Skip forward",
-      "notes": "Notes",
-      "typingNote": "Shortcuts are disabled while typing in a text field, textarea, dropdown, or any editable content."
-    },
     "emptyActions": {
       "addPin": "Add pin",
       "addCredit": "Add credit",
@@ -2245,14 +2142,6 @@
       "whatShouldPeopleExpectSet": "What should people expect — set details, door time, ticketing…",
       "start": "Start"
     },
-    "greenRoom": {
-      "checkAgain": "Check again",
-      "logIn": "Log in",
-      "tuneIn": "Tune in",
-      "youAposReInThe": "You're in the green room — listen to the preview stream before the show goes public.",
-      "playPreviewStream": "Play preview stream",
-      "greenRoom": "Green room"
-    },
     "bookingCalendar": {
       "signIn": "Sign in",
       "pickADayFromToday": "Pick a day from today onward to book.",
@@ -2279,19 +2168,6 @@
       "allowTahtiSelects": "Allow Tahti Selects",
       "letTheTahtiTeamConsider": "Let the Tahti team consider this track for curated Tahti Selects programming.",
       "addToMyChannelS": "Add to my channel's rotation"
-    },
-    "discussionTopic": {
-      "cancel": "Cancel",
-      "signIn": "Sign in",
-      "closed": "Closed",
-      "remove": "Remove",
-      "theBoardClosedThisTopic": "The board closed this topic; it takes no more replies.",
-      "yourReply": "Your reply",
-      "useUsernameToMentionA": "Use @username to mention a member; they get a notification.",
-      "editYourReply": "Edit your reply",
-      "discussions": "Discussions",
-      "replies": "Replies",
-      "removeThisReply": "Remove this reply?"
     },
     "itunesImport": {
       "importItunesLibrary": "Import iTunes library",
@@ -2321,38 +2197,6 @@
       "subItem": "Sub-item",
       "dragToReorder": "Drag to reorder"
     },
-    "statusPage": {
-      "version": "Version",
-      "uptime": "Uptime",
-      "checked": "Checked",
-      "check": "Check",
-      "state": "State",
-      "latency": "Latency",
-      "detail": "Detail",
-      "clientVersion": "Client version",
-      "tagged": "Tagged",
-      "deployed": "Deployed",
-      "status": "Status",
-      "helpCenter": "Help center",
-      "states": {
-        "ok": "OK",
-        "healthy": "Healthy",
-        "degraded": "Degraded",
-        "down": "Down",
-        "error": "Error"
-      }
-    },
-    "messagesPage": {
-      "signInToReadDms": "Sign in to read DMs.",
-      "logIn": "Log in",
-      "message": "Message",
-      "browseArtists": "Browse artists",
-      "youBlockedThisAccountUnblock": "You blocked this account. Unblock it to message each other again.",
-      "send": "Send",
-      "messages": "Messages",
-      "findOrMessage": "Find or message @",
-      "writeAMessage": "Write a message…"
-    },
     "supportTab": {
       "statusOpen": "Open",
       "statusInProgress": "In progress",
@@ -2371,19 +2215,6 @@
       "whatListenersCanExpect": "What listeners can expect",
       "showCover": "Show cover",
       "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF"
-    },
-    "discussionsPage": {
-      "closed": "Closed",
-      "muted": "Muted",
-      "topicsTheBoardOpenedFor": "Topics the board opened for members to talk through. Nothing here is a vote; replying follows a topic so you hear about new replies.",
-      "markAllRead": "Mark all read",
-      "signIn": "Sign in",
-      "showAll": "Show all",
-      "pinned": "Pinned",
-      "discussions": "Discussions",
-      "governance": "Governance",
-      "filterDiscussions": "Filter discussions",
-      "discussionTopics": "Discussion topics"
     },
     "stationEdit": {
       "updateTheStationMetadataCover": "Update the station metadata, cover image, and programming source.",
@@ -2422,18 +2253,6 @@
       "createNewPlaylist": "Create new playlist",
       "playlistName": "Playlist name"
     },
-    "jamPage": {
-      "logIn": "Log in",
-      "backToListen": "Back to Listen",
-      "code": "Code",
-      "pauseForEveryone": "Pause for everyone",
-      "playForEveryone": "Play for everyone",
-      "playAlong": "Play along",
-      "endJamForEveryone": "End Jam for everyone",
-      "leaveJam": "Leave Jam",
-      "theyStopHearingTheJam": "They stop hearing the Jam and can't rejoin it with this link.",
-      "remove": "Remove"
-    },
     "trackContextMenu": {
       "playNow": "Play now",
       "playNext": "Play next",
@@ -2465,60 +2284,6 @@
       "saveOverlay": "Save overlay",
       "schedulePlaceholder": "e.g. Every Friday, 8pm CET"
     },
-    "radioSchedule": {
-      "yourNextTwoWeeks": "Your next two weeks",
-      "thisWeek": "This week",
-      "cancel": "Cancel",
-      "signIn": "Sign in",
-      "setUpAChannel": "Set up a channel",
-      "cancelThisBooking": "Cancel this booking?",
-      "keepBooking": "Keep booking",
-      "close": "Close",
-      "cancelBooking": "Cancel booking",
-      "schedule": "Schedule",
-      "greenRoom": "Green room",
-      "previousWeek": "Previous week",
-      "nextWeek": "Next week",
-      "weeklySchedule": "Weekly schedule",
-      "showType": "Show type",
-      "note": "Note",
-      "saveChanges": "Save changes",
-      "legendYours": "Your shows"
-    },
-    "venueRegister": {
-      "goToMyVenues": "Go to My venues",
-      "registerAVenue": "Register a venue",
-      "submitted": "Submitted",
-      "allVenues": "All venues",
-      "urlSlug": "URL slug",
-      "venueName": "Venue name",
-      "streetAddress": "Street address",
-      "city": "City",
-      "countryCode": "Country code",
-      "capacityOptional": "Capacity (optional)",
-      "descriptionOptional": "Description (optional)",
-      "venueImage": "Venue image",
-      "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
-      "coverArt": "Cover art",
-      "venueWebsiteOptional": "Venue website (optional)",
-      "logInLink": "Log in →"
-    },
-    "onboarding": {
-      "optionalJpegPngOrWebp": "Optional — JPEG, PNG, or WebP.",
-      "iAmA": "I am a…",
-      "lightOrDarkWeStarted": "Light or dark? We started you off matching your device — change it any time in Settings.",
-      "skipForNow": "Skip for now",
-      "welcomeToTahti": "Welcome to Tahti",
-      "profilePhoto": "Profile photo",
-      "displayName": "Display name",
-      "tellListenersWhatYouDo": "Tell listeners what you do…",
-      "country": "Country",
-      "cityLocation": "City / location",
-      "optionalShownOnYourPublic": "Optional — shown on your public profile",
-      "yourTahtiDomain": "Your Tahti domain",
-      "appearance": "Appearance",
-      "signInToSetUp": "Sign in to set up your profile and channel."
-    },
     "sortSounds": {
       "title": "Sort sounds",
       "sortBy": "Sort by",
@@ -2539,19 +2304,6 @@
         "TITLE_DESC": "Title Z–A"
       },
       "boardOpen": "Sort tracks (board)"
-    },
-    "channelLayersMenu": {
-      "oneClickLayoutsDragHide": "One-click layouts. Drag, hide, and add after applying.",
-      "applied": "Applied",
-      "background": "Background",
-      "bannerPageColorHeaderStyle": "Banner, page color, header style",
-      "playlist": "Playlist",
-      "addAPlaylistFromYour": "Add a playlist from your library. You can add more than one.",
-      "addAnEmbedToThe": "Add an embed to the channel page. Turn sections on and off in Settings on the channel header.",
-      "noEmbedsToAdd": "No embeds to add.",
-      "lookControlsUnavailable": "Look controls unavailable.",
-      "dragToReorder": "Drag to reorder",
-      "removeFromPage": "Remove from page"
     },
     "trackEditAudio": {
       "properties": "Properties",
@@ -2606,15 +2358,6 @@
       "listeners": "Listeners",
       "liveFor": "Live for"
     },
-    "newsletterStatus": {
-      "youAposReSubscribed": "You're subscribed",
-      "thanksForConfirmingYouApos": "Thanks for confirming. You'll get the artist's updates by email, and every email has a link to stop them.",
-      "youAposReUnsubscribed": "You're unsubscribed",
-      "youWonAposTGet": "You won't get this artist's newsletter any more. You can subscribe again from their page.",
-      "stopTheseEmails": "Stop these emails?",
-      "youAposLlNoLonger": "You'll no longer get this artist's newsletter.",
-      "goToTahti": "Go to Tahti"
-    },
     "addStations": {
       "addStation": "Add station"
     },
@@ -2633,14 +2376,6 @@
       "rtmpAddress": "RTMP address",
       "port": "Port",
       "saveDestination": "Save destination"
-    },
-    "listeningPartyHero": {
-      "startsIn": "Starts in",
-      "playingNow": "Playing now",
-      "openTheRelease": "Open the release",
-      "theArtistCanceledThisListening": "The artist canceled this listening party.",
-      "preRelease": "Pre-release",
-      "listeningParty": "Listening party"
     },
     "publishToRelease": {
       "addToARelease": "Add to a release",
@@ -2662,23 +2397,6 @@
       "livePreview": "Live preview",
       "livePreviewHint": "Updates as you edit. Save the form to publish the change.",
       "livePreviewEmptyBio": "Add a short bio to show it here."
-    },
-    "supportContact": {
-      "weReceivedYourMessage": "We received your message.",
-      "feedbackTitle": "Feedback & questions",
-      "feedbackBlurb": "Ask for more info, membership, governing roles, or anything else — the board reads these in the admin inbox.",
-      "yourEmail": "Your email",
-      "topic": "What is this about?",
-      "subject": "Subject",
-      "message": "Message"
-    },
-    "venueDetails": {
-      "cancel": "Cancel",
-      "name": "Name",
-      "streetAddress": "Street address",
-      "city": "City",
-      "capacity": "Capacity",
-      "description": "Description"
     },
     "trackEditAnalysis": {
       "version": "Version",
@@ -2708,13 +2426,6 @@
       "noProgrammingLinkConfiguredFor": "No programming link configured for this station.",
       "close": "Close"
     },
-    "platformStats": {
-      "tahtiInNumbers": "Tahti in numbers",
-      "broadcastingArtists": "Broadcasting artists",
-      "broadcastsThisMonth": "Broadcasts this month",
-      "hoursOnAir": "Hours on air",
-      "musicStored": "Music stored"
-    },
     "stationIdClip": {
       "makeAStationIdClip": "Make a station ID clip",
       "usePlayhead": "Use playhead",
@@ -2743,26 +2454,11 @@
       "reason": "Reason",
       "detailsOptional": "Details (optional)"
     },
-    "verifyView": {
-      "join": "Join"
-    },
-    "showEpisodeList": {
-      "showDetails": "Show details",
-      "listenToRecording": "Listen to recording",
-      "greenRoom": "Green room",
-      "openGreenRoom": "Open green room"
-    },
     "signupPaymentView": {
       "membership": "Membership",
       "supportTheTahtiCooperativeAnd": "Support the Tahti cooperative and unlock FLAC streaming, stash storage, and a vote at the AGM.",
       "completeTheSecureCheckoutTo": "Complete the secure checkout to activate your membership.",
       "account": "Account"
-    },
-    "forgotPasswordView": {
-      "resetYourPassword": "Reset your password",
-      "enterTheEmailOnYour": "Enter the email on your account and we'll send a link to choose a new password.",
-      "logIn": "Log in",
-      "email": "Email"
     },
     "trackExportPanel": {
       "perTrackExport": "Per-track export",
@@ -2817,19 +2513,6 @@
       "removeImage": "Remove image",
       "thisCanTBeUndone": "This can't be undone from here — you'll need to upload a new image to replace it."
     },
-    "channelLinksEditor": {
-      "useAnHttpSOr": "Use an http(s) or mailto: link",
-      "addLink": "Add link",
-      "labelEGBandcamp": "Label (e.g. Bandcamp)",
-      "removeLink": "Remove link"
-    },
-    "channelElementEditor": {
-      "channelLookEditor": "Channel look editor",
-      "section": "Section",
-      "previousSection": "Previous section",
-      "nextSection": "Next section",
-      "editingLabel": "Editing {{label}}"
-    },
     "appErrorFallback": {
       "tryAgain": "Try again",
       "backToListen": "Back to Listen",
@@ -2868,11 +2551,6 @@
       "cancel": "Cancel",
       "addToQueue": "Add to queue"
     },
-    "listeningPartyLinerNotes": {
-      "linerNotes": "Liner notes",
-      "credits": "Credits",
-      "releaseCredits": "Release credits"
-    },
     "listenerWidgetEmbed": {
       "loadingPlaylist": "Loading playlist…",
       "thisPlaylistHasNoTracks": "This playlist has no tracks."
@@ -2886,11 +2564,6 @@
       "clearQueue": "Clear queue?",
       "cancel": "Cancel",
       "clearQueue2": "Clear queue"
-    },
-    "channelNavigationEditor": {
-      "addAnotherBlockToThe": "Add another block to the page first, then assign it to a tab here.",
-      "addTab": "Add tab",
-      "removeTab": "Remove tab"
     },
     "catalogTrackSearch": {
       "trackTitle": "Track title",
@@ -2929,42 +2602,13 @@
       "tags": "Tags",
       "helpListenersFindItGenres": "Help listeners find it — genres, moods, instruments. Separate several tags with commas."
     },
-    "listeningPartyTracklist": {
-      "tracklist": "Tracklist",
-      "nowPlaying": "Now playing"
-    },
     "listenerWidgetsSection": {
       "listenAddOns": "Listen add-ons",
       "manageWidgets": "Manage widgets"
     },
-    "jamParticipantList": {
-      "host": "Host",
-      "canControl": "Can control"
-    },
     "guidelinesBanner": {
       "readGuidelines": "Read guidelines",
       "acknowledge": "Acknowledge"
-    },
-    "helpView": {
-      "clearSearch": "Clear search",
-      "openTahtiLiveHelp": "Open tahti.live/help",
-      "backToHelpHub": "Back to help hub",
-      "helpCenter": "Help center",
-      "inThisGuide": "In this guide",
-      "help": "Help",
-      "takeAGuidedTourOf": "Take a guided tour of this page",
-      "takeTour": "Take Tour",
-      "pickAPath": "Pick a path",
-      "browseAllHelp": "Browse all help",
-      "searchGuides": "Search guides…",
-      "searchHelpGuides": "Search help guides",
-      "policiesAndService": "Policies and service",
-      "articleSections": "Article sections",
-      "relatedGuides": "Related guides",
-      "seeItInTahti": "See it in Tahti",
-      "screensCaptured": "Screenshots from {{date}}",
-      "screenshotOf": "Screenshot of {{path}}",
-      "openPage": "Open page"
     },
     "tracklistEditor": {
       "addPin": "Add pin",
@@ -2990,16 +2634,6 @@
       "search": "Search",
       "genres": "Genres",
       "country": "Country"
-    },
-    "featureRequestsView": {
-      "signInWithACooperative": "Sign in with a cooperative membership account to propose and vote.",
-      "logIn": "Log in",
-      "manageMembership": "Manage membership",
-      "title": "Title",
-      "description": "Description",
-      "comment": "Comment",
-      "addAComment": "Add a comment…",
-      "featureRequests": "Feature requests"
     },
     "materialGroupsField": {
       "createGroup": "Create group",
@@ -3036,18 +2670,6 @@
       "remove": "Remove",
       "addDestination": "Add destination"
     },
-    "radioShowView": {
-      "onAir": "On air",
-      "upNext": "Up next",
-      "nowPlaying": "Now playing",
-      "radio": "Radio",
-      "greenRoom": "Green room",
-      "openGreenRoom": "Open green room",
-      "episodes": "Episodes",
-      "noUpcomingSlotsBookedRight": "No upcoming slots booked right now.",
-      "nothingHasAiredYet": "Nothing has aired yet.",
-      "refreshError": "Could not refresh this show; showing the last loaded schedule."
-    },
     "materialSetsField": {
       "createAndAdd": "Create and add",
       "cancel": "Cancel",
@@ -3069,17 +2691,6 @@
       "aNamedMemberGetsA": "A named member gets a notification with the link.",
       "access": "Access",
       "expires": "Expires"
-    },
-    "myVenuesView": {
-      "publicPage": "Public page",
-      "itAppearsInTheVenue": "It appears in the venue directory once the board has verified it.",
-      "registerAVenue": "Register a venue",
-      "logIn": "Log in",
-      "clearSearch": "Clear search",
-      "myVenues": "My venues",
-      "allVenues": "All venues",
-      "searchVenues": "Search venues…",
-      "searchVenues2": "Search venues"
     },
     "playlistDialog": {
       "chooseAPlaylist": "Choose a playlist",
@@ -3105,43 +2716,6 @@
       "slowModeEvery": "Slow mode: one message every {{seconds}} s",
       "slowModeWait": "Slow mode: you can post again in {{seconds}} s"
     },
-    "subscribeView": {
-      "supportThisArtistOnTahti": "Support this artist on Tahti with a fan subscription.",
-      "youHavenTBeenCharged": "You haven't been charged. Pick a tier whenever you're ready.",
-      "thisArtistIsnTSet": "This artist isn't set up to take payments yet, so subscribing might not work right now.",
-      "logInOrJoinTahti": "Log in or join Tahti to subscribe.",
-      "logIn": "Log in",
-      "join": "Join",
-      "thanksForSubscribing": "Thanks for subscribing!",
-      "checkoutCancelled": "Checkout cancelled",
-      "billingTerms": "Billed monthly through Stripe until you cancel. Cancel any time in Settings → Account → Subs & purchases; your fan access lasts to the end of the month you paid for.",
-      "immediateStartConsent": "Start my fan access now. I understand that this ends my 14-day right to withdraw from the subscription.",
-      "termsLink": "Terms of use"
-    },
-    "venueDetailView": {
-      "browseVenues": "Browse venues",
-      "thisVenueHasnAposT": "This venue hasn't added a description yet.",
-      "venueWebsite": "Venue website",
-      "upcomingShows": "Upcoming shows",
-      "addToCalendar": "Add to calendar",
-      "liveNow": "Live now",
-      "allVenues": "All venues",
-      "copyCalendarFeedLink": "Copy calendar feed link"
-    },
-    "venueShowsSection": {
-      "upcomingShows": "Upcoming shows",
-      "cancelShow": "Cancel show",
-      "cancel": "Cancel",
-      "bookAShow": "Book a show",
-      "cancelThisShow": "Cancel this show?",
-      "starts": "Starts",
-      "endsOptional": "Ends (optional)",
-      "whatIsOnOptional": "What is on (optional)",
-      "stateScheduled": "Scheduled",
-      "stateLive": "Live",
-      "stateEnded": "Ended",
-      "stateCanceled": "Canceled"
-    },
     "governanceMembersView": {
       "signIn": "Sign in",
       "clearSearch": "Clear search",
@@ -3160,17 +2734,6 @@
     "studioChannelView": {
       "settings": "Settings",
       "settingsDescription": "Choose what your channel plays automatically when you are not live."
-    },
-    "chatView": {
-      "communityChat": "Community chat",
-      "generalRoom": "Tahti - Yleinen",
-      "activeRooms": "Active chat rooms",
-      "unreadMessages": "{{count}} new",
-      "publicRooms": "Public rooms",
-      "myChats": "My chats",
-      "myChatsEmpty": "Rooms you open show up here, with how many new messages came in since you were last there.",
-      "signInToChat": "You can read the public rooms without an account. Sign in to chat and keep your rooms in My chats.",
-      "signIn": "Sign in"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fan room",
@@ -3267,17 +2830,6 @@
       "tracks": "Tracks",
       "playlistsAndReleases": "Playlists and releases"
     },
-    "newsView": {
-      "seeWhatSNewIn": "See what's new in each release",
-      "retry": "Retry",
-      "platformNews": "Platform news",
-      "intro": "News, service updates, and posts from the Tahti team.",
-      "latest": "Latest",
-      "readMore": "Read more",
-      "couldNotRefresh": "Could not refresh the news: {{reason}}",
-      "showMore_one": "Show {{count}} more",
-      "showMore_other": "Show {{count}} more"
-    },
     "collectionView": {
       "linkedReleases": "Linked releases",
       "backToListen": "Back to Listen"
@@ -3317,30 +2869,6 @@
       "emojiClappingHands": "clapping hands",
       "emojiSparkles": "sparkles"
     },
-    "channelPlaylistPicker": {
-      "loadingPlaylists": "Loading playlists…",
-      "playlist": "Playlist"
-    },
-    "autoplayUnmuteNotice": {
-      "thisChannelIsPlayingMuted": "This channel is playing muted.",
-      "unmute": "Unmute"
-    },
-    "onboardingView": {
-      "profile": "Profile",
-      "locationDomain": "Location & domain",
-      "preferNotToSay": "Prefer not to say",
-      "genres": "Genres",
-      "appearance": "Appearance",
-      "defaults": "Defaults"
-    },
-    "radioShowViewMore": {
-      "upcoming": "Upcoming",
-      "pastEpisodes": "Past episodes"
-    },
-    "radioScheduleView": {
-      "liveSet": "Live set",
-      "talk": "Talk"
-    },
     "trackEditDialogMore": {
       "basics": "Basics",
       "tracklist": "Tracklist",
@@ -3373,19 +2901,10 @@
       "latestNews": "Latest news",
       "favorites": "Favorites"
     },
-    "channelLayersMenuMore": {
-      "presets": "Presets",
-      "layers": "Layers",
-      "settings": "Settings"
-    },
     "appShell": {
       "aFewQuickStepsTo": "A few quick steps to personalize your channel.",
       "setUpProfile": "Set up profile",
       "notNow": "Not now"
-    },
-    "jamView": {
-      "joiningTheJam": "Joining the Jam…",
-      "syncingWithTheHost": "Syncing with the host"
     },
     "useQueueBarActions": {
       "saveQueueAsLocalPlaylist": "Save queue as local playlist",
@@ -3441,27 +2960,6 @@
       "newsServiceUpdatesAndPosts": "News, service updates, and posts from the Tahti team.",
       "adminGuide": "Admin guide",
       "operationalGuidanceForBoardAnd": "Operational guidance for board and platform admins."
-    },
-    "channelLookElements": {
-      "releases": "Releases",
-      "fullDiscographyOnTheArtist": "Full discography on the artist page.",
-      "tracks": "Tracks",
-      "latest": "Latest",
-      "newestReleasesHighlightedOnThe": "Newest releases highlighted on the music tab.",
-      "feed": "Feed",
-      "artistUpdatesAndCreditsOn": "Artist updates and credits on the public page.",
-      "news": "News",
-      "pinnedChannelAnnouncements": "Pinned channel announcements.",
-      "player": "Player",
-      "liveStageVisualizerGradientAnd": "Live stage, visualizer, gradient, and now-playing overlay.",
-      "bioWidgets": "Bio & widgets",
-      "fullBioDiscoWidgetsAnd": "Full bio, disco widgets, and studio links on the artist page.",
-      "liveShows": "Live shows",
-      "upcomingAndPastTahtiRadio": "Upcoming and past Tahti Radio broadcasts.",
-      "gallery": "Gallery",
-      "pressKitImageGalleryTab": "Press-kit image gallery tab on the artist page.",
-      "background": "Background",
-      "pageBannerHeaderStyleAnd": "Page banner, header style, and colors behind the channel."
     },
     "channelVizPacks": {
       "clubNight": "Club night",
@@ -3523,24 +3021,6 @@
       "chatOff": "The artist has turned chat off.",
       "generic": "Something went wrong with chat. Try again in a moment."
     },
-    "helpViewMore": {
-      "iWantToListen": "I want to listen",
-      "browseChannelsPlayTahtiRadio": "Browse channels, play Tahti Radio, and join the community.",
-      "iWantToBroadcast": "I want to broadcast",
-      "createAChannelAndConnect": "Create a channel and connect your broadcast software.",
-      "keyboardNavigation": "Keyboard navigation",
-      "iNeedSupport": "Feedback & support",
-      "sendTheTeamAQuestion": "Ask for more info, send Help Center feedback, or reach the board about an account issue."
-    },
-    "channelPageLayout": {
-      "releases": "Releases",
-      "shows": "Shows",
-      "announcements": "Announcements",
-      "minimalSolidPage": "Minimal solid page.",
-      "liveStageForward": "Live stage forward.",
-      "catalogUpFront": "Catalog up front.",
-      "onAirTahtiLook": "On-air Tahti look."
-    },
     "trackSort": {
       "defaultOrder": "Default order",
       "titleAZ": "Title A–Z",
@@ -3578,21 +3058,6 @@
       "other": "Other",
       "impersonation": "Pretending to be me or another artist"
     },
-    "nowPlayingOverlayPresets": {
-      "coverThumbnailWithStackedTitle": "Cover thumbnail with stacked title and artist, bottom-left.",
-      "titleAndArtistCenteredTogether": "Title and artist centered together over the artwork.",
-      "oneCompactLineLetsThe": "One compact line — lets the artwork or visualizer breathe.",
-      "titleBottomLeftArtistBottom": "Title bottom-left, artist bottom-right, cover top-right."
-    },
-    "supportContactForm": {
-      "technical": "Technical",
-      "billingPayouts": "Billing / payouts",
-      "other": "Other",
-      "askMoreInfo": "Ask for more info",
-      "askMoreInfoSubject": "Looking for more info about Tahti",
-      "membershipGoverning": "Membership & governing",
-      "membershipGoverningSubject": "Interested in governing membership"
-    },
     "listeningPartyHeroMore": {
       "listeningParty": "Listening party",
       "liveNow": "Live now",
@@ -3627,10 +3092,6 @@
       "viewNameDetails": "View {{name}} details",
       "configureName": "Configure {{name}}"
     },
-    "jamParticipantListLabels": {
-      "letNameControlPlayback": "Let {{name}} control playback",
-      "removeNameFromTheJam": "Remove {{name}} from the Jam"
-    },
     "entitySocialHeaderLabels": {
       "changeTitleArtwork": "Change {{title}} artwork",
       "removeTitleArtwork": "Remove {{title}} artwork",
@@ -3639,14 +3100,6 @@
     "channelRotationEditorLabels": {
       "addLabel": "Add {{label}}",
       "removeTitleFromRotation": "Remove {{title}} from rotation"
-    },
-    "subscribeViewLabels": {
-      "subscribeToNameTahti": "Subscribe to {{name}} · Tahti",
-      "subscribeToDisplayname": "Subscribe to {{displayName}}"
-    },
-    "greenRoomViewLabels": {
-      "youAreNotOnThe": "You are not on the guest list for {{artistDisplayName}}'s green room.",
-      "theGreenRoomOpensWhen": "The green room opens when {{artistDisplayName}} starts their preview stream."
     },
     "rightRailPanelLabels": {
       "openTitle": "Open {{title}}"
@@ -3660,10 +3113,6 @@
     "newsFeedWidgetLabels": {
       "removeLabel": "Remove {{label}}"
     },
-    "mySupportTicketsLabels": {
-      "replyToSubject": "Reply to {{subject}}",
-      "repliesToSubject": "Replies to {{subject}}"
-    },
     "chatMessagesPanelLabels": {
       "banHandle": "Ban {{handle}}",
       "removeMessageFromHandle": "Remove message from {{handle}}"
@@ -3674,30 +3123,11 @@
     "connectedStatusBarLabels": {
       "cloudStorageUsedStorageusedlabel": "Cloud storage used: {{storageUsedLabel}}"
     },
-    "channelLayersMenuLabels": {
-      "dragLabel": "Drag {{label}}",
-      "removeLabelFromPage": "Remove {{label}} from page"
-    },
-    "venueDetailViewLabels": {
-      "noVerifiedVenueMatchesSlug": "No verified venue matches \"{{slug}}\"."
-    },
     "searchResultsViewLabels": {
       "noResultsForQuery": "No results for “{{query}}”"
     },
-    "radioScheduleViewLabels": {
-      "openDisplaynameSGreenRoom": "Open {{displayName}}'s green room"
-    },
-    "myVenuesViewLabels": {
-      "editName": "Edit {{name}}"
-    },
     "featureCompareCardLabels": {
       "commentOnFeature": "Comment on “{{feature}}”…"
-    },
-    "helpViewLabels": {
-      "noHelpPageForSlug": "No help page for {{slug}}."
-    },
-    "discussionTopicViewLabels": {
-      "removeTheReplyByAuthor": "Remove the reply by {{author}}"
     },
     "versionRenderProgressLabels": {
       "renderingPct": "Rendering, {{pct}}%"
@@ -3708,68 +3138,11 @@
     "panelHeaderLabels": {
       "playerStatePlayerstate": "Player state: {{playerState}}"
     },
-    "rssFeedButtonLabels": {
-      "copyTheLabel": "Copy the {{label}}"
-    },
     "reportButtonLabels": {
       "reportLabel": "Report {{label}}"
     },
     "playerWaveformLabels": {
       "jumpToCommentLabel": "Jump to comment: {{label}}"
-    },
-    "messageContactsLabels": {
-      "messageDisplayname": "Message {{displayName}}"
-    },
-    "listeningPartyLinerNotesLabels": {
-      "creditsForTitle": "Credits for {{title}}"
-    },
-    "helpHub": {
-      "hubHeading": "How can we help?",
-      "sendFeedback": "Send feedback",
-      "guidesCount_one": "{{count}} guide",
-      "guidesCount_other": "{{count}} guides",
-      "noMatchDescription": "Try another search instead of “{{query}}”.",
-      "keyboardDescription": "Global shortcuts for Listen, Radio, Library, Studio, and the tour.",
-      "inShort": "In short",
-      "openOnTahti": "Open on tahti.live{{path}}",
-      "groups": {
-        "start-here": {
-          "title": "Start here",
-          "description": "Find something to listen to or set up your artist profile."
-        },
-        "listen-and-share": {
-          "title": "Listen and share",
-          "description": "Save music, talk about moments, and share public pages."
-        },
-        "artist-tools": {
-          "title": "Artist tools",
-          "description": "Publish music, design your channel, and follow earnings."
-        },
-        "broadcasting": {
-          "title": "Broadcasting",
-          "description": "Get on air and mirror your show to other platforms."
-        },
-        "releasing": {
-          "title": "Releasing",
-          "description": "Release identifiers, catalogs, smart links, and delivery."
-        },
-        "account-support": {
-          "title": "Account and support",
-          "description": "Limits, security, shortcuts, and where to get help."
-        },
-        "admin": {
-          "title": "Admin",
-          "description": "Understand platform operations."
-        },
-        "add-ons": {
-          "title": "Add-ons",
-          "description": "Themes, imports, live mirrors, audio tools, and page widgets."
-        },
-        "build-with-tahti": {
-          "title": "Build with Tahti",
-          "description": "Make a Disco-widget for the platform."
-        }
-      }
     },
     "feedStory": {
       "readOn": "Read on {{host}}",
@@ -3882,24 +3255,12 @@
     "visualizerModeMenuText": {
       "visualizer": "Visualizer"
     },
-    "listeningPartyViewText": {
-      "listeningParty": "Listening party"
-    },
-    "notificationsViewText": {
-      "notifications": "Notifications"
-    },
-    "venueRecordingsText": {
-      "recordedHere": "Recorded here"
-    },
     "trackViewPickerText": {
       "trackSize": "Track size",
       "trackSizeCurrent": "Track size: {{size}}"
     },
     "subgenreTagInputText": {
       "subGenres": "Sub-Genres"
-    },
-    "emailChangeViewText": {
-      "confirmingYourNewAddress": "Confirming your new address…"
     },
     "stationUnavailableNoticeText": {
       "tryAgain": "Try again"
@@ -3909,9 +3270,6 @@
     },
     "releaseTracklistDialogText": {
       "close": "Close"
-    },
-    "radioShowEpisodeListText": {
-      "listenToTheRecording": "Listen to the recording"
     },
     "radioBookedShowsPanelText": {
       "bookedShows": "Booked shows"
@@ -3931,26 +3289,9 @@
     "playerSeekBarText": {
       "live": "Live"
     },
-    "messageContactsText": {
-      "yourContacts": "Your contacts"
-    },
     "mentionTextareaText": {
       "mentionSuggestions": "Mention suggestions",
       "mentionHint": "Type @ followed by at least two characters to tag a Tahti user. Tagged users receive a notification when saved."
-    },
-    "listeningPartyJoinButtonText": {
-      "leave": "Leave"
-    },
-    "listeningPartyChatText": {
-      "partyChat": "Party chat",
-      "slowMode": "Slow mode",
-      "slowModeOff": "Off",
-      "slowModeSeconds": "{{seconds}} s",
-      "slowModeHint": "How long each listener waits between messages while the party is live. You and your moderators are not held to it.",
-      "slowModeNotSaved": "Could not change slow mode."
-    },
-    "historyBackButtonText": {
-      "back": "Back"
     },
     "helpLayerText": {
       "hideHelp": "Hide help",
@@ -3962,29 +3303,6 @@
     "entitySocialHeaderText": {
       "removeArtwork": "Remove artwork"
     },
-    "dmThreadMessagesText": {
-      "couldNotLoadOlderMessages": "Could not load older messages."
-    },
-    "channelBlocksSectionText": {
-      "channelBlocks": "Channel blocks",
-      "channelLogo": "Channel logo"
-    },
-    "entityStats": {
-      "followers_one": "Follower",
-      "followers_other": "Followers",
-      "following_one": "Following",
-      "following_other": "Following",
-      "tracks_one": "Track",
-      "tracks_other": "Tracks",
-      "plays_one": "Play",
-      "plays_other": "Plays",
-      "likes_one": "Like",
-      "likes_other": "Likes",
-      "downloads_one": "Download",
-      "downloads_other": "Downloads",
-      "playlists_one": "Playlist",
-      "playlists_other": "Playlists"
-    },
     "ambientTrackList": {
       "trackCount_one": "{{count}} track",
       "trackCount_other": "{{count}} tracks"
@@ -3994,9 +3312,6 @@
     },
     "rightRailHeaderActionsFields": {
       "pageComments": "Page comments"
-    },
-    "venueDetailViewFields": {
-      "capacity": "Capacity"
     },
     "recordedAtVenuePickerFields": {
       "noVenue": "No venue"
@@ -4019,9 +3334,6 @@
     },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Channel text overlay"
-    },
-    "channelBackdropCardText": {
-      "channelNavigation": "Channel navigation"
     },
     "commentItemLabels": {
       "deleteCommentByAuthordisplayname": "Delete comment by {{authorDisplayName}}",
@@ -4122,20 +3434,11 @@
     "embedViewsText": {
       "play": "Play"
     },
-    "nowPlayingOverlayText": {
-      "nowPlaying": "Now playing"
-    },
     "chatNoticeText": {
       "subscribe": "Subscribe"
     },
     "skipToContentText": {
       "skipToContent": "Skip to content"
-    },
-    "currentFanSubscriptionCardText": {
-      "manageSubscription": "Manage subscription",
-      "subscribedTo": "You're subscribed: {{tier}}",
-      "perMonth": "{{amount}}/mo",
-      "renews": "renews"
     },
     "mermaidDiagramText": {
       "renderFailed": "Mermaid render failed",
@@ -4148,9 +3451,6 @@
       "zoomOutDiagram": "Zoom out diagram",
       "resetDiagramZoom": "Reset diagram zoom",
       "zoomInDiagram": "Zoom in diagram"
-    },
-    "legalViewText": {
-      "whatIsTahti": "What is Tahti"
     },
     "featureCompareCardText": {
       "legacy": "Legacy",
@@ -4294,32 +3594,6 @@
       "itIsReplacedByComment": "It is replaced by \"Comment removed.\" for every member, and the removal is logged.",
       "itIsReplacedByComment2": "It is replaced by \"Comment removed.\" for every member."
     },
-    "discussionTopicViewStates": {
-      "posting": "Posting…",
-      "postReply": "Post reply",
-      "saving": "Saving…",
-      "save": "Save",
-      "youNoLongerFollowThis": "You no longer follow this topic.",
-      "youFollowThisTopicNew": "You follow this topic; new replies notify you.",
-      "unfollow": "Unfollow",
-      "follow": "Follow",
-      "repliesNotifyYouAgain": "Replies notify you again.",
-      "mutedYouStillFollowIt": "Muted: you still follow it, without notifications.",
-      "unmute": "Unmute",
-      "muteNotifications": "Mute notifications",
-      "loading": "Loading…",
-      "showEarlierReplies": "Show earlier replies",
-      "itIsDeletedForEvery": "It is deleted for every member, and the removal is logged.",
-      "itIsDeletedForEvery2": "It is deleted for every member."
-    },
-    "featureRequestsViewStates": {
-      "cancel": "Cancel",
-      "proposeAnIdea": "Propose an idea",
-      "posting": "Posting…",
-      "postIdea": "Post idea",
-      "hideDiscussion": "Hide discussion",
-      "discussion": "Discussion"
-    },
     "addStationUrlDialogStates": {
       "testing": "Testing…",
       "resolveTest": "Resolve & test"
@@ -4358,24 +3632,6 @@
       "joining": "Joining…",
       "joinChat": "Join chat"
     },
-    "channelElementEditorStates": {
-      "hiddenFromYourPage": "Hidden from your page",
-      "visibleOnYourPage": "Visible on your page"
-    },
-    "channelLayersMenuStates": {
-      "addAPlaylistOrAnother": "Add a playlist or another section to your page.",
-      "startWithALayoutThen": "Start with a layout, then make it your own."
-    },
-    "channelLinksEditorStates": {
-      "showOnChannel": "Show on channel",
-      "hideFromChannel": "Hide from channel",
-      "showLinkOnChannel": "Show link on channel",
-      "hideLinkFromChannel": "Hide link from channel"
-    },
-    "channelPlaylistBlockStates": {
-      "thisPlaylistCouldNotBe": "This playlist could not be loaded. Pick another in widget settings.",
-      "thisPlaylistIsPrivateOr": "This playlist is private or was removed."
-    },
     "fanChatRoomStates": {
       "subscribersOnly": "Subscribers only",
       "connecting": "Connecting…"
@@ -4408,12 +3664,6 @@
       "removing": "Removing…",
       "remove": "Remove"
     },
-    "listeningPartyJoinButtonStates": {
-      "listeningAlong": "Listening along",
-      "youAreInPlaybackStarts": "You are in; playback starts at showtime",
-      "joinTheParty": "Join the party",
-      "joinAtTheStart": "Join at the start"
-    },
     "radioBookingCalendarStates": {
       "onlyMyShows": "Only my shows",
       "myChannelSchedule": "My channel schedule",
@@ -4421,55 +3671,9 @@
       "yourBookedSlotsAndShows": "Your booked slots and shows on Tahti Radio.",
       "communitySlotCalendarBookTime": "Community slot calendar — book time to broadcast on Tahti Radio."
     },
-    "venueDetailsFormStates": {
-      "saving": "Saving…",
-      "saveDetails": "Save details"
-    },
-    "venueShowsSectionStates": {
-      "booking": "Booking…",
-      "bookTheShow": "Book the show"
-    },
-    "collectionViewStates": {
-      "subscribed": "Subscribed",
-      "subscribe": "Subscribe"
-    },
-    "emailChangeViewStates": {
-      "emailChanged": "Email changed",
-      "confirmNewEmail": "Confirm new email",
-      "backToSettings": "Back to Settings",
-      "signIn": "Sign in"
-    },
     "embedViewsStates": {
       "playing": "Playing",
       "play": "Play"
-    },
-    "forgotPasswordViewStates": {
-      "sending": "Sending…",
-      "sendResetLink": "Send reset link"
-    },
-    "jamViewStates": {
-      "reconnecting": "Reconnecting…",
-      "connecting": "Connecting…"
-    },
-    "messagesViewStates": {
-      "searchForSomeoneAboveOr": "Search for someone above, or find artists on Discover.",
-      "pickAThreadFromThe": "Pick a thread from the list to read and reply."
-    },
-    "myVenuesViewStates": {
-      "verified": "Verified",
-      "waitingForBoardVerification": "Waiting for board verification"
-    },
-    "newsletterStatusViewStates": {
-      "unsubscribing": "Unsubscribing…",
-      "unsubscribe": "Unsubscribe"
-    },
-    "notificationsViewStates": {
-      "loading": "Loading…",
-      "showOlder": "Show older"
-    },
-    "onboardingViewStates": {
-      "saving": "Saving…",
-      "finishSetup": "Finish setup"
     },
     "radioScheduleViewStates": {
       "talkShow": "Talk show",
@@ -4480,29 +3684,6 @@
       "confirmBooking": "Confirm booking",
       "cancelling": "Cancelling…",
       "cancelBooking": "Cancel booking"
-    },
-    "radioShowViewStates": {
-      "couldNotRefreshNowPlaying": "Could not refresh now playing",
-      "couldNotLoadNowPlaying": "Could not load now playing"
-    },
-    "signupPaymentViewStates": {
-      "starting": "Starting…",
-      "pay40Year": "Pay €40 / year"
-    },
-    "subscribeViewStates": {
-      "starting": "Starting…",
-      "subscribe": "Subscribe",
-      "checkoutNotStripe": "Checkout URL was not from Stripe",
-      "takingYouToCheckout": "Taking you to checkout…"
-    },
-    "venueRegisterViewStates": {
-      "submitting": "Submitting…",
-      "submitForReview": "Submit for review"
-    },
-    "verifyViewStates": {
-      "emailVerified": "Email verified",
-      "verifyEmail": "Verify email",
-      "verifying": "Verifying…"
     },
     "addToPlaylistPanelStates": {
       "creating": "Creating…",
@@ -4518,10 +3699,6 @@
       "loading": "Loading…",
       "moreResults": "More results"
     },
-    "dmThreadMessagesStates": {
-      "tryAgain": "Try again",
-      "loadOlderMessages": "Load older messages"
-    },
     "materialGroupsFieldStates": {
       "noGroupsMatchThatSearch": "No groups match that search.",
       "youAreNotInAny": "You are not in any groups yet."
@@ -4529,10 +3706,6 @@
     "materialSetsFieldStates": {
       "noSetsMatchThatSearch": "No sets match that search.",
       "noSetsYet": "No sets yet."
-    },
-    "messageContactsStates": {
-      "followsYou": "Follows you",
-      "youFollow": "You follow"
     },
     "chatMessagesPanelStates": {
       "owner": "Owner",
@@ -4545,12 +3718,6 @@
     "musicBrainzSubmissionAssistantStates": {
       "prepareMusicbrainzRelease": "Prepare MusicBrainz release",
       "prepareMusicbrainzTrack": "Prepare MusicBrainz track"
-    },
-    "mySupportTicketsStates": {
-      "stillNeedHelpReplyingReopens": "Still need help? Replying reopens this request.",
-      "addAReply": "Add a reply…",
-      "sending": "Sending…",
-      "sendReply": "Send reply"
     },
     "platformNewsDialogStates": {
       "saving": "Saving…",
@@ -4567,10 +3734,6 @@
     "searchTrackResultsStates": {
       "buy": "Buy",
       "members": "Members"
-    },
-    "supportContactFormStates": {
-      "sending": "Sending…",
-      "sendMessage": "Send message"
     },
     "uiLabels": {
       "close": "Close",
@@ -4623,9 +3786,6 @@
       "notifications": "Notifications",
       "playOrShiftQueue": "{{play}} · Shift+click to queue",
       "aboutNamed": "About {{name}}"
-    },
-    "messagesView": {
-      "noMessagesYet": "No messages yet"
     },
     "ledgerCategory": {
       "REVENUE_SUBSCRIPTION": "Membership and fan subscriptions",
@@ -4718,25 +3878,14 @@
       "key": "Key",
       "keyPlaceholder": "Am, F#m or 8A"
     },
-    "jamViewText": {
-      "controlGivenUnlocked": "The host has given you control of playback - pausing or resuming your player does it for everyone.",
-      "controlGiven": "The host has given you control of playback."
-    },
     "saveQueueLocalText": {
       "saveLocalPlaylist": "Save local playlist"
     },
     "tagChipInputText": {
       "usedBefore": "Used before:"
     },
-    "supportContactFormText": {
-      "replyTimeWithRequests": "Expect a reply within two business days for engagement and billing questions. Replies show up under Your requests.",
-      "replyTime": "Expect a reply within two business days for engagement and billing questions."
-    },
     "panelHeaderText": {
       "streamManager": "Stream Manager"
-    },
-    "listeningPartyHeroText": {
-      "ended": "This listening party has ended. Thanks for listening."
     },
     "hearthisExportStates": {
       "installBefore": "Install the hearthis.at export plugin (needs hearthis.at Premium) in",
@@ -4957,17 +4106,6 @@
       "tryAgain": "Try again",
       "stationUnavailable": "Station unavailable · {{reason}}"
     },
-    "channelBackdropCardLeftovers": {
-      "stage": "Stage",
-      "tracks": "Tracks",
-      "about": "About",
-      "editBackdropDesign": "Edit backdrop design",
-      "editPlayerDesign": "Edit player design"
-    },
-    "radioScheduleViewLeftovers": {
-      "show": "Show:",
-      "episodeNumber": "— Episode #{{number}}"
-    },
     "playerStoreLeftovers": {
       "addedToQueue_one": "Added {{count}} track to queue",
       "addedToQueue_other": "Added {{count}} tracks to queue",
@@ -5018,9 +4156,6 @@
     },
     "audioRevisionListLeftovers": {
       "couldNotLoadRevisions": "Could not load revisions."
-    },
-    "channelPlaylistBlockLeftovers": {
-      "couldNotLoadPlaylist": "Could not load this playlist."
     },
     "batch54": {
       "unsubscribeInvalid": "This unsubscribe link is invalid or was already used.",
@@ -5198,34 +4333,10 @@
       "movedFanSubs": "Fan subscriptions",
       "movedFanTiers": "Fan tiers"
     },
-    "discussionsViewBatch30": {
-      "newReplyCount_one": "{{count}} new reply",
-      "newReplyCount_other": "{{count}} new replies",
-      "following": "Following",
-      "startedBy": "Started by {{name}}",
-      "lastReplyBy": "last reply by {{name}}",
-      "lastActivity": "last activity",
-      "replyCount_one": "{{count}} reply",
-      "replyCount_other": "{{count}} replies",
-      "filterAll": "All",
-      "filterOpen": "Open",
-      "filterClosed": "Closed"
-    },
-    "discussionTopicViewBatch30": {
-      "openedBy": "Opened by",
-      "replyCount_one": "{{count}} reply",
-      "replyCount_other": "{{count}} replies",
-      "edited": "(edited)",
-      "theReplyBy": "the reply by {{author}}"
-    },
     "tagSearchViewBatch30": {
       "search": "Search",
       "tracksWithThisTag": "Tracks with this tag",
       "noPublicTracksTagged": "No public tracks tagged “{{tag}}” yet"
-    },
-    "subscribeViewBatch30": {
-      "supportGoesStraightTo": "Your support goes straight to {{name}}. It can take a moment for the subscription to show up here.",
-      "pricePerMonth": "{{price}}/mo"
     },
     "stationIdClipFormBatch30": {
       "useSeconds": "Use seconds from the start of the track.",
@@ -5260,25 +4371,6 @@
       "revokeLinkAccess": "Revoke access for link",
       "deleted": "Deleted {{filename}}."
     },
-    "onboardingViewBatch30": {
-      "couldNotCreateChannel": "Could not create your channel.",
-      "couldNotUpdateDomain": "Could not update your domain.",
-      "couldNotSaveProfile": "Could not save your profile.",
-      "finishSetupFailed": "Something went wrong finishing setup. Please try again.",
-      "inviteBandMembersLater": "You can invite full band members later from Studio → Artist → Members.",
-      "slugHint": "lowercase letters, numbers, and -",
-      "slugChecking": "Checking…",
-      "slugAvailable": "Available",
-      "slugTaken": "Already taken",
-      "slugTooShort": "At least 3 characters",
-      "yourChannel": "Your channel:",
-      "yourEmailWillBe": "Your email will be:",
-      "pickGenres": "Pick up to {{max}} genres you make or play — helps listeners find you.",
-      "showFollowers": "Show followers",
-      "showFollowersHint": "Follower count is visible on your public profile.",
-      "showFollowing": "Show following",
-      "showFollowingHint": "Who you follow is visible on your public profile."
-    },
     "advancedTabBatch31": {
       "licenseNone": "No license (default)",
       "licenseAllRightsReserved": "All rights reserved",
@@ -5306,12 +4398,6 @@
       "nameOn": "{{name}} on",
       "emptyInstalled": "Nothing installed yet — check Available below.",
       "emptyAvailable": "Everything here is installed."
-    },
-    "jamViewBatch31": {
-      "invalidLink": "This Jam link is invalid or has ended.",
-      "notOpenJam": "That code is not an open Jam. Check the link, or go back to Listen.",
-      "documentTitle": "{{name}}'s Jam · Tahti",
-      "live": "Live"
     },
     "trackPageBatch31": {
       "buyOrSubscribeWithPrice": "Buy this track ({{price}}) or subscribe to {{name}}'s fan tiers to listen.",
@@ -5357,87 +4443,16 @@
       "localLibrary_one": "Local library: {{formatted}} track on this device",
       "localLibrary_other": "Local library: {{formatted}} tracks on this device"
     },
-    "channelNavigationEditorBatch32": {
-      "singleTabHint": "The tab bar only shows once there's a second tab — with just one, there's nothing to switch between.",
-      "multiTabHint": "Pick which sections appear under each tab. A section left unassigned to every tab always shows, no matter which tab is active.",
-      "tabLabel": "Tab {{number}} label",
-      "tabLabelPlaceholder": "Tab {{number}} label (e.g. Releases)",
-      "tabNumber": "tab {{number}}",
-      "removeName": "Remove {{name}}",
-      "sectionsUnder": "Sections shown under {{name}}"
-    },
-    "emailChangeViewBatch33": {
-      "noToken": "This link has no token. Open the link from the email again.",
-      "linksExpire": "Links work once and expire after 24 hours. Ask for a new one in Settings → Security."
-    },
-    "messagesViewBatch33": {
-      "noAccountFound": "No account found for \"{{query}}\".",
-      "usernamePlaceholder": "username"
-    },
-    "featureRequestsViewBatch33": {
-      "ideaPosted": "Idea posted.",
-      "proposedBy_one": "Proposed by {{name}}, {{count}} comment",
-      "proposedBy_other": "Proposed by {{name}}, {{count}} comments",
-      "mergedInto": "Merged into “{{title}}”",
-      "boardNote": "Board note: {{note}}",
-      "member": "Member"
-    },
     "embedViewsBatch33": {
       "couldNotLoad": "Could not load this embed.",
       "live": "LIVE",
       "offline": "offline"
     },
-    "collectionViewBatch33": {
-      "documentTitle": "{{name}} by {{artist}} on Tahti",
-      "documentDescription": "Listen to {{name}}, a collection by {{artist}} on Tahti.",
-      "by": "by",
-      "collaborative": "(collaborative)"
-    },
     "manageDialogBatch33": {
       "invalidJson": "Not valid JSON."
     },
-    "venueDetailViewBatch33": {
-      "loadError": "Could not load this venue.",
-      "feedCopied": "Calendar feed link copied. Subscribe to it in your calendar app to keep it up to date."
-    },
     "smartLinkViewBatch33": {
       "coverAlt": "{{title}} cover"
-    },
-    "signupPaymentViewBatch33": {
-      "signInToPurchase": "Sign in to purchase Tahti ry membership (€40/year).",
-      "logIn": "Log in →",
-      "membershipActive": "Membership is active.",
-      "membershipActiveNumber": "Membership is active — member #{{number}}.",
-      "accountSettings": "Account settings →",
-      "activated": "Membership activated.",
-      "activatedNumber": "Membership activated — member #{{number}}."
-    },
-    "radioStationViewBatch33": {
-      "logoAlt": "{{name}} logo",
-      "website": "{{name}} website",
-      "programmeGuide": "{{name}} program guide",
-      "noStationsMatch": "No stations match that filter."
-    },
-    "radioScheduleViewBatch33": {
-      "bookingCancelled": "Booking cancelled.",
-      "bookingUpdated": "Booking updated.",
-      "slotBooked": "Slot booked.",
-      "byNameLiveNow": "by {{name}} — live now",
-      "byNameStartingSoon": "by {{name}} — starting soon",
-      "bookedCell": "{{title}} by {{name}}",
-      "bookedCellMine": "{{title}} by {{name}} — click to view",
-      "slotAvailable": "{{date}} at {{time}} — available",
-      "slotUnavailable": "{{date}} at {{time}} — unavailable",
-      "addHour": "+1 hour",
-      "notePlaceholderTalk": "Note (optional) — topic or guests",
-      "notePlaceholderSet": "Note (optional) — what you're playing",
-      "editNoteTalk": "Note — topic or guests",
-      "editNoteSet": "Note — what you're playing",
-      "toBookSlot": "to book a slot on Tahti Radio.",
-      "cancelDescription": "This removes your {{time}} slot on {{date}}. This can't be undone."
-    },
-    "myVenuesViewBatch33": {
-      "noMatch": "No venues match “{{query}}”"
     },
     "eventForm": {
       "postTitle": "Post an event",
@@ -5517,13 +4532,6 @@
       "uploadFailed": "Upload failed.",
       "checkingStatus": "Checking export status…"
     },
-    "venueShowsSectionBatch34": {
-      "chooseStart": "Choose when the show starts.",
-      "endAfterStart": "The show must end after it starts.",
-      "cancelShowOn": "Cancel show on {{when}}",
-      "cancelDescription": "{{when}} will be taken off the venue page and its calendar feed. If an artist booked it, they are notified.",
-      "keepIt": "Keep it"
-    },
     "publishToReleaseSectionBatch34": {
       "noReleaseYet": "You don't have a release yet.",
       "createOneInStudio": "Create one in Studio → Releases",
@@ -5577,10 +4585,6 @@
     "clearQueueConfirmDialogBatch35": {
       "description_one": "This removes {{count}} track from your play queue. This can't be undone.",
       "description_other": "This removes all {{count}} tracks from your play queue. This can't be undone."
-    },
-    "channelPlaylistBlockBatch35": {
-      "pickAnother": "{{error}} Pick another in widget settings, or try again.",
-      "openPlaylist": "Open playlist →"
     },
     "channelChatPanelBatch35": {
       "subscribersOnlyNote": "Only fan subscribers can post here. You can still read along.",
@@ -5710,9 +4714,6 @@
     "radioBookedShowsPanelBatch36": {
       "tomorrow": "Tomorrow"
     },
-    "radioShowEpisodeListBatch36": {
-      "fallbackTitle": "Tahti Radio show"
-    },
     "visualizerModeLabelBatch36": {
       "oscilloscope": "Oscilloscope",
       "spectrum": "Spectrum",
@@ -5792,25 +4793,6 @@
       "sent": "If {{email}} still needs verifying, a new link is on its way.",
       "captchaRequired": "Complete the captcha check first."
     },
-    "verifyFlow": {
-      "checkEmailTitle": "Check your email",
-      "checkEmailBody": "Open the link in the email we sent you to verify your address. No email? Send a new link below.",
-      "verifiedBody": "Your email address is verified. Log in to continue.",
-      "alreadyVerifiedTitle": "Email already verified",
-      "alreadyVerifiedBody": "This link has already been used and your email address is verified. Log in to continue.",
-      "invalidTitle": "This link has expired",
-      "invalidBody": "The verification link is expired or not valid. Enter your email address and we will send you a new one.",
-      "failedTitle": "Could not verify your email",
-      "tryAgain": "Try again",
-      "logIn": "Log in",
-      "emailLabel": "Email address",
-      "resend": "Send a new link",
-      "resendSending": "Sending…",
-      "resendSent": "If that address has an account waiting for verification, a new link is on its way. Check your inbox and spam folder.",
-      "enterCodeManually": "Enter code manually",
-      "manualCodeLabel": "Verification code",
-      "needAccount": "Need an account?"
-    },
     "uploadErrors": {
       "network": "The upload was interrupted. Check your connection and try again.",
       "linkExpired": "The upload link expired before the file was sent. Try again.",
@@ -5877,76 +4859,11 @@
       "timeoutDescription": "The stream didn’t start within {{seconds}} seconds.",
       "unreachableDescription": "Couldn’t reach the stream. It may be offline, or its server may not allow web players."
     },
-    "channelPageItemMeta": {
-      "hero": {
-        "label": "Live stage",
-        "hint": "Visualizer + now playing"
-      },
-      "sound": {
-        "label": "Tracks",
-        "hint": "Published channel tracks"
-      },
-      "about": {
-        "label": "About",
-        "hint": "Bio and profile link"
-      },
-      "links": {
-        "label": "Links",
-        "hint": "Social / outbound links"
-      },
-      "subscribe": {
-        "label": "Subscribe CTA",
-        "hint": "Fan membership pitch"
-      },
-      "stats": {
-        "label": "Stats",
-        "hint": "Public metrics list (followers, plays, downloads)"
-      },
-      "headerStats": {
-        "label": "Header counts",
-        "hint": "Compact followers and plays in the header"
-      },
-      "events": {
-        "label": "Live shows",
-        "hint": "Upcoming & past broadcasts"
-      },
-      "navigation": {
-        "label": "Navigation",
-        "hint": "Section tabs under the player"
-      },
-      "programming": {
-        "label": "Programming",
-        "hint": "Next up + link to the full schedule — radio-channel pages only"
-      },
-      "embed": {
-        "label": "External embed",
-        "hint": "Configured streaming player"
-      },
-      "playlist": {
-        "label": "Playlist",
-        "hint": "Tracks from your library"
-      },
-      "avatar": {
-        "label": "Avatar",
-        "hint": "Profile picture in the backdrop — toggle from Backdrop settings"
-      },
-      "feed": {
-        "label": "Feed",
-        "hint": "Artist updates, filterable, tracklist/cards/both display"
-      }
-    },
     "broadcastPresence": {
       "live": "Live now",
       "preview": "Preview",
       "rotation": "24/7 playing",
       "offline": "Broadcast offline"
-    },
-    "chatActivity": {
-      "none": "No messages",
-      "messages_one": "{{count}} message",
-      "messages_other": "{{count}} messages",
-      "atLeast_one": "{{count}}+ messages",
-      "atLeast_other": "{{count}}+ messages"
     },
     "fanTierPerks": {
       "fanChat": "Fan chat",
@@ -6137,10 +5054,6 @@
       "encodingMany_one": "Encoding {{count}} track…",
       "encodingMany_other": "Encoding {{count}} tracks…"
     },
-    "artistFollow": {
-      "followFailed": "Couldn't follow {{name}}: {{error}}",
-      "unfollowFailed": "Couldn't unfollow {{name}}: {{error}}"
-    },
     "releaseLabels": {
       "typeSingle": "Single",
       "typeEp": "EP",
@@ -6200,13 +5113,6 @@
       "extraCredits": "Extra credits & roles",
       "fanTiersList": "Fan tiers: {{tiers}}",
       "activeRotation": "Active rotation · {{count}}"
-    },
-    "greenRoom30j": {
-      "preShowPreview": "{{name}}'s pre-show preview",
-      "inviteOnly": "Invite-only pre-show preview",
-      "notOpened": "{{name}} has not opened the green room for this broadcast yet.",
-      "nowLive": "{{name}} is now live — the show has moved to the public channel.",
-      "previewTitle": "{{name}} — green room preview"
     },
     "imageAlts30j": {
       "thumbnail": "{{name}} thumbnail",

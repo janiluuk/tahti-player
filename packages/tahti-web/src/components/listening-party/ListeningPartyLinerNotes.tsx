@@ -53,7 +53,7 @@ export function ListeningPartyLinerNotes({
 }: {
   party: ListeningPartyDto;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const { release } = party;
   const creditedTracks = [...party.tracks]
     .sort((a, b) => a.position - b.position)
@@ -67,10 +67,10 @@ export function ListeningPartyLinerNotes({
   }
   return (
     <section
-      aria-label={t('listeningPartyLinerNotes.linerNotes')}
+      aria-label={t('community:listeningPartyLinerNotes.linerNotes')}
       className="flex flex-col gap-4"
     >
-      <Eyebrow>{t('listeningPartyLinerNotes.linerNotes')}</Eyebrow>
+      <Eyebrow>{t('community:listeningPartyLinerNotes.linerNotes')}</Eyebrow>
       {release.commentary ? (
         <p className="text-sm leading-relaxed whitespace-pre-wrap">
           {release.commentary}
@@ -79,11 +79,11 @@ export function ListeningPartyLinerNotes({
       {hasCredits ? (
         <div className="flex flex-col gap-3">
           <h3 className="text-foreground-secondary text-xs tracking-wide uppercase">
-            {t('listeningPartyLinerNotes.credits')}
+            {t('community:listeningPartyLinerNotes.credits')}
           </h3>
           <CreditList
             credits={release.credits}
-            label={t('listeningPartyLinerNotes.releaseCredits')}
+            label={t('community:listeningPartyLinerNotes.releaseCredits')}
           />
           {creditedTracks.map((track) => (
             <div key={track.id} className="flex flex-col gap-1">
@@ -92,9 +92,12 @@ export function ListeningPartyLinerNotes({
               </h4>
               <CreditList
                 credits={track.credits}
-                label={t('listeningPartyLinerNotesLabels.creditsForTitle', {
-                  title: track.title,
-                })}
+                label={t(
+                  'community:listeningPartyLinerNotesLabels.creditsForTitle',
+                  {
+                    title: track.title,
+                  },
+                )}
               />
             </div>
           ))}

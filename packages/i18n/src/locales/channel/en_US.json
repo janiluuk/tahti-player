@@ -665,5 +665,240 @@
   },
   "soundEngagement": {
     "noChannel": "This track has no channel"
+  },
+  "channelComments": {
+    "title": "Comments",
+    "emptyTitle": "No comments yet",
+    "emptyDisabled": "Comments are off for this channel.",
+    "logInToComment": "Log in to comment",
+    "writeAria": "Write a comment",
+    "placeholder": "Say something about this channel…",
+    "removeTitle": "Remove this comment?",
+    "removeFallbackDescription": "The comment leaves this channel.",
+    "commentPosted": "Comment posted.",
+    "commentRemoved": "Comment removed.",
+    "ariaLabel": "Channel comments"
+  },
+  "channelLayersMenu": {
+    "oneClickLayoutsDragHide": "One-click layouts. Drag, hide, and add after applying.",
+    "applied": "Applied",
+    "background": "Background",
+    "bannerPageColorHeaderStyle": "Banner, page color, header style",
+    "playlist": "Playlist",
+    "addAPlaylistFromYour": "Add a playlist from your library. You can add more than one.",
+    "addAnEmbedToThe": "Add an embed to the channel page. Turn sections on and off in Settings on the channel header.",
+    "noEmbedsToAdd": "No embeds to add.",
+    "lookControlsUnavailable": "Look controls unavailable.",
+    "dragToReorder": "Drag to reorder",
+    "removeFromPage": "Remove from page"
+  },
+  "showEpisodeList": {
+    "showDetails": "Show details",
+    "listenToRecording": "Listen to recording",
+    "greenRoom": "Green room",
+    "openGreenRoom": "Open green room"
+  },
+  "channelLinksEditor": {
+    "useAnHttpSOr": "Use an http(s) or mailto: link",
+    "addLink": "Add link",
+    "labelEGBandcamp": "Label (e.g. Bandcamp)",
+    "removeLink": "Remove link"
+  },
+  "channelElementEditor": {
+    "channelLookEditor": "Channel look editor",
+    "section": "Section",
+    "previousSection": "Previous section",
+    "nextSection": "Next section",
+    "editingLabel": "Editing {{label}}"
+  },
+  "channelNavigationEditor": {
+    "addAnotherBlockToThe": "Add another block to the page first, then assign it to a tab here.",
+    "addTab": "Add tab",
+    "removeTab": "Remove tab"
+  },
+  "channelPlaylistPicker": {
+    "loadingPlaylists": "Loading playlists…",
+    "playlist": "Playlist"
+  },
+  "autoplayUnmuteNotice": {
+    "thisChannelIsPlayingMuted": "This channel is playing muted.",
+    "unmute": "Unmute"
+  },
+  "channelLayersMenuMore": {
+    "presets": "Presets",
+    "layers": "Layers",
+    "settings": "Settings"
+  },
+  "channelLookElements": {
+    "releases": "Releases",
+    "fullDiscographyOnTheArtist": "Full discography on the artist page.",
+    "tracks": "Tracks",
+    "latest": "Latest",
+    "newestReleasesHighlightedOnThe": "Newest releases highlighted on the music tab.",
+    "feed": "Feed",
+    "artistUpdatesAndCreditsOn": "Artist updates and credits on the public page.",
+    "news": "News",
+    "pinnedChannelAnnouncements": "Pinned channel announcements.",
+    "player": "Player",
+    "liveStageVisualizerGradientAnd": "Live stage, visualizer, gradient, and now-playing overlay.",
+    "bioWidgets": "Bio & widgets",
+    "fullBioDiscoWidgetsAnd": "Full bio, disco widgets, and studio links on the artist page.",
+    "liveShows": "Live shows",
+    "upcomingAndPastTahtiRadio": "Upcoming and past Tahti Radio broadcasts.",
+    "gallery": "Gallery",
+    "pressKitImageGalleryTab": "Press-kit image gallery tab on the artist page.",
+    "background": "Background",
+    "pageBannerHeaderStyleAnd": "Page banner, header style, and colors behind the channel."
+  },
+  "channelPageLayout": {
+    "releases": "Releases",
+    "shows": "Shows",
+    "announcements": "Announcements",
+    "minimalSolidPage": "Minimal solid page.",
+    "liveStageForward": "Live stage forward.",
+    "catalogUpFront": "Catalog up front.",
+    "onAirTahtiLook": "On-air Tahti look."
+  },
+  "nowPlayingOverlayPresets": {
+    "coverThumbnailWithStackedTitle": "Cover thumbnail with stacked title and artist, bottom-left.",
+    "titleAndArtistCenteredTogether": "Title and artist centered together over the artwork.",
+    "oneCompactLineLetsThe": "One compact line — lets the artwork or visualizer breathe.",
+    "titleBottomLeftArtistBottom": "Title bottom-left, artist bottom-right, cover top-right."
+  },
+  "channelLayersMenuLabels": {
+    "dragLabel": "Drag {{label}}",
+    "removeLabelFromPage": "Remove {{label}} from page"
+  },
+  "rssFeedButtonLabels": {
+    "copyTheLabel": "Copy the {{label}}"
+  },
+  "channelBlocksSectionText": {
+    "channelBlocks": "Channel blocks",
+    "channelLogo": "Channel logo"
+  },
+  "entityStats": {
+    "followers_one": "Follower",
+    "followers_other": "Followers",
+    "following_one": "Following",
+    "following_other": "Following",
+    "tracks_one": "Track",
+    "tracks_other": "Tracks",
+    "plays_one": "Play",
+    "plays_other": "Plays",
+    "likes_one": "Like",
+    "likes_other": "Likes",
+    "downloads_one": "Download",
+    "downloads_other": "Downloads",
+    "playlists_one": "Playlist",
+    "playlists_other": "Playlists"
+  },
+  "channelBackdropCardText": {
+    "channelNavigation": "Channel navigation"
+  },
+  "nowPlayingOverlayText": {
+    "nowPlaying": "Now playing"
+  },
+  "channelElementEditorStates": {
+    "hiddenFromYourPage": "Hidden from your page",
+    "visibleOnYourPage": "Visible on your page"
+  },
+  "channelLayersMenuStates": {
+    "addAPlaylistOrAnother": "Add a playlist or another section to your page.",
+    "startWithALayoutThen": "Start with a layout, then make it your own."
+  },
+  "channelLinksEditorStates": {
+    "showOnChannel": "Show on channel",
+    "hideFromChannel": "Hide from channel",
+    "showLinkOnChannel": "Show link on channel",
+    "hideLinkFromChannel": "Hide link from channel"
+  },
+  "channelPlaylistBlockStates": {
+    "thisPlaylistCouldNotBe": "This playlist could not be loaded. Pick another in widget settings.",
+    "thisPlaylistIsPrivateOr": "This playlist is private or was removed."
+  },
+  "channelBackdropCardLeftovers": {
+    "stage": "Stage",
+    "tracks": "Tracks",
+    "about": "About",
+    "editBackdropDesign": "Edit backdrop design",
+    "editPlayerDesign": "Edit player design"
+  },
+  "channelPlaylistBlockLeftovers": {
+    "couldNotLoadPlaylist": "Could not load this playlist."
+  },
+  "channelNavigationEditorBatch32": {
+    "singleTabHint": "The tab bar only shows once there's a second tab — with just one, there's nothing to switch between.",
+    "multiTabHint": "Pick which sections appear under each tab. A section left unassigned to every tab always shows, no matter which tab is active.",
+    "tabLabel": "Tab {{number}} label",
+    "tabLabelPlaceholder": "Tab {{number}} label (e.g. Releases)",
+    "tabNumber": "tab {{number}}",
+    "removeName": "Remove {{name}}",
+    "sectionsUnder": "Sections shown under {{name}}"
+  },
+  "channelPlaylistBlockBatch35": {
+    "pickAnother": "{{error}} Pick another in widget settings, or try again.",
+    "openPlaylist": "Open playlist →"
+  },
+  "channelPageItemMeta": {
+    "hero": {
+      "label": "Live stage",
+      "hint": "Visualizer + now playing"
+    },
+    "sound": {
+      "label": "Tracks",
+      "hint": "Published channel tracks"
+    },
+    "about": {
+      "label": "About",
+      "hint": "Bio and profile link"
+    },
+    "links": {
+      "label": "Links",
+      "hint": "Social / outbound links"
+    },
+    "subscribe": {
+      "label": "Subscribe CTA",
+      "hint": "Fan membership pitch"
+    },
+    "stats": {
+      "label": "Stats",
+      "hint": "Public metrics list (followers, plays, downloads)"
+    },
+    "headerStats": {
+      "label": "Header counts",
+      "hint": "Compact followers and plays in the header"
+    },
+    "events": {
+      "label": "Live shows",
+      "hint": "Upcoming & past broadcasts"
+    },
+    "navigation": {
+      "label": "Navigation",
+      "hint": "Section tabs under the player"
+    },
+    "programming": {
+      "label": "Programming",
+      "hint": "Next up + link to the full schedule — radio-channel pages only"
+    },
+    "embed": {
+      "label": "External embed",
+      "hint": "Configured streaming player"
+    },
+    "playlist": {
+      "label": "Playlist",
+      "hint": "Tracks from your library"
+    },
+    "avatar": {
+      "label": "Avatar",
+      "hint": "Profile picture in the backdrop — toggle from Backdrop settings"
+    },
+    "feed": {
+      "label": "Feed",
+      "hint": "Artist updates, filterable, tracklist/cards/both display"
+    }
+  },
+  "artistFollow": {
+    "followFailed": "Couldn't follow {{name}}: {{error}}",
+    "unfollowFailed": "Couldn't unfollow {{name}}: {{error}}"
   }
 }

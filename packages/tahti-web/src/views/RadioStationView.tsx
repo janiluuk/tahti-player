@@ -73,7 +73,7 @@ export function RadioStationView({ stationId }: { stationId: string }) {
 }
 
 function CatalogRadioStationView({ stationId }: { stationId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   const base = radioStation(stationId);
   const stationOverrides = useListenerWidgetsStore((s) => s.stationOverrides);
   const override = stationOverrides[stationId];
@@ -179,7 +179,9 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
           <div className="group relative shrink-0" data-testid="station-cover">
             <MediaArtwork
               src={station.logoUrl}
-              alt={t('radioStationViewBatch33.logoAlt', { name: station.name })}
+              alt={t('radio:radioStationViewBatch33.logoAlt', {
+                name: station.name,
+              })}
               size="lg"
               onPlay={playable ? togglePlay : undefined}
               isPlaying={playing}
@@ -274,7 +276,7 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
                     rel="noreferrer noopener"
                     size="icon-sm"
                     variant="secondary"
-                    aria-label={t('radioStationViewBatch33.website', {
+                    aria-label={t('radio:radioStationViewBatch33.website', {
                       name: station.name,
                     })}
                     data-testid="station-website"
@@ -292,9 +294,12 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
                     rel="noreferrer noopener"
                     size="icon-sm"
                     variant="secondary"
-                    aria-label={t('radioStationViewBatch33.programmeGuide', {
-                      name: station.name,
-                    })}
+                    aria-label={t(
+                      'radio:radioStationViewBatch33.programmeGuide',
+                      {
+                        name: station.name,
+                      },
+                    )}
                   >
                     <CalendarDaysIcon size={16} aria-hidden />
                   </ButtonAnchor>
@@ -334,7 +339,7 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
         }))}
         labels={{
           filterPlaceholder: t('listen.filterStations'),
-          nothingFound: t('radioStationViewBatch33.noStationsMatch'),
+          nothingFound: t('radio:radioStationViewBatch33.noStationsMatch'),
         }}
         filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
         renderItem={(item) => {

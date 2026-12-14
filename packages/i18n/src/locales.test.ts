@@ -7,10 +7,14 @@ import {
   SUPPORTED_LOCALES,
   toBcp47,
 } from './locales';
+import account_en_US from './locales/account/en_US.json';
+import account_fi_FI from './locales/account/fi_FI.json';
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
 import channel_en_US from './locales/channel/en_US.json';
 import channel_fi_FI from './locales/channel/fi_FI.json';
+import community_en_US from './locales/community/en_US.json';
+import community_fi_FI from './locales/community/fi_FI.json';
 import de_DE from './locales/de_DE.json';
 import discover_en_US from './locales/discover/en_US.json';
 import discover_fi_FI from './locales/discover/fi_FI.json';
@@ -18,10 +22,14 @@ import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
 import governance_en_US from './locales/governance/en_US.json';
 import governance_fi_FI from './locales/governance/fi_FI.json';
+import help_en_US from './locales/help/en_US.json';
+import help_fi_FI from './locales/help/fi_FI.json';
 import library_en_US from './locales/library/en_US.json';
 import library_fi_FI from './locales/library/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
 import listen_fi_FI from './locales/listen/fi_FI.json';
+import radio_en_US from './locales/radio/en_US.json';
+import radio_fi_FI from './locales/radio/fi_FI.json';
 import settings_en_US from './locales/settings/en_US.json';
 import settings_fi_FI from './locales/settings/fi_FI.json';
 import studio_en_US from './locales/studio/en_US.json';
@@ -339,6 +347,76 @@ describe('channel namespace', () => {
       expect(collectKeys(channel_fi_FI[group])).toEqual(
         collectKeys(channel_en_US[group]),
       );
+    }
+  });
+});
+
+describe('help, community, radio and account namespaces', () => {
+  const namespaces = {
+    help: [help_en_US, help_fi_FI],
+    community: [community_en_US, community_fi_FI],
+    radio: [radio_en_US, radio_fi_FI],
+    account: [account_en_US, account_fi_FI],
+  } as const;
+  const others = [
+    en_US.web,
+    admin_en_US,
+    studio_en_US,
+    listen_en_US,
+    discover_en_US,
+    governance_en_US,
+    settings_en_US,
+    library_en_US,
+    channel_en_US,
+  ];
+
+  for (const [name, [english, finnish]] of Object.entries(namespaces)) {
+    it(`keeps ${name} out of every bundled locale catalog file`, () => {
+      expect(Object.keys(en_US)).not.toContain(name);
+      expect(Object.keys(fi_FI)).not.toContain(name);
+    });
+
+    it(`shares no ${name} group with any other namespace`, () => {
+      const taken = new Set([
+        ...others.flatMap((catalog) => Object.keys(catalog)),
+        ...Object.entries(namespaces)
+          .filter(([other]) => other !== name)
+          .flatMap(([, [catalog]]) => Object.keys(catalog)),
+      ]);
+      expect(Object.keys(english).filter((group) => taken.has(group))).toEqual(
+        [],
+      );
+    });
+
+    it(`has the same ${name} keys in Finnish as in English`, () => {
+      const englishKeys = collectKeys(english);
+      const finnishKeys = collectKeys(finnish);
+      expect(englishKeys.filter((key) => !finnishKeys.includes(key))).toEqual(
+        [],
+      );
+      expect(finnishKeys.filter((key) => !englishKeys.includes(key))).toEqual(
+        [],
+      );
+    });
+  }
+
+  it('owns the Help, Onboarding, Messages, Radio schedule and Subscribe groups', () => {
+    expect(Object.keys(help_en_US)).toEqual(
+      expect.arrayContaining(['helpHub', 'helpView', 'onboarding']),
+    );
+    expect(Object.keys(community_en_US)).toEqual(
+      expect.arrayContaining(['dm', 'jamView', 'discussionsPage']),
+    );
+    expect(Object.keys(radio_en_US)).toContain('radioScheduleView');
+    expect(Object.keys(account_en_US)).toContain('subscribeView');
+    for (const group of [
+      'helpHub',
+      'dm',
+      'radioScheduleView',
+      'subscribeView',
+    ]) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
     }
   });
 });

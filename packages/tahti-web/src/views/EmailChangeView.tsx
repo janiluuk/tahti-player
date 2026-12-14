@@ -16,7 +16,7 @@ function tokenFromSearch(): string {
 /** Opened from the link sent to a new account address: confirms the change
  * straight away, signed in or not. */
 export function EmailChangeView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const user = useAuthStore((s) => s.user);
   const [state, setState] = useState<
     | { kind: 'working' }
@@ -29,7 +29,7 @@ export function EmailChangeView() {
     if (!token) {
       setState({
         kind: 'error',
-        error: t('emailChangeViewBatch33.noToken'),
+        error: t('account:emailChangeViewBatch33.noToken'),
       });
       return;
     }
@@ -53,12 +53,12 @@ export function EmailChangeView() {
     <div className="mx-auto flex max-w-md flex-col gap-4">
       <h1 className="font-display text-3xl font-extrabold tracking-tight">
         {state.kind === 'done'
-          ? t('emailChangeViewStates.emailChanged')
-          : t('emailChangeViewStates.confirmNewEmail')}
+          ? t('account:emailChangeViewStates.emailChanged')
+          : t('account:emailChangeViewStates.confirmNewEmail')}
       </h1>
       {state.kind === 'working' ? (
         <InlineLoader
-          label={t('emailChangeViewText.confirmingYourNewAddress')}
+          label={t('account:emailChangeViewText.confirmingYourNewAddress')}
         />
       ) : null}
       {state.kind === 'done' ? (
@@ -72,8 +72,8 @@ export function EmailChangeView() {
             params={user ? { section: 'account' } : undefined}
           >
             {user
-              ? t('emailChangeViewStates.backToSettings')
-              : t('emailChangeViewStates.signIn')}
+              ? t('account:emailChangeViewStates.backToSettings')
+              : t('account:emailChangeViewStates.signIn')}
           </ButtonLink>
         </>
       ) : null}
@@ -81,7 +81,7 @@ export function EmailChangeView() {
         <>
           <InlineError>{state.error}</InlineError>
           <p className="text-foreground-secondary text-sm">
-            {t('emailChangeViewBatch33.linksExpire')}
+            {t('account:emailChangeViewBatch33.linksExpire')}
           </p>
         </>
       ) : null}

@@ -25,7 +25,7 @@ export function ChannelComments({
   slug: string;
   isOwner: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const user = useAuthStore((s) => s.user);
   const openAuth = useAuthModalStore((s) => s.open);
   const [comments, setComments] = useState<TrackComment[] | null>(null);
@@ -68,9 +68,9 @@ export function ChannelComments({
     }
     const created = result.data;
     setComments((current) => [...(current ?? []), created]);
-    toastWithUndo(t('channelComments.commentPosted'), {
+    toastWithUndo(t('channel:channelComments.commentPosted'), {
       undo: () => deleteComment(created.id),
-      undoneMessage: t('channelComments.commentRemoved'),
+      undoneMessage: t('channel:channelComments.commentRemoved'),
       onUndone: () => {
         setComments((current) =>
           (current ?? []).filter((comment) => comment.id !== created.id),
@@ -110,10 +110,10 @@ export function ChannelComments({
   return (
     <section
       className="flex flex-col gap-3"
-      aria-label={t('channelComments.ariaLabel')}
+      aria-label={t('channel:channelComments.ariaLabel')}
     >
       <h2 className="text-sm font-semibold tracking-wide uppercase">
-        {t('channelComments.title')}
+        {t('channel:channelComments.title')}
       </h2>
       {comments.length === 0 ? (
         <p
@@ -122,7 +122,7 @@ export function ChannelComments({
         >
           {enabled
             ? t('commentComposer.noComments')
-            : t('channelComments.emptyDisabled')}
+            : t('channel:channelComments.emptyDisabled')}
         </p>
       ) : (
         <ul className="flex flex-col gap-4" data-testid="channel-comments">
@@ -149,7 +149,7 @@ export function ChannelComments({
       {!enabled ? (
         comments.length > 0 ? (
           <p className="text-foreground-secondary text-sm">
-            {t('channelComments.emptyDisabled')}
+            {t('channel:channelComments.emptyDisabled')}
           </p>
         ) : null
       ) : user ? (
@@ -162,8 +162,8 @@ export function ChannelComments({
           question={
             isOwner ? undefined : { checked: asking, onChange: setAsking }
           }
-          ariaLabel={t('channelComments.writeAria')}
-          placeholder={t('channelComments.placeholder')}
+          ariaLabel={t('channel:channelComments.writeAria')}
+          placeholder={t('channel:channelComments.placeholder')}
           data-testid="channel-comments-composer"
         />
       ) : (
@@ -173,15 +173,16 @@ export function ChannelComments({
           className="self-start"
           onClick={() => openAuth('login')}
         >
-          {t('channelComments.logInToComment')}
+          {t('channel:channelComments.logInToComment')}
         </Button>
       )}
       <ConfirmDialog
         isOpen={pendingDeleteId !== null}
         destructive
-        title={t('channelComments.removeTitle')}
+        title={t('channel:channelComments.removeTitle')}
         description={
-          pendingComment?.body ?? t('channelComments.removeFallbackDescription')
+          pendingComment?.body ??
+          t('channel:channelComments.removeFallbackDescription')
         }
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingDeleteId(null)}

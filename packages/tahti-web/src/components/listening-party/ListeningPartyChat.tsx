@@ -20,10 +20,10 @@ export function ListeningPartyChat({
   slowModeSec?: number;
   hostControls?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   return (
     <section
-      aria-label={t('listeningPartyChatText.partyChat')}
+      aria-label={t('community:listeningPartyChatText.partyChat')}
       className="flex flex-col gap-3"
     >
       <Eyebrow tone="green">Chat · {channelName}</Eyebrow>

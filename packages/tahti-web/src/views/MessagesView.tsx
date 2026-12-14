@@ -32,7 +32,7 @@ import { useAuthStore } from '../stores/authStore';
 export function MessagesView({
   threadId: threadIdProp,
 }: { threadId?: string } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const routeParams = useParams({ strict: false }) as { id?: string };
   const threadId = threadIdProp ?? routeParams.id;
   const user = useAuthStore((s) => s.user);
@@ -198,18 +198,18 @@ export function MessagesView({
   if (!user) {
     return (
       <ViewShell
-        title={t('messagesPage.messages')}
+        title={t('community:messagesPage.messages')}
         data-testid="messages-view"
         classes={{ root: 'px-0 pt-0 mx-auto max-w-4xl' }}
       >
         <p className="text-foreground-secondary text-sm">
-          {t('messagesPage.signInToReadDms')}
+          {t('community:messagesPage.signInToReadDms')}
         </p>
         <Button
           size="sm"
           onClick={() => useAuthModalStore.getState().open('login')}
         >
-          {t('messagesPage.logIn')}
+          {t('community:messagesPage.logIn')}
         </Button>
       </ViewShell>
     );
@@ -217,7 +217,7 @@ export function MessagesView({
 
   return (
     <ViewShell
-      title={t('messagesPage.messages')}
+      title={t('community:messagesPage.messages')}
       data-testid="messages-view"
       classes={{ root: 'px-0 pt-0 mx-auto max-w-4xl' }}
     >
@@ -237,7 +237,9 @@ export function MessagesView({
                   (u) => u.username.toLowerCase() === query.toLowerCase(),
                 ) ?? r.data[0];
               if (!match) {
-                setMsg(t('messagesViewBatch33.noAccountFound', { query }));
+                setMsg(
+                  t('community:messagesViewBatch33.noAccountFound', { query }),
+                );
                 return;
               }
               setComposeUser(match.username);
@@ -250,10 +252,12 @@ export function MessagesView({
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              label={t('messagesPage.findOrMessage')}
+              label={t('community:messagesPage.findOrMessage')}
               value={composeUser}
               onChange={(e) => setComposeUser(e.target.value)}
-              placeholder={t('messagesViewBatch33.usernamePlaceholder')}
+              placeholder={t(
+                'community:messagesViewBatch33.usernamePlaceholder',
+              )}
             />
           </div>
           <Button
@@ -261,7 +265,7 @@ export function MessagesView({
             size="sm"
             disabled={starting || !composeUser.trim()}
           >
-            {t('messagesPage.message')}
+            {t('community:messagesPage.message')}
           </Button>
         </form>
 
@@ -295,7 +299,7 @@ export function MessagesView({
                       size="sm"
                       variant="secondary"
                     >
-                      {t('messagesPage.browseArtists')}
+                      {t('community:messagesPage.browseArtists')}
                     </ButtonLink>
                   }
                 />
@@ -329,7 +333,8 @@ export function MessagesView({
                         <DmRoleBadge role={c.otherUser.channelRole} />
                       </span>
                       <span className="text-foreground-secondary truncate text-xs">
-                        {c.lastMessage?.body ?? t('messagesView.noMessagesYet')}
+                        {c.lastMessage?.body ??
+                          t('community:messagesView.noMessagesYet')}
                       </span>
                     </span>
                   </Button>
@@ -351,8 +356,10 @@ export function MessagesView({
                   title={t('empties.selectAConversation')}
                   description={
                     inbox.length === 0
-                      ? t('messagesViewStates.searchForSomeoneAboveOr')
-                      : t('messagesViewStates.pickAThreadFromThe')
+                      ? t(
+                          'community:messagesViewStates.searchForSomeoneAboveOr',
+                        )
+                      : t('community:messagesViewStates.pickAThreadFromThe')
                   }
                   action={
                     inbox.length === 0 ? (
@@ -362,7 +369,7 @@ export function MessagesView({
                         size="sm"
                         variant="secondary"
                       >
-                        {t('messagesPage.browseArtists')}
+                        {t('community:messagesPage.browseArtists')}
                       </ButtonLink>
                     ) : undefined
                   }
@@ -406,7 +413,7 @@ export function MessagesView({
                     role="status"
                     className="border-border text-foreground-secondary border-t p-3 text-sm"
                   >
-                    {t('messagesPage.youBlockedThisAccountUnblock')}
+                    {t('community:messagesPage.youBlockedThisAccountUnblock')}
                   </p>
                 ) : other?.available === false ? (
                   <p
@@ -425,14 +432,14 @@ export function MessagesView({
                   >
                     <Input
                       enterKeyHint="send"
-                      aria-label={t('messagesPage.message')}
+                      aria-label={t('community:messagesPage.message')}
                       value={body}
                       onChange={(e) => setBody(e.target.value)}
-                      placeholder={t('messagesPage.writeAMessage')}
+                      placeholder={t('community:messagesPage.writeAMessage')}
                       size="sm"
                     />
                     <Button size="sm" disabled={!body.trim()} type="submit">
-                      {t('messagesPage.send')}
+                      {t('community:messagesPage.send')}
                     </Button>
                   </form>
                 )}

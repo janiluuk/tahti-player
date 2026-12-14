@@ -50,7 +50,7 @@ function matchesFilter(topic: DiscussionTopic, filter: TopicFilter): boolean {
 }
 
 function TopicRow({ topic }: { topic: DiscussionTopic }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const unread = Boolean(topic.unreadCount);
   return (
     <li>
@@ -68,7 +68,10 @@ function TopicRow({ topic }: { topic: DiscussionTopic }) {
           )}
         >
           {topic.pinned ? (
-            <PinIcon size={16} aria-label={t('discussionsPage.pinned')} />
+            <PinIcon
+              size={16}
+              aria-label={t('community:discussionsPage.pinned')}
+            />
           ) : (
             <MessagesSquareIcon size={16} aria-hidden />
           )}
@@ -85,14 +88,14 @@ function TopicRow({ topic }: { topic: DiscussionTopic }) {
             </span>
             {unread ? (
               <Badge variant="pill" color="orange">
-                {t('discussionsViewBatch30.newReplyCount', {
+                {t('community:discussionsViewBatch30.newReplyCount', {
                   count: topic.unreadCount,
                 })}
               </Badge>
             ) : null}
             {topic.status === 'CLOSED' ? (
               <Badge variant="pill" color="secondary">
-                {t('discussionsPage.closed')}
+                {t('community:discussionsPage.closed')}
               </Badge>
             ) : null}
             {topic.following ? (
@@ -100,32 +103,34 @@ function TopicRow({ topic }: { topic: DiscussionTopic }) {
                 {topic.muted ? (
                   <>
                     <BellOffIcon size={12} aria-hidden />{' '}
-                    {t('discussionsPage.muted')}
+                    {t('community:discussionsPage.muted')}
                   </>
                 ) : (
-                  t('discussionsViewBatch30.following')
+                  t('community:discussionsViewBatch30.following')
                 )}
               </Badge>
             ) : null}
           </span>
           <span className="text-foreground-secondary flex flex-wrap items-center gap-x-1 text-xs">
             <span>
-              {t('discussionsViewBatch30.startedBy', {
+              {t('community:discussionsViewBatch30.startedBy', {
                 name: topic.createdBy,
               })}{' '}
               ·{' '}
               {topic.lastReplyBy
-                ? t('discussionsViewBatch30.lastReplyBy', {
+                ? t('community:discussionsViewBatch30.lastReplyBy', {
                     name: topic.lastReplyBy,
                   })
-                : t('discussionsViewBatch30.lastActivity')}
+                : t('community:discussionsViewBatch30.lastActivity')}
             </span>
             <ListingDate value={topic.lastPostAt} />
           </span>
         </span>
         <span className="text-foreground-secondary flex shrink-0 items-center gap-1 self-center text-xs">
           <MessageSquareIcon size={14} aria-hidden />
-          {t('discussionsViewBatch30.replyCount', { count: topic.postCount })}
+          {t('community:discussionsViewBatch30.replyCount', {
+            count: topic.postCount,
+          })}
         </span>
       </Link>
     </li>
@@ -133,7 +138,7 @@ function TopicRow({ topic }: { topic: DiscussionTopic }) {
 }
 
 export function DiscussionsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const user = useAuthStore((s) => s.user);
   const [topics, setTopics] = useState<DiscussionTopic[]>([]);
   const [loading, setLoading] = useState(true);
@@ -162,22 +167,25 @@ export function DiscussionsView() {
 
   const retry = () => setAttempt((n) => n + 1);
   const filterLabels: Record<TopicFilter, string> = {
-    all: t('discussionsViewBatch30.filterAll'),
-    open: t('discussionsViewBatch30.filterOpen'),
-    following: t('discussionsViewBatch30.following'),
-    closed: t('discussionsViewBatch30.filterClosed'),
+    all: t('community:discussionsViewBatch30.filterAll'),
+    open: t('community:discussionsViewBatch30.filterOpen'),
+    following: t('community:discussionsViewBatch30.following'),
+    closed: t('community:discussionsViewBatch30.filterClosed'),
   };
   const filters = FILTER_IDS.map((id) => ({ id, label: filterLabels[id] }));
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <PageBackLink to="/governance" label={t('discussionsPage.governance')} />
+      <PageBackLink
+        to="/governance"
+        label={t('community:discussionsPage.governance')}
+      />
       <ViewShell
-        title={t('discussionsPage.discussions')}
+        title={t('community:discussionsPage.discussions')}
         classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
       >
         <p className="text-foreground-secondary text-sm">
-          {t('discussionsPage.topicsTheBoardOpenedFor')}
+          {t('community:discussionsPage.topicsTheBoardOpenedFor')}
         </p>
         {!user ? (
           <PageEmpty
@@ -188,7 +196,7 @@ export function DiscussionsView() {
               <Button
                 onClick={() => useAuthModalStore.getState().open('login')}
               >
-                {t('discussionsPage.signIn')}
+                {t('community:discussionsPage.signIn')}
               </Button>
             }
           />
@@ -217,7 +225,7 @@ export function DiscussionsView() {
               />
             ) : (
               <GovernancePanel
-                title={t('discussionsPage.discussionTopics')}
+                title={t('community:discussionsPage.discussionTopics')}
                 icon={MessagesSquareIcon}
                 accent="cyan"
               >
@@ -226,7 +234,9 @@ export function DiscussionsView() {
                     items={filters}
                     selected={filter}
                     onChange={(id) => setFilter(id as TopicFilter)}
-                    aria-label={t('discussionsPage.filterDiscussions')}
+                    aria-label={t(
+                      'community:discussionsPage.filterDiscussions',
+                    )}
                   />
                   {topics.some((topic) => topic.unreadCount) ? (
                     <Button
@@ -244,7 +254,7 @@ export function DiscussionsView() {
                         })
                       }
                     >
-                      {t('discussionsPage.markAllRead')}
+                      {t('community:discussionsPage.markAllRead')}
                     </Button>
                   ) : null}
                 </div>
@@ -259,14 +269,14 @@ export function DiscussionsView() {
                         variant="secondary"
                         onClick={() => setFilter('all')}
                       >
-                        {t('discussionsPage.showAll')}
+                        {t('community:discussionsPage.showAll')}
                       </Button>
                     }
                   />
                 ) : (
                   <ul
                     className="divide-border flex flex-col divide-y"
-                    aria-label={t('discussionsPage.discussionTopics')}
+                    aria-label={t('community:discussionsPage.discussionTopics')}
                   >
                     {shown.map((topic) => (
                       <TopicRow key={topic.id} topic={topic} />

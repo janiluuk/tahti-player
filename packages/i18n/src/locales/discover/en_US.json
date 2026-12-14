@@ -313,5 +313,108 @@
   },
   "uxFollowupsListen": {
     "editLayout": "Edit layout"
+  },
+  "venueRegister": {
+    "goToMyVenues": "Go to My venues",
+    "registerAVenue": "Register a venue",
+    "submitted": "Submitted",
+    "allVenues": "All venues",
+    "urlSlug": "URL slug",
+    "venueName": "Venue name",
+    "streetAddress": "Street address",
+    "city": "City",
+    "countryCode": "Country code",
+    "capacityOptional": "Capacity (optional)",
+    "descriptionOptional": "Description (optional)",
+    "venueImage": "Venue image",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
+    "coverArt": "Cover art",
+    "venueWebsiteOptional": "Venue website (optional)",
+    "logInLink": "Log in →"
+  },
+  "venueDetails": {
+    "cancel": "Cancel",
+    "name": "Name",
+    "streetAddress": "Street address",
+    "city": "City",
+    "capacity": "Capacity",
+    "description": "Description"
+  },
+  "myVenuesView": {
+    "publicPage": "Public page",
+    "itAppearsInTheVenue": "It appears in the venue directory once the board has verified it.",
+    "registerAVenue": "Register a venue",
+    "logIn": "Log in",
+    "clearSearch": "Clear search",
+    "myVenues": "My venues",
+    "allVenues": "All venues",
+    "searchVenues": "Search venues…",
+    "searchVenues2": "Search venues"
+  },
+  "venueDetailView": {
+    "browseVenues": "Browse venues",
+    "thisVenueHasnAposT": "This venue hasn't added a description yet.",
+    "venueWebsite": "Venue website",
+    "upcomingShows": "Upcoming shows",
+    "addToCalendar": "Add to calendar",
+    "liveNow": "Live now",
+    "allVenues": "All venues",
+    "copyCalendarFeedLink": "Copy calendar feed link"
+  },
+  "venueShowsSection": {
+    "upcomingShows": "Upcoming shows",
+    "cancelShow": "Cancel show",
+    "cancel": "Cancel",
+    "bookAShow": "Book a show",
+    "cancelThisShow": "Cancel this show?",
+    "starts": "Starts",
+    "endsOptional": "Ends (optional)",
+    "whatIsOnOptional": "What is on (optional)",
+    "stateScheduled": "Scheduled",
+    "stateLive": "Live",
+    "stateEnded": "Ended",
+    "stateCanceled": "Canceled"
+  },
+  "venueDetailViewLabels": {
+    "noVerifiedVenueMatchesSlug": "No verified venue matches \"{{slug}}\"."
+  },
+  "myVenuesViewLabels": {
+    "editName": "Edit {{name}}"
+  },
+  "venueRecordingsText": {
+    "recordedHere": "Recorded here"
+  },
+  "venueDetailViewFields": {
+    "capacity": "Capacity"
+  },
+  "venueDetailsFormStates": {
+    "saving": "Saving…",
+    "saveDetails": "Save details"
+  },
+  "venueShowsSectionStates": {
+    "booking": "Booking…",
+    "bookTheShow": "Book the show"
+  },
+  "myVenuesViewStates": {
+    "verified": "Verified",
+    "waitingForBoardVerification": "Waiting for board verification"
+  },
+  "venueRegisterViewStates": {
+    "submitting": "Submitting…",
+    "submitForReview": "Submit for review"
+  },
+  "venueDetailViewBatch33": {
+    "loadError": "Could not load this venue.",
+    "feedCopied": "Calendar feed link copied. Subscribe to it in your calendar app to keep it up to date."
+  },
+  "myVenuesViewBatch33": {
+    "noMatch": "No venues match “{{query}}”"
+  },
+  "venueShowsSectionBatch34": {
+    "chooseStart": "Choose when the show starts.",
+    "endAfterStart": "The show must end after it starts.",
+    "cancelShowOn": "Cancel show on {{when}}",
+    "cancelDescription": "{{when}} will be taken off the venue page and its calendar feed. If an artist booked it, they are notified.",
+    "keepIt": "Keep it"
   }
 }

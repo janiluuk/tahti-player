@@ -21,7 +21,7 @@ export function VenueDetailsForm({
   onSaved: (venue: MyVenue) => void;
   onCancel: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const descriptionId = useId();
   const [name, setName] = useState(venue.name);
   const [address, setAddress] = useState(venue.address);
@@ -75,27 +75,27 @@ export function VenueDetailsForm({
     >
       <Input
         autoComplete="off"
-        label={t('venueDetails.name')}
+        label={t('discover:venueDetails.name')}
         value={name}
         maxLength={120}
         onChange={(e) => setName(e.target.value)}
       />
       <Input
         autoComplete="off"
-        label={t('venueDetails.streetAddress')}
+        label={t('discover:venueDetails.streetAddress')}
         value={address}
         maxLength={200}
         onChange={(e) => setAddress(e.target.value)}
       />
       <Input
         autoComplete="off"
-        label={t('venueDetails.city')}
+        label={t('discover:venueDetails.city')}
         value={city}
         maxLength={80}
         onChange={(e) => setCity(e.target.value)}
       />
       <Input
-        label={t('venueDetails.capacity')}
+        label={t('discover:venueDetails.capacity')}
         inputMode="numeric"
         value={capacity}
         onChange={(e) => setCapacity(e.target.value)}
@@ -103,7 +103,7 @@ export function VenueDetailsForm({
       <Textarea
         submitOnModEnter
         id={descriptionId}
-        label={t('venueDetails.description')}
+        label={t('discover:venueDetails.description')}
         rows={4}
         value={description}
         maxLength={DESCRIPTION_MAX}
@@ -113,8 +113,8 @@ export function VenueDetailsForm({
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy}>
           {busy
-            ? t('venueDetailsFormStates.saving')
-            : t('venueDetailsFormStates.saveDetails')}
+            ? t('discover:venueDetailsFormStates.saving')
+            : t('discover:venueDetailsFormStates.saveDetails')}
         </Button>
         <Button
           type="button"
@@ -123,7 +123,7 @@ export function VenueDetailsForm({
           disabled={busy}
           onClick={onCancel}
         >
-          {t('venueDetails.cancel')}
+          {t('discover:venueDetails.cancel')}
         </Button>
       </div>
     </form>

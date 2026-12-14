@@ -69,7 +69,7 @@ export function ChannelLayersMenu({
   onApplyPreset,
   lookSlot,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [dragId, setDragId] = useState<string | null>(null);
   const [panel, setPanel] = useState<'presets' | 'layers' | 'add' | 'look'>(
     'layers',
@@ -100,12 +100,12 @@ export function ChannelLayersMenu({
           [
             {
               id: 'presets' as const,
-              label: t('channelLayersMenuMore.presets'),
+              label: t('channel:channelLayersMenuMore.presets'),
               icon: LayoutTemplateIcon,
             },
             {
               id: 'layers' as const,
-              label: t('channelLayersMenuMore.layers'),
+              label: t('channel:channelLayersMenuMore.layers'),
               icon: LayersIcon,
             },
             {
@@ -115,7 +115,7 @@ export function ChannelLayersMenu({
             },
             {
               id: 'look' as const,
-              label: t('channelLayersMenuMore.settings'),
+              label: t('channel:channelLayersMenuMore.settings'),
               icon: SlidersHorizontalIcon,
             },
           ] as const
@@ -160,8 +160,8 @@ export function ChannelLayersMenu({
             : panel === 'look'
               ? i18n.t('web:batch51.settingsApplyToSection')
               : panel === 'add'
-                ? t('channelLayersMenuStates.addAPlaylistOrAnother')
-                : t('channelLayersMenuStates.startWithALayoutThen')}
+                ? t('channel:channelLayersMenuStates.addAPlaylistOrAnother')
+                : t('channel:channelLayersMenuStates.startWithALayoutThen')}
         </p>
       </div>
       <div
@@ -174,7 +174,7 @@ export function ChannelLayersMenu({
         {panel === 'presets' && (
           <div className="flex flex-col gap-2">
             <p className="text-foreground-secondary text-xs">
-              {t('channelLayersMenu.oneClickLayoutsDragHide')}
+              {t('channel:channelLayersMenu.oneClickLayoutsDragHide')}
             </p>
             {channelLayoutPresets(t).map((preset) => {
               const active = activePresetId === preset.id;
@@ -208,7 +208,7 @@ export function ChannelLayersMenu({
                   </p>
                   {active && (
                     <p className="text-primary-strong mt-1.5 text-[10px] font-medium tracking-wide uppercase">
-                      {t('channelLayersMenu.applied')}
+                      {t('channel:channelLayersMenu.applied')}
                     </p>
                   )}
                 </Button>
@@ -238,10 +238,10 @@ export function ChannelLayersMenu({
                 }}
               >
                 <div className="truncate text-xs font-medium">
-                  {t('channelLayersMenu.background')}
+                  {t('channel:channelLayersMenu.background')}
                 </div>
                 <div className="text-foreground-secondary truncate text-[10px]">
-                  {t('channelLayersMenu.bannerPageColorHeaderStyle')}
+                  {t('channel:channelLayersMenu.bannerPageColorHeaderStyle')}
                 </div>
               </Button>
             </li>
@@ -271,7 +271,7 @@ export function ChannelLayersMenu({
                   }`}
                 >
                   <Tooltip
-                    content={t('channelLayersMenu.dragToReorder')}
+                    content={t('channel:channelLayersMenu.dragToReorder')}
                     side="top"
                   >
                     <Button
@@ -279,9 +279,12 @@ export function ChannelLayersMenu({
                       size="icon-sm"
                       variant="text"
                       className="text-foreground-secondary hover:text-foreground w-auto cursor-grab px-0.5 active:cursor-grabbing"
-                      aria-label={t('channelLayersMenuLabels.dragLabel', {
-                        label: meta.label,
-                      })}
+                      aria-label={t(
+                        'channel:channelLayersMenuLabels.dragLabel',
+                        {
+                          label: meta.label,
+                        },
+                      )}
                     >
                       <GripVerticalIcon size={14} />
                     </Button>
@@ -350,7 +353,7 @@ export function ChannelLayersMenu({
                     ))}
                   </div>
                   <Tooltip
-                    content={t('channelLayersMenu.removeFromPage')}
+                    content={t('channel:channelLayersMenu.removeFromPage')}
                     side="top"
                   >
                     <Button
@@ -358,7 +361,7 @@ export function ChannelLayersMenu({
                       size="icon-sm"
                       variant="text"
                       aria-label={t(
-                        'channelLayersMenuLabels.removeLabelFromPage',
+                        'channel:channelLayersMenuLabels.removeLabelFromPage',
                         { label: meta.label },
                       )}
                       onClick={() => onRemove(item.id)}
@@ -379,10 +382,10 @@ export function ChannelLayersMenu({
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-2">
               <p className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-                {t('channelLayersMenu.playlist')}
+                {t('channel:channelLayersMenu.playlist')}
               </p>
               <p className="text-foreground-secondary text-xs">
-                {t('channelLayersMenu.addAPlaylistFromYour')}
+                {t('channel:channelLayersMenu.addAPlaylistFromYour')}
               </p>
               {onAddPlaylist ? (
                 <ChannelPlaylistPicker
@@ -396,11 +399,11 @@ export function ChannelLayersMenu({
             </div>
             <div className="border-border border-t pt-3">
               <p className="text-foreground-secondary mb-2 text-xs">
-                {t('channelLayersMenu.addAnEmbedToThe')}
+                {t('channel:channelLayersMenu.addAnEmbedToThe')}
               </p>
               {embedItems.length === 0 ? (
                 <p className="text-foreground-secondary text-xs">
-                  {t('channelLayersMenu.noEmbedsToAdd')}
+                  {t('channel:channelLayersMenu.noEmbedsToAdd')}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-1">
@@ -445,7 +448,7 @@ export function ChannelLayersMenu({
               <div className="flex h-full min-h-0 flex-col">
                 {lookSlot ?? (
                   <p className="text-foreground-secondary text-xs">
-                    {t('channelLayersMenu.lookControlsUnavailable')}
+                    {t('channel:channelLayersMenu.lookControlsUnavailable')}
                   </p>
                 )}
               </div>

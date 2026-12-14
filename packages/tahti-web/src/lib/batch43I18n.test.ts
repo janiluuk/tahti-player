@@ -15,8 +15,10 @@ describe('batch 43 i18n leftovers', () => {
       expect(t('library.openFullUploadPage').length).toBeGreaterThan(0);
       expect(t('toasts.channelLookSaved').length).toBeGreaterThan(0);
       expect(t('toasts.presetNameRequired').length).toBeGreaterThan(0);
-      expect(t('dm.blockConfirmTitle', { name: 'Nova' })).toMatch(/Nova/);
-      expect(t('channelComments.emptyTitle').length).toBeGreaterThan(0);
+      expect(t('community:dm.blockConfirmTitle', { name: 'Nova' })).toMatch(
+        /Nova/,
+      );
+      expect(t('channel:channelComments.emptyTitle').length).toBeGreaterThan(0);
       expect(
         t('toasts.radioPlaylistApplied', { name: 'Night', count: 3 }),
       ).toMatch(/Night/);

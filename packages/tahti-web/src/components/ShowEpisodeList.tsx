@@ -22,7 +22,7 @@ export function ShowEpisodeList({
   channelSlug?: string;
   username?: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <div className="flex flex-col gap-2">
       <h3 className="text-foreground text-sm font-semibold">{title}</h3>
@@ -56,7 +56,7 @@ export function ShowEpisodeList({
                     params={{ channelSlug }}
                     className="text-primary-strong underline-offset-2 hover:underline"
                   >
-                    {t('showEpisodeList.showDetails')}
+                    {t('channel:showEpisodeList.showDetails')}
                   </Link>
                 ) : null}
                 {episode.recording ? (
@@ -64,13 +64,16 @@ export function ShowEpisodeList({
                     href={episode.recording.channelItemUrl}
                     className="text-primary-strong underline-offset-2 hover:underline"
                   >
-                    {t('showEpisodeList.listenToRecording')}
+                    {t('channel:showEpisodeList.listenToRecording')}
                   </a>
                 ) : null}
               </div>
             </div>
             {username && isGreenRoomWindow(episode) ? (
-              <Tooltip content={t('showEpisodeList.greenRoom')} side="top">
+              <Tooltip
+                content={t('channel:showEpisodeList.greenRoom')}
+                side="top"
+              >
                 <ButtonLink
                   to="/u/$username/green-room"
                   params={{ username }}
@@ -78,7 +81,7 @@ export function ShowEpisodeList({
 
                   size="icon-sm"
                   variant="secondary"
-                  aria-label={t('showEpisodeList.openGreenRoom')}
+                  aria-label={t('channel:showEpisodeList.openGreenRoom')}
                 >
                   <Mic size={16} aria-hidden />
                 </ButtonLink>

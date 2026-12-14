@@ -32,7 +32,7 @@ export function ChannelPlaylistPicker({
   applyOnChange = false,
   onPick,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [playlists, setPlaylists] = useState<StudioCollection[]>([]);
   const [selectedSlug, setSelectedSlug] = useState(initialSlug ?? '');
   const [loading, setLoading] = useState(true);
@@ -71,7 +71,7 @@ export function ChannelPlaylistPicker({
   if (loading) {
     return (
       <InlineLoader
-        label={t('channelPlaylistPicker.loadingPlaylists')}
+        label={t('channel:channelPlaylistPicker.loadingPlaylists')}
         textSize="xs"
       />
     );
@@ -104,7 +104,7 @@ export function ChannelPlaylistPicker({
   return (
     <div className="flex flex-col gap-2">
       <Select
-        label={t('channelPlaylistPicker.playlist')}
+        label={t('channel:channelPlaylistPicker.playlist')}
         value={selectedSlug}
         onValueChange={(slug) => {
           setSelectedSlug(slug);

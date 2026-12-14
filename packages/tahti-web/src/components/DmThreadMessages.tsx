@@ -23,7 +23,7 @@ export function DmThreadMessages({
   olderError = false,
   onLoadOlder,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const scrollRef = useRef<HTMLDivElement>(null);
   const distanceFromBottom = useRef<number | null>(null);
 
@@ -55,7 +55,7 @@ export function DmThreadMessages({
         <div className="flex flex-col items-center gap-1">
           {olderError && !loadingOlder ? (
             <InlineError textSize="xs">
-              {t('dmThreadMessagesText.couldNotLoadOlderMessages')}
+              {t('community:dmThreadMessagesText.couldNotLoadOlderMessages')}
             </InlineError>
           ) : null}
           <Button
@@ -67,8 +67,8 @@ export function DmThreadMessages({
             {loadingOlder
               ? webT()('strings50n.loading')
               : olderError
-                ? t('dmThreadMessagesStates.tryAgain')
-                : t('dmThreadMessagesStates.loadOlderMessages')}
+                ? t('community:dmThreadMessagesStates.tryAgain')
+                : t('community:dmThreadMessagesStates.loadOlderMessages')}
           </Button>
         </div>
       )}

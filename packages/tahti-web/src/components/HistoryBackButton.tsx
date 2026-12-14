@@ -12,17 +12,17 @@ import {
  * visitor came from; a deep link with no in-app history goes to `fallback`.
  */
 export function HistoryBackButton({ fallback = '/' }: { fallback?: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const router = useRouter();
   const canGoBack = useCanGoBack();
   return (
     <Tooltip
-      content={t('historyBackButtonText.back')}
+      content={t('help:historyBackButtonText.back')}
       side="right"
       wrapperClassName={backButtonCornerClassName}
     >
       <BackButton
-        aria-label={t('historyBackButtonText.back')}
+        aria-label={t('help:historyBackButtonText.back')}
         onClick={() =>
           canGoBack
             ? router.history.back()

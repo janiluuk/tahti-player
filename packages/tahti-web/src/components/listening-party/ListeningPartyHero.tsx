@@ -34,13 +34,13 @@ function StateLine({
   party: ListeningPartyDto;
   clock: ListeningPartyClock;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   switch (clock.state) {
     case 'SCHEDULED':
       return (
         <p className="text-lg font-semibold tabular-nums" role="timer">
           <span className="text-foreground-secondary mr-2 text-sm font-normal">
-            {t('listeningPartyHero.startsIn')}
+            {t('community:listeningPartyHero.startsIn')}
           </span>
           {formatCountdown(clock.msUntilStart)}
         </p>
@@ -52,7 +52,7 @@ function StateLine({
       return (
         <p className="text-sm">
           <span className="text-foreground-secondary">
-            {t('listeningPartyHero.playingNow')}{' '}
+            {t('community:listeningPartyHero.playingNow')}{' '}
           </span>
           <span className="font-semibold tabular-nums">
             {clock.nowPlaying?.position}/{party.tracks.length}
@@ -70,7 +70,7 @@ function StateLine({
     case 'ENDED':
       return (
         <p className="text-foreground-secondary text-sm">
-          {t('listeningPartyHeroText.ended')}
+          {t('community:listeningPartyHeroText.ended')}
           {party.release.smartLinkSlug && !party.release.isPreRelease ? (
             <>
               {' '}
@@ -79,7 +79,7 @@ function StateLine({
                 params={{ slug: party.release.smartLinkSlug }}
                 className="text-primary-strong hover:underline"
               >
-                {t('listeningPartyHero.openTheRelease')}
+                {t('community:listeningPartyHero.openTheRelease')}
               </Link>
             </>
           ) : null}
@@ -88,7 +88,7 @@ function StateLine({
     case 'CANCELED':
       return (
         <p className="text-foreground-secondary text-sm">
-          {t('listeningPartyHero.theArtistCanceledThisListening')}
+          {t('community:listeningPartyHero.theArtistCanceledThisListening')}
         </p>
       );
   }
@@ -106,7 +106,7 @@ export function ListeningPartyHero({
   clock: ListeningPartyClock;
   actions?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const { release, host, channel } = party;
   const label = stateLabel(t)[clock.state];
   const runningTime = formatRunningTime(
@@ -114,7 +114,7 @@ export function ListeningPartyHero({
   );
   return (
     <section
-      aria-label={t('listeningPartyHero.listeningParty')}
+      aria-label={t('community:listeningPartyHero.listeningParty')}
       className="border-border bg-background-secondary flex flex-col gap-5 rounded-xl border p-4 sm:flex-row sm:p-6"
     >
       <MediaArtwork
@@ -128,7 +128,7 @@ export function ListeningPartyHero({
           <Eyebrow tone={label.tone}>{label.text}</Eyebrow>
           {release.isPreRelease ? (
             <Badge variant="pill" color="purple">
-              {t('listeningPartyHero.preRelease')}
+              {t('community:listeningPartyHero.preRelease')}
             </Badge>
           ) : null}
         </div>

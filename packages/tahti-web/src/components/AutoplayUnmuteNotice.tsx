@@ -8,7 +8,7 @@ import { usePlayerStore } from '../stores/playerStore';
 /** Shown while a channel that started on its own is playing muted: one
  * press to hear it. Nothing is drawn when the mute is the listener's own. */
 export function AutoplayUnmuteNotice() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const waiting = usePlayerStore(
     (s) => s.autoplayRestoreMuted !== null && s.muted,
   );
@@ -24,10 +24,10 @@ export function AutoplayUnmuteNotice() {
     >
       <span className="flex items-center gap-2">
         <VolumeXIcon size={16} aria-hidden />
-        {t('autoplayUnmuteNotice.thisChannelIsPlayingMuted')}
+        {t('channel:autoplayUnmuteNotice.thisChannelIsPlayingMuted')}
       </span>
       <Button size="sm" variant="secondary" onClick={unmute}>
-        {t('autoplayUnmuteNotice.unmute')}
+        {t('channel:autoplayUnmuteNotice.unmute')}
       </Button>
     </div>
   );

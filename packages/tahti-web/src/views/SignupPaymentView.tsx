@@ -11,7 +11,7 @@ import { assignStripeRedirectUrl } from '../lib/stripeRedirect';
 import { useAuthStore } from '../stores/authStore';
 
 export function SignupPaymentView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const user = useAuthStore((s) => s.user);
   const [membership, setMembership] = useState<MembershipStatus | null>(null);
   const [busy, setBusy] = useState(false);
@@ -32,13 +32,13 @@ export function SignupPaymentView() {
           {t('signupPaymentView.membership')}
         </h1>
         <p className="text-foreground-secondary text-sm">
-          {t('signupPaymentViewBatch33.signInToPurchase')}
+          {t('account:signupPaymentViewBatch33.signInToPurchase')}
         </p>
         <Link
           to="/login"
           className="text-sm underline-offset-2 hover:underline"
         >
-          {t('signupPaymentViewBatch33.logIn')}
+          {t('account:signupPaymentViewBatch33.logIn')}
         </Link>
       </div>
     );
@@ -60,17 +60,17 @@ export function SignupPaymentView() {
       {isMember ? (
         <div className="border-border rounded-lg border px-4 py-3 text-sm">
           {membership?.memberNumber != null
-            ? t('signupPaymentViewBatch33.membershipActiveNumber', {
+            ? t('account:signupPaymentViewBatch33.membershipActiveNumber', {
                 number: membership.memberNumber,
               })
-            : t('signupPaymentViewBatch33.membershipActive')}
+            : t('account:signupPaymentViewBatch33.membershipActive')}
           <div className="mt-2">
             <Link
               to="/settings/$section"
               params={{ section: 'account' }}
               className="underline-offset-2 hover:underline"
             >
-              {t('signupPaymentViewBatch33.accountSettings')}
+              {t('account:signupPaymentViewBatch33.accountSettings')}
             </Link>
           </div>
         </div>
@@ -103,10 +103,10 @@ export function SignupPaymentView() {
                 if ('activated' in res && res.activated) {
                   setMsg(
                     res.memberNumber != null
-                      ? t('signupPaymentViewBatch33.activatedNumber', {
+                      ? t('account:signupPaymentViewBatch33.activatedNumber', {
                           number: res.memberNumber,
                         })
-                      : t('signupPaymentViewBatch33.activated'),
+                      : t('account:signupPaymentViewBatch33.activated'),
                   );
                   void fetchMembership().then((r) => setMembership(r.data));
                 }
@@ -114,8 +114,8 @@ export function SignupPaymentView() {
             }}
           >
             {busy
-              ? t('signupPaymentViewStates.starting')
-              : t('signupPaymentViewStates.pay40Year')}
+              ? t('account:signupPaymentViewStates.starting')
+              : t('account:signupPaymentViewStates.pay40Year')}
           </Button>
         </div>
       )}

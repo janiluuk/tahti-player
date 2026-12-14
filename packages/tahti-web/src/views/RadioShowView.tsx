@@ -52,20 +52,20 @@ function NowPlayingSection({
   pollError: string | null;
   onRetry: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   if (!track && upcoming.length === 0 && !pollError) {
     return null;
   }
 
   return (
-    <SectionShell title={t('radioShowView.nowPlaying')}>
+    <SectionShell title={t('radio:radioShowView.nowPlaying')}>
       <div className="flex flex-col gap-3">
         {pollError ? (
           <PageErrorBanner
             title={
               track || upcoming.length > 0
-                ? t('radioShowViewStates.couldNotRefreshNowPlaying')
-                : t('radioShowViewStates.couldNotLoadNowPlaying')
+                ? t('radio:radioShowViewStates.couldNotRefreshNowPlaying')
+                : t('radio:radioShowViewStates.couldNotLoadNowPlaying')
             }
             description={pollError}
             onRetry={onRetry}
@@ -81,7 +81,7 @@ function NowPlayingSection({
               placeholder="♪"
             />
             <div className="min-w-0">
-              <Eyebrow tone="green">{t('radioShowView.onAir')}</Eyebrow>
+              <Eyebrow tone="green">{t('radio:radioShowView.onAir')}</Eyebrow>
               <div className="text-foreground truncate text-lg font-bold tracking-tight">
                 {track.title}
               </div>
@@ -94,7 +94,7 @@ function NowPlayingSection({
         {upcoming.length > 0 ? (
           <div>
             <div className="text-foreground-secondary mb-2 text-xs font-semibold uppercase">
-              {t('radioShowView.upNext')}
+              {t('radio:radioShowView.upNext')}
             </div>
             <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
               {upcoming.map((item) => (
@@ -125,7 +125,7 @@ function NowPlayingSection({
 }
 
 export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   const {
     data: show,
     loading,
@@ -211,7 +211,7 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
       ? [
           {
             key: 'upcoming',
-            label: t('radioShowViewMore.upcoming'),
+            label: t('radio:radioShowViewMore.upcoming'),
             value: show.upcomingEpisodes.length,
             icon: CalendarIcon,
           },
@@ -221,7 +221,7 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
       ? [
           {
             key: 'past',
-            label: t('radioShowViewMore.pastEpisodes'),
+            label: t('radio:radioShowViewMore.pastEpisodes'),
             value: show.pastEpisodes.length,
             icon: RadioIcon,
           },
@@ -231,10 +231,10 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
 
   return (
     <PageFrame maxWidth="3xl">
-      <PageBackLink to="/" label={t('radioShowView.radio')} />
+      <PageBackLink to="/" label={t('radio:radioShowView.radio')} />
       {loadError ? (
         <PageErrorBanner
-          title={t('radioShowView.refreshError')}
+          title={t('radio:radioShowView.refreshError')}
           description={loadError}
           onRetry={retry}
         />
@@ -271,13 +271,13 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
         stats={headerStats}
         actions={
           greenRoomLive ? (
-            <Tooltip content={t('radioShowView.greenRoom')} side="top">
+            <Tooltip content={t('radio:radioShowView.greenRoom')} side="top">
               <ButtonLink
                 to="/u/$username/green-room"
                 params={{ username: show.artist.username }}
                 size="icon-sm"
                 variant="secondary"
-                aria-label={t('radioShowView.openGreenRoom')}
+                aria-label={t('radio:radioShowView.openGreenRoom')}
                 className="bg-background border-border rounded-md border-(length:--border-width)"
               >
                 <MicIcon size={16} aria-hidden />
@@ -295,26 +295,28 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
         onRetry={reloadNowPlaying}
       />
 
-      <SectionShell title={t('radioShowView.episodes')}>
+      <SectionShell title={t('radio:radioShowView.episodes')}>
         <Tabs
           items={[
             {
               id: 'upcoming',
-              label: t('radioShowViewMore.upcoming'),
+              label: t('radio:radioShowViewMore.upcoming'),
               content: (
                 <RadioShowEpisodeList
                   episodes={show.upcomingEpisodes}
-                  emptyMessage={t('radioShowView.noUpcomingSlotsBookedRight')}
+                  emptyMessage={t(
+                    'radio:radioShowView.noUpcomingSlotsBookedRight',
+                  )}
                 />
               ),
             },
             {
               id: 'past',
-              label: t('radioShowViewMore.pastEpisodes'),
+              label: t('radio:radioShowViewMore.pastEpisodes'),
               content: (
                 <RadioShowEpisodeList
                   episodes={show.pastEpisodes}
-                  emptyMessage={t('radioShowView.nothingHasAiredYet')}
+                  emptyMessage={t('radio:radioShowView.nothingHasAiredYet')}
                 />
               ),
             },

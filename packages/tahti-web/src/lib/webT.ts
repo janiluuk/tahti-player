@@ -31,3 +31,11 @@ export function settingsT(): TFunction<['web', 'settings']> {
 export function libraryT(): TFunction<['web', 'library']> {
   return i18n.getFixedT(null, ['web', 'library']);
 }
+
+export function communityT(): TFunction<['web', 'community']> {
+  return i18n.getFixedT(null, ['web', 'community']);
+}
+
+export function channelT(): TFunction<['web', 'channel']> {
+  return i18n.getFixedT(null, ['web', 'channel']);
+}
