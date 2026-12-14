@@ -1,8 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { dropCookieSession, preferTokenAuth } from '../lib/authTokenPreference';
-import { currentLocale } from '../lib/locale';
-import { choiceToUiLocale, useLanguageStore } from '../stores/languageStore';
+import { signUpUiLocale } from '../lib/signUpUiLocale';
 import {
   getAuthSession,
   usesNativeAuthStorage,
@@ -315,17 +314,6 @@ let lastMockRegisterInput: {
 
 export function getLastMockRegisterInput() {
   return lastMockRegisterInput;
-}
-
-/** The language a new account starts in: the visitor's pick, or Finnish
- * when the app is showing Finnish on its own; otherwise it keeps following
- * the browser. */
-function signUpUiLocale(): 'en' | 'fi' | null {
-  const { choice } = useLanguageStore.getState();
-  if (choice !== 'auto') {
-    return choiceToUiLocale(choice);
-  }
-  return currentLocale() === 'fi_FI' ? 'fi' : null;
 }
 
 export async function registerRequest(input: {
