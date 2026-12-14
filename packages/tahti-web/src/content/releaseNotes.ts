@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.624',
+    version: '0.0.629',
     sections: [
       {
         id: 'listen',
@@ -199,6 +199,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Status, cron runs, support notes and worker events write times as 13.12.2026 11:17, the same date style as the rest of Tahti, instead of the browser’s own format.',
           'On an imported event, the board’s Hide listing control is a small icon next to Share, with its explanation behind a help icon.',
           'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval. Talk that names a link or a claim not in its facts can only be rejected.',
+        ],
+      },
+      {
+        id: 'desktop',
+        label: 'Desktop',
+        highlights: [
+          'In the desktop app, a track’s analysis waveform is now the same one used across Tahti, and clicking it plays the track from that point, with the beatgrid and hot cues still drawn on top.',
         ],
       },
       {
