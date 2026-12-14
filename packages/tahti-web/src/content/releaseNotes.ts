@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.629',
+    version: '0.0.626',
     sections: [
       {
         id: 'listen',
@@ -140,6 +140,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Mastering to a reference track now runs on Tahti’s servers with Matchering, so it sounds the same as the desktop tool. You hear the master and your original side by side, flipping between them at the same moment, and nothing changes until you save it as a new version.',
           'Payout notices, the Sunday weekly recap and membership reminders come in your language, with euro amounts written the Finnish way when you use Tahti in Finnish, and the renewal reminder takes you straight to Settings → Account.',
           'Add-on authors hear the board’s decision on their add-on in their own language.',
           'Money in Studio, on track pages and in the grant reports is written the way your language writes it, such as 4,99 € in Finnish, and the payouts summary is translated.',
