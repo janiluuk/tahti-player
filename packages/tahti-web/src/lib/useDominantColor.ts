@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { sameOriginArtworkSrc } from './imageRenditions';
+
 const SAMPLE_SIZE = 24;
 
 /**
@@ -62,7 +64,7 @@ export function useDominantColor(
         setColor(null);
       }
     };
-    img.src = url;
+    img.src = sameOriginArtworkSrc(url);
     return () => {
       cancelled = true;
     };

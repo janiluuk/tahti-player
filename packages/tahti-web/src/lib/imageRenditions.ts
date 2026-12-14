@@ -21,19 +21,16 @@ function bundledPresetPath(src: string): string | null {
   if (src.startsWith('/')) {
     return PRESET_PATH.test(src) ? src : null;
   }
-  if (typeof window === 'undefined') {
-    return null;
-  }
   try {
     const url = new URL(src);
-    return url.origin === window.location.origin &&
-      !url.search &&
-      PRESET_PATH.test(url.pathname)
-      ? url.pathname
-      : null;
+    return !url.search && PRESET_PATH.test(url.pathname) ? url.pathname : null;
   } catch {
     return null;
   }
+}
+
+export function sameOriginArtworkSrc(src: string): string {
+  return bundledPresetPath(src) ?? src;
 }
 
 export function imageRenditionUrl(

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { extractArtworkPalette, type ArtworkPalette } from './artworkPalette';
+import { sameOriginArtworkSrc } from './imageRenditions';
 
 const SAMPLE_SIZE = 48;
 const CACHE_LIMIT = 64;
@@ -64,7 +65,7 @@ export function useArtworkPalette(
         setPalette(null);
       }
     };
-    img.src = url;
+    img.src = sameOriginArtworkSrc(url);
     return () => {
       cancelled = true;
     };

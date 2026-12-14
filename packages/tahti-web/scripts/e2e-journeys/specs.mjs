@@ -18,6 +18,7 @@ export const JOURNEY_SPEC_GLOBS = [
   'batch-fixes*.spec.ts',
   'nav-chrome.spec.ts',
   'layout-stability.spec.ts',
+  'listen-covers-loaded.spec.ts',
   'studio-release-detail-chrome.spec.ts',
   'library-*.spec.ts',
   'viewport-studio-sounds.spec.ts',
