@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.618',
+    version: '0.0.619',
     sections: [
       {
         id: 'listen',
@@ -159,6 +159,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Signing up with Google or Facebook keeps the language you were using too, so the account starts in Finnish when you signed up in Finnish.',
+          'Co-op meeting invitations arrive in your language, with the time written out in Helsinki time and the kind of meeting in plain words instead of a code.',
           'Signing up in Finnish keeps Tahti in Finnish: the email that confirms your address arrives in Finnish, and so do later account emails such as a suspension notice or its lifting.',
           'Notifications arrive in the language you use Tahti in: co-op votes, finished uploads, shares, invites and board notices all speak Finnish when your app does.',
           'Screen readers announce links that open a new tab in your own language, and the tip for tagging people with @ in a bio is translated.',
