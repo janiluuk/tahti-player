@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { useLanguageStore } from '../stores/languageStore';
 import { clearGetCache } from './getCache';
 import {
   fetchOAuthAccounts,
@@ -33,6 +34,17 @@ describe('oauth api', () => {
     expect(oauthStartUrl('google', { returnTo: '/release/a b?t=1&x=ä' })).toBe(
       '/tahti-api/api/auth/oauth/google/start?returnTo=%2Frelease%2Fa+b%3Ft%3D1%26x%3D%C3%A4',
     );
+  });
+
+  it('tells the API the language a new account should start in', () => {
+    useLanguageStore.setState({ choice: 'fi_FI' });
+    try {
+      expect(oauthStartUrl('google', { returnTo: '/' })).toBe(
+        '/tahti-api/api/auth/oauth/google/start?returnTo=%2F&uiLocale=fi',
+      );
+    } finally {
+      useLanguageStore.setState({ choice: 'auto' });
+    }
   });
 
   it('adds link=1 when linking while signed in', () => {

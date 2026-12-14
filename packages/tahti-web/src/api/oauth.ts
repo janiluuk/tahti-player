@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { signUpUiLocale } from '../lib/signUpUiLocale';
 import { requestJson } from './client-request';
 import { apiBase } from './http';
 import { isForceMock, withMockFallback, type FetchMeta } from './mode';
@@ -100,6 +101,10 @@ export function oauthStartUrl(
   const params = new URLSearchParams({ returnTo });
   if (options.link) {
     params.set('link', '1');
+  }
+  const uiLocale = signUpUiLocale();
+  if (uiLocale) {
+    params.set('uiLocale', uiLocale);
   }
   return `${apiBase()}/api/auth/oauth/${provider}/start?${params.toString()}`;
 }
