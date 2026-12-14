@@ -157,4 +157,4 @@ Rollout steps (production, tahti-org merges deploy):
 - Three.js / mermaid lazy; queue virtualization >200
 - Rate-limit plugin exists (auth/API tiers); support contact limited
 
-Capacity / ops follow-on: [`first-100-users-infra.md`](first-100-users-infra.md).
+Capacity / ops follow-on: [`first-100-users-infra.md`](HISTORY.md).

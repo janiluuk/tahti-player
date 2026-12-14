@@ -1,7 +1,8 @@
+import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Alert, Button, ClampedText } from '@tahti-player/ui';
+import { Alert, Button, Checkbox, ClampedText } from '@tahti-player/ui';
 
 import {
   fetchFanTiers,
@@ -62,6 +63,7 @@ export function SubscribeView({
   const [busyTier, setBusyTier] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [current, setCurrent] = useState<FanSubscriptionRow | null>(null);
+  const [immediateStart, setImmediateStart] = useState(false);
   const user = useAuthStore((s) => s.user);
 
   const artistName = data?.artist.displayName;
@@ -204,6 +206,22 @@ export function SubscribeView({
 
           {note && <p className="text-foreground-secondary text-sm">{note}</p>}
 
+          {data.tiers.length > 0 && (
+            <div className="border-border flex flex-col gap-2 rounded-lg border p-4 text-sm">
+              <p className="text-foreground-secondary">
+                {t('subscribeView.billingTerms')}{' '}
+                <Link to="/terms" className="text-primary-strong underline">
+                  {t('subscribeView.termsLink')}
+                </Link>
+              </p>
+              <Checkbox
+                checked={immediateStart}
+                onChange={setImmediateStart}
+                label={t('subscribeView.immediateStartConsent')}
+              />
+            </div>
+          )}
+
           {data.tiers.length === 0 ? (
             <PageEmpty title={t('empties.noFanTiers')} />
           ) : (
@@ -237,7 +255,11 @@ export function SubscribeView({
                   )}
                   <Button
                     size="sm"
-                    disabled={busyTier === tier.id || refreshing}
+                    disabled={
+                      busyTier === tier.id ||
+                      refreshing ||
+                      (Boolean(user) && !immediateStart)
+                    }
                     onClick={() => {
                       if (!user) {
                         useAuthModalStore.getState().open('login');
@@ -245,7 +267,11 @@ export function SubscribeView({
                       }
                       setBusyTier(tier.id);
                       setNote(null);
-                      void startFanSubscribe(username, tier.id).then((res) => {
+                      void startFanSubscribe(
+                        username,
+                        tier.id,
+                        immediateStart,
+                      ).then((res) => {
                         setBusyTier(null);
                         if (!res.ok) {
                           setNote(res.error);

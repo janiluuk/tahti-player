@@ -47,6 +47,7 @@ export async function fetchFanTiers(username: string): Promise<{
 export async function startFanSubscribe(
   username: string,
   tierId: string,
+  immediateStart = false,
 ): Promise<
   | { ok: true; checkoutUrl: string }
   | { ok: true; activated: true; message: string }
@@ -74,7 +75,7 @@ export async function startFanSubscribe(
       tierName?: string;
     }>(`/api/v1/u/${encodeURIComponent(username)}/subscribe`, {
       method: 'POST',
-      body: JSON.stringify({ tierId }),
+      body: JSON.stringify({ tierId, immediateStart }),
     });
     if (status === 201 || data.activated) {
       return {

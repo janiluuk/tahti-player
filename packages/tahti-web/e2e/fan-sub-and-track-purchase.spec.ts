@@ -244,6 +244,7 @@ test('subscriber and track purchase both get the original WAV; artist sees both 
     await markOnboarded(page);
   }
   await page.goto(`/subscribe/${username}`);
+  await page.getByRole('checkbox', { name: /right to withdraw/ }).check();
   await page.getByRole('button', { name: 'Subscribe' }).first().click();
   await expect(
     page.getByText(/subscribed|Mock subscribed|dev activate/i),

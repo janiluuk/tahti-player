@@ -2,7 +2,7 @@
 
 **Status:** open
 
-Slice 13 of the next-50 queue. Parent: [`hearthis-collections-cli.md`](hearthis-collections-cli.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
+Slice 13 of the next-50 queue. Parent: [`hearthis-collections-cli.md`](HISTORY.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
 
 ## Goal
 

@@ -2,7 +2,7 @@
 
 **Status:** open
 
-Slice 32 of the next-50 queue. Parent: [`listings-news-polish.md`](listings-news-polish.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
+Slice 32 of the next-50 queue. Parent: [`listings-news-polish.md`](HISTORY.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
 
 ## Goal
 

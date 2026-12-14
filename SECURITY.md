@@ -4,7 +4,7 @@
 
 Please do not open a public issue, pull request or discussion for a security problem.
 
-Email **tech@tahti.live** with "Security" in the subject. Include:
+Report it privately through GitHub (Security → Report a vulnerability on this repository), or email **tech@tahti.live** with "Security" in the subject. Include:
 
 - what is affected (beta.tahti.live, the desktop app, a package in this repository, or the API in `janiluuk/tahti-org`),
 - steps to reproduce, or a proof of concept,

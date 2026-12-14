@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Slice 19 of [next-40.md](next-40.md). Kind: verify. Parent: [more-3d-visualizers.md](more-3d-visualizers.md).
+Slice 19 of [next-40.md](next-40.md). Kind: verify. Parent: [more-3d-visualizers.md](HISTORY.md).
 
 Measure before shipping any new preset.
 

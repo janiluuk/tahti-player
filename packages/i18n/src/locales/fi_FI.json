@@ -3367,7 +3367,10 @@
       "logIn": "Kirjaudu sisään",
       "join": "Liity",
       "thanksForSubscribing": "Kiitos tilauksesta!",
-      "checkoutCancelled": "Maksu peruttu"
+      "checkoutCancelled": "Maksu peruttu",
+      "billingTerms": "Veloitus Stripen kautta kuukausittain, kunnes perut tilauksen. Voit perua milloin tahansa kohdassa Asetukset → Tili → Tilaukset ja ostot; fanipääsysi jatkuu maksetun kuukauden loppuun.",
+      "immediateStartConsent": "Aloita fanipääsyni heti. Ymmärrän, että menetän tällöin 14 päivän peruuttamisoikeuteni.",
+      "termsLink": "Käyttöehdot"
     },
     "venueDetailView": {
       "browseVenues": "Selaa tapahtumapaikkoja",

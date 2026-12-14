@@ -11,8 +11,8 @@ Sibling API: **`../tahti-org`**. Product matrix: [`FEATURES.md`](FEATURES.md) Re
 
 ## Next (queued after today's cycles)
 
-- [ ] **Listen-studio UX & visual sweep (2026-10-19)** — open items (liveliness, view modes + sort, shared profile/collection surfaces, Studio release lifecycle, remaining empty states) are in [ux-backlog](../../docs/todo/ux-backlog.md); beta → main-site findings in [beta-launch-findings](../../docs/todo/beta-launch-findings.md).
-- [ ] **Stay signed in on every client (JWT + refresh tokens)** — short-lived JWT access tokens with rotating, reuse-detected refresh tokens; per-device sessions instead of "every login signs out all other devices"; one self-contained client package (`@tahti-player/auth-session`) shared by web, desktop and CLI, plus one token module in `../tahti-org`. Leaf: [auth-refresh-tokens.md](../../docs/todo/auth-refresh-tokens.md).
+- [ ] **Listen-studio UX & visual sweep (2026-10-19)** — open items (liveliness, view modes + sort, shared profile/collection surfaces, Studio release lifecycle, remaining empty states) are in [ux-backlog](../../docs/todo/ux-backlog.md); beta → main-site findings in [live-checks](../../docs/todo/live-checks.md).
+- [ ] **Stay signed in on every client (JWT + refresh tokens)** — short-lived JWT access tokens with rotating, reuse-detected refresh tokens; per-device sessions instead of "every login signs out all other devices"; one self-contained client package (`@tahti-player/auth-session`) shared by web, desktop and CLI, plus one token module in `../tahti-org`. Shipped behind flags; the beta → prod flag flip is in [ops-leftovers.md](../../docs/todo/ops-leftovers.md).
 
 ## Reference
 

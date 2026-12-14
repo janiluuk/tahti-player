@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Slice 18 of [next-40.md](next-40.md). Kind: build. Parent: [more-3d-visualizers.md](more-3d-visualizers.md).
+Slice 18 of [next-40.md](next-40.md). Kind: build. Parent: [more-3d-visualizers.md](HISTORY.md).
 
 One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story.
 

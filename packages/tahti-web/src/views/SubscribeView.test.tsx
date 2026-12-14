@@ -183,7 +183,29 @@ describe('SubscribeView', () => {
       }),
     );
     expect(screen.getByText('Patron')).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox'));
     expect(screen.getByRole('button', { name: 'Subscribe' })).toBeEnabled();
+  });
+
+  it('asks for immediate-start consent before checkout and sends it', async () => {
+    signIn();
+    const start = vi
+      .spyOn(client, 'startFanSubscribe')
+      .mockResolvedValue({ ok: true, activated: true, message: 'Subscribed' });
+    await renderSubscribe();
+    expect(screen.getByText(/Billed monthly through Stripe/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Terms of use' })).toBeTruthy();
+    const subscribe = screen.getByRole('button', { name: 'Subscribe' });
+    expect(subscribe).toBeDisabled();
+
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: /14-day right to withdraw/ }),
+    );
+    expect(subscribe).toBeEnabled();
+    await act(async () => {
+      fireEvent.click(subscribe);
+    });
+    expect(start).toHaveBeenCalledWith('aurora', 't1', true);
   });
 
   it('shows the error instead of saved tiers when the refresh fails', async () => {

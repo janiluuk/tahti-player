@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Slice 6 of [next-40.md](next-40.md). Kind: verify. Parent: [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md).
+Slice 6 of [next-40.md](next-40.md). Kind: verify. Parent: [waveform-bold-reflection-cover-color.md](HISTORY.md).
 
 Check played colour, bar width and contrast on a real playing track (needs a device).
 

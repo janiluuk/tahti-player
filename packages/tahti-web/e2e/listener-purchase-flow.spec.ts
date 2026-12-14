@@ -230,6 +230,7 @@ test('listener subscribes, sees it in Subs & purchases, cancels it', async ({
   }
 
   await page.goto(`/subscribe/${username}`);
+  await page.getByRole('checkbox', { name: /right to withdraw/ }).check();
   await page.getByRole('button', { name: 'Subscribe' }).first().click();
   await expect(
     page.getByText(/subscribed|Mock subscribed|dev activate/i),
