@@ -3,11 +3,11 @@ import { i18n } from '@tahti-player/i18n';
 import type { MembershipStatus } from '../api/types';
 
 const RAW_LABEL_KEYS = {
-  PENDING_EMAIL: 'web:membershipStatus.pendingEmail',
-  PENDING_PAYMENT: 'web:membershipStatus.pendingPayment',
-  ACTIVE: 'web:membershipStatus.active',
-  SUSPENDED: 'web:membershipStatus.suspended',
-  RESIGNED: 'web:membershipStatus.resigned',
+  PENDING_EMAIL: 'settings:membershipStatus.pendingEmail',
+  PENDING_PAYMENT: 'settings:membershipStatus.pendingPayment',
+  ACTIVE: 'settings:membershipStatus.active',
+  SUSPENDED: 'settings:membershipStatus.suspended',
+  RESIGNED: 'settings:membershipStatus.resigned',
 } as const;
 
 /**
@@ -21,7 +21,7 @@ export function membershipStatusLabel(
   membership: Pick<MembershipStatus, 'status' | 'isMember' | 'emailVerified'>,
 ): string {
   if (membership.isMember || membership.emailVerified) {
-    return i18n.t('web:membershipStatus.active');
+    return i18n.t('settings:membershipStatus.active');
   }
   return Object.hasOwn(RAW_LABEL_KEYS, membership.status)
     ? i18n.t(RAW_LABEL_KEYS[membership.status as keyof typeof RAW_LABEL_KEYS])

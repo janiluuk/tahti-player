@@ -32,7 +32,7 @@ import {
 } from './index';
 
 export function DiscordBotAddonCard() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const user = useAuthStore((s) => s.user);
   const isBoard = hasAccountRole(user, 'BOARD');
   const setInstalled = usePluginInstallStore((s) => s.setInstalled);
@@ -148,45 +148,49 @@ export function DiscordBotAddonCard() {
         {loadError ? (
           <>
             <Badge variant="pill" color="red">
-              {t('discordBotCard.statusUnavailable')}
+              {t('discover:discordBotCard.statusUnavailable')}
             </Badge>
             <Button
               size="sm"
               variant="secondary"
               onClick={() => setAttempt((n) => n + 1)}
             >
-              {t('discordBotCard.retry')}
+              {t('discover:discordBotCard.retry')}
             </Button>
           </>
         ) : settings?.tokenConfigured ? (
           <Badge variant="pill" color="green">
-            {t('discordBotCard.configured')}
+            {t('discover:discordBotCard.configured')}
           </Badge>
         ) : (
           <Badge variant="pill" color="secondary">
-            {t('discordBotCard.notConfigured')}
+            {t('discover:discordBotCard.notConfigured')}
           </Badge>
         )}
         {settings?.tokenConfigured ? (
-          <Tooltip content={t('discordBotCard.restart')} side="top">
+          <Tooltip content={t('discover:discordBotCard.restart')} side="top">
             <Button
               size="icon-sm"
               variant="secondary"
               disabled={restarting}
               onClick={() => setConfirmRestart(true)}
-              aria-label={t('discordBotCard.restartTahtiRadioDiscordBot')}
+              aria-label={t(
+                'discover:discordBotCard.restartTahtiRadioDiscordBot',
+              )}
             >
               <RotateCwIcon size={15} aria-hidden />
             </Button>
           </Tooltip>
         ) : null}
-        <Tooltip content={t('discordBotCard.configure')} side="top">
+        <Tooltip content={t('discover:discordBotCard.configure')} side="top">
           <Button
             size="icon-sm"
             variant="secondary"
             disabled={loadError}
             onClick={() => setOpen(true)}
-            aria-label={t('discordBotCard.configureTahtiRadioDiscordBot')}
+            aria-label={t(
+              'discover:discordBotCard.configureTahtiRadioDiscordBot',
+            )}
           >
             <SettingsIcon size={15} aria-hidden />
           </Button>
@@ -199,7 +203,7 @@ export function DiscordBotAddonCard() {
       >
         <Dialog.Title>Configure {DISCORD_BOT_ADDON.name}</Dialog.Title>
         <Dialog.Description>
-          {t('discordBotCard.boardOnlyValuesAreStored')}
+          {t('discover:discordBotCard.boardOnlyValuesAreStored')}
         </Dialog.Description>
         <form
           onSubmit={(event) => {
@@ -212,9 +216,9 @@ export function DiscordBotAddonCard() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              label={t('discordBotCard.applicationClientId')}
+              label={t('discover:discordBotCard.applicationClientId')}
               description={t(
-                'discordBotCard.fromDiscordDeveloperPortalGeneral',
+                'discover:discordBotCard.fromDiscordDeveloperPortalGeneral',
               )}
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
@@ -228,13 +232,13 @@ export function DiscordBotAddonCard() {
               spellCheck={false}
               type="password"
               variant="password"
-              label={t('discordBotCard.botToken')}
+              label={t('discover:discordBotCard.botToken')}
               description={
                 settings?.tokenConfigured
-                  ? t('discordBotCard.storedToken', {
+                  ? t('discover:discordBotCard.storedToken', {
                       hint: settings.tokenHint ?? '',
                     })
-                  : t('discordBotCard.tokenSource')
+                  : t('discover:discordBotCard.tokenSource')
               }
               value={token}
               onChange={(e) => setToken(e.target.value)}
@@ -254,20 +258,20 @@ export function DiscordBotAddonCard() {
             </p>
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('discordBotCard.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('discover:discordBotCard.cancel')}</Dialog.Close>
             <Button size="sm" disabled={!canSave} type="submit">
               {busy
-                ? t('discordBotAddonCardStates.saving')
-                : t('discordBotAddonCardStates.save')}
+                ? t('discover:discordBotAddonCardStates.saving')
+                : t('discover:discordBotAddonCardStates.save')}
             </Button>
           </Dialog.Actions>
         </form>
       </Dialog.Root>
       <ConfirmDialog
         isOpen={confirmRestart}
-        title={t('discordBotCard.restartTheDiscordBot')}
-        description={t('discordBotCard.theBotDropsOutOf')}
-        confirmLabel={t('discordBotCard.restart')}
+        title={t('discover:discordBotCard.restartTheDiscordBot')}
+        description={t('discover:discordBotCard.theBotDropsOutOf')}
+        confirmLabel={t('discover:discordBotCard.restart')}
         onCancel={() => setConfirmRestart(false)}
         onConfirm={onRestart}
       />

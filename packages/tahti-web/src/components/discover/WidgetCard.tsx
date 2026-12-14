@@ -112,7 +112,9 @@ export function WidgetCard({
                 size="icon-sm"
                 variant="text"
                 onClick={() => setConfigureOpen(true)}
-                aria-label={t('widgetCardLabels.configureTitle', { title })}
+                aria-label={t('discover:widgetCardLabels.configureTitle', {
+                  title,
+                })}
                 className="opacity-0 transition-opacity group-hover/widget:opacity-100 focus-visible:opacity-100"
               >
                 <SettingsIcon size={14} />
@@ -176,7 +178,7 @@ export function WidgetCard({
         </div>
       ) : error ? (
         <PageError
-          title={t('widgetCardBatch34.couldNotLoad', {
+          title={t('discover:widgetCardBatch34.couldNotLoad', {
             title: title.toLowerCase(),
           })}
           description={error}
@@ -187,7 +189,7 @@ export function WidgetCard({
           <div className="relative size-40 overflow-hidden rounded-full">
             <MediaArtwork
               src={artist.avatarUrl ?? undefined}
-              alt={t('widgetCardBatch34.artistProfile', {
+              alt={t('discover:widgetCardBatch34.artistProfile', {
                 name: artist.displayName,
               })}
               seed={artist.channelSlug}
@@ -288,7 +290,7 @@ export function WidgetCard({
                 </h3>
                 <p className="text-foreground-secondary truncate text-xs">
                   {collection.ownerDisplayName} ·{' '}
-                  {t('widgetCardBatch34.trackCount', {
+                  {t('discover:widgetCardBatch34.trackCount', {
                     count: collection.itemCount,
                   })}
                 </p>
@@ -317,7 +319,7 @@ export function WidgetCard({
         className="max-w-lg"
       >
         <Dialog.Title>
-          {t('widgetCardLabels.configureTitle', { title })}
+          {t('discover:widgetCardLabels.configureTitle', { title })}
         </Dialog.Title>
         <Dialog.Description>
           {t('discover:discoverWidgetCard.adjustHowThisWidgetBehaves')}

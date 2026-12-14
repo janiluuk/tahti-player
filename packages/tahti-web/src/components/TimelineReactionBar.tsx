@@ -26,7 +26,7 @@ export function TimelineReactionBar({
   /** Called instead of `onReact` for a visitor with no account. */
   onSignIn: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [open, setOpen] = useState(false);
   const chip =
     'rounded-full bg-black/35 px-2 py-1 text-base transition-transform hover:scale-110 disabled:opacity-50';
@@ -35,10 +35,12 @@ export function TimelineReactionBar({
     <div
       className="mt-3 flex flex-wrap items-center gap-2"
       role="group"
-      aria-label={t('timelineReactionBarLabels.reactAtClock', { clock })}
+      aria-label={t('channel:timelineReactionBarLabels.reactAtClock', {
+        clock,
+      })}
     >
       <span className="text-xs font-semibold text-white/70 tabular-nums">
-        {t('timelineReactionBarText.atClock', { clock })}
+        {t('channel:timelineReactionBarText.atClock', { clock })}
       </span>
       {!signedIn ? (
         <Button
@@ -50,7 +52,7 @@ export function TimelineReactionBar({
           disabled={!commentsEnabled}
         >
           <SmilePlusIcon size={16} aria-hidden />
-          {t('timelineReactionBarText.logInToReact')}
+          {t('channel:timelineReactionBarText.logInToReact')}
         </Button>
       ) : (
         <Button
@@ -61,7 +63,9 @@ export function TimelineReactionBar({
           onClick={() => setOpen((value) => !value)}
           disabled={busy || !commentsEnabled}
           aria-expanded={open}
-          aria-label={t('timelineReactionBarLabels.reactAtClock', { clock })}
+          aria-label={t('channel:timelineReactionBarLabels.reactAtClock', {
+            clock,
+          })}
         >
           <SmilePlusIcon size={16} aria-hidden />
         </Button>
@@ -79,10 +83,13 @@ export function TimelineReactionBar({
                 setOpen(false);
               }}
               disabled={busy || !commentsEnabled}
-              aria-label={t('timelineReactionBarLabels.addEmoticonAtClock', {
-                emoticon,
-                clock,
-              })}
+              aria-label={t(
+                'channel:timelineReactionBarLabels.addEmoticonAtClock',
+                {
+                  emoticon,
+                  clock,
+                },
+              )}
             >
               {emoticon}
             </Button>
@@ -96,7 +103,9 @@ export function TimelineReactionBar({
           className="rounded-full bg-black/35 p-1.5 text-white/85 transition-transform hover:scale-110"
           onClick={onComment}
           aria-expanded={commentOpen}
-          aria-label={t('timelineReactionBarLabels.commentAtClock', { clock })}
+          aria-label={t('channel:timelineReactionBarLabels.commentAtClock', {
+            clock,
+          })}
         >
           <MessageCircleIcon size={16} aria-hidden />
         </Button>

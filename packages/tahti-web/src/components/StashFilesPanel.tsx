@@ -62,7 +62,7 @@ export const StashFilesPanel = ({
   /** Listener Library Stash: upload/share files only, no catalog move. */
   filesOnly?: boolean;
 } = {}) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const play = usePlayerStore((state) => state.play);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -225,12 +225,12 @@ export const StashFilesPanel = ({
         disabled={busy}
         labels={{
           title: busy
-            ? t('stashFilesPanelStates.uploading')
-            : t('stashFilesPanelStates.uploadAPrivateFile'),
-          description: t('stashFilesPanelMore.filesStayPrivateUntilYou'),
+            ? t('studio:stashFilesPanelStates.uploading')
+            : t('studio:stashFilesPanelStates.uploadAPrivateFile'),
+          description: t('studio:stashFilesPanelMore.filesStayPrivateUntilYou'),
           browse: busy
-            ? t('stashFilesPanelStates.working')
-            : t('stashFilesPanelStates.chooseFile'),
+            ? t('studio:stashFilesPanelStates.working')
+            : t('studio:stashFilesPanelStates.chooseFile'),
         }}
         onFiles={(picked) => {
           const file = picked[0];
@@ -248,8 +248,8 @@ export const StashFilesPanel = ({
 
       {!filesOnly ? (
         <StudioPanel
-          title={t('stashFilesPanel.addFromYourLibrary')}
-          description={t('stashFilesPanel.moveTracksAndCollectionsInto')}
+          title={t('studio:stashFilesPanel.addFromYourLibrary')}
+          description={t('studio:stashFilesPanel.moveTracksAndCollectionsInto')}
         >
           {moveListsError &&
           soundItems.length === 0 &&
@@ -283,7 +283,7 @@ export const StashFilesPanel = ({
                       disabled={busy}
                       onClick={() => void moveTrackToStash(item)}
                     >
-                      {t('stashFilesPanel.moveTrack')}
+                      {t('studio:stashFilesPanel.moveTrack')}
                     </Button>
                   </div>
                 ))}
@@ -305,7 +305,7 @@ export const StashFilesPanel = ({
                       disabled={busy}
                       onClick={() => void moveCollectionToStash(collection)}
                     >
-                      {t('stashFilesPanel.moveCollection')}
+                      {t('studio:stashFilesPanel.moveCollection')}
                     </Button>
                   </div>
                 ))}
@@ -394,9 +394,12 @@ export const StashFilesPanel = ({
                       <Button
                         size="icon-sm"
                         variant="text"
-                        aria-label={t('stashFilesPanelLabels.playFilename', {
-                          filename: file.filename,
-                        })}
+                        aria-label={t(
+                          'studio:stashFilesPanelLabels.playFilename',
+                          {
+                            filename: file.filename,
+                          },
+                        )}
                         onClick={() => {
                           void fetchStashDownload(file.id).then((result) => {
                             if (!result.data?.url) {
@@ -420,13 +423,19 @@ export const StashFilesPanel = ({
                         <PlayIcon size={16} className="fill-current" />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('stashFilesPanel.delete')} side="top">
+                    <Tooltip
+                      content={t('studio:stashFilesPanel.delete')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="text"
-                        aria-label={t('stashFilesPanelLabels.deleteFilename', {
-                          filename: file.filename,
-                        })}
+                        aria-label={t(
+                          'studio:stashFilesPanelLabels.deleteFilename',
+                          {
+                            filename: file.filename,
+                          },
+                        )}
                         onClick={() => setPendingDelete(file)}
                       >
                         <Trash2Icon
@@ -462,7 +471,7 @@ export const StashFilesPanel = ({
                       />
                     </div>
                     <Select
-                      label={t('stashFilesPanel.permission')}
+                      label={t('studio:stashFilesPanel.permission')}
                       value={permission}
                       onValueChange={(value) =>
                         setPermission(value as 'READ' | 'DOWNLOAD')
@@ -470,13 +479,13 @@ export const StashFilesPanel = ({
                       options={[
                         {
                           id: 'READ',
-                          label: t('stashFilesPanelMore.readOnly'),
+                          label: t('studio:stashFilesPanelMore.readOnly'),
                         },
                         { id: 'DOWNLOAD', label: t('actions.download') },
                       ]}
                     />
                     <Select
-                      label={t('stashFilesPanel.expires')}
+                      label={t('studio:stashFilesPanel.expires')}
                       value={String(expiryDays)}
                       onValueChange={(value) => setExpiryDays(Number(value))}
                       options={EXPIRY_OPTIONS.map((days) => ({
@@ -490,7 +499,7 @@ export const StashFilesPanel = ({
                     <div className="flex justify-end sm:col-span-2">
                       <Button size="sm" disabled={busy} type="submit">
                         <Share2Icon size={14} aria-hidden className="mr-1.5" />
-                        {t('stashFilesPanel.grantAccess')}
+                        {t('studio:stashFilesPanel.grantAccess')}
                       </Button>
                     </div>
                   </form>
@@ -512,12 +521,12 @@ export const StashFilesPanel = ({
                           <div className="text-foreground-secondary">
                             {share.permission === 'DOWNLOAD'
                               ? t('actions.download')
-                              : t('stashFilesPanelMore.readOnly')}{' '}
+                              : t('studio:stashFilesPanelMore.readOnly')}{' '}
                             · {formatExpiry(share.expiresAt, t)}
                           </div>
                         </div>
                         <Tooltip
-                          content={t('stashFilesPanel.revokeAccess')}
+                          content={t('studio:stashFilesPanel.revokeAccess')}
                           side="top"
                         >
                           <Button

@@ -603,5 +603,67 @@
     "mosaic": "Mosaic",
     "edgeGlow": "Edge glow",
     "liquid": "Liquid"
+  },
+  "artistGalleryPanel": {
+    "startSlideshow": "Start slideshow",
+    "removePhoto": "Remove photo",
+    "movePhotoEarlier": "Move photo earlier",
+    "movePhotoLater": "Move photo later",
+    "removeThisPhoto": "Remove this photo?",
+    "thePhotoIsRemovedFrom": "The photo is removed from your gallery immediately.",
+    "remove": "Remove"
+  },
+  "newsletterSubscribeToggle": {
+    "subscribeByEmailYouRe": "Subscribe by email — you're not signed in",
+    "emailAddress": "Email address"
+  },
+  "timelineReactionBarLabels": {
+    "reactAtClock": "React at {{clock}}",
+    "addEmoticonAtClock": "Add {{emoticon}} at {{clock}}",
+    "commentAtClock": "Comment at {{clock}}"
+  },
+  "newsletterSubscribeToggleLabels": {
+    "emailUpdatesFromArtistdisplayname": "Email updates from {{artistDisplayName}}"
+  },
+  "timelineReactionBarText": {
+    "logInToReact": "Log in to react",
+    "atClock": "At {{clock}}"
+  },
+  "profileLogoSectionStates": {
+    "chooseImage": "Choose image"
+  },
+  "artistGalleryPanelStates": {
+    "photoRemoved": "Photo removed.",
+    "photosRemoved": "Photos removed.",
+    "uploadingGalleryImages": "Uploading gallery images",
+    "uploadMoreGalleryImages": "Upload more gallery images",
+    "deselect": "Deselect",
+    "select": "Select",
+    "deselectPhoto": "Deselect photo",
+    "selectPhoto": "Select photo",
+    "uploading": "Uploading…",
+    "addGalleryImages": "Add gallery images"
+  },
+  "newsletterSubscribeToggleStates": {
+    "subscribedYoullGetNotificationsFor": "Subscribed — you’ll get notifications for newsletters, events, and other activity.",
+    "unsubscribed": "Unsubscribed.",
+    "subscribedYoullSeeThisArtist": "Subscribed — you’ll see this artist in your feed and notifications. Click to unsubscribe.",
+    "subscribeToSeeThisArtist": "Subscribe to see this artist in your feed and notifications",
+    "subscribed": "Subscribed",
+    "subscribe": "Subscribe",
+    "sending": "Sending…"
+  },
+  "trackAudienceStates": {
+    "playedOnce": "Played once",
+    "playedTimes": "Played {{count}}×",
+    "loading": "Loading…",
+    "showMore": "Show more"
+  },
+  "artistGalleryPanelLeftovers": {
+    "photoAdded": "Photo added.",
+    "photosAdded": "{{count}} photos added."
+  },
+  "soundEngagement": {
+    "noChannel": "This track has no channel"
   }
 }

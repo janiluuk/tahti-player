@@ -9,15 +9,15 @@ import { DesktopServiceRow } from './DesktopServiceRow';
 
 /** Settings → Integrations in the desktop app: Tahti Jam, the phone remote on your network. */
 export function JamIntegrationRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const url = useDesktopJamStore((state) => state.url);
   const [resetting, setResetting] = useState(false);
   return (
     <DesktopServiceRow
       store={useDesktopJamStore}
       testId="integration-jam"
-      label={t('jamRow.tahtiJam')}
-      description={t('jamRow.controlThePlayerFromA')}
+      label={t('settings:jamRow.tahtiJam')}
+      description={t('settings:jamRow.controlThePlayerFromA')}
       copyLabel={i18n.t('web:batch51.copyJamLink')}
       failure={i18n.t('web:batch51.jamCouldNotStart')}
     >
@@ -29,11 +29,11 @@ export function JamIntegrationRow() {
               size={176}
               level="M"
               includeMargin
-              aria-label={t('jamRow.tahtiJamPairingQrCode')}
+              aria-label={t('settings:jamRow.tahtiJamPairingQrCode')}
             />
           </div>
           <p className="text-foreground-secondary text-sm">
-            {t('jamRow.anyoneWithThisLinkCan')}
+            {t('settings:jamRow.anyoneWithThisLinkCan')}
           </p>
           <Button
             variant="secondary"
@@ -44,7 +44,7 @@ export function JamIntegrationRow() {
               void resetJamPairing().finally(() => setResetting(false));
             }}
           >
-            {t('jamRow.newPairingLink')}
+            {t('settings:jamRow.newPairingLink')}
           </Button>
         </div>
       ) : null}

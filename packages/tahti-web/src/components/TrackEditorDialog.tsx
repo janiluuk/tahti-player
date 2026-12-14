@@ -22,23 +22,28 @@ import type {
 } from '../lib/nativeLibrary';
 
 function fields(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'library']>,
 ): Array<{ field: NativeEditField; label: string }> {
   return [
-    { field: 'title', label: t('trackEditorDialogMore.title') },
-    { field: 'artist', label: t('trackEditorDialogMore.artist') },
-    { field: 'albumArtist', label: t('trackEditorDialogMore.albumArtist') },
-    { field: 'album', label: t('trackEditorDialogMore.album') },
-    { field: 'genre', label: t('trackEditorDialogMore.genre') },
-    { field: 'composer', label: t('trackEditorDialogMore.composer') },
-    { field: 'year', label: t('trackEditorDialogMore.year') },
-    { field: 'trackNo', label: t('trackEditorDialogMore.track') },
-    { field: 'discNo', label: t('trackEditorDialogMore.disc') },
-    { field: 'comment', label: t('trackEditorDialogMore.comment') },
+    { field: 'title', label: t('library:trackEditorDialogMore.title') },
+    { field: 'artist', label: t('library:trackEditorDialogMore.artist') },
+    {
+      field: 'albumArtist',
+      label: t('library:trackEditorDialogMore.albumArtist'),
+    },
+    { field: 'album', label: t('library:trackEditorDialogMore.album') },
+    { field: 'genre', label: t('library:trackEditorDialogMore.genre') },
+    { field: 'composer', label: t('library:trackEditorDialogMore.composer') },
+    { field: 'year', label: t('library:trackEditorDialogMore.year') },
+    { field: 'trackNo', label: t('library:trackEditorDialogMore.track') },
+    { field: 'discNo', label: t('library:trackEditorDialogMore.disc') },
+    { field: 'comment', label: t('library:trackEditorDialogMore.comment') },
   ];
 }
 
-function fieldLabels(t: TFunction<'web'>): Record<NativeEditField, string> {
+function fieldLabels(
+  t: TFunction<['web', 'library']>,
+): Record<NativeEditField, string> {
   return Object.fromEntries(
     fields(t).map(({ field, label }) => [field, label]),
   ) as Record<NativeEditField, string>;
@@ -72,7 +77,7 @@ export function TrackEditorDialog({
   ids,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [summary, setSummary] = useState<NativeFieldSummary[] | null>(null);
   // Only fields the user touched: a typed value, or `null` to revert to the file tag.
   const [draft, setDraft] = useState<
@@ -105,7 +110,7 @@ export function TrackEditorDialog({
           setLoadError(
             failure instanceof Error
               ? failure.message
-              : t('trackEditorDialogLeftovers.couldNotLoadTags'),
+              : t('library:trackEditorDialogLeftovers.couldNotLoadTags'),
           );
         }
       });
@@ -169,16 +174,16 @@ export function TrackEditorDialog({
       onClose();
       toast.success(
         outcome.tracksChanged === 0
-          ? t('trackEditorDialogBatch30.nothingNeededChanging')
+          ? t('library:trackEditorDialogBatch30.nothingNeededChanging')
           : t(
-              'trackEditorDialogBatch30.updatedTracks',
+              'library:trackEditorDialogBatch30.updatedTracks',
               counted(outcome.tracksChanged),
             ),
         outcome.tracksChanged === 0
           ? undefined
           : {
               action: {
-                label: t('trackEditorDialogFields.undo'),
+                label: t('library:trackEditorDialogFields.undo'),
                 onClick: () => {
                   void library.catalog
                     .restoreEdits(outcome.undo)
@@ -190,7 +195,9 @@ export function TrackEditorDialog({
                       toast.error(
                         failure instanceof Error
                           ? failure.message
-                          : i18n.t('web:trackEditorDialogBatch30.couldNotUndo'),
+                          : i18n.t(
+                              'library:trackEditorDialogBatch30.couldNotUndo',
+                            ),
                       ),
                     );
                 },
@@ -201,7 +208,7 @@ export function TrackEditorDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('trackEditorDialogLeftovers.couldNotSaveEdit'),
+          : t('library:trackEditorDialogLeftovers.couldNotSaveEdit'),
       );
     } finally {
       setBusy(false);
@@ -220,11 +227,14 @@ export function TrackEditorDialog({
     <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-xl">
       <Dialog.Title>
         {ids.length === 1
-          ? t('trackEditorDialogBatch30.editTags')
-          : t('trackEditorDialogBatch30.editTracks', counted(ids.length))}
+          ? t('library:trackEditorDialogBatch30.editTags')
+          : t(
+              'library:trackEditorDialogBatch30.editTracks',
+              counted(ids.length),
+            )}
       </Dialog.Title>
       <Dialog.Description>
-        {t('trackEditorDialog.changesAreKeptInYour')}
+        {t('library:trackEditorDialog.changesAreKeptInYour')}
       </Dialog.Description>
       <form
         className="contents"
@@ -236,7 +246,7 @@ export function TrackEditorDialog({
         {loadError ? (
           <InlineError>{loadError}</InlineError>
         ) : !summary ? (
-          <InlineLoader label={t('trackEditorDialog.loading')} />
+          <InlineLoader label={t('library:trackEditorDialog.loading')} />
         ) : (
           <div className="flex max-h-[55vh] flex-col gap-3 overflow-y-auto py-2">
             {fields(t).map(({ field, label }) => {
@@ -260,9 +270,11 @@ export function TrackEditorDialog({
                       disabled={reverting}
                       placeholder={
                         reverting
-                          ? t('trackEditorDialogBatch30.willRevertToFileTag')
+                          ? t(
+                              'library:trackEditorDialogBatch30.willRevertToFileTag',
+                            )
                           : mixed
-                            ? t('trackEditorDialogBatch30.mixedValues')
+                            ? t('library:trackEditorDialogBatch30.mixedValues')
                             : ''
                       }
                       onChange={(event) =>
@@ -279,12 +291,18 @@ export function TrackEditorDialog({
                       variant="text"
                       aria-label={
                         field in draft
-                          ? t('trackEditorDialogBatch30.discardChangeTo', {
-                              label,
-                            })
-                          : t('trackEditorDialogBatch30.putBackToFileTag', {
-                              label,
-                            })
+                          ? t(
+                              'library:trackEditorDialogBatch30.discardChangeTo',
+                              {
+                                label,
+                              },
+                            )
+                          : t(
+                              'library:trackEditorDialogBatch30.putBackToFileTag',
+                              {
+                                label,
+                              },
+                            )
                       }
                       onClick={() =>
                         setDraft((current) => {
@@ -301,12 +319,14 @@ export function TrackEditorDialog({
                     >
                       <Undo2Icon size={13} aria-hidden />
                       {field in draft
-                        ? t('trackEditorDialogBatch30.discard')
+                        ? t('library:trackEditorDialogBatch30.discard')
                         : ids.length > 1
-                          ? t('trackEditorDialogBatch30.revertCount', {
+                          ? t('library:trackEditorDialogBatch30.revertCount', {
                               edited: info?.edited ?? 0,
                             })
-                          : t('trackEditorDialogBatch30.revertToFileTag')}
+                          : t(
+                              'library:trackEditorDialogBatch30.revertToFileTag',
+                            )}
                     </Button>
                   ) : null}
                 </div>
@@ -320,15 +340,20 @@ export function TrackEditorDialog({
           <div className="text-foreground-secondary flex flex-col gap-1 text-xs">
             <p>
               {preview.tracksChanged === 0
-                ? t('trackEditorDialogBatch30.noTrackWouldChange')
+                ? t('library:trackEditorDialogBatch30.noTrackWouldChange')
                 : preview.tracksUnchanged > 0
-                  ? t('trackEditorDialogBatch30.tracksWillChangeSomeMatch', {
-                      ...counted(preview.tracksChanged),
-                      matching:
-                        preview.tracksUnchanged.toLocaleString(dateLocaleTag()),
-                    })
+                  ? t(
+                      'library:trackEditorDialogBatch30.tracksWillChangeSomeMatch',
+                      {
+                        ...counted(preview.tracksChanged),
+                        matching:
+                          preview.tracksUnchanged.toLocaleString(
+                            dateLocaleTag(),
+                          ),
+                      },
+                    )
                   : t(
-                      'trackEditorDialogBatch30.tracksWillChange',
+                      'library:trackEditorDialogBatch30.tracksWillChange',
                       counted(preview.tracksChanged),
                     )}
             </p>
@@ -338,17 +363,17 @@ export function TrackEditorDialog({
                 className="truncate"
               >
                 {example.title} — {fieldLabels(t)[example.field]}:{' '}
-                {example.before || t('trackEditorDialogBatch30.empty')} →{' '}
-                {example.after || t('trackEditorDialogBatch30.empty')}
+                {example.before || t('library:trackEditorDialogBatch30.empty')}{' '}
+                → {example.after || t('library:trackEditorDialogBatch30.empty')}
               </p>
             ))}
           </div>
         ) : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('trackEditorDialog.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('library:trackEditorDialog.cancel')}</Dialog.Close>
           <Button className="gap-1.5" disabled={!canApply} type="submit">
             {busy ? <Loader size="inline" shape="circle" /> : null}
-            {t('trackEditorDialogBatch30.apply')}
+            {t('library:trackEditorDialogBatch30.apply')}
           </Button>
         </Dialog.Actions>
       </form>

@@ -1136,5 +1136,204 @@
   "googleDriveImportBatch34": {
     "openFailed": "Google Drivea ei voitu avata.",
     "opening": "Avataan Google Drivea…"
+  },
+  "themeEditor": {
+    "discard": "Hylkää",
+    "save": "Tallenna",
+    "importATheme": "Tuo teema",
+    "pasteAThemeJsonVersion": "Liitä teeman JSON (versio, nimi ja vaalean tai tumman värin ohitukset) ladataksesi sen tähän editoriin.",
+    "importApply": "Tuo ja ota käyttöön",
+    "saturation": "Kylläisyys",
+    "lightness": "Vaaleus",
+    "name": "Nimi",
+    "themeJson": "Teeman JSON"
+  },
+  "membershipStatus": {
+    "thankYouForSupportingThe": "Kiitos, että tuet osuuskuntaa. Jäsenyyteesi kuuluu häviötön suoratoisto kuuntelijoille ja rajaton livelähetys.",
+    "yourMembershipUsesTheLegacy": "Jäsenyytesi käyttää vanhaa kertamaksua. Tilaa Stripen kautta, niin saat automaattisen vuosiuusinnan ja kuitit.",
+    "renewalDueAround": "Uusinta erääntyy noin",
+    "nextRenewalAround": "Seuraava uusinta noin",
+    "yourMembershipLapsedRenewTo": "Jäsenyytesi on rauennut. Uusi se palauttaaksesi häviöttömän suoratoiston ja rajattoman liveajan.",
+    "verifyYourEmailBeforeCompleting": "Vahvista sähköpostiosoitteesi ennen jäsenyyden maksamista.",
+    "pendingEmail": "Odottaa sähköpostin vahvistusta",
+    "pendingPayment": "Odottaa maksua",
+    "active": "Aktiivinen",
+    "suspended": "Jäädytetty",
+    "resigned": "Eronnut"
+  },
+  "lastFmRow": {
+    "cancel": "Peruuta",
+    "useYourOwnLastFm": "Käytä omaa Last.fm-API-avainta",
+    "lastFmScrobbling": "Last.fm-scrobblaus",
+    "whenATahtiTrackCounts": "Kun Tahti-kappale lasketaan kuunteluksi, lähetä se Last.fm-profiiliisi. Vain scrobblaus, ei listoja tai suosituksia.",
+    "lastFmApiKey": "Last.fm-API-avain",
+    "sharedSecret": "Jaettu salaisuus",
+    "dialogTitle": "Yhdistä omalla API-avaimella",
+    "dialogLead": "Käytä tätä, jos palvelimella ei ole Last.fm-avainta tai haluat scrobblet oman sovelluksesi kautta. Kolme vaihetta, noin minuutti.",
+    "stepCreate": "Luo Last.fm API -tili. Sovelluksen nimeksi käy mikä tahansa, paluuosoitteen voi jättää tyhjäksi.",
+    "stepCreateLink": "Avaa Last.fm API -tilin lomake",
+    "stepCopy": "Kopioi näytetty API-avain ja jaettu salaisuus.",
+    "stepCopyLink": "Omat Last.fm API -tilisi",
+    "stepConnect": "Liitä molemmat alle ja yhdistä. Last.fm pyytää sallimaan Tahdin ja palauttaa sinut tänne."
+  },
+  "jamRow": {
+    "anyoneWithThisLinkCan": "Kuka tahansa tämän linkin haltija voi ohjata soitinta. Uusi linkki irrottaa kaikki aiemmin paritetut laitteet.",
+    "newPairingLink": "Uusi parituslinkki",
+    "tahtiJam": "Tahti Jam",
+    "controlThePlayerFromA": "Ohjaa soitinta puhelimesta tai toisesta tietokoneesta verkossasi. Skannaa koodi parittaaksesi laitteen; vain paritetut laitteet voivat ohjata sitä.",
+    "tahtiJamPairingQrCode": "Tahti Jamin paritus-QR-koodi"
+  },
+  "themeSubmissions": {
+    "yourCommunitySubmissions": "Yhteisölle lähettämäsi",
+    "pullRequest": "Pull request",
+    "submitAgain": "Lähetä uudelleen",
+    "theThemeLeavesYourSubmissions": "Teema poistuu lähetyksistäsi. Tähän laitteeseen otettu kopio jää ennalleen.",
+    "delete": "Poista"
+  },
+  "desktopUpdatesRow": {
+    "restartToFinish": "Käynnistä uudelleen viimeistelläksesi",
+    "checkNow": "Tarkista nyt",
+    "checkForUpdates": "Tarkista päivitykset",
+    "updateDownload": "Päivityksen lataus"
+  },
+  "mpdIntegrationRow": {
+    "mpdServer": "MPD-palvelin",
+    "letsAnMpdClientSuch": "Antaa MPD-asiakkaan, kuten mpc:n, ncmpcpp:n tai puhelinsovelluksen, ohjata toistoa ja jonoa. Kuuntelee vain tällä tietokoneella."
+  },
+  "mcpIntegrationRow": {
+    "mcpServer": "MCP-palvelin",
+    "letsAnAiToolSuch": "Antaa tekoälytyökalun, kuten Claude Coden tai Cursorin, ohjata toistoa, jonoa, kirjastoasi ja radiota. Kuuntelee vain tällä tietokoneella."
+  },
+  "membershipInvoices": {
+    "invoices": "Laskut",
+    "loading": "Ladataan…"
+  },
+  "discordIntegrationRow": {
+    "discordRichPresence": "Discord Rich Presence",
+    "showsWhatYouReListening": "Näyttää Discord-profiilissasi, mitä kuuntelet. Discordin on oltava käynnissä tällä tietokoneella."
+  },
+  "themeEditorMore": {
+    "surfaces": "Pinnat",
+    "background": "Tausta",
+    "secondary": "Toissijainen",
+    "border": "Reunus",
+    "text": "Teksti",
+    "primary": "Ensisijainen",
+    "brand": "Brändi",
+    "onPrimary": "Ensisijaisen päällä",
+    "onSecondary": "Toissijaisen päällä",
+    "accents": "Korostevärit",
+    "green": "Vihreä",
+    "yellow": "Keltainen",
+    "purple": "Violetti",
+    "blue": "Sininen",
+    "orange": "Oranssi",
+    "cyan": "Syaani"
+  },
+  "pluginStoreCategories": {
+    "listener": "Kuuntelija",
+    "radioListeningServicesPersonalWidgets": "Radio, kuuntelupalvelut, omat widgetit ja scrobblaus.",
+    "artist": "Artisti",
+    "admin": "Ylläpito",
+    "boardOnlyPlatformOperationsAnd": "Vain hallitukselle: palvelun ylläpito ja hallinnolliset lisäosat."
+  },
+  "themeEditorLabels": {
+    "pickLabel": "Valitse: {{label}}",
+    "clearLabelOverride": "Tyhjennä ohitus: {{label}}"
+  },
+  "themeSubmissionsLabels": {
+    "deleteSubmission": "Poistetaanko ehdotus?",
+    "deleteTheNameSubmission": "Poista ehdotus: {{name}}"
+  },
+  "desktopUpdatesRowLabels": {
+    "youHaveTahtiPlayerVersion": "Sinulla on Tahti Player {{version}}. Kun uusi versio julkaistaan, sovellus tarjoaa sen asentamista."
+  },
+  "membershipInvoicesStates": {
+    "pay": "Maksa",
+    "view": "Näytä"
+  },
+  "membershipStatusPanelStates": {
+    "opening": "Avataan…",
+    "manageBilling": "Hallitse laskutusta →",
+    "renewYourMembership": "Uusi jäsenyytesi",
+    "completeYourMembership": "Viimeistele jäsenyytesi",
+    "sending": "Lähetetään…",
+    "resendVerificationEmail": "Lähetä vahvistusviesti uudelleen"
+  },
+  "lastFmIntegrationRowStates": {
+    "signInAgainThenReconnect": "Kirjaudu uudelleen ja yhdistä sitten Last.fm uudelleen.",
+    "couldNotConnectLastFm": "Last.fm-yhteys epäonnistui. Yritä uudelleen.",
+    "openingLastFm": "Avataan Last.fm…",
+    "connectWithMyKey": "Yhdistä omalla avaimellani"
+  },
+  "fanSubscriptionsBilling": {
+    "opening": "Avataan…",
+    "paymentMethodAndReceipts": "Maksutapa ja kuitit"
+  },
+  "meMentionsApi": {
+    "couldNotLoad": "Mainintojen lataus epäonnistui",
+    "couldNotLoadSettings": "Mainintojen asetusten lataus epäonnistui",
+    "couldNotSave": "Tallennus epäonnistui",
+    "enterUsername": "Anna Tahti-käyttäjänimi.",
+    "couldNotMute": "Mykistys epäonnistui",
+    "couldNotUnmute": "Mykistyksen poisto epäonnistui"
+  },
+  "themeEditorFields": {
+    "hue": "Sävy"
+  },
+  "membershipInvoicesLeftovers": {
+    "paid": "Maksettu",
+    "unpaid": "Maksamatta",
+    "uncollectible": "Perimiskelvoton",
+    "void": "Mitätöity",
+    "draft": "Luonnos"
+  },
+  "lastFmIntegrationRowBatch31": {
+    "noServerKey": "Tällä palvelimella ei ole Last.fm-API-avainta. Käytä omaasi alla."
+  },
+  "membershipStatusPanelBatch35": {
+    "activatedWithNumber": "Jäsenyys aktivoitu — jäsen #{{number}}",
+    "activated": "Jäsenyys aktivoitu",
+    "activeMember": "Aktiivinen jäsen #{{number}}",
+    "renewalDueTail": ". Maksa uudelleen tästä paneelista, kun saat muistutuksen, tai tilaa Stripen kautta seuraavalla maksukerralla.",
+    "stripeSubscription": "(Stripe-tilaus).",
+    "processing": "Käsitellään…",
+    "subscribeAutoRenewal": "Tilaa automaattinen uusiminen ({{price}}/vuosi)",
+    "intro": "Tahti ry on jäsentensä hallinnoima voittoa tavoittelematon yhdistys. Vuosijäsenyys maksaa {{price}}/vuosi (verovähennyskelpoinen Suomessa oikeutetuille ammattilaisille). Tuo kuuntelijoille häviöttömän suoratoiston ja rajattomat livelähetykset.",
+    "payPerYear": "Maksa {{price}} / vuosi"
+  },
+  "themeEditorBatch35": {
+    "red": "Punainen",
+    "edited": "muokattu",
+    "cssColor": "{{label}}: CSS-väri",
+    "nameRequired": "Teeman nimi on pakollinen.",
+    "editingBefore": "Muokkaat",
+    "dark": "tummaa",
+    "light": "vaaleaa",
+    "editingAfter": "versiota. Vaihda versiota yllä olevalla aurinko/kuu-painikkeella. Napsauta väriä säätääksesi sitä - tyhjä kenttä säilyttää pohjapaletin."
+  },
+  "oauthSetPassword": {
+    "heading": "Aseta salasana",
+    "description": "Kirjaudut Google- tai Facebook-tilillä. Aseta salasana, niin voit kirjautua myös sähköpostiosoitteellasi.",
+    "submit": "Aseta salasana",
+    "saving": "Asetetaan…",
+    "setToast": "Salasana asetettu. Voit nyt kirjautua myös sähköpostiosoitteellasi.",
+    "disconnectHint": "Aseta ensin salasana, jotta voit irrottaa ainoan kirjautumistapasi."
+  },
+  "buildAge30j": {
+    "justNow": "juuri nyt",
+    "minutes_one": "{{count}} minuutti sitten",
+    "minutes_other": "{{count}} minuuttia sitten",
+    "hours_one": "{{count}} tunti sitten",
+    "hours_other": "{{count}} tuntia sitten",
+    "days_one": "{{count}} päivä sitten",
+    "days_other": "{{count}} päivää sitten",
+    "updatedWhen": "Päivitetty {{when}}",
+    "recently": "äskettäin"
+  },
+  "themeSubmission": {
+    "notAccepted": "Ei hyväksytty",
+    "approved": "Hyväksytty",
+    "notSubmitted": "Ei lähetetty"
   }
 }

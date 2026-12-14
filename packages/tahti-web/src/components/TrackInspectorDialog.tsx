@@ -12,7 +12,7 @@ import {
   type TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { formatDuration } from '../lib/playableToTrack';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 import { prepareTracks } from './desktop-library/prepareTracks';
 import { MixableTracksSection } from './MixableTracksSection';
 import { TrackAnalysisSection } from './TrackAnalysisSection';
@@ -59,10 +59,11 @@ export function inspectorRows(
     file(
       'Status',
       track.available
-        ? webT()('trackInspectorText.available')
-        : webT()('trackInspectorText.missingSince', {
+        ? libraryT()('library:trackInspectorText.available')
+        : libraryT()('library:trackInspectorText.missingSince', {
             date:
-              track.unavailableSince ?? webT()('trackInspectorText.unknown'),
+              track.unavailableSince ??
+              libraryT()('library:trackInspectorText.unknown'),
           }),
     ),
   ];
@@ -107,7 +108,7 @@ export function TrackInspectorDialog({
   onRemove,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const rows = track ? inspectorRows(track) : [];
   const [provenance, setProvenance] = useState<NativeFieldProvenance[]>([]);
   const trackId = track?.id;
@@ -141,7 +142,7 @@ export function TrackInspectorDialog({
         {track ? (
           <MediaArtwork
             src={nativeArtworkSrc(library, track)}
-            alt={t('trackInspectorText.coverOf', {
+            alt={t('library:trackInspectorText.coverOf', {
               name: track.album || track.title,
             })}
             size="lg"
@@ -151,7 +152,7 @@ export function TrackInspectorDialog({
         {sections.map((section) => (
           <section key={section}>
             <h3 className="mb-1 text-sm font-semibold">
-              {t(`trackInspectorRows.${section}`)}
+              {t(`library:trackInspectorRows.${section}`)}
             </h3>
             <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-sm">
               {rows
@@ -159,7 +160,7 @@ export function TrackInspectorDialog({
                 .map((row) => (
                   <div key={row.label} className="contents">
                     <dt className="text-foreground-secondary">
-                      {t(`trackInspectorRows.${row.label}`, {
+                      {t(`library:trackInspectorRows.${row.label}`, {
                         defaultValue: row.label,
                       })}
                     </dt>
@@ -170,11 +171,14 @@ export function TrackInspectorDialog({
                             const item = edited.get(ROW_FIELD[row.label]!);
                             return item ? (
                               <span className="text-foreground-secondary ml-2 text-xs">
-                                {t('trackInspectorText.editedFileSays', {
-                                  value:
-                                    item.fileValue ||
-                                    t('trackInspectorText.empty'),
-                                })}
+                                {t(
+                                  'library:trackInspectorText.editedFileSays',
+                                  {
+                                    value:
+                                      item.fileValue ||
+                                      t('library:trackInspectorText.empty'),
+                                  },
+                                )}
                               </span>
                             ) : null;
                           })()
@@ -207,24 +211,24 @@ export function TrackInspectorDialog({
           {track.available ? (
             <>
               <Button variant="secondary" onClick={() => onPlay(track)}>
-                {t('trackInspector.play')}
+                {t('library:trackInspector.play')}
               </Button>
               <Button variant="text" onClick={() => onQueue(track)}>
-                {t('trackInspector.addToQueue')}
+                {t('library:trackInspector.addToQueue')}
               </Button>
               <Button
                 variant="text"
                 onClick={() => void prepareTracks([track.id])}
               >
-                {t('trackInspector.addToPrepare')}
+                {t('library:trackInspector.addToPrepare')}
               </Button>
               <Button variant="text" onClick={() => onReveal(track)}>
-                {t('trackInspector.revealInFolder')}
+                {t('library:trackInspector.revealInFolder')}
               </Button>
             </>
           ) : (
             <Button variant="secondary" onClick={() => onLocate(track)}>
-              {t('trackInspector.locateFile')}
+              {t('library:trackInspector.locateFile')}
             </Button>
           )}
           <Button
@@ -232,9 +236,9 @@ export function TrackInspectorDialog({
             intent="danger"
             onClick={() => onRemove(track)}
           >
-            {t('trackInspector.remove')}
+            {t('library:trackInspector.remove')}
           </Button>
-          <Dialog.Close>{t('trackInspector.close')}</Dialog.Close>
+          <Dialog.Close>{t('library:trackInspector.close')}</Dialog.Close>
         </Dialog.Actions>
       ) : null}
     </Dialog.Root>

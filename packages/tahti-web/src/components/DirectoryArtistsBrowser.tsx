@@ -15,7 +15,10 @@ const ARTIST_TYPE_OPTIONS = [
   { id: 'dj', labelKey: 'settingsBody.artist.roleDj' },
   { id: 'producer', labelKey: 'settingsBody.artist.roleProducer' },
   { id: 'band', labelKey: 'settingsBody.artist.roleBand' },
-  { id: 'radio-host', labelKey: 'directoryArtistsBrowserBatch35.radioHost' },
+  {
+    id: 'radio-host',
+    labelKey: 'discover:directoryArtistsBrowserBatch35.radioHost',
+  },
 ] as const;
 
 const GENRE_CHIP_LIMIT = 8;
@@ -116,7 +119,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
     return [
       {
         id: 'all',
-        label: t('directoryArtistsBrowserLabels.allLength', {
+        label: t('discover:directoryArtistsBrowserLabels.allLength', {
           length: artists.length,
         }),
       },
@@ -142,7 +145,10 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
 
   const artistTypeChipItems = useMemo(
     () => [
-      { id: 'all', label: t('directoryArtistsBrowserFields.allTypes') },
+      {
+        id: 'all',
+        label: t('discover:directoryArtistsBrowserFields.allTypes'),
+      },
       ...ARTIST_TYPE_OPTIONS.map((option) => ({
         id: option.id,
         label: `${t(option.labelKey)} (${
@@ -164,7 +170,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
     return (
       <section
         className="flex flex-col gap-4"
-        aria-label={t('directoryArtistsBrowser.browseArtists')}
+        aria-label={t('discover:directoryArtistsBrowser.browseArtists')}
       >
         <PageLoading label={t('loading.loadingArtists')} />
       </section>
@@ -174,25 +180,25 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
   return (
     <section
       className="flex flex-col gap-4"
-      aria-label={t('directoryArtistsBrowser.browseArtists')}
+      aria-label={t('discover:directoryArtistsBrowser.browseArtists')}
     >
       <div className="border-border bg-background-secondary/40 flex flex-col gap-3 rounded-xl border p-3 sm:p-4">
         <FilterBar
           data-testid="directory-artists-search"
           searchValue={query}
           onSearchChange={setQuery}
-          searchFieldLabel={t('directoryArtistsBrowser.search')}
+          searchFieldLabel={t('discover:directoryArtistsBrowser.search')}
           searchPlaceholder={t(
-            'directoryArtistsBrowser.artistNameUsernameGenre',
+            'discover:directoryArtistsBrowser.artistNameUsernameGenre',
           )}
         >
           <FilterChips
-            aria-label={t('directoryArtistsBrowser.directoryControls')}
+            aria-label={t('discover:directoryArtistsBrowser.directoryControls')}
             multiple
             items={[
               {
                 id: 'active',
-                label: t('directoryArtistsBrowserBatch35.activeNow', {
+                label: t('discover:directoryArtistsBrowserBatch35.activeNow', {
                   n: artists.filter(isDirectoryArtistActive).length,
                 }),
               },
@@ -200,10 +206,13 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
                 id: 'filters',
                 label:
                   activeFilterCount > 0
-                    ? t('directoryArtistsBrowserBatch35.filtersWithCount', {
-                        n: activeFilterCount,
-                      })
-                    : t('directoryArtistsBrowserBatch35.filters'),
+                    ? t(
+                        'discover:directoryArtistsBrowserBatch35.filtersWithCount',
+                        {
+                          n: activeFilterCount,
+                        },
+                      )
+                    : t('discover:directoryArtistsBrowserBatch35.filters'),
                 icon: <SlidersHorizontalIcon size={14} aria-hidden />,
               },
             ]}
@@ -218,7 +227,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
           />
           {genres.length > 0 ? (
             <FilterChips
-              aria-label={t('directoryArtistsBrowser.genre')}
+              aria-label={t('discover:directoryArtistsBrowser.genre')}
               items={chipItems}
               selected={genre}
               onChange={(id) =>
@@ -234,10 +243,10 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
           <div className="border-border flex flex-col gap-3 border-t pt-3">
             <div>
               <p className="text-foreground-secondary mb-1.5 text-xs font-semibold tracking-wide uppercase">
-                {t('directoryArtistsBrowser.artistType')}
+                {t('discover:directoryArtistsBrowser.artistType')}
               </p>
               <FilterChips
-                aria-label={t('directoryArtistsBrowser.artistType')}
+                aria-label={t('discover:directoryArtistsBrowser.artistType')}
                 items={artistTypeChipItems}
                 selected={artistType}
                 onChange={setArtistType}
@@ -247,7 +256,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
         ) : null}
 
         <p className="text-foreground-secondary text-xs">
-          {t('directoryArtistsBrowserBatch35.showing', {
+          {t('discover:directoryArtistsBrowserBatch35.showing', {
             shown: filtered.length,
             total: artists.length,
           })}
@@ -257,7 +266,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
       {filtered.length === 0 ? (
         <PageEmpty
           title={t('empties.noArtistsMatch')}
-          description={`${query ? `“${query}”` : t('directoryArtistsBrowserBatch35.tryAnotherFilter')}${genre !== 'all' ? t('directoryArtistsBrowserBatch35.inGenre', { genre }) : ''}.`}
+          description={`${query ? `“${query}”` : t('discover:directoryArtistsBrowserBatch35.tryAnotherFilter')}${genre !== 'all' ? t('discover:directoryArtistsBrowserBatch35.inGenre', { genre }) : ''}.`}
           action={
             <Button
               size="sm"
@@ -269,7 +278,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
                 setActiveOnly(false);
               }}
             >
-              {t('directoryArtistsBrowser.clearFilters')}
+              {t('discover:directoryArtistsBrowser.clearFilters')}
             </Button>
           }
         />

@@ -12,18 +12,24 @@ import type {
   NativeAnalysisSummary,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 
 /** Toast text for a finished (or cancelled) analysis run. */
 export function analysisResultMessage(result: NativeAnalysisResult): string {
   const parts = [
-    webT()('analysisResult30j.analyzed', { count: result.analyzed }),
+    libraryT()('library:analysisResult30j.analyzed', {
+      count: result.analyzed,
+    }),
   ];
   if (result.reused > 0) {
-    parts.push(webT()('analysisResult30j.reused', { count: result.reused }));
+    parts.push(
+      libraryT()('library:analysisResult30j.reused', { count: result.reused }),
+    );
   }
   if (result.failed > 0) {
-    parts.push(webT()('analysisResult30j.failed', { count: result.failed }));
+    parts.push(
+      libraryT()('library:analysisResult30j.failed', { count: result.failed }),
+    );
   }
   return parts.join(', ');
 }
@@ -55,7 +61,7 @@ export async function runAnalysis(
     toast.error(
       failure instanceof Error
         ? failure.message
-        : webT()('localLibraryAnalysisLeftovers.couldNotAnalyze'),
+        : libraryT()('library:localLibraryAnalysisLeftovers.couldNotAnalyze'),
     );
     return null;
   }
@@ -72,7 +78,7 @@ type Props = {
  * starved; results are saved per track, so stopping loses nothing.
  */
 export function LocalLibraryAnalysis({ library, onChanged }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [summary, setSummary] = useState<NativeAnalysisSummary | null>(null);
   const [progress, setProgress] = useState<NativeAnalysisProgress | null>(null);
   const [starting, setStarting] = useState(false);
@@ -133,7 +139,7 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localLibraryAnalysisLeftovers.couldNotPause'),
+          : t('library:localLibraryAnalysisLeftovers.couldNotPause'),
       );
     }
   };
@@ -146,17 +152,17 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
     >
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold">
-          {t('localLibraryAnalysis.audioAnalysis')}
+          {t('library:localLibraryAnalysis.audioAnalysis')}
         </p>
         <p className="text-foreground-secondary truncate text-xs" role="status">
           {running && progress
-            ? `${t(paused ? 'localLibraryAnalysisStates.pausedProgress' : 'localLibraryAnalysisStates.analyzingProgress', { done: Math.min(progress.done + 1, progress.total), total: progress.total })}${progress.currentTitle ? ` - ${progress.currentTitle}` : ''}`
+            ? `${t(paused ? 'library:localLibraryAnalysisStates.pausedProgress' : 'library:localLibraryAnalysisStates.analyzingProgress', { done: Math.min(progress.done + 1, progress.total), total: progress.total })}${progress.currentTitle ? ` - ${progress.currentTitle}` : ''}`
             : summary
-              ? t('localLibraryAnalysisStates.analyzedSummary', {
+              ? t('library:localLibraryAnalysisStates.analyzedSummary', {
                   done: formatNumber(summary.analyzed),
                   total: formatNumber(summary.total),
                 })
-              : t('localLibraryAnalysisStates.idleSummary')}
+              : t('library:localLibraryAnalysisStates.idleSummary')}
         </p>
       </div>
       {running ? (
@@ -173,8 +179,8 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
               <PauseIcon size={14} aria-hidden />
             )}
             {paused
-              ? t('localLibraryAnalysisStates.resume')
-              : t('localLibraryAnalysisStates.pause')}
+              ? t('library:localLibraryAnalysisStates.resume')
+              : t('library:localLibraryAnalysisStates.pause')}
           </Button>
           <Button
             className="gap-1.5"
@@ -183,7 +189,7 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
             onClick={() => void library.analysis.cancel()}
           >
             <XIcon size={14} aria-hidden />
-            {t('localLibraryAnalysis.stop')}
+            {t('library:localLibraryAnalysis.stop')}
           </Button>
         </>
       ) : (
@@ -196,17 +202,17 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
         >
           <ActivityIcon size={14} aria-hidden />
           {summary && summary.analyzed > 0 && remaining > 0
-            ? t('localLibraryAnalysisStates.analyzeRemaining', {
+            ? t('library:localLibraryAnalysisStates.analyzeRemaining', {
                 remaining: formatNumber(remaining),
               })
-            : t('localLibraryAnalysisStates.analyzeLibrary')}
+            : t('library:localLibraryAnalysisStates.analyzeLibrary')}
         </Button>
       )}
       {starting && !progress ? (
         <Loader
           size="inline"
           shape="circle"
-          label={t('localLibraryAnalysis.starting')}
+          label={t('library:localLibraryAnalysis.starting')}
         />
       ) : null}
     </div>

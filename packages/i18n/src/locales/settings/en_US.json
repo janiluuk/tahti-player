@@ -1136,5 +1136,204 @@
   "googleDriveImportBatch34": {
     "openFailed": "Could not open Google Drive.",
     "opening": "Opening Google Drive…"
+  },
+  "themeEditor": {
+    "discard": "Discard",
+    "save": "Save",
+    "importATheme": "Import a theme",
+    "pasteAThemeJsonVersion": "Paste a theme JSON (version, name, and light or dark color overrides) to load it into this editor.",
+    "importApply": "Import & apply",
+    "saturation": "Saturation",
+    "lightness": "Lightness",
+    "name": "Name",
+    "themeJson": "Theme JSON"
+  },
+  "membershipStatus": {
+    "thankYouForSupportingThe": "Thank you for supporting the cooperative — your membership includes lossless streaming for listeners and unlimited live broadcasting.",
+    "yourMembershipUsesTheLegacy": "Your membership uses the legacy one-time path. Subscribe via Stripe for automatic annual renewal and billing receipts.",
+    "renewalDueAround": "Renewal due around",
+    "nextRenewalAround": "Next renewal around",
+    "yourMembershipLapsedRenewTo": "Your membership lapsed — renew to restore lossless streaming and unlimited live time.",
+    "verifyYourEmailBeforeCompleting": "Verify your email before completing membership checkout.",
+    "pendingEmail": "Pending email verification",
+    "pendingPayment": "Pending payment",
+    "active": "Active",
+    "suspended": "Suspended",
+    "resigned": "Resigned"
+  },
+  "lastFmRow": {
+    "cancel": "Cancel",
+    "useYourOwnLastFm": "Use your own Last.fm API key",
+    "lastFmScrobbling": "Last.fm scrobbling",
+    "whenATahtiTrackCounts": "When a Tahti track counts as a listen, submit it to your Last.fm profile. Scrobbling only, no charts or recommendations.",
+    "lastFmApiKey": "Last.fm API key",
+    "sharedSecret": "Shared secret",
+    "dialogTitle": "Connect with your own API key",
+    "dialogLead": "Use this when the server has no Last.fm key, or you want scrobbles to go through your own app. Three steps, about a minute.",
+    "stepCreate": "Create a Last.fm API account. Any app name works, the callback URL can stay empty.",
+    "stepCreateLink": "Open the Last.fm API account form",
+    "stepCopy": "Copy the API key and the shared secret it shows you.",
+    "stepCopyLink": "Your Last.fm API accounts",
+    "stepConnect": "Paste both below and connect. Last.fm asks you to allow Tahti, then sends you back here."
+  },
+  "jamRow": {
+    "anyoneWithThisLinkCan": "Anyone with this link can control the player. A new link unpairs every device paired before.",
+    "newPairingLink": "New pairing link",
+    "tahtiJam": "Tahti Jam",
+    "controlThePlayerFromA": "Control the player from a phone or another computer on your network. Scan the code to pair a device; only paired devices can control it.",
+    "tahtiJamPairingQrCode": "Tahti Jam pairing QR code"
+  },
+  "themeSubmissions": {
+    "yourCommunitySubmissions": "Your community submissions",
+    "pullRequest": "Pull request",
+    "submitAgain": "Submit again",
+    "theThemeLeavesYourSubmissions": "The theme leaves your submissions. An applied copy on this device is left as it is.",
+    "delete": "Delete"
+  },
+  "desktopUpdatesRow": {
+    "restartToFinish": "Restart to finish",
+    "checkNow": "Check now",
+    "checkForUpdates": "Check for updates",
+    "updateDownload": "Update download"
+  },
+  "mpdIntegrationRow": {
+    "mpdServer": "MPD server",
+    "letsAnMpdClientSuch": "Lets an MPD client such as mpc, ncmpcpp or a phone app control playback and the queue. It listens on this computer only."
+  },
+  "mcpIntegrationRow": {
+    "mcpServer": "MCP server",
+    "letsAnAiToolSuch": "Lets an AI tool such as Claude Code or Cursor control playback, the queue, your library and radio. It listens on this computer only."
+  },
+  "membershipInvoices": {
+    "invoices": "Invoices",
+    "loading": "Loading…"
+  },
+  "discordIntegrationRow": {
+    "discordRichPresence": "Discord Rich Presence",
+    "showsWhatYouReListening": "Shows what you're listening to on your Discord profile. Discord has to be running on this computer."
+  },
+  "themeEditorMore": {
+    "surfaces": "Surfaces",
+    "background": "Background",
+    "secondary": "Secondary",
+    "border": "Border",
+    "text": "Text",
+    "primary": "Primary",
+    "brand": "Brand",
+    "onPrimary": "On primary",
+    "onSecondary": "On secondary",
+    "accents": "Accents",
+    "green": "Green",
+    "yellow": "Yellow",
+    "purple": "Purple",
+    "blue": "Blue",
+    "orange": "Orange",
+    "cyan": "Cyan"
+  },
+  "pluginStoreCategories": {
+    "listener": "Listener",
+    "radioListeningServicesPersonalWidgets": "Radio, listening services, personal widgets and scrobbling.",
+    "artist": "Artist",
+    "admin": "Admin",
+    "boardOnlyPlatformOperationsAnd": "Board-only platform operations and administrative add-ons."
+  },
+  "themeEditorLabels": {
+    "pickLabel": "Pick {{label}}",
+    "clearLabelOverride": "Clear {{label}} override"
+  },
+  "themeSubmissionsLabels": {
+    "deleteSubmission": "Delete submission?",
+    "deleteTheNameSubmission": "Delete the {{name}} submission"
+  },
+  "desktopUpdatesRowLabels": {
+    "youHaveTahtiPlayerVersion": "You have Tahti Player {{version}}. When a new release is out, the app offers to install it."
+  },
+  "membershipInvoicesStates": {
+    "pay": "Pay",
+    "view": "View"
+  },
+  "membershipStatusPanelStates": {
+    "opening": "Opening…",
+    "manageBilling": "Manage billing →",
+    "renewYourMembership": "Renew your membership",
+    "completeYourMembership": "Complete your membership",
+    "sending": "Sending…",
+    "resendVerificationEmail": "Resend verification email"
+  },
+  "lastFmIntegrationRowStates": {
+    "signInAgainThenReconnect": "Sign in again, then reconnect Last.fm.",
+    "couldNotConnectLastFm": "Could not connect Last.fm. Try again.",
+    "openingLastFm": "Opening Last.fm…",
+    "connectWithMyKey": "Connect with my key"
+  },
+  "fanSubscriptionsBilling": {
+    "opening": "Opening…",
+    "paymentMethodAndReceipts": "Payment method and receipts"
+  },
+  "meMentionsApi": {
+    "couldNotLoad": "Could not load mentions",
+    "couldNotLoadSettings": "Could not load mention settings",
+    "couldNotSave": "Could not save",
+    "enterUsername": "Enter a Tahti username.",
+    "couldNotMute": "Could not mute",
+    "couldNotUnmute": "Could not unmute"
+  },
+  "themeEditorFields": {
+    "hue": "Hue"
+  },
+  "membershipInvoicesLeftovers": {
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "uncollectible": "Uncollectible",
+    "void": "Void",
+    "draft": "Draft"
+  },
+  "lastFmIntegrationRowBatch31": {
+    "noServerKey": "This server has no Last.fm API key. Use your own below."
+  },
+  "membershipStatusPanelBatch35": {
+    "activatedWithNumber": "Membership activated — member #{{number}}",
+    "activated": "Membership activated",
+    "activeMember": "Active member #{{number}}",
+    "renewalDueTail": ". Pay again from this panel when reminded, or subscribe via Stripe on your next checkout.",
+    "stripeSubscription": "(Stripe subscription).",
+    "processing": "Processing…",
+    "subscribeAutoRenewal": "Subscribe for auto-renewal ({{price}}/year)",
+    "intro": "Tahti ry is a member-governed nonprofit. Annual membership is {{price}}/year (tax-deductible for eligible professionals in Finland). Adds lossless streaming for listeners and unlimited live broadcasting.",
+    "payPerYear": "Pay {{price}} / year"
+  },
+  "themeEditorBatch35": {
+    "red": "Red",
+    "edited": "edit",
+    "cssColor": "{{label}} CSS color",
+    "nameRequired": "Theme name is required.",
+    "editingBefore": "Editing the",
+    "dark": "dark",
+    "light": "light",
+    "editingAfter": "variant. Use the sun/moon control above to switch. Click a color to tune it — blank keeps the base palette."
+  },
+  "oauthSetPassword": {
+    "heading": "Set a password",
+    "description": "You sign in with Google or Facebook. Set a password to also sign in with your email.",
+    "submit": "Set password",
+    "saving": "Setting…",
+    "setToast": "Password set. You can now also sign in with your email.",
+    "disconnectHint": "Set a password first to disconnect your only way to sign in."
+  },
+  "buildAge30j": {
+    "justNow": "just now",
+    "minutes_one": "{{count}} minute ago",
+    "minutes_other": "{{count}} minutes ago",
+    "hours_one": "{{count}} hour ago",
+    "hours_other": "{{count}} hours ago",
+    "days_one": "{{count}} day ago",
+    "days_other": "{{count}} days ago",
+    "updatedWhen": "Updated {{when}}",
+    "recently": "recently"
+  },
+  "themeSubmission": {
+    "notAccepted": "Not accepted",
+    "approved": "Approved",
+    "notSubmitted": "Not submitted"
   }
 }

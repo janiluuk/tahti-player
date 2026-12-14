@@ -37,12 +37,15 @@ import { PageEmpty, PageLoading } from '../PageStates';
 import { useChannelAddonBlocks } from './useChannelAddonBlocks';
 
 function widthOptions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel', 'discover']>,
 ): { id: ChannelBlockWidth; label: string }[] {
   return [
-    { id: 'FULL', label: t('discoWidgetManagerPanelLeftovers.full') },
-    { id: 'HALF', label: t('discoWidgetManagerPanelLeftovers.half') },
-    { id: 'THIRD', label: t('discoWidgetManagerPanelLeftovers.third') },
+    { id: 'FULL', label: t('discover:discoWidgetManagerPanelLeftovers.full') },
+    { id: 'HALF', label: t('discover:discoWidgetManagerPanelLeftovers.half') },
+    {
+      id: 'THIRD',
+      label: t('discover:discoWidgetManagerPanelLeftovers.third'),
+    },
   ];
 }
 
@@ -57,7 +60,7 @@ export function DiscoWidgetManagerPanel({
   description?: string;
   compact?: boolean;
 }) {
-  const { t } = useTranslation(['web', 'listen']);
+  const { t } = useTranslation(['web', 'channel', 'listen', 'discover']);
   const [widgets, setWidgets] = useState<DiscoWidgetStoreItem[]>([]);
   const { cropImage, cropDialog } = useImageCrop();
   const [installs, setInstalls] = useState<DiscoWidgetInstallView[]>([]);
@@ -313,9 +316,11 @@ export function DiscoWidgetManagerPanel({
               <FilePicker
                 accept={IMAGE_UPLOAD_ACCEPT_ATTR}
                 labels={{
-                  title: t('discoWidgetManagerPanelFields.addALogoBlock'),
+                  title: t(
+                    'discover:discoWidgetManagerPanelFields.addALogoBlock',
+                  ),
                   description: t('uiStringsBatch41.logoBlockDescription'),
-                  browse: t('profileLogoSectionStates.chooseImage'),
+                  browse: t('channel:profileLogoSectionStates.chooseImage'),
                 }}
                 onFiles={(files) => void handleAddLogo(files)}
               />
@@ -407,7 +412,7 @@ export function DiscoWidgetManagerPanel({
                               disabled={isPending}
                               onClick={() => setConfiguringId(install.id)}
                               aria-label={t(
-                                'discoWidgetManagerPanelLabels.configureName',
+                                'discover:discoWidgetManagerPanelLabels.configureName',
                                 { name: install.widget.name },
                               )}
                             >
@@ -418,7 +423,7 @@ export function DiscoWidgetManagerPanel({
                         {scope === 'ARTIST' ? (
                           <SegmentedControl
                             aria-label={t(
-                              'discoWidgetManagerPanelLabels.widthOfNameOnYour',
+                              'discover:discoWidgetManagerPanelLabels.widthOfNameOnYour',
                               { name: install.widget.name },
                             )}
                             options={widthOptions(t)}
@@ -480,13 +485,21 @@ export function DiscoWidgetManagerPanel({
               <PageEmpty
                 title={
                   widgets.length === 0
-                    ? t('discoWidgetManagerPanelStates.noWidgetsAvailable')
-                    : t('discoWidgetManagerPanelStates.noMatchingWidgets')
+                    ? t(
+                        'discover:discoWidgetManagerPanelStates.noWidgetsAvailable',
+                      )
+                    : t(
+                        'discover:discoWidgetManagerPanelStates.noMatchingWidgets',
+                      )
                 }
                 description={
                   widgets.length === 0
-                    ? t('discoWidgetManagerPanelStates.nothingInThisStoreYet')
-                    : t('discoWidgetManagerPanelStates.tryADifferentSearch')
+                    ? t(
+                        'discover:discoWidgetManagerPanelStates.nothingInThisStoreYet',
+                      )
+                    : t(
+                        'discover:discoWidgetManagerPanelStates.tryADifferentSearch',
+                      )
                 }
                 action={
                   widgets.length > 0 ? (

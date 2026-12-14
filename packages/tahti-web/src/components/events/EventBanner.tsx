@@ -59,7 +59,7 @@ export function EventBanner({
   footer?: ReactNode;
   step?: ComponentProps<typeof ImageLightbox>['step'];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const open = useEventBrowseStore((state) => state.viewerEventId === event.id);
   const setViewerEventId = useEventBrowseStore(
     (state) => state.setViewerEventId,
@@ -70,7 +70,7 @@ export function EventBanner({
     <MediaArtwork
       src={event.imageUrl}
       renditionWidth={1280}
-      alt={t('eventPage.bannerAlt', { title: event.title })}
+      alt={t('discover:eventPage.bannerAlt', { title: event.title })}
       seed={event.id}
       fit="contain"
       loadingPlaceholder={<EventImageLoading />}
@@ -106,7 +106,7 @@ export function EventBanner({
             variant="plain"
             size="flexible"
             className="block h-full w-full cursor-zoom-in rounded-none active:scale-100"
-            aria-label={t('eventPage.viewBanner')}
+            aria-label={t('discover:eventPage.viewBanner')}
             data-testid="event-banner-open"
             onClick={() => setOpen(true)}
           >
@@ -129,7 +129,7 @@ export function EventBanner({
         <ImageLightbox
           images={[{ imageUrl: event.imageUrl, title: event.title }]}
           index={0}
-          label={t('eventPage.bannerViewer', { title: event.title })}
+          label={t('discover:eventPage.bannerViewer', { title: event.title })}
           onClose={() => setOpen(false)}
           overlay={<EventBannerOverlay event={event} />}
           step={step}

@@ -35,7 +35,7 @@ export function PlayHistoryDialog({
   library,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [entries, setEntries] = useState<NativePlayLogEntry[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -65,7 +65,7 @@ export function PlayHistoryDialog({
         setError(
           failure instanceof Error
             ? failure.message
-            : t('playHistoryDialogBatch31.couldNotLoadHistory'),
+            : t('library:playHistoryDialogBatch31.couldNotLoadHistory'),
         );
       } finally {
         setLoading(false);
@@ -94,7 +94,7 @@ export function PlayHistoryDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('playHistoryDialogBatch31.couldNotPlaySession'),
+          : t('library:playHistoryDialogBatch31.couldNotPlaySession'),
       );
     }
   };
@@ -103,7 +103,7 @@ export function PlayHistoryDialog({
     try {
       await library.catalog.clearPlayHistory();
       toast.success(i18n.t('web:toasts.historyCleared'), {
-        description: t('playHistoryDialogFields.playCountsOnTracksAre'),
+        description: t('library:playHistoryDialogFields.playCountsOnTracksAre'),
       });
       onChanged();
       await load(0);
@@ -111,7 +111,7 @@ export function PlayHistoryDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('playHistoryDialogLeftovers.couldNotClearHistory'),
+          : t('library:playHistoryDialogLeftovers.couldNotClearHistory'),
       );
     }
   };
@@ -119,9 +119,11 @@ export function PlayHistoryDialog({
   return (
     <>
       <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-lg">
-        <Dialog.Title>{t('playHistoryDialog.listeningHistory')}</Dialog.Title>
+        <Dialog.Title>
+          {t('library:playHistoryDialog.listeningHistory')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('playHistoryDialog.localFilesYouHaveListened')}
+          {t('library:playHistoryDialog.localFilesYouHaveListened')}
         </Dialog.Description>
         <div className="flex max-h-[50vh] flex-col gap-1 overflow-y-auto py-2">
           {error && entries.length === 0 ? (
@@ -166,7 +168,7 @@ export function PlayHistoryDialog({
               variant="text"
               onClick={() => void load(entries.length)}
             >
-              {t('playHistoryDialogBatch31.showMoreOlder', {
+              {t('library:playHistoryDialogBatch31.showMoreOlder', {
                 n: (total - entries.length).toLocaleString(dateLocaleTag()),
               })}
             </Button>
@@ -174,30 +176,30 @@ export function PlayHistoryDialog({
         </div>
         {session.length > 0 ? (
           <p className="text-foreground-secondary text-xs">
-            {t('playHistoryDialogBatch31.lastSession', {
+            {t('library:playHistoryDialogBatch31.lastSession', {
               count: session.length,
               minutes: SET_GAP_MINUTES,
             })}
           </p>
         ) : null}
         <Dialog.Actions>
-          <Tooltip content={t('playHistoryDialog.resume')} side="top">
+          <Tooltip content={t('library:playHistoryDialog.resume')} side="top">
             <Button
               size="icon"
               variant="text"
-              aria-label={t('playHistoryDialog.resume')}
+              aria-label={t('library:playHistoryDialog.resume')}
               disabled={sessionIds.length === 0}
               onClick={() => void resume()}
             >
               <PlayIcon size={16} aria-hidden />
             </Button>
           </Tooltip>
-          <Tooltip content={t('playHistory.clearAria')} side="top">
+          <Tooltip content={t('library:playHistory.clearAria')} side="top">
             <Button
               size="icon"
               variant="text"
               intent="danger"
-              aria-label={t('playHistory.clearAria')}
+              aria-label={t('library:playHistory.clearAria')}
               disabled={total === 0}
               onClick={() => setConfirmClear(true)}
             >
@@ -209,8 +211,8 @@ export function PlayHistoryDialog({
       <ConfirmDialog
         isOpen={confirmClear}
         destructive
-        title={t('playHistory.clearTitle')}
-        description={t('playHistory.clearDescription')}
+        title={t('library:playHistory.clearTitle')}
+        description={t('library:playHistory.clearDescription')}
         confirmLabel={t('actions.clear')}
         onCancel={() => setConfirmClear(false)}
         onConfirm={() => {

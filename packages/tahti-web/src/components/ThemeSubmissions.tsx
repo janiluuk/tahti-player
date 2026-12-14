@@ -32,7 +32,7 @@ export function ThemeSubmissions({
   onChanged: () => void;
   onError: (message: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [pendingDelete, setPendingDelete] = useState<MyTheme | null>(null);
 
   if (themes.length === 0) {
@@ -54,7 +54,7 @@ export function ThemeSubmissions({
   return (
     <div className="flex flex-col gap-1.5">
       <h3 className="text-foreground-secondary text-xs uppercase">
-        {t('themeSubmissions.yourCommunitySubmissions')}
+        {t('settings:themeSubmissions.yourCommunitySubmissions')}
       </h3>
       <ul className="divide-border border-border divide-y rounded-lg border">
         {themes.map((theme) => (
@@ -85,7 +85,7 @@ export function ThemeSubmissions({
                   variant="text"
                 >
                   <ExternalLinkIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('themeSubmissions.pullRequest')}
+                  {t('settings:themeSubmissions.pullRequest')}
                 </ButtonAnchor>
               ) : null}
               {theme.visibility === 'REJECTED' ||
@@ -96,21 +96,24 @@ export function ThemeSubmissions({
                   onClick={() => run(submitThemeForReview(theme.id))}
                 >
                   <RotateCcwIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('themeSubmissions.submitAgain')}
+                  {t('settings:themeSubmissions.submitAgain')}
                 </Button>
               ) : null}
               {theme.visibility !== 'PENDING_REVIEW' ? (
                 <Tooltip
-                  content={t('themeSubmissionsLabels.deleteTheNameSubmission', {
-                    name: theme.name,
-                  })}
+                  content={t(
+                    'settings:themeSubmissionsLabels.deleteTheNameSubmission',
+                    {
+                      name: theme.name,
+                    },
+                  )}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
                     aria-label={t(
-                      'themeSubmissionsLabels.deleteTheNameSubmission',
+                      'settings:themeSubmissionsLabels.deleteTheNameSubmission',
                       { name: theme.name },
                     )}
                     onClick={() => setPendingDelete(theme)}
@@ -132,10 +135,12 @@ export function ThemeSubmissions({
         title={
           pendingDelete
             ? webT()('a11yNamed.deleteSubmission', { name: pendingDelete.name })
-            : t('themeSubmissionsLabels.deleteSubmission')
+            : t('settings:themeSubmissionsLabels.deleteSubmission')
         }
-        description={t('themeSubmissions.theThemeLeavesYourSubmissions')}
-        confirmLabel={t('themeSubmissions.delete')}
+        description={t(
+          'settings:themeSubmissions.theThemeLeavesYourSubmissions',
+        )}
+        confirmLabel={t('settings:themeSubmissions.delete')}
         destructive
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {

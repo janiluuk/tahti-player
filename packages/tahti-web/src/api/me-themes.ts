@@ -28,18 +28,18 @@ function failure(err: unknown, fallback: string): { ok: false; error: string } {
 
 export function themeSubmissionStatus(theme: MyTheme): string {
   if (theme.visibility === 'REJECTED') {
-    return i18n.t('web:themeSubmission.notAccepted');
+    return i18n.t('settings:themeSubmission.notAccepted');
   }
   if (theme.visibility === 'PENDING_REVIEW') {
     if (theme.prStatus === 'OPENED') {
       return i18n.t('web:batch52.themeApprovedAdding');
     }
     if (theme.prStatus === 'PENDING') {
-      return i18n.t('web:themeSubmission.approved');
+      return i18n.t('settings:themeSubmission.approved');
     }
     return i18n.t('web:batch52.themeWaitingReview');
   }
-  return i18n.t('web:themeSubmission.notSubmitted');
+  return i18n.t('settings:themeSubmission.notSubmitted');
 }
 
 export async function fetchMyThemes(): Promise<Result<MyTheme[]>> {

@@ -40,7 +40,7 @@ export function WriteTagsDialog({
   ids,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [preview, setPreview] = useState<NativeWriteTagsPreview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [keepBackup, setKeepBackup] = useState(true);
@@ -76,24 +76,24 @@ export function WriteTagsDialog({
       onClose();
       const notes = [
         result.failed.length
-          ? t('writeTagsDialogBatch34.failedNote', {
+          ? t('library:writeTagsDialogBatch34.failedNote', {
               n: n(result.failed.length),
               reason: result.failed[0]?.reason,
             })
           : '',
         result.skipped.length
-          ? t('writeTagsDialogBatch34.skippedNote', {
+          ? t('library:writeTagsDialogBatch34.skippedNote', {
               n: n(result.skipped.length),
             })
           : '',
         result.fieldsUnsupported
-          ? t('writeTagsDialogBatch34.fieldsUnsupported', {
+          ? t('library:writeTagsDialogBatch34.fieldsUnsupported', {
               count: result.fieldsUnsupported,
               n: n(result.fieldsUnsupported),
             })
           : '',
       ].filter(Boolean);
-      const message = t('writeTagsDialogBatch34.wroteTags', {
+      const message = t('library:writeTagsDialogBatch34.wroteTags', {
         count: result.written,
         n: n(result.written),
       });
@@ -123,39 +123,39 @@ export function WriteTagsDialog({
       onClose={() => (busy ? undefined : onClose())}
       className="max-w-lg"
     >
-      <Dialog.Title>{t('writeTags.writeTagsToFiles')}</Dialog.Title>
+      <Dialog.Title>{t('library:writeTags.writeTagsToFiles')}</Dialog.Title>
       <Dialog.Description>
-        {t('writeTags.savesYourEditedFieldsInto')}
+        {t('library:writeTags.savesYourEditedFieldsInto')}
       </Dialog.Description>
       {error ? (
         <InlineError>{error}</InlineError>
       ) : !preview ? (
         <p className="text-foreground-secondary flex items-center gap-2 text-sm">
           <Loader size="inline" shape="circle" />
-          {t('writeTags.checking')}
+          {t('library:writeTags.checking')}
         </p>
       ) : (
         <div className="flex max-h-[45vh] flex-col gap-2 overflow-y-auto py-2 text-sm">
           <p role="status">
-            {t('writeTagsDialogBatch34.willBeWritten', {
+            {t('library:writeTagsDialogBatch34.willBeWritten', {
               count: preview.writable,
               n: n(preview.writable),
             })}
             {preview.noEdits
-              ? t('writeTagsDialogBatch34.noEditsNote', {
+              ? t('library:writeTagsDialogBatch34.noEditsNote', {
                   n: n(preview.noEdits),
                 })
               : ''}
             .
           </p>
           <p className="text-foreground-secondary text-xs">
-            {t('writeTagsDialogBatch34.supportedFormats', {
+            {t('library:writeTagsDialogBatch34.supportedFormats', {
               formats: preview.formats.join(', '),
             })}
           </p>
           {preview.skipped.length > 0 ? (
             <div className="flex flex-col gap-0.5 text-xs">
-              <p className="font-medium">{t('writeTags.skipped')}</p>
+              <p className="font-medium">{t('library:writeTags.skipped')}</p>
               {preview.skipped.slice(0, 8).map((skip) => (
                 <Tooltip key={skip.path} content={skip.path} side="top">
                   <p className="truncate">
@@ -166,21 +166,21 @@ export function WriteTagsDialog({
             </div>
           ) : null}
           <Toggle
-            label={t('writeTags.keepABackupCopyOf')}
+            label={t('library:writeTags.keepABackupCopyOf')}
             checked={keepBackup}
             onChange={setKeepBackup}
           />
         </div>
       )}
       <Dialog.Actions>
-        <Dialog.Close>{t('writeTags.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:writeTags.cancel')}</Dialog.Close>
         <Button
           className="gap-1.5"
           disabled={busy || !preview || preview.writable === 0}
           onClick={() => void write()}
         >
           {busy ? <Loader size="inline" shape="circle" /> : null}
-          {t('writeTagsDialogText.writeToFiles')}
+          {t('library:writeTagsDialogText.writeToFiles')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

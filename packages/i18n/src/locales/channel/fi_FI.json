@@ -603,5 +603,67 @@
     "mosaic": "Mosaiikki",
     "edgeGlow": "Hehkuvat reunat",
     "liquid": "Neste"
+  },
+  "artistGalleryPanel": {
+    "startSlideshow": "Aloita diaesitys",
+    "removePhoto": "Poista kuva",
+    "movePhotoEarlier": "Siirrä kuva aiemmaksi",
+    "movePhotoLater": "Siirrä kuva myöhemmäksi",
+    "removeThisPhoto": "Poistetaanko tämä kuva?",
+    "thePhotoIsRemovedFrom": "Kuva poistetaan galleriastasi heti.",
+    "remove": "Poista"
+  },
+  "newsletterSubscribeToggle": {
+    "subscribeByEmailYouRe": "Tilaa sähköpostiin, et ole kirjautunut",
+    "emailAddress": "Sähköpostiosoite"
+  },
+  "timelineReactionBarLabels": {
+    "reactAtClock": "Reagoi kohdassa {{clock}}",
+    "addEmoticonAtClock": "Lisää {{emoticon}} kohtaan {{clock}}",
+    "commentAtClock": "Kommentoi kohdassa {{clock}}"
+  },
+  "newsletterSubscribeToggleLabels": {
+    "emailUpdatesFromArtistdisplayname": "Sähköpostipäivitykset: {{artistDisplayName}}"
+  },
+  "timelineReactionBarText": {
+    "logInToReact": "Kirjaudu sisään reagoidaksesi",
+    "atClock": "Kohdassa {{clock}}"
+  },
+  "profileLogoSectionStates": {
+    "chooseImage": "Valitse kuva"
+  },
+  "artistGalleryPanelStates": {
+    "photoRemoved": "Kuva poistettu.",
+    "photosRemoved": "Kuvat poistettu.",
+    "uploadingGalleryImages": "Ladataan gallerian kuvia",
+    "uploadMoreGalleryImages": "Lataa lisää gallerian kuvia",
+    "deselect": "Poista valinta",
+    "select": "Valitse",
+    "deselectPhoto": "Poista kuvan valinta",
+    "selectPhoto": "Valitse kuva",
+    "uploading": "Ladataan…",
+    "addGalleryImages": "Lisää gallerian kuvia"
+  },
+  "newsletterSubscribeToggleStates": {
+    "subscribedYoullGetNotificationsFor": "Tilattu - saat ilmoituksia uutiskirjeistä, tapahtumista ja muusta toiminnasta.",
+    "unsubscribed": "Tilaus peruttu.",
+    "subscribedYoullSeeThisArtist": "Tilattu - näet tämän artistin syötteessäsi ja ilmoituksissasi. Peru tilaus napsauttamalla.",
+    "subscribeToSeeThisArtist": "Tilaa nähdäksesi tämän artistin syötteessäsi ja ilmoituksissasi",
+    "subscribed": "Tilattu",
+    "subscribe": "Tilaa",
+    "sending": "Lähetetään…"
+  },
+  "trackAudienceStates": {
+    "playedOnce": "Soitettu kerran",
+    "playedTimes": "Soitettu {{count}}×",
+    "loading": "Ladataan…",
+    "showMore": "Näytä lisää"
+  },
+  "artistGalleryPanelLeftovers": {
+    "photoAdded": "Kuva lisätty.",
+    "photosAdded": "{{count}} kuvaa lisätty."
+  },
+  "soundEngagement": {
+    "noChannel": "Tällä kappaleella ei ole kanavaa"
   }
 }

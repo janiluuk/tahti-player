@@ -20,7 +20,7 @@ export function ImageUrlForm({
   busy: boolean;
   onSubmit: (url: string) => Promise<boolean>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [url, setUrl] = useState('');
   const trimmed = url.trim();
   const valid = isHttpUrl(trimmed);
@@ -45,8 +45,8 @@ export function ImageUrlForm({
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
-        label={t('imageUrlForm.imageUrl')}
-        description={t('imageUrlForm.aDirectLinkToA')}
+        label={t('studio:imageUrlForm.imageUrl')}
+        description={t('studio:imageUrlForm.aDirectLinkToA')}
         value={url}
         placeholder="https://example.com/cover.jpg"
         error={
@@ -56,8 +56,8 @@ export function ImageUrlForm({
       />
       <Button type="submit" className="self-start" disabled={busy || !valid}>
         {busy
-          ? t('imageUrlFormStates.fetching')
-          : t('imageUrlFormStates.useThisImage')}
+          ? t('studio:imageUrlFormStates.fetching')
+          : t('studio:imageUrlFormStates.useThisImage')}
       </Button>
     </form>
   );

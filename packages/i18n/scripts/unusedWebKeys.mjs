@@ -145,6 +145,7 @@ const STUDIO_SOURCE =
 /** Shared components and helpers that only Studio routes render (checked
  * 2026-12-07 after the Studio i18n split), so their `studio:` keys load. */
 export const STUDIO_SURFACE_FILES = new Set([
+  'packages/tahti-web/src/api/release-track-versions.ts',
   'packages/tahti-web/src/api/revenue.ts',
   'packages/tahti-web/src/components/AddToMusicActions.tsx',
   'packages/tahti-web/src/components/AddToReleasePanel.tsx',
@@ -156,6 +157,7 @@ export const STUDIO_SURFACE_FILES = new Set([
   'packages/tahti-web/src/components/FanSubscriptionStats.tsx',
   'packages/tahti-web/src/components/FanTiersEditor.tsx',
   'packages/tahti-web/src/components/FingerprintTrackPanel.tsx',
+  'packages/tahti-web/src/components/ImageUrlForm.tsx',
   'packages/tahti-web/src/components/ImportJobsPanel.tsx',
   'packages/tahti-web/src/components/MultitrackTimeline.tsx',
   'packages/tahti-web/src/components/MusicBrainzRegisterPrompt.tsx',
@@ -169,8 +171,10 @@ export const STUDIO_SURFACE_FILES = new Set([
   'packages/tahti-web/src/components/SoundCloudEmbedsPanel.tsx',
   'packages/tahti-web/src/components/SoundUploadLeaveGuard.tsx',
   'packages/tahti-web/src/components/SoundUploadProgress.tsx',
+  'packages/tahti-web/src/components/StashFilesPanel.tsx',
   'packages/tahti-web/src/components/StemMixer.tsx',
   'packages/tahti-web/src/components/StudioCollectionMoreMenu.tsx',
+  'packages/tahti-web/src/components/StudioGate.tsx',
   'packages/tahti-web/src/components/StudioRadioSubmissionPanel.tsx',
   'packages/tahti-web/src/components/StudioSoundRowMenu.tsx',
   'packages/tahti-web/src/components/TrackInsightsPanel.tsx',

@@ -34,12 +34,12 @@ export async function preparePlayables(
   }
   if (unavailable) {
     toast.info(
-      i18n.t('web:nativePlayback.missingSkipped', { count: unavailable }),
+      i18n.t('library:nativePlayback.missingSkipped', { count: unavailable }),
     );
   }
   if (ids.length > used.length) {
     toast.info(
-      i18n.t('web:nativePlayback.limited', {
+      i18n.t('library:nativePlayback.limited', {
         used: PLAYBACK_LIMIT.toLocaleString(dateLocaleTag()),
         total: ids.length.toLocaleString(dateLocaleTag()),
       }),

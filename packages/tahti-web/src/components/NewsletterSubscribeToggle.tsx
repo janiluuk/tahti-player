@@ -28,7 +28,7 @@ function SignedInToggle({
   artistDisplayName: string;
   iconOnly?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [subscribed, setSubscribed] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -60,9 +60,9 @@ function SignedInToggle({
       toast.success(
         r.subscribed
           ? t(
-              'newsletterSubscribeToggleStates.subscribedYoullGetNotificationsFor',
+              'channel:newsletterSubscribeToggleStates.subscribedYoullGetNotificationsFor',
             )
-          : t('newsletterSubscribeToggleStates.unsubscribed'),
+          : t('channel:newsletterSubscribeToggleStates.unsubscribed'),
       );
     });
   };
@@ -71,8 +71,12 @@ function SignedInToggle({
     <Tooltip
       content={
         subscribed
-          ? t('newsletterSubscribeToggleStates.subscribedYoullSeeThisArtist')
-          : t('newsletterSubscribeToggleStates.subscribeToSeeThisArtist')
+          ? t(
+              'channel:newsletterSubscribeToggleStates.subscribedYoullSeeThisArtist',
+            )
+          : t(
+              'channel:newsletterSubscribeToggleStates.subscribeToSeeThisArtist',
+            )
       }
       side="bottom"
       wrapperClassName="inline-flex"
@@ -95,10 +99,10 @@ function SignedInToggle({
         <MailIcon size={14} aria-hidden className={iconOnly ? '' : 'mr-1.5'} />
         {!iconOnly &&
           (subscribed === null
-            ? t('newsletterSubscribeToggleStates.subscribe')
+            ? t('channel:newsletterSubscribeToggleStates.subscribe')
             : subscribed
-              ? t('newsletterSubscribeToggleStates.subscribed')
-              : t('newsletterSubscribeToggleStates.subscribe'))}
+              ? t('channel:newsletterSubscribeToggleStates.subscribed')
+              : t('channel:newsletterSubscribeToggleStates.subscribe'))}
       </Button>
     </Tooltip>
   );
@@ -109,7 +113,7 @@ function AnonymousForm({
   artistDisplayName,
   iconOnly = false,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -118,7 +122,7 @@ function AnonymousForm({
   if (!open) {
     return (
       <Tooltip
-        content={t('newsletterSubscribeToggle.subscribeByEmailYouRe')}
+        content={t('channel:newsletterSubscribeToggle.subscribeByEmailYouRe')}
         side="bottom"
         wrapperClassName="inline-flex"
         multiline
@@ -128,7 +132,7 @@ function AnonymousForm({
           variant="secondary"
           onClick={() => setOpen(true)}
           aria-label={t(
-            'newsletterSubscribeToggleLabels.emailUpdatesFromArtistdisplayname',
+            'channel:newsletterSubscribeToggleLabels.emailUpdatesFromArtistdisplayname',
             { artistDisplayName },
           )}
         >
@@ -182,7 +186,7 @@ function AnonymousForm({
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@example.com"
-        aria-label={t('newsletterSubscribeToggle.emailAddress')}
+        aria-label={t('channel:newsletterSubscribeToggle.emailAddress')}
         className="min-w-0 sm:w-48"
         autoFocus
       />
@@ -193,8 +197,8 @@ function AnonymousForm({
         disabled={busy || !email.trim()}
       >
         {busy
-          ? t('newsletterSubscribeToggleStates.sending')
-          : t('newsletterSubscribeToggleStates.subscribe')}
+          ? t('channel:newsletterSubscribeToggleStates.sending')
+          : t('channel:newsletterSubscribeToggleStates.subscribe')}
       </Button>
     </form>
   );

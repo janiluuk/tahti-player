@@ -7,7 +7,7 @@ import type {
   NativeSmartRule,
   NativeSortColumn,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 
 type FieldKind = 'text' | 'number' | 'days' | 'tag' | 'key' | 'flag';
 
@@ -38,82 +38,82 @@ export const RULE_FIELDS: Array<{
 ];
 
 function opLabel(op: NativeRuleOp): string {
-  const t = webT();
+  const t = libraryT();
   switch (op) {
     case 'is':
-      return t('smartRuleOps.is');
+      return t('library:smartRuleOps.is');
     case 'isNot':
-      return t('smartRuleOps.isNot');
+      return t('library:smartRuleOps.isNot');
     case 'contains':
-      return t('smartRuleOps.contains');
+      return t('library:smartRuleOps.contains');
     case 'notContains':
-      return t('smartRuleOps.notContains');
+      return t('library:smartRuleOps.notContains');
     case 'atLeast':
-      return t('smartRuleOps.atLeast');
+      return t('library:smartRuleOps.atLeast');
     case 'atMost':
-      return t('smartRuleOps.atMost');
+      return t('library:smartRuleOps.atMost');
     case 'above':
-      return t('smartRuleOps.above');
+      return t('library:smartRuleOps.above');
     case 'below':
-      return t('smartRuleOps.below');
+      return t('library:smartRuleOps.below');
     case 'startsWith':
-      return t('smartRuleOps.startsWith');
+      return t('library:smartRuleOps.startsWith');
     case 'between':
-      return t('smartRuleOps.between');
+      return t('library:smartRuleOps.between');
     case 'inLastDays':
-      return t('smartRuleOps.inLastDays');
+      return t('library:smartRuleOps.inLastDays');
     case 'notInLastDays':
-      return t('smartRuleOps.notInLastDays');
+      return t('library:smartRuleOps.notInLastDays');
     case 'before':
-      return t('smartRuleOps.before');
+      return t('library:smartRuleOps.before');
     case 'after':
-      return t('smartRuleOps.after');
+      return t('library:smartRuleOps.after');
     case 'isSet':
-      return t('smartRuleOps.isSet');
+      return t('library:smartRuleOps.isSet');
     default:
-      return t('smartRuleOps.isNotSet');
+      return t('library:smartRuleOps.isNotSet');
   }
 }
 
 export function ruleFieldLabel(field: NativeRuleField): string {
-  const t = webT();
+  const t = libraryT();
   switch (field) {
     case 'genre':
-      return t('smartRuleFields.genre');
+      return t('library:smartRuleFields.genre');
     case 'artist':
-      return t('smartRuleFields.artist');
+      return t('library:smartRuleFields.artist');
     case 'album':
-      return t('smartRuleFields.album');
+      return t('library:smartRuleFields.album');
     case 'composer':
-      return t('smartRuleFields.composer');
+      return t('library:smartRuleFields.composer');
     case 'title':
-      return t('smartRuleFields.title');
+      return t('library:smartRuleFields.title');
     case 'format':
-      return t('smartRuleFields.format');
+      return t('library:smartRuleFields.format');
     case 'tag':
-      return t('smartRuleFields.tag');
+      return t('library:smartRuleFields.tag');
     case 'rating':
-      return t('smartRuleFields.rating');
+      return t('library:smartRuleFields.rating');
     case 'playCount':
-      return t('smartRuleFields.playCount');
+      return t('library:smartRuleFields.playCount');
     case 'lastPlayed':
-      return t('smartRuleFields.lastPlayed');
+      return t('library:smartRuleFields.lastPlayed');
     case 'added':
-      return t('smartRuleFields.added');
+      return t('library:smartRuleFields.added');
     case 'year':
-      return t('smartRuleFields.year');
+      return t('library:smartRuleFields.year');
     case 'duration':
-      return t('smartRuleFields.duration');
+      return t('library:smartRuleFields.duration');
     case 'bpm':
-      return t('smartRuleFields.bpm');
+      return t('library:smartRuleFields.bpm');
     case 'key':
-      return t('smartRuleFields.key');
+      return t('library:smartRuleFields.key');
     case 'loudness':
-      return t('smartRuleFields.loudness');
+      return t('library:smartRuleFields.loudness');
     case 'energy':
-      return t('smartRuleFields.energy');
+      return t('library:smartRuleFields.energy');
     default:
-      return t('smartRuleFields.analyzed');
+      return t('library:smartRuleFields.analyzed');
   }
 }
 
@@ -161,8 +161,8 @@ export function opsFor(field: NativeRuleField) {
     label:
       field === 'analyzed'
         ? id === 'isSet'
-          ? webT()('smartRuleOps.analyzed')
-          : webT()('smartRuleOps.notAnalyzed')
+          ? libraryT()('library:smartRuleOps.analyzed')
+          : libraryT()('library:smartRuleOps.notAnalyzed')
         : opLabel(id),
   }));
 }
@@ -215,23 +215,23 @@ export function withField(
 }
 
 export function smartSorts(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'library']>,
 ): Array<{ id: NativeSortColumn; label: string }> {
   return [
-    { id: 'title', label: t('smartPlaylistRules.title') },
-    { id: 'artist', label: t('smartPlaylistRules.artist') },
-    { id: 'album', label: t('smartPlaylistRules.album') },
-    { id: 'composer', label: t('smartPlaylistRules.composer') },
+    { id: 'title', label: t('library:smartPlaylistRules.title') },
+    { id: 'artist', label: t('library:smartPlaylistRules.artist') },
+    { id: 'album', label: t('library:smartPlaylistRules.album') },
+    { id: 'composer', label: t('library:smartPlaylistRules.composer') },
     { id: 'bpm', label: 'BPM' },
-    { id: 'key', label: t('smartPlaylistRules.key') },
-    { id: 'rating', label: t('smartPlaylistRules.rating') },
-    { id: 'plays', label: t('smartPlaylistRules.playCount') },
-    { id: 'lastPlayed', label: t('smartPlaylistRules.lastPlayed') },
-    { id: 'added', label: t('smartPlaylistRules.dateAdded') },
-    { id: 'year', label: t('smartPlaylistRules.year') },
-    { id: 'duration', label: t('smartPlaylistRules.length') },
-    { id: 'loudness', label: t('smartPlaylistRules.loudness') },
-    { id: 'energy', label: t('smartPlaylistRules.energy') },
+    { id: 'key', label: t('library:smartPlaylistRules.key') },
+    { id: 'rating', label: t('library:smartPlaylistRules.rating') },
+    { id: 'plays', label: t('library:smartPlaylistRules.playCount') },
+    { id: 'lastPlayed', label: t('library:smartPlaylistRules.lastPlayed') },
+    { id: 'added', label: t('library:smartPlaylistRules.dateAdded') },
+    { id: 'year', label: t('library:smartPlaylistRules.year') },
+    { id: 'duration', label: t('library:smartPlaylistRules.length') },
+    { id: 'loudness', label: t('library:smartPlaylistRules.loudness') },
+    { id: 'energy', label: t('library:smartPlaylistRules.energy') },
   ];
 }
 
@@ -246,11 +246,11 @@ export const EMPTY_SMART: NativeSmartDefinition = {
 
 export function describeRules(definition: NativeSmartDefinition): string {
   if (definition.rules.length === 0) {
-    return webT()('smartRuleSummary.everyTrack');
+    return libraryT()('library:smartRuleSummary.everyTrack');
   }
   const joiner = definition.matchAll
-    ? webT()('smartRuleSummary.and')
-    : webT()('smartRuleSummary.or');
+    ? libraryT()('library:smartRuleSummary.and')
+    : libraryT()('library:smartRuleSummary.or');
   return definition.rules
     .map((rule) => {
       const label = ruleFieldLabel(rule.field).replace(/ \(.*\)$/, '');
@@ -261,7 +261,7 @@ export function describeRules(definition: NativeSmartDefinition): string {
         return `${label} ${op}`;
       }
       const value = needsSecondValue(rule.op)
-        ? webT()('smartRuleSummary.range', {
+        ? libraryT()('library:smartRuleSummary.range', {
             from: rule.value ?? '',
             to: rule.value2 ?? '',
           })

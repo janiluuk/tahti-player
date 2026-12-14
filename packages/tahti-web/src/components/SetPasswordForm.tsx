@@ -48,7 +48,7 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
     void setFirstPassword(next).then(async (result) => {
       if (result.ok) {
         await refreshWithPassword();
-        toast.success(t('oauthSetPassword.setToast'));
+        toast.success(t('settings:oauthSetPassword.setToast'));
         return;
       }
       if (result.alreadySet) {
@@ -63,16 +63,16 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
   return (
     <section
       aria-labelledby={embedded ? undefined : headingId}
-      aria-label={embedded ? t('oauthSetPassword.heading') : undefined}
+      aria-label={embedded ? t('settings:oauthSetPassword.heading') : undefined}
       className="flex flex-col gap-3"
     >
       {embedded ? null : (
         <h3 id={headingId} className="font-semibold">
-          {t('oauthSetPassword.heading')}
+          {t('settings:oauthSetPassword.heading')}
         </h3>
       )}
       <p className="text-foreground-secondary text-sm">
-        {t('oauthSetPassword.description')}
+        {t('settings:oauthSetPassword.description')}
       </p>
       <form
         className="flex max-w-md flex-col gap-3"
@@ -106,8 +106,8 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
         <div>
           <Button type="submit" disabled={!canSubmit}>
             {saving
-              ? t('oauthSetPassword.saving')
-              : t('oauthSetPassword.submit')}
+              ? t('settings:oauthSetPassword.saving')
+              : t('settings:oauthSetPassword.submit')}
           </Button>
         </div>
       </form>

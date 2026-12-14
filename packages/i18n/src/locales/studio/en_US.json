@@ -3930,5 +3930,54 @@
       "range": "Loudness range",
       "mono": "Mono loss"
     }
+  },
+  "imageUrlForm": {
+    "imageUrl": "Image URL",
+    "aDirectLinkToA": "A direct link to a JPEG, PNG or WebP image. Tahti keeps its own copy."
+  },
+  "stashFilesPanel": {
+    "moveTrack": "Move track",
+    "moveCollection": "Move collection",
+    "grantAccess": "Grant access",
+    "addFromYourLibrary": "Add from your library",
+    "moveTracksAndCollectionsInto": "Move tracks and collections into your private stash. Private items are removed from public listings.",
+    "delete": "Delete",
+    "permission": "Permission",
+    "expires": "Expires",
+    "revokeAccess": "Revoke access"
+  },
+  "studioGate": {
+    "logIn": "Log in",
+    "createYourChannel": "Create your channel",
+    "switchAccount": "Switch account",
+    "createChannel": "Create channel",
+    "studio": "Studio",
+    "signInToManageYour": "Sign in to manage your catalog, uploads, and audio editor.",
+    "studioIsForArtists": "Studio is for artists",
+    "artistChannelRequired": "Artist channel required"
+  },
+  "stashFilesPanelMore": {
+    "filesStayPrivateUntilYou": "Files stay private until you grant access.",
+    "readOnly": "Read-only"
+  },
+  "stashFilesPanelLabels": {
+    "playFilename": "Play {{filename}}",
+    "deleteFilename": "Delete {{filename}}"
+  },
+  "studioGateLabels": {
+    "signedInAsUsernameBut": "Signed in as @{{username}}, but this account has no channel yet."
+  },
+  "stashFilesPanelStates": {
+    "uploading": "Uploading…",
+    "uploadAPrivateFile": "Upload a private file",
+    "working": "Working…",
+    "chooseFile": "Choose file"
+  },
+  "imageUrlFormStates": {
+    "fetching": "Fetching…",
+    "useThisImage": "Use this image"
+  },
+  "releaseTrackVersions": {
+    "newVersion": "New version"
   }
 }

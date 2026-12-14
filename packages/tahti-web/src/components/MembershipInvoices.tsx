@@ -18,28 +18,37 @@ import { ListingDate } from './ListingDate';
 import { PageEmpty } from './PageStates';
 
 function statusLabels(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'settings']>,
 ): Record<
   string,
   { label: string; color: 'green' | 'yellow' | 'red' | 'secondary' }
 > {
   return {
-    paid: { label: t('membershipInvoicesLeftovers.paid'), color: 'green' },
-    open: { label: t('membershipInvoicesLeftovers.unpaid'), color: 'yellow' },
+    paid: {
+      label: t('settings:membershipInvoicesLeftovers.paid'),
+      color: 'green',
+    },
+    open: {
+      label: t('settings:membershipInvoicesLeftovers.unpaid'),
+      color: 'yellow',
+    },
     uncollectible: {
-      label: t('membershipInvoicesLeftovers.uncollectible'),
+      label: t('settings:membershipInvoicesLeftovers.uncollectible'),
       color: 'red',
     },
-    void: { label: t('membershipInvoicesLeftovers.void'), color: 'secondary' },
+    void: {
+      label: t('settings:membershipInvoicesLeftovers.void'),
+      color: 'secondary',
+    },
     draft: {
-      label: t('membershipInvoicesLeftovers.draft'),
+      label: t('settings:membershipInvoicesLeftovers.draft'),
       color: 'secondary',
     },
   };
 }
 
 export function MembershipInvoices() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [invoices, setInvoices] = useState<MembershipInvoice[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -66,13 +75,13 @@ export function MembershipInvoices() {
         id="membership-invoices-title"
         className="font-display text-base font-bold"
       >
-        {t('membershipInvoices.invoices')}
+        {t('settings:membershipInvoices.invoices')}
       </h3>
       {error ? (
         <InlineError className="mt-2">{error}</InlineError>
       ) : invoices === null ? (
         <InlineLoader
-          label={t('membershipInvoices.loading')}
+          label={t('settings:membershipInvoices.loading')}
           className="mt-2"
         />
       ) : invoices.length === 0 ? (
@@ -148,8 +157,8 @@ export function MembershipInvoices() {
                         className="mr-1.5"
                       />
                       {invoice.status === 'open'
-                        ? t('membershipInvoicesStates.pay')
-                        : t('membershipInvoicesStates.view')}
+                        ? t('settings:membershipInvoicesStates.pay')
+                        : t('settings:membershipInvoicesStates.view')}
                     </ButtonAnchor>
                   ) : null}
                 </div>
