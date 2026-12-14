@@ -56,11 +56,11 @@ export function useArtistFollow(
     if (!result.ok) {
       toast.error(
         following
-          ? i18n.t('web:artistFollow.unfollowFailed', {
+          ? i18n.t('channel:artistFollow.unfollowFailed', {
               name: current.displayName,
               error: result.error,
             })
-          : i18n.t('web:artistFollow.followFailed', {
+          : i18n.t('channel:artistFollow.followFailed', {
               name: current.displayName,
               error: result.error,
             }),

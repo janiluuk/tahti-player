@@ -15,7 +15,7 @@ type NewsletterStatus =
  * one-click unsubscribe links here, and the email footer links to
  * `/newsletter/unsubscribe/$token`. */
 export function NewsletterStatusView({ status }: { status: NewsletterStatus }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,28 +38,28 @@ export function NewsletterStatusView({ status }: { status: NewsletterStatus }) {
         {status.kind === 'confirmed' ? (
           <>
             <h1 className="font-display text-2xl font-bold">
-              {t('newsletterStatus.youAposReSubscribed')}
+              {t('help:newsletterStatus.youAposReSubscribed')}
             </h1>
             <p className="text-foreground-secondary text-sm">
-              {t('newsletterStatus.thanksForConfirmingYouApos')}
+              {t('help:newsletterStatus.thanksForConfirmingYouApos')}
             </p>
           </>
         ) : status.kind === 'unsubscribed' ? (
           <>
             <h1 className="font-display text-2xl font-bold">
-              {t('newsletterStatus.youAposReUnsubscribed')}
+              {t('help:newsletterStatus.youAposReUnsubscribed')}
             </h1>
             <p className="text-foreground-secondary text-sm">
-              {t('newsletterStatus.youWonAposTGet')}
+              {t('help:newsletterStatus.youWonAposTGet')}
             </p>
           </>
         ) : (
           <>
             <h1 className="font-display text-2xl font-bold">
-              {t('newsletterStatus.stopTheseEmails')}
+              {t('help:newsletterStatus.stopTheseEmails')}
             </h1>
             <p className="text-foreground-secondary text-sm">
-              {t('newsletterStatus.youAposLlNoLonger')}
+              {t('help:newsletterStatus.youAposLlNoLonger')}
             </p>
             {error ? <InlineError>{error}</InlineError> : null}
             <Button
@@ -68,8 +68,8 @@ export function NewsletterStatusView({ status }: { status: NewsletterStatus }) {
               onClick={() => void unsubscribe(status.token)}
             >
               {busy
-                ? t('newsletterStatusViewStates.unsubscribing')
-                : t('newsletterStatusViewStates.unsubscribe')}
+                ? t('help:newsletterStatusViewStates.unsubscribing')
+                : t('help:newsletterStatusViewStates.unsubscribe')}
             </Button>
           </>
         )}
@@ -78,7 +78,7 @@ export function NewsletterStatusView({ status }: { status: NewsletterStatus }) {
         to="/"
         className="text-foreground-secondary text-sm hover:underline"
       >
-        {t('newsletterStatus.goToTahti')}
+        {t('help:newsletterStatus.goToTahti')}
       </Link>
     </div>
   );

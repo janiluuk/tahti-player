@@ -18,7 +18,7 @@ export function ListeningPartyJoinButton({
   onJoin: () => void;
   onLeave: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   if (state !== 'LIVE' && state !== 'SCHEDULED') {
     return null;
   }
@@ -28,12 +28,14 @@ export function ListeningPartyJoinButton({
         <span className="text-accent-green-strong inline-flex items-center gap-1.5 text-sm font-medium">
           <HeadphonesIcon size={16} aria-hidden />
           {state === 'LIVE'
-            ? t('listeningPartyJoinButtonStates.listeningAlong')
-            : t('listeningPartyJoinButtonStates.youAreInPlaybackStarts')}
+            ? t('community:listeningPartyJoinButtonStates.listeningAlong')
+            : t(
+                'community:listeningPartyJoinButtonStates.youAreInPlaybackStarts',
+              )}
         </span>
         <Button size="sm" variant="secondary" onClick={onLeave}>
           <LogOutIcon size={14} aria-hidden className="mr-1.5" />
-          {t('listeningPartyJoinButtonText.leave')}
+          {t('community:listeningPartyJoinButtonText.leave')}
         </Button>
       </>
     );
@@ -42,8 +44,8 @@ export function ListeningPartyJoinButton({
     <Button onClick={onJoin}>
       <PlayIcon size={16} aria-hidden className="mr-1.5" />
       {state === 'LIVE'
-        ? t('listeningPartyJoinButtonStates.joinTheParty')
-        : t('listeningPartyJoinButtonStates.joinAtTheStart')}
+        ? t('community:listeningPartyJoinButtonStates.joinTheParty')
+        : t('community:listeningPartyJoinButtonStates.joinAtTheStart')}
     </Button>
   );
 }

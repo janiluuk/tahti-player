@@ -239,9 +239,9 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     if (timed) {
       setCommentBody('');
     }
-    toastWithUndo(i18n.t('web:channelComments.commentPosted'), {
+    toastWithUndo(i18n.t('channel:channelComments.commentPosted'), {
       undo: () => deleteComment(created.id),
-      undoneMessage: i18n.t('web:channelComments.commentRemoved'),
+      undoneMessage: i18n.t('channel:channelComments.commentRemoved'),
       onUndone: () => {
         setComments((current) =>
           current.filter((comment) => comment.id !== created.id),

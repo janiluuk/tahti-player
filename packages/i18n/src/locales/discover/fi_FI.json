@@ -313,5 +313,108 @@
   },
   "uxFollowupsListen": {
     "editLayout": "Muokkaa asettelua"
+  },
+  "venueRegister": {
+    "goToMyVenues": "Siirry omiin tapahtumapaikkoihin",
+    "registerAVenue": "Rekisteröi tapahtumapaikka",
+    "submitted": "Lähetetty",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "urlSlug": "URL-tunniste",
+    "venueName": "Tapahtumapaikan nimi",
+    "streetAddress": "Katuosoite",
+    "city": "Kaupunki",
+    "countryCode": "Maakoodi",
+    "capacityOptional": "Kapasiteetti (valinnainen)",
+    "descriptionOptional": "Kuvaus (valinnainen)",
+    "venueImage": "Tapahtumapaikan kuva",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF",
+    "coverArt": "Kansikuva",
+    "venueWebsiteOptional": "Tapahtumapaikan verkkosivu (valinnainen)",
+    "logInLink": "Kirjaudu sisään →"
+  },
+  "venueDetails": {
+    "cancel": "Peruuta",
+    "name": "Nimi",
+    "streetAddress": "Katuosoite",
+    "city": "Kaupunki",
+    "capacity": "Kapasiteetti",
+    "description": "Kuvaus"
+  },
+  "myVenuesView": {
+    "publicPage": "Julkinen sivu",
+    "itAppearsInTheVenue": "Se näkyy tapahtumapaikkahakemistossa, kun hallitus on vahvistanut sen.",
+    "registerAVenue": "Rekisteröi tapahtumapaikka",
+    "logIn": "Kirjaudu sisään",
+    "clearSearch": "Tyhjennä haku",
+    "myVenues": "Omat tapahtumapaikat",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "searchVenues": "Hae tapahtumapaikkoja…",
+    "searchVenues2": "Hae tapahtumapaikkoja"
+  },
+  "venueDetailView": {
+    "browseVenues": "Selaa tapahtumapaikkoja",
+    "thisVenueHasnAposT": "Tämä tapahtumapaikka ei ole vielä lisännyt kuvausta.",
+    "venueWebsite": "Tapahtumapaikan verkkosivu",
+    "upcomingShows": "Tulevat keikat",
+    "addToCalendar": "Lisää kalenteriin",
+    "liveNow": "Livenä nyt",
+    "allVenues": "Kaikki tapahtumapaikat",
+    "copyCalendarFeedLink": "Kopioi kalenterisyötteen linkki"
+  },
+  "venueShowsSection": {
+    "upcomingShows": "Tulevat keikat",
+    "cancelShow": "Peru keikka",
+    "cancel": "Peruuta",
+    "bookAShow": "Varaa keikka",
+    "cancelThisShow": "Perutaanko tämä keikka?",
+    "starts": "Alkaa",
+    "endsOptional": "Päättyy (valinnainen)",
+    "whatIsOnOptional": "Mitä ohjelmassa (valinnainen)",
+    "stateScheduled": "Tulossa",
+    "stateLive": "Livenä",
+    "stateEnded": "Päättynyt",
+    "stateCanceled": "Peruttu"
+  },
+  "venueDetailViewLabels": {
+    "noVerifiedVenueMatchesSlug": "Mikään vahvistettu tapahtumapaikka ei vastaa hakua ”{{slug}}”."
+  },
+  "myVenuesViewLabels": {
+    "editName": "Muokkaa: {{name}}"
+  },
+  "venueRecordingsText": {
+    "recordedHere": "Tallennettu täällä"
+  },
+  "venueDetailViewFields": {
+    "capacity": "Kapasiteetti"
+  },
+  "venueDetailsFormStates": {
+    "saving": "Tallennetaan…",
+    "saveDetails": "Tallenna tiedot"
+  },
+  "venueShowsSectionStates": {
+    "booking": "Varataan…",
+    "bookTheShow": "Varaa keikka"
+  },
+  "myVenuesViewStates": {
+    "verified": "Vahvistettu",
+    "waitingForBoardVerification": "Odottaa hallituksen vahvistusta"
+  },
+  "venueRegisterViewStates": {
+    "submitting": "Lähetetään…",
+    "submitForReview": "Lähetä tarkistettavaksi"
+  },
+  "venueDetailViewBatch33": {
+    "loadError": "Tapahtumapaikkaa ei voitu ladata.",
+    "feedCopied": "Kalenterisyötteen linkki kopioitu. Tilaa se kalenterisovelluksessasi, niin se pysyy ajan tasalla."
+  },
+  "myVenuesViewBatch33": {
+    "noMatch": "Mikään tapahtumapaikka ei vastaa hakua ”{{query}}”"
+  },
+  "venueShowsSectionBatch34": {
+    "chooseStart": "Valitse, milloin keikka alkaa.",
+    "endAfterStart": "Keikan pitää päättyä alkamisen jälkeen.",
+    "cancelShowOn": "Peru keikka {{when}}",
+    "cancelDescription": "Keikka {{when}} poistetaan tapahtumapaikan sivulta ja sen kalenterisyötteestä. Jos artisti varasi sen, hänelle ilmoitetaan.",
+    "keepIt": "Pidä se"
   }
 }

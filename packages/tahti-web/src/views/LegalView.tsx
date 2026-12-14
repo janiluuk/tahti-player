@@ -11,7 +11,7 @@ import { useContentLocale } from '../lib/contentLocale';
 const PRODUCTION = 'https://tahti.live';
 
 export function LegalView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const locale = useContentLocale();
   const page = getLegalPage(slug, locale);
   if (!page) {
@@ -28,7 +28,7 @@ export function LegalView({ slug }: { slug: string }) {
         back={
           <PageBackLink
             to="/what-is-it"
-            label={t('legalViewText.whatIsTahti')}
+            label={t('help:legalViewText.whatIsTahti')}
           />
         }
         title={page.title}

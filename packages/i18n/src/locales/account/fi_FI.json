@@ -1,0 +1,98 @@
+{
+  "verifyView": {
+    "join": "Liity"
+  },
+  "forgotPasswordView": {
+    "resetYourPassword": "Nollaa salasanasi",
+    "enterTheEmailOnYour": "Anna tilisi sähköpostiosoite, niin lähetämme linkin uuden salasanan valitsemiseen.",
+    "logIn": "Kirjaudu sisään",
+    "email": "Sähköposti"
+  },
+  "subscribeView": {
+    "supportThisArtistOnTahti": "Tue tätä artistia Tahdissa fanitilauksella.",
+    "youHavenTBeenCharged": "Sinulta ei ole veloitettu mitään. Valitse taso, kun olet valmis.",
+    "thisArtistIsnTSet": "Tämä artisti ei vielä voi ottaa vastaan maksuja, joten tilaaminen ei välttämättä toimi juuri nyt.",
+    "logInOrJoinTahti": "Kirjaudu sisään tai liity Tahtiin tilataksesi.",
+    "logIn": "Kirjaudu sisään",
+    "join": "Liity",
+    "thanksForSubscribing": "Kiitos tilauksesta!",
+    "checkoutCancelled": "Maksu peruttu",
+    "billingTerms": "Veloitus Stripen kautta kuukausittain, kunnes perut tilauksen. Voit perua milloin tahansa kohdassa Asetukset → Tili → Tilaukset ja ostot; fanipääsysi jatkuu maksetun kuukauden loppuun.",
+    "immediateStartConsent": "Aloita fanipääsyni heti. Ymmärrän, että menetän tällöin 14 päivän peruuttamisoikeuteni.",
+    "termsLink": "Käyttöehdot"
+  },
+  "subscribeViewLabels": {
+    "subscribeToNameTahti": "Tilaa: {{name}} · Tahti",
+    "subscribeToDisplayname": "Tilaa: {{displayName}}"
+  },
+  "emailChangeViewText": {
+    "confirmingYourNewAddress": "Vahvistetaan uutta osoitettasi…"
+  },
+  "currentFanSubscriptionCardText": {
+    "manageSubscription": "Hallitse tilausta",
+    "subscribedTo": "Olet tilaaja: {{tier}}",
+    "perMonth": "{{amount}}/kk",
+    "renews": "uusiutuu"
+  },
+  "emailChangeViewStates": {
+    "emailChanged": "Sähköposti vaihdettu",
+    "confirmNewEmail": "Vahvista uusi sähköposti",
+    "backToSettings": "Takaisin asetuksiin",
+    "signIn": "Kirjaudu sisään"
+  },
+  "forgotPasswordViewStates": {
+    "sending": "Lähetetään…",
+    "sendResetLink": "Lähetä palautuslinkki"
+  },
+  "signupPaymentViewStates": {
+    "starting": "Aloitetaan…",
+    "pay40Year": "Maksa 40 € / vuosi"
+  },
+  "subscribeViewStates": {
+    "starting": "Aloitetaan…",
+    "subscribe": "Tilaa",
+    "checkoutNotStripe": "Maksusivun osoite ei ollut Stripeltä",
+    "takingYouToCheckout": "Siirrytään maksamaan…"
+  },
+  "verifyViewStates": {
+    "emailVerified": "Sähköposti vahvistettu",
+    "verifyEmail": "Vahvista sähköposti",
+    "verifying": "Vahvistetaan…"
+  },
+  "subscribeViewBatch30": {
+    "supportGoesStraightTo": "Tukesi menee suoraan artistille {{name}}. Tilauksen näkyminen täällä voi kestää hetken.",
+    "pricePerMonth": "{{price}}/kk"
+  },
+  "emailChangeViewBatch33": {
+    "noToken": "Linkistä puuttuu tunniste. Avaa linkki sähköpostista uudelleen.",
+    "linksExpire": "Linkit toimivat kerran ja vanhenevat 24 tunnissa. Pyydä uusi kohdassa Asetukset → Tietoturva."
+  },
+  "signupPaymentViewBatch33": {
+    "signInToPurchase": "Kirjaudu sisään ostaaksesi Tahti ry:n jäsenyyden (40 €/vuosi).",
+    "logIn": "Kirjaudu sisään →",
+    "membershipActive": "Jäsenyys on voimassa.",
+    "membershipActiveNumber": "Jäsenyys on voimassa – jäsennumero {{number}}.",
+    "accountSettings": "Tilin asetukset →",
+    "activated": "Jäsenyys aktivoitu.",
+    "activatedNumber": "Jäsenyys aktivoitu – jäsennumero {{number}}."
+  },
+  "verifyFlow": {
+    "checkEmailTitle": "Tarkista sähköpostisi",
+    "checkEmailBody": "Vahvista osoitteesi avaamalla linkki, jonka lähetimme sähköpostiisi. Eikö viestiä näy? Pyydä uusi linkki alta.",
+    "verifiedBody": "Sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+    "alreadyVerifiedTitle": "Sähköposti on jo vahvistettu",
+    "alreadyVerifiedBody": "Tämä linkki on jo käytetty ja sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+    "invalidTitle": "Linkki on vanhentunut",
+    "invalidBody": "Vahvistuslinkki on vanhentunut tai virheellinen. Anna sähköpostiosoitteesi, niin lähetämme uuden.",
+    "failedTitle": "Sähköpostin vahvistus epäonnistui",
+    "tryAgain": "Yritä uudelleen",
+    "logIn": "Kirjaudu sisään",
+    "emailLabel": "Sähköpostiosoite",
+    "resend": "Lähetä uusi linkki",
+    "resendSending": "Lähetetään…",
+    "resendSent": "Jos osoitteella on vahvistusta odottava tili, uusi linkki on matkalla. Tarkista saapuneet ja roskaposti.",
+    "enterCodeManually": "Syötä koodi käsin",
+    "manualCodeLabel": "Vahvistuskoodi",
+    "needAccount": "Eikö sinulla ole tiliä?"
+  }
+}

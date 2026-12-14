@@ -1,0 +1,83 @@
+{
+  "radioSchedule": {
+    "yourNextTwoWeeks": "Seuraavat kaksi viikkoasi",
+    "thisWeek": "Tämä viikko",
+    "cancel": "Peruuta",
+    "signIn": "Kirjaudu",
+    "setUpAChannel": "Perusta kanava",
+    "cancelThisBooking": "Perutaanko tämä varaus?",
+    "keepBooking": "Pidä varaus",
+    "close": "Sulje",
+    "cancelBooking": "Peru varaus",
+    "schedule": "Aikataulu",
+    "greenRoom": "Odotushuone",
+    "previousWeek": "Edellinen viikko",
+    "nextWeek": "Seuraava viikko",
+    "weeklySchedule": "Viikkoaikataulu",
+    "showType": "Ohjelman tyyppi",
+    "note": "Huomautus",
+    "saveChanges": "Tallenna muutokset",
+    "legendYours": "Omat lähetykset"
+  },
+  "radioShowView": {
+    "onAir": "Lähetyksessä",
+    "upNext": "Seuraavaksi",
+    "nowPlaying": "Nyt soi",
+    "radio": "Radio",
+    "greenRoom": "Green room",
+    "openGreenRoom": "Avaa green room",
+    "episodes": "Jaksot",
+    "noUpcomingSlotsBookedRight": "Tulevia aikoja ei ole nyt varattu.",
+    "nothingHasAiredYet": "Mitään ei ole vielä lähetetty.",
+    "refreshError": "Ohjelmaa ei voitu päivittää. Näytetään viimeksi ladattu aikataulu."
+  },
+  "radioShowViewMore": {
+    "upcoming": "Tulossa",
+    "pastEpisodes": "Aiemmat jaksot"
+  },
+  "radioScheduleView": {
+    "liveSet": "Livesetti",
+    "talk": "Puhe"
+  },
+  "radioScheduleViewLabels": {
+    "openDisplaynameSGreenRoom": "Avaa green room: {{displayName}}"
+  },
+  "radioShowEpisodeListText": {
+    "listenToTheRecording": "Kuuntele tallenne"
+  },
+  "radioShowViewStates": {
+    "couldNotRefreshNowPlaying": "Nyt soi -tietojen päivitys epäonnistui",
+    "couldNotLoadNowPlaying": "Nyt soi -tietojen lataus epäonnistui"
+  },
+  "radioScheduleViewLeftovers": {
+    "show": "Ohjelma:",
+    "episodeNumber": "— Jakso #{{number}}"
+  },
+  "radioStationViewBatch33": {
+    "logoAlt": "{{name}} – logo",
+    "website": "{{name}} – verkkosivusto",
+    "programmeGuide": "{{name}} – ohjelmaopas",
+    "noStationsMatch": "Mikään asema ei vastaa suodatinta."
+  },
+  "radioScheduleViewBatch33": {
+    "bookingCancelled": "Varaus peruttu.",
+    "bookingUpdated": "Varaus päivitetty.",
+    "slotBooked": "Aika varattu.",
+    "byNameLiveNow": "– {{name}}, nyt livenä",
+    "byNameStartingSoon": "– {{name}}, alkaa pian",
+    "bookedCell": "{{title}} – {{name}}",
+    "bookedCellMine": "{{title}} – {{name}}, avaa napsauttamalla",
+    "slotAvailable": "{{date}} klo {{time}}, vapaa",
+    "slotUnavailable": "{{date}} klo {{time}}, ei saatavilla",
+    "addHour": "+1 tunti",
+    "notePlaceholderTalk": "Huomautus (valinnainen) – aihe tai vieraat",
+    "notePlaceholderSet": "Huomautus (valinnainen) – mitä soitat",
+    "editNoteTalk": "Huomautus – aihe tai vieraat",
+    "editNoteSet": "Huomautus – mitä soitat",
+    "toBookSlot": "varataksesi ajan Tahti Radiosta.",
+    "cancelDescription": "Tämä poistaa varauksesi {{date}} klo {{time}}. Tätä ei voi perua."
+  },
+  "radioShowEpisodeListBatch36": {
+    "fallbackTitle": "Tahti Radion ohjelma"
+  }
+}

@@ -30,7 +30,7 @@ function ListeningPartyPage({
   party: ListeningPartyDto;
   receivedAt: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const clock = useListeningPartyTimeline(party, receivedAt);
   const [joined, setJoined] = useState(false);
   const [slowModeSec, setSlowModeSec] = useState(party.chatSlowModeSec ?? 0);
@@ -51,7 +51,7 @@ function ListeningPartyPage({
   };
   return (
     <ViewShell
-      title={t('listeningPartyViewText.listeningParty')}
+      title={t('community:listeningPartyViewText.listeningParty')}
       subtitle={`${party.release.title} · ${hostName}`}
       classes={SHELL_CLASSES}
     >
@@ -111,7 +111,7 @@ function ListeningPartyPage({
 
 /** `/party/:id`: a release played once, start to finish, at a set time. */
 export function ListeningPartyView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const { load, reload } = useListeningParty(id);
 
   if (load.status === 'ready') {
@@ -121,7 +121,7 @@ export function ListeningPartyView({ id }: { id: string }) {
   }
   return (
     <ViewShell
-      title={t('listeningPartyViewText.listeningParty')}
+      title={t('community:listeningPartyViewText.listeningParty')}
       classes={SHELL_CLASSES}
     >
       {load.status === 'loading' ? (

@@ -8,16 +8,16 @@ import {
   type MessageContact,
 } from '../api/message-contacts';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
-import { webT } from '../lib/webT';
+import { communityT } from '../lib/webT';
 
 const VISIBLE_CONTACTS = 12;
 
 const relation = (contact: MessageContact) =>
   contact.followsYou && contact.followedByYou
-    ? webT()('messageContactsBatch32.followEachOther')
+    ? communityT()('messageContactsBatch32.followEachOther')
     : contact.followsYou
-      ? webT()('messageContactsStates.followsYou')
-      : webT()('messageContactsStates.youFollow');
+      ? communityT()('community:messageContactsStates.followsYou')
+      : communityT()('community:messageContactsStates.youFollow');
 
 /** People you follow or who follow you, one click from a new DM. */
 export function MessageContacts({
@@ -27,7 +27,7 @@ export function MessageContacts({
   onPick: (username: string) => void;
   disabled?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [contacts, setContacts] = useState<MessageContact[]>([]);
   const [showAll, setShowAll] = useState(false);
 
@@ -52,10 +52,10 @@ export function MessageContacts({
   return (
     <section
       className="flex flex-col gap-2"
-      aria-label={t('messageContactsText.yourContacts')}
+      aria-label={t('community:messageContactsText.yourContacts')}
     >
       <h2 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-        {t('messageContactsText.yourContacts')}
+        {t('community:messageContactsText.yourContacts')}
       </h2>
       <ul className="flex flex-wrap gap-2" data-testid="message-contacts">
         {visible.map((contact) => (
@@ -69,9 +69,12 @@ export function MessageContacts({
                 variant="secondary"
                 size="sm"
                 disabled={disabled}
-                aria-label={t('messageContactsLabels.messageDisplayname', {
-                  displayName: contact.displayName,
-                })}
+                aria-label={t(
+                  'community:messageContactsLabels.messageDisplayname',
+                  {
+                    displayName: contact.displayName,
+                  },
+                )}
                 aria-description={relation(contact)}
                 onClick={() => onPick(contact.username)}
                 className="gap-2"

@@ -1,6 +1,6 @@
 import type { TFunction } from '@tahti-player/i18n';
 
-import { webT } from '../lib/webT';
+import { channelT } from '../lib/webT';
 
 /** Layout variations for the "now playing" title/artist text overlay shown
  * on a channel's hero (live broadcast or any archive track played from that
@@ -50,28 +50,34 @@ export function parseNowPlayingOverlaySettings(
 }
 
 export function nowPlayingOverlayPresets(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel']>,
 ): NowPlayingOverlayPreset[] {
   return [
     {
       id: 'classic',
       name: 'Classic',
-      description: t('nowPlayingOverlayPresets.coverThumbnailWithStackedTitle'),
+      description: t(
+        'channel:nowPlayingOverlayPresets.coverThumbnailWithStackedTitle',
+      ),
     },
     {
       id: 'centered',
       name: 'Centered',
-      description: t('nowPlayingOverlayPresets.titleAndArtistCenteredTogether'),
+      description: t(
+        'channel:nowPlayingOverlayPresets.titleAndArtistCenteredTogether',
+      ),
     },
     {
       id: 'minimal',
       name: 'Minimal',
-      description: t('nowPlayingOverlayPresets.oneCompactLineLetsThe'),
+      description: t('channel:nowPlayingOverlayPresets.oneCompactLineLetsThe'),
     },
     {
       id: 'edge',
       name: 'Edge',
-      description: t('nowPlayingOverlayPresets.titleBottomLeftArtistBottom'),
+      description: t(
+        'channel:nowPlayingOverlayPresets.titleBottomLeftArtistBottom',
+      ),
     },
   ];
 }
@@ -84,7 +90,7 @@ export function isNowPlayingOverlayPreset(
 ): value is NowPlayingOverlayPresetId {
   return (
     !!value &&
-    nowPlayingOverlayPresets(webT()).some((preset) => preset.id === value)
+    nowPlayingOverlayPresets(channelT()).some((preset) => preset.id === value)
   );
 }
 

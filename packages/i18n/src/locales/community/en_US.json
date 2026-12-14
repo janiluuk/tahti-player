@@ -1,0 +1,302 @@
+{
+  "notificationsPage": {
+    "title": "Notifications",
+    "signInTitle": "Sign in to see your notifications",
+    "signInDescription": "New followers, releases from artists you follow, replies and payouts show up here.",
+    "allCaughtUp": "All caught up",
+    "unreadCount": "{{count}} unread",
+    "markAllRead": "Mark all read",
+    "clearRead": "Clear read",
+    "filterAll": "All",
+    "filterAria": "Filter notifications by kind",
+    "loadError": "Could not load notifications",
+    "emptyTitle": "No notifications yet",
+    "emptyDescription": "Follow artists and join the conversation; what happens shows up here.",
+    "emptyKindTitle": "Nothing of this kind",
+    "showAll": "Show all",
+    "needsAck": "Needs acknowledgement",
+    "acknowledge": "Acknowledge",
+    "markRead": "Mark read",
+    "remove": "Remove",
+    "markReadAria": "Mark read: {{title}}",
+    "removeAria": "Remove: {{title}}",
+    "failedBadge": "Failed",
+    "kindSocial": "Social",
+    "kindMusic": "Music",
+    "kindMoney": "Money",
+    "kindGovernance": "Governance",
+    "kindOther": "Other",
+    "olderError": "Could not load older notifications.",
+    "markReadError": "Could not mark the notification read.",
+    "markAllReadError": "Could not mark notifications read.",
+    "removeError": "Could not remove the notification.",
+    "clearReadError": "Could not clear read notifications."
+  },
+  "collectionPage": {
+    "tracks": "Tracks",
+    "followers": "Followers",
+    "emptyTracksTitle": "No tracks in this playlist",
+    "emptyTracksOwner": "Add tracks from search results or your library.",
+    "emptyTracksGuest": "This playlist doesn't have any tracks yet.",
+    "loading": "Loading collection…",
+    "loadError": "Could not load this collection",
+    "notFound": "Collection not found",
+    "notFoundDescription": "This collection may have been removed or is not available."
+  },
+  "collaborativePlaylist": {
+    "title": "Add to this playlist",
+    "signedInHint": "Anyone signed in can add a public track to this collaborative playlist. The owner gets a notification.",
+    "noteLabel": "Note (optional)",
+    "notePlaceholder": "Why this track?",
+    "signInPrompt": "to add tracks to this collaborative playlist."
+  },
+  "dm": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockedNamed": "Blocked {{name}}.",
+    "unblockedNamed": "Unblocked {{name}}.",
+    "blockConfirmTitle": "Block {{name}}?",
+    "blockConfirmDescription": "You won't be able to message each other until you unblock them. They aren't told you blocked them."
+  },
+  "greenRoom": {
+    "checkAgain": "Check again",
+    "logIn": "Log in",
+    "tuneIn": "Tune in",
+    "youAposReInThe": "You're in the green room — listen to the preview stream before the show goes public.",
+    "playPreviewStream": "Play preview stream",
+    "greenRoom": "Green room"
+  },
+  "discussionTopic": {
+    "cancel": "Cancel",
+    "signIn": "Sign in",
+    "closed": "Closed",
+    "remove": "Remove",
+    "theBoardClosedThisTopic": "The board closed this topic; it takes no more replies.",
+    "yourReply": "Your reply",
+    "useUsernameToMentionA": "Use @username to mention a member; they get a notification.",
+    "editYourReply": "Edit your reply",
+    "discussions": "Discussions",
+    "replies": "Replies",
+    "removeThisReply": "Remove this reply?"
+  },
+  "messagesPage": {
+    "signInToReadDms": "Sign in to read DMs.",
+    "logIn": "Log in",
+    "message": "Message",
+    "browseArtists": "Browse artists",
+    "youBlockedThisAccountUnblock": "You blocked this account. Unblock it to message each other again.",
+    "send": "Send",
+    "messages": "Messages",
+    "findOrMessage": "Find or message @",
+    "writeAMessage": "Write a message…"
+  },
+  "discussionsPage": {
+    "closed": "Closed",
+    "muted": "Muted",
+    "topicsTheBoardOpenedFor": "Topics the board opened for members to talk through. Nothing here is a vote; replying follows a topic so you hear about new replies.",
+    "markAllRead": "Mark all read",
+    "signIn": "Sign in",
+    "showAll": "Show all",
+    "pinned": "Pinned",
+    "discussions": "Discussions",
+    "governance": "Governance",
+    "filterDiscussions": "Filter discussions",
+    "discussionTopics": "Discussion topics"
+  },
+  "jamPage": {
+    "logIn": "Log in",
+    "backToListen": "Back to Listen",
+    "code": "Code",
+    "pauseForEveryone": "Pause for everyone",
+    "playForEveryone": "Play for everyone",
+    "playAlong": "Play along",
+    "endJamForEveryone": "End Jam for everyone",
+    "leaveJam": "Leave Jam",
+    "theyStopHearingTheJam": "They stop hearing the Jam and can't rejoin it with this link.",
+    "remove": "Remove"
+  },
+  "listeningPartyHero": {
+    "startsIn": "Starts in",
+    "playingNow": "Playing now",
+    "openTheRelease": "Open the release",
+    "theArtistCanceledThisListening": "The artist canceled this listening party.",
+    "preRelease": "Pre-release",
+    "listeningParty": "Listening party"
+  },
+  "listeningPartyLinerNotes": {
+    "linerNotes": "Liner notes",
+    "credits": "Credits",
+    "releaseCredits": "Release credits"
+  },
+  "listeningPartyTracklist": {
+    "tracklist": "Tracklist",
+    "nowPlaying": "Now playing"
+  },
+  "jamParticipantList": {
+    "host": "Host",
+    "canControl": "Can control"
+  },
+  "chatView": {
+    "communityChat": "Community chat",
+    "generalRoom": "Tahti - Yleinen",
+    "activeRooms": "Active chat rooms",
+    "unreadMessages": "{{count}} new",
+    "publicRooms": "Public rooms",
+    "myChats": "My chats",
+    "myChatsEmpty": "Rooms you open show up here, with how many new messages came in since you were last there.",
+    "signInToChat": "You can read the public rooms without an account. Sign in to chat and keep your rooms in My chats.",
+    "signIn": "Sign in"
+  },
+  "jamView": {
+    "joiningTheJam": "Joining the Jam…",
+    "syncingWithTheHost": "Syncing with the host"
+  },
+  "jamParticipantListLabels": {
+    "letNameControlPlayback": "Let {{name}} control playback",
+    "removeNameFromTheJam": "Remove {{name}} from the Jam"
+  },
+  "greenRoomViewLabels": {
+    "youAreNotOnThe": "You are not on the guest list for {{artistDisplayName}}'s green room.",
+    "theGreenRoomOpensWhen": "The green room opens when {{artistDisplayName}} starts their preview stream."
+  },
+  "discussionTopicViewLabels": {
+    "removeTheReplyByAuthor": "Remove the reply by {{author}}"
+  },
+  "messageContactsLabels": {
+    "messageDisplayname": "Message {{displayName}}"
+  },
+  "listeningPartyLinerNotesLabels": {
+    "creditsForTitle": "Credits for {{title}}"
+  },
+  "listeningPartyViewText": {
+    "listeningParty": "Listening party"
+  },
+  "notificationsViewText": {
+    "notifications": "Notifications"
+  },
+  "messageContactsText": {
+    "yourContacts": "Your contacts"
+  },
+  "listeningPartyJoinButtonText": {
+    "leave": "Leave"
+  },
+  "listeningPartyChatText": {
+    "partyChat": "Party chat",
+    "slowMode": "Slow mode",
+    "slowModeOff": "Off",
+    "slowModeSeconds": "{{seconds}} s",
+    "slowModeHint": "How long each listener waits between messages while the party is live. You and your moderators are not held to it.",
+    "slowModeNotSaved": "Could not change slow mode."
+  },
+  "dmThreadMessagesText": {
+    "couldNotLoadOlderMessages": "Could not load older messages."
+  },
+  "discussionTopicViewStates": {
+    "posting": "Posting…",
+    "postReply": "Post reply",
+    "saving": "Saving…",
+    "save": "Save",
+    "youNoLongerFollowThis": "You no longer follow this topic.",
+    "youFollowThisTopicNew": "You follow this topic; new replies notify you.",
+    "unfollow": "Unfollow",
+    "follow": "Follow",
+    "repliesNotifyYouAgain": "Replies notify you again.",
+    "mutedYouStillFollowIt": "Muted: you still follow it, without notifications.",
+    "unmute": "Unmute",
+    "muteNotifications": "Mute notifications",
+    "loading": "Loading…",
+    "showEarlierReplies": "Show earlier replies",
+    "itIsDeletedForEvery": "It is deleted for every member, and the removal is logged.",
+    "itIsDeletedForEvery2": "It is deleted for every member."
+  },
+  "listeningPartyJoinButtonStates": {
+    "listeningAlong": "Listening along",
+    "youAreInPlaybackStarts": "You are in; playback starts at showtime",
+    "joinTheParty": "Join the party",
+    "joinAtTheStart": "Join at the start"
+  },
+  "collectionViewStates": {
+    "subscribed": "Subscribed",
+    "subscribe": "Subscribe"
+  },
+  "jamViewStates": {
+    "reconnecting": "Reconnecting…",
+    "connecting": "Connecting…"
+  },
+  "messagesViewStates": {
+    "searchForSomeoneAboveOr": "Search for someone above, or find artists on Discover.",
+    "pickAThreadFromThe": "Pick a thread from the list to read and reply."
+  },
+  "notificationsViewStates": {
+    "loading": "Loading…",
+    "showOlder": "Show older"
+  },
+  "dmThreadMessagesStates": {
+    "tryAgain": "Try again",
+    "loadOlderMessages": "Load older messages"
+  },
+  "messageContactsStates": {
+    "followsYou": "Follows you",
+    "youFollow": "You follow"
+  },
+  "messagesView": {
+    "noMessagesYet": "No messages yet"
+  },
+  "jamViewText": {
+    "controlGivenUnlocked": "The host has given you control of playback - pausing or resuming your player does it for everyone.",
+    "controlGiven": "The host has given you control of playback."
+  },
+  "listeningPartyHeroText": {
+    "ended": "This listening party has ended. Thanks for listening."
+  },
+  "discussionsViewBatch30": {
+    "newReplyCount_one": "{{count}} new reply",
+    "newReplyCount_other": "{{count}} new replies",
+    "following": "Following",
+    "startedBy": "Started by {{name}}",
+    "lastReplyBy": "last reply by {{name}}",
+    "lastActivity": "last activity",
+    "replyCount_one": "{{count}} reply",
+    "replyCount_other": "{{count}} replies",
+    "filterAll": "All",
+    "filterOpen": "Open",
+    "filterClosed": "Closed"
+  },
+  "discussionTopicViewBatch30": {
+    "openedBy": "Opened by",
+    "replyCount_one": "{{count}} reply",
+    "replyCount_other": "{{count}} replies",
+    "edited": "(edited)",
+    "theReplyBy": "the reply by {{author}}"
+  },
+  "jamViewBatch31": {
+    "invalidLink": "This Jam link is invalid or has ended.",
+    "notOpenJam": "That code is not an open Jam. Check the link, or go back to Listen.",
+    "documentTitle": "{{name}}'s Jam · Tahti",
+    "live": "Live"
+  },
+  "messagesViewBatch33": {
+    "noAccountFound": "No account found for \"{{query}}\".",
+    "usernamePlaceholder": "username"
+  },
+  "collectionViewBatch33": {
+    "documentTitle": "{{name}} by {{artist}} on Tahti",
+    "documentDescription": "Listen to {{name}}, a collection by {{artist}} on Tahti.",
+    "by": "by",
+    "collaborative": "(collaborative)"
+  },
+  "chatActivity": {
+    "none": "No messages",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "atLeast_one": "{{count}}+ messages",
+    "atLeast_other": "{{count}}+ messages"
+  },
+  "greenRoom30j": {
+    "preShowPreview": "{{name}}'s pre-show preview",
+    "inviteOnly": "Invite-only pre-show preview",
+    "notOpened": "{{name}} has not opened the green room for this broadcast yet.",
+    "nowLive": "{{name}} is now live — the show has moved to the public channel.",
+    "previewTitle": "{{name}} — green room preview"
+  }
+}

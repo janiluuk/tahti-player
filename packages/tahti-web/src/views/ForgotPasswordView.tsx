@@ -7,7 +7,7 @@ import { PageBackLink } from '../components/PageBackLink';
 import { useAuthStore } from '../stores/authStore';
 
 export function ForgotPasswordView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const forgotPassword = useAuthStore((s) => s.forgotPassword);
   const loading = useAuthStore((s) => s.loading);
 
@@ -26,13 +26,13 @@ export function ForgotPasswordView() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-6">
-      <PageBackLink to="/login" label={t('forgotPasswordView.logIn')} />
+      <PageBackLink to="/login" label={t('account:forgotPasswordView.logIn')} />
       <div>
         <h1 className="font-display text-3xl font-extrabold tracking-tight">
-          {t('forgotPasswordView.resetYourPassword')}
+          {t('account:forgotPasswordView.resetYourPassword')}
         </h1>
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('forgotPasswordView.enterTheEmailOnYour')}
+          {t('account:forgotPasswordView.enterTheEmailOnYour')}
         </p>
       </div>
 
@@ -48,7 +48,7 @@ export function ForgotPasswordView() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('forgotPasswordView.email')}
+          label={t('account:forgotPasswordView.email')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           autoComplete="email"
@@ -62,8 +62,8 @@ export function ForgotPasswordView() {
         </p>
         <Button disabled={!canSubmit} type="submit">
           {loading
-            ? t('forgotPasswordViewStates.sending')
-            : t('forgotPasswordViewStates.sendResetLink')}
+            ? t('account:forgotPasswordViewStates.sending')
+            : t('account:forgotPasswordViewStates.sendResetLink')}
         </Button>
       </form>
     </div>

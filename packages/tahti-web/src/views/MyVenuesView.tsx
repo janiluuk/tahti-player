@@ -28,7 +28,7 @@ function VenueCard({
   venue: MyVenue;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const verified = Boolean(venue.verifiedAt);
   const [editing, setEditing] = useState(false);
   return (
@@ -52,8 +52,8 @@ function VenueCard({
           </h2>
           <Badge variant="pill" color={verified ? 'green' : 'yellow'}>
             {verified
-              ? t('myVenuesViewStates.verified')
-              : t('myVenuesViewStates.waitingForBoardVerification')}
+              ? t('discover:myVenuesViewStates.verified')
+              : t('discover:myVenuesViewStates.waitingForBoardVerification')}
           </Badge>
         </div>
         <p className="text-foreground-secondary flex items-center gap-1.5 text-sm">
@@ -62,7 +62,7 @@ function VenueCard({
         </p>
         {verified ? null : (
           <p className="text-foreground-secondary text-xs">
-            {t('myVenuesView.itAppearsInTheVenue')}
+            {t('discover:myVenuesView.itAppearsInTheVenue')}
           </p>
         )}
         {editing ? (
@@ -82,7 +82,9 @@ function VenueCard({
             <>
               {editing ? null : (
                 <EditIconButton
-                  label={t('myVenuesViewLabels.editName', { name: venue.name })}
+                  label={t('discover:myVenuesViewLabels.editName', {
+                    name: venue.name,
+                  })}
                   onClick={() => setEditing(true)}
                 />
               )}
@@ -93,7 +95,7 @@ function VenueCard({
                   size="sm"
                   variant="text"
                 >
-                  {t('myVenuesView.publicPage')}
+                  {t('discover:myVenuesView.publicPage')}
                 </ButtonLink>
               ) : null}
             </>
@@ -106,7 +108,7 @@ function VenueCard({
 
 /** Venues the signed-in user registered (GET /api/me/venues). */
 export function MyVenuesView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const user = useAuthStore((s) => s.user);
   const [venues, setVenues] = useState<MyVenue[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -143,19 +145,19 @@ export function MyVenuesView() {
 
   const registerLink = (
     <ButtonLink to="/venues/register" size="sm" className="w-fit">
-      {t('myVenuesView.registerAVenue')}
+      {t('discover:myVenuesView.registerAVenue')}
     </ButtonLink>
   );
 
   return (
     <ViewShell
-      title={t('myVenuesView.myVenues')}
+      title={t('discover:myVenuesView.myVenues')}
       classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
     >
       <PageBackLink
         to="/discover"
         search={{ tab: 'venues' }}
-        label={t('myVenuesView.allVenues')}
+        label={t('discover:myVenuesView.allVenues')}
       />
       {!user ? (
         <PageEmpty
@@ -165,7 +167,7 @@ export function MyVenuesView() {
               to="/login"
               className="text-sm font-medium underline-offset-2 hover:underline"
             >
-              {t('myVenuesView.logIn')}
+              {t('discover:myVenuesView.logIn')}
             </Link>
           }
         />
@@ -192,21 +194,23 @@ export function MyVenuesView() {
               className="max-w-md min-w-0 flex-1"
               searchValue={query}
               onSearchChange={setQuery}
-              searchPlaceholder={t('myVenuesView.searchVenues')}
-              searchLabel={t('myVenuesView.searchVenues2')}
+              searchPlaceholder={t('discover:myVenuesView.searchVenues')}
+              searchLabel={t('discover:myVenuesView.searchVenues2')}
             />
             {registerLink}
           </div>
           {filtered.length === 0 ? (
             <PageEmpty
-              title={t('myVenuesViewBatch33.noMatch', { query: query.trim() })}
+              title={t('discover:myVenuesViewBatch33.noMatch', {
+                query: query.trim(),
+              })}
               action={
                 <Button
                   size="sm"
                   variant="secondary"
                   onClick={() => setQuery('')}
                 >
-                  {t('myVenuesView.clearSearch')}
+                  {t('discover:myVenuesView.clearSearch')}
                 </Button>
               }
             />

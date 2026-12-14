@@ -1,10 +1,14 @@
 import { lazyRouteComponent } from '@tanstack/react-router';
 
 import {
+  loadAccountNamespace,
   loadAdminNamespace,
   loadChannelNamespace,
+  loadCommunityNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadHelpNamespace,
+  loadRadioNamespace,
   loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
@@ -61,6 +65,24 @@ function withChannelStrings<T>(view: Promise<T>): Promise<T> {
   return Promise.all([view, loadChannelNamespace()]).then(([module]) => module);
 }
 
+function withHelpStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadHelpNamespace()]).then(([module]) => module);
+}
+
+function withCommunityStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadCommunityNamespace()]).then(
+    ([module]) => module,
+  );
+}
+
+function withRadioStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadRadioNamespace()]).then(([module]) => module);
+}
+
+function withAccountStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadAccountNamespace()]).then(([module]) => module);
+}
+
 export const StudioSoundView = lazyRouteComponent(
   () => withStudioStrings(import('../views/studio/StudioSoundView')),
   'StudioSoundView',
@@ -97,15 +119,15 @@ export const MoreView = lazyRouteComponent(
   'MoreView',
 );
 export const DiscussionsView = lazyRouteComponent(
-  () => import('../views/DiscussionsView'),
+  () => withCommunityStrings(import('../views/DiscussionsView')),
   'DiscussionsView',
 );
 export const DiscussionTopicView = lazyRouteComponent(
-  () => import('../views/DiscussionTopicView'),
+  () => withCommunityStrings(import('../views/DiscussionTopicView')),
   'DiscussionTopicView',
 );
 export const FeatureRequestsView = lazyRouteComponent(
-  () => import('../views/FeatureRequestsView'),
+  () => withHelpStrings(import('../views/FeatureRequestsView')),
   'FeatureRequestsView',
 );
 export const GovernanceView = lazyRouteComponent(
@@ -137,15 +159,15 @@ export const PublicGovernanceHistoryView = lazyRouteComponent(
   'PublicGovernanceHistoryView',
 );
 export const HelpArticleView = lazyRouteComponent(
-  () => import('../views/HelpView'),
+  () => withHelpStrings(import('../views/HelpView')),
   'HelpArticleView',
 );
 export const HelpHubView = lazyRouteComponent(
-  () => import('../views/HelpView'),
+  () => withHelpStrings(import('../views/HelpView')),
   'HelpHubView',
 );
 export const LegalView = lazyRouteComponent(
-  () => import('../views/LegalView'),
+  () => withHelpStrings(import('../views/LegalView')),
   'LegalView',
 );
 export const ForArtistsView = lazyRouteComponent(
@@ -154,7 +176,7 @@ export const ForArtistsView = lazyRouteComponent(
 );
 
 export const WhatIsItView = lazyRouteComponent(
-  () => import('../views/WhatIsItView'),
+  () => withHelpStrings(import('../views/WhatIsItView')),
   'WhatIsItView',
 );
 
@@ -163,7 +185,7 @@ export const WhyTahtiExistsView = lazyRouteComponent(
   'WhyTahtiExistsView',
 );
 export const StatusView = lazyRouteComponent(
-  () => import('../views/StatusView'),
+  () => withHelpStrings(import('../views/StatusView')),
   'StatusView',
 );
 export const TransparencyMethodologyView = lazyRouteComponent(
@@ -355,7 +377,7 @@ export const StudioUpdatesView = lazyRouteComponent(
   'StudioUpdatesView',
 );
 export const ForgotPasswordView = lazyRouteComponent(
-  () => import('../views/ForgotPasswordView'),
+  () => withAccountStrings(import('../views/ForgotPasswordView')),
   'ForgotPasswordView',
 );
 export const JoinView = lazyRouteComponent(
@@ -375,19 +397,19 @@ export const SetupPasswordView = lazyRouteComponent(
   'SetupPasswordView',
 );
 export const SignupPaymentView = lazyRouteComponent(
-  () => import('../views/SignupPaymentView'),
+  () => withAccountStrings(import('../views/SignupPaymentView')),
   'SignupPaymentView',
 );
 export const NewsletterStatusView = lazyRouteComponent(
-  () => import('../views/NewsletterStatusView'),
+  () => withHelpStrings(import('../views/NewsletterStatusView')),
   'NewsletterStatusView',
 );
 export const VerifyView = lazyRouteComponent(
-  () => import('../views/VerifyView'),
+  () => withAccountStrings(import('../views/VerifyView')),
   'VerifyView',
 );
 export const EmailChangeView = lazyRouteComponent(
-  () => import('../views/EmailChangeView'),
+  () => withAccountStrings(import('../views/EmailChangeView')),
   'EmailChangeView',
 );
 export const AgplView = lazyRouteComponent(
@@ -407,15 +429,15 @@ export const DiscoverView = lazyRouteComponent(
   'DiscoverView',
 );
 export const RadioScheduleView = lazyRouteComponent(
-  () => import('../views/RadioScheduleView'),
+  () => withRadioStrings(import('../views/RadioScheduleView')),
   'RadioScheduleView',
 );
 export const RadioShowView = lazyRouteComponent(
-  () => import('../views/RadioShowView'),
+  () => withRadioStrings(import('../views/RadioShowView')),
   'RadioShowView',
 );
 export const RadioStationView = lazyRouteComponent(
-  () => import('../views/RadioStationView'),
+  () => withRadioStrings(import('../views/RadioStationView')),
   'RadioStationView',
 );
 export const ArtistView = lazyRouteComponent(
@@ -427,11 +449,11 @@ export const ChannelView = lazyRouteComponent(
   'ChannelView',
 );
 export const ChatView = lazyRouteComponent(
-  () => import('../views/ChatView'),
+  () => withCommunityStrings(import('../views/ChatView')),
   'ChatView',
 );
 export const CollectionView = lazyRouteComponent(
-  () => import('../views/CollectionView'),
+  () => withCommunityStrings(import('../views/CollectionView')),
   'CollectionView',
 );
 export const FavoritesView = lazyRouteComponent(
@@ -439,11 +461,11 @@ export const FavoritesView = lazyRouteComponent(
   'FavoritesView',
 );
 export const NotificationsView = lazyRouteComponent(
-  () => import('../views/NotificationsView'),
+  () => withCommunityStrings(import('../views/NotificationsView')),
   'NotificationsView',
 );
 export const GreenRoomView = lazyRouteComponent(
-  () => import('../views/GreenRoomView'),
+  () => withCommunityStrings(import('../views/GreenRoomView')),
   'GreenRoomView',
 );
 export const GroupsDirectoryView = lazyRouteComponent(
@@ -455,11 +477,11 @@ export const GroupDetailView = lazyRouteComponent(
   'GroupDetailView',
 );
 export const JamView = lazyRouteComponent(
-  () => import('../views/JamView'),
+  () => withCommunityStrings(import('../views/JamView')),
   'JamView',
 );
 export const ListeningPartyView = lazyRouteComponent(
-  () => import('../views/ListeningPartyView'),
+  () => withCommunityStrings(import('../views/ListeningPartyView')),
   'ListeningPartyView',
 );
 export const ModerateChannelView = lazyRouteComponent(
@@ -467,11 +489,11 @@ export const ModerateChannelView = lazyRouteComponent(
   'ModerateChannelView',
 );
 export const MessagesView = lazyRouteComponent(
-  () => import('../views/MessagesView'),
+  () => withCommunityStrings(import('../views/MessagesView')),
   'MessagesView',
 );
 export const NewsView = lazyRouteComponent(
-  () => import('../views/NewsView'),
+  () => withHelpStrings(import('../views/NewsView')),
   'NewsView',
 );
 export const SmartLinkView = lazyRouteComponent(
@@ -479,7 +501,7 @@ export const SmartLinkView = lazyRouteComponent(
   'SmartLinkView',
 );
 export const SubscribeView = lazyRouteComponent(
-  () => import('../views/SubscribeView'),
+  () => withAccountStrings(import('../views/SubscribeView')),
   'SubscribeView',
 );
 export const TagSearchView = lazyRouteComponent(
@@ -496,15 +518,15 @@ export const TrackDetailView = lazyRouteComponent(
   'TrackDetailView',
 );
 export const MyVenuesView = lazyRouteComponent(
-  () => import('../views/MyVenuesView'),
+  () => withDiscoverStrings(import('../views/MyVenuesView')),
   'MyVenuesView',
 );
 export const VenueDetailView = lazyRouteComponent(
-  () => import('../views/VenueDetailView'),
+  () => withDiscoverStrings(import('../views/VenueDetailView')),
   'VenueDetailView',
 );
 export const VenueRegisterView = lazyRouteComponent(
-  () => import('../views/VenueRegisterView'),
+  () => withDiscoverStrings(import('../views/VenueRegisterView')),
   'VenueRegisterView',
 );
 export const WhatsNewView = lazyRouteComponent(
@@ -512,7 +534,7 @@ export const WhatsNewView = lazyRouteComponent(
   'WhatsNewView',
 );
 export const OnboardingView = lazyRouteComponent(
-  () => import('../views/OnboardingView'),
+  () => withHelpStrings(import('../views/OnboardingView')),
   'OnboardingView',
 );
 export const StudioPlaylistEditorView = lazyRouteComponent(

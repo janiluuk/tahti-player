@@ -13,7 +13,7 @@ import zlib from 'node:zlib';
 
 const scriptDirectory = path.dirname(new URL(import.meta.url).pathname);
 
-export const DEFAULT_BUDGET_KB = 480;
+export const DEFAULT_BUDGET_KB = 470;
 
 /**
  * Chunks loaded before the first paint of `/`: the HTML entry, the modules

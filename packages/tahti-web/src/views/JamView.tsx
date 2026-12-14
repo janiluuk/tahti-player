@@ -47,7 +47,7 @@ function GlassPanel({
 }
 
 export function JamView({ code }: { code: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const navigate = useNavigate();
   const userId = useAuthStore((s) => s.user?.id);
   const openAuth = useAuthModalStore((s) => s.open);
@@ -68,7 +68,7 @@ export function JamView({ code }: { code: string }) {
       })
       .catch(() => {
         if (!cancelled) {
-          setJoinError(t('jamViewBatch31.invalidLink'));
+          setJoinError(t('community:jamViewBatch31.invalidLink'));
         }
       });
     return () => {
@@ -100,7 +100,7 @@ export function JamView({ code }: { code: string }) {
   useEffect(() => {
     if (hostName) {
       syncDocumentMetadata(window.location.pathname, {
-        title: t('jamViewBatch31.documentTitle', { name: hostName }),
+        title: t('community:jamViewBatch31.documentTitle', { name: hostName }),
       });
     }
   }, [hostName]);
@@ -172,7 +172,7 @@ export function JamView({ code }: { code: string }) {
             description={t('empties.aJamPlaysTheHostS')}
             action={
               <Button onClick={() => openAuth('login')}>
-                {t('jamPage.logIn')}
+                {t('community:jamPage.logIn')}
               </Button>
             }
           />
@@ -187,7 +187,7 @@ export function JamView({ code }: { code: string }) {
       variant="secondary"
       onClick={() => void navigate({ to: '/' })}
     >
-      {t('jamPage.backToListen')}
+      {t('community:jamPage.backToListen')}
     </Button>
   );
 
@@ -199,7 +199,7 @@ export function JamView({ code }: { code: string }) {
             headingLevel={1}
             icon="alert"
             title={t('empties.jamNotFound')}
-            description={joinError || t('jamViewBatch31.notOpenJam')}
+            description={joinError || t('community:jamViewBatch31.notOpenJam')}
             action={backToListen}
           />
         </div>
@@ -243,8 +243,8 @@ export function JamView({ code }: { code: string }) {
       <TahtiJam data-testid="jam-view">
         <TahtiJam.Connecting
           labels={{
-            title: t('jamView.joiningTheJam'),
-            subtitle: t('jamView.syncingWithTheHost'),
+            title: t('community:jamView.joiningTheJam'),
+            subtitle: t('community:jamView.syncingWithTheHost'),
           }}
         />
       </TahtiJam>
@@ -276,15 +276,15 @@ export function JamView({ code }: { code: string }) {
               color={connectionStatus === 'connected' ? 'green' : 'yellow'}
             >
               {connectionStatus === 'connected'
-                ? t('jamViewBatch31.live')
+                ? t('community:jamViewBatch31.live')
                 : connectionStatus === 'reconnecting'
-                  ? t('jamViewStates.reconnecting')
-                  : t('jamViewStates.connecting')}
+                  ? t('community:jamViewStates.reconnecting')
+                  : t('community:jamViewStates.connecting')}
             </Badge>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-foreground-secondary hidden text-xs font-semibold tracking-wide uppercase sm:inline">
-              {t('jamPage.code')}
+              {t('community:jamPage.code')}
             </span>
             <code className="bg-background-secondary/60 rounded px-2 py-1 text-sm font-bold tracking-widest">
               {session.code}
@@ -310,11 +310,13 @@ export function JamView({ code }: { code: string }) {
               >
                 {session.isPlaying ? (
                   <>
-                    <PauseIcon size={16} /> {t('jamPage.pauseForEveryone')}
+                    <PauseIcon size={16} />{' '}
+                    {t('community:jamPage.pauseForEveryone')}
                   </>
                 ) : (
                   <>
-                    <PlayIcon size={16} /> {t('jamPage.playForEveryone')}
+                    <PlayIcon size={16} />{' '}
+                    {t('community:jamPage.playForEveryone')}
                   </>
                 )}
               </Button>
@@ -324,15 +326,15 @@ export function JamView({ code }: { code: string }) {
                 className="gap-1.5"
                 onClick={() => setAudioUnlocked(true)}
               >
-                <PlayIcon size={16} /> {t('jamPage.playAlong')}
+                <PlayIcon size={16} /> {t('community:jamPage.playAlong')}
               </Button>
             ) : null}
           </div>
           {!isHost && canControl ? (
             <p className="text-foreground-secondary w-full text-xs">
               {audioUnlocked
-                ? t('jamViewText.controlGivenUnlocked')
-                : t('jamViewText.controlGiven')}
+                ? t('community:jamViewText.controlGivenUnlocked')
+                : t('community:jamViewText.controlGiven')}
             </p>
           ) : null}
         </GlassPanel>
@@ -357,7 +359,7 @@ export function JamView({ code }: { code: string }) {
               className="text-accent-red-strong border-accent-red/40 hover:bg-accent-red/10 gap-1.5"
               onClick={() => void endForEveryone()}
             >
-              <XIcon size={16} /> {t('jamPage.endJamForEveryone')}
+              <XIcon size={16} /> {t('community:jamPage.endJamForEveryone')}
             </Button>
           ) : (
             <Button
@@ -365,7 +367,7 @@ export function JamView({ code }: { code: string }) {
               variant="secondary"
               onClick={() => void leave()}
             >
-              <LogOutIcon size={16} /> {t('jamPage.leaveJam')}
+              <LogOutIcon size={16} /> {t('community:jamPage.leaveJam')}
             </Button>
           )}
         </div>
@@ -379,8 +381,8 @@ export function JamView({ code }: { code: string }) {
             removing?.username ||
             webT()('a11yNamed.thisGuest'),
         })}
-        description={t('jamPage.theyStopHearingTheJam')}
-        confirmLabel={t('jamPage.remove')}
+        description={t('community:jamPage.theyStopHearingTheJam')}
+        confirmLabel={t('community:jamPage.remove')}
         onCancel={() => setRemoving(null)}
         onConfirm={() => {
           if (removing) {

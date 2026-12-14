@@ -2,13 +2,17 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import {
+  ACCOUNT_NAMESPACE,
   ADMIN_NAMESPACE,
   CHANNEL_NAMESPACE,
+  COMMUNITY_NAMESPACE,
   DISCOVER_NAMESPACE,
   GOVERNANCE_NAMESPACE,
+  HELP_NAMESPACE,
   lazyLocaleBackend,
   LIBRARY_NAMESPACE,
   LISTEN_NAMESPACE,
+  RADIO_NAMESPACE,
   SETTINGS_NAMESPACE,
   STUDIO_NAMESPACE,
 } from './lazyLocales';
@@ -87,6 +91,22 @@ export function loadLibraryNamespace(): Promise<void> {
 
 export function loadChannelNamespace(): Promise<void> {
   return i18n.loadNamespaces(CHANNEL_NAMESPACE);
+}
+
+export function loadHelpNamespace(): Promise<void> {
+  return i18n.loadNamespaces(HELP_NAMESPACE);
+}
+
+export function loadCommunityNamespace(): Promise<void> {
+  return i18n.loadNamespaces(COMMUNITY_NAMESPACE);
+}
+
+export function loadRadioNamespace(): Promise<void> {
+  return i18n.loadNamespaces(RADIO_NAMESPACE);
+}
+
+export function loadAccountNamespace(): Promise<void> {
+  return i18n.loadNamespaces(ACCOUNT_NAMESPACE);
 }
 
 export default i18n;

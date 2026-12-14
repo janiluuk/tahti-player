@@ -32,7 +32,7 @@ function tokenFromSearch(): string {
 }
 
 export function VerifyView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'account']);
   const openAuth = useAuthModalStore((s) => s.open);
   const tryLoginAfterVerification = useAuthStore(
     (s) => s.tryLoginAfterVerification,
@@ -90,7 +90,7 @@ export function VerifyView() {
   if (state.kind === 'verifying') {
     return (
       <div className="mx-auto flex max-w-md flex-col gap-6">
-        <PageLoading label={t('verifyViewStates.verifying')} />
+        <PageLoading label={t('account:verifyViewStates.verifying')} />
       </div>
     );
   }
@@ -101,21 +101,21 @@ export function VerifyView() {
     { title: string; body: string | null }
   > = {
     verified: {
-      title: t('verifyViewStates.emailVerified'),
-      body: t('verifyFlow.verifiedBody'),
+      title: t('account:verifyViewStates.emailVerified'),
+      body: t('account:verifyFlow.verifiedBody'),
     },
     alreadyVerified: {
-      title: t('verifyFlow.alreadyVerifiedTitle'),
-      body: t('verifyFlow.alreadyVerifiedBody'),
+      title: t('account:verifyFlow.alreadyVerifiedTitle'),
+      body: t('account:verifyFlow.alreadyVerifiedBody'),
     },
     invalid: {
-      title: t('verifyFlow.invalidTitle'),
-      body: t('verifyFlow.invalidBody'),
+      title: t('account:verifyFlow.invalidTitle'),
+      body: t('account:verifyFlow.invalidBody'),
     },
-    failed: { title: t('verifyFlow.failedTitle'), body: null },
+    failed: { title: t('account:verifyFlow.failedTitle'), body: null },
     idle: {
-      title: t('verifyFlow.checkEmailTitle'),
-      body: t('verifyFlow.checkEmailBody'),
+      title: t('account:verifyFlow.checkEmailTitle'),
+      body: t('account:verifyFlow.checkEmailBody'),
     },
   };
   const { title, body } = copy[state.kind];
@@ -144,7 +144,7 @@ export function VerifyView() {
             </p>
           ) : (
             <Button onClick={() => openAuth('login')}>
-              {t('verifyFlow.logIn')}
+              {t('account:verifyFlow.logIn')}
             </Button>
           )}
         </div>
@@ -154,7 +154,7 @@ export function VerifyView() {
         <div className="flex flex-col items-start gap-3">
           <InlineError>{state.error}</InlineError>
           <Button variant="tertiary" onClick={() => runVerify(state.token)}>
-            {t('verifyFlow.tryAgain')}
+            {t('account:verifyFlow.tryAgain')}
           </Button>
         </div>
       ) : null}
@@ -178,7 +178,7 @@ export function VerifyView() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('verifyFlow.manualCodeLabel')}
+            label={t('account:verifyFlow.manualCodeLabel')}
             value={manualToken}
             onChange={(e) => setManualToken(e.target.value)}
           />
@@ -187,22 +187,22 @@ export function VerifyView() {
             variant="tertiary"
             disabled={!manualToken.trim()}
           >
-            {t('verifyViewStates.verifyEmail')}
+            {t('account:verifyViewStates.verifyEmail')}
           </Button>
         </form>
       ) : (
         <div>
           <Button variant="text" size="sm" onClick={() => setManualOpen(true)}>
-            {t('verifyFlow.enterCodeManually')}
+            {t('account:verifyFlow.enterCodeManually')}
           </Button>
         </div>
       )}
 
       {done ? null : (
         <p className="text-foreground-secondary text-sm">
-          {t('verifyFlow.needAccount')}{' '}
+          {t('account:verifyFlow.needAccount')}{' '}
           <Link to="/join" className="underline-offset-2 hover:underline">
-            {t('verifyView.join')}
+            {t('account:verifyView.join')}
           </Link>
         </p>
       )}

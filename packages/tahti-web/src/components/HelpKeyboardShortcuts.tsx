@@ -7,7 +7,7 @@ import {
 } from '../content/keyboardNavigation';
 
 function ShortcutSection({ section }: { section: KeyboardShortcutSection }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   return (
     <div
       id={section.id}

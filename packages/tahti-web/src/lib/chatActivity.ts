@@ -37,9 +37,9 @@ export function chatActivity(
 
 export function chatActivityLabel(activity: ChatActivity): string {
   if (activity.count === 0) {
-    return i18n.t('web:chatActivity.none');
+    return i18n.t('community:chatActivity.none');
   }
   return activity.atLeast
-    ? i18n.t('web:chatActivity.atLeast', { count: activity.count })
-    : i18n.t('web:chatActivity.messages', { count: activity.count });
+    ? i18n.t('community:chatActivity.atLeast', { count: activity.count })
+    : i18n.t('community:chatActivity.messages', { count: activity.count });
 }

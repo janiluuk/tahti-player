@@ -106,93 +106,85 @@ const channelLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
     fi_FI: () => import('./locales/channel/fi_FI.json'),
   };
 
+export const HELP_NAMESPACE = 'help';
+
+const helpLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
+  en_US: () => import('./locales/help/en_US.json'),
+  fi_FI: () => import('./locales/help/fi_FI.json'),
+};
+
+export const COMMUNITY_NAMESPACE = 'community';
+
+const communityLoaders: Record<
+  string,
+  () => Promise<{ default: ResourceKey }>
+> = {
+  en_US: () => import('./locales/community/en_US.json'),
+  fi_FI: () => import('./locales/community/fi_FI.json'),
+};
+
+export const RADIO_NAMESPACE = 'radio';
+
+const radioLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
+  en_US: () => import('./locales/radio/en_US.json'),
+  fi_FI: () => import('./locales/radio/fi_FI.json'),
+};
+
+export const ACCOUNT_NAMESPACE = 'account';
+
+const accountLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
+  {
+    en_US: () => import('./locales/account/en_US.json'),
+    fi_FI: () => import('./locales/account/fi_FI.json'),
+  };
+
+const separateCatalogLoaders: Record<
+  string,
+  Record<string, () => Promise<{ default: ResourceKey }>>
+> = {
+  [ADMIN_NAMESPACE]: adminLoaders,
+  [STUDIO_NAMESPACE]: studioLoaders,
+  [LISTEN_NAMESPACE]: listenLoaders,
+  [DISCOVER_NAMESPACE]: discoverLoaders,
+  [GOVERNANCE_NAMESPACE]: governanceLoaders,
+  [SETTINGS_NAMESPACE]: settingsLoaders,
+  [LIBRARY_NAMESPACE]: libraryLoaders,
+  [CHANNEL_NAMESPACE]: channelLoaders,
+  [HELP_NAMESPACE]: helpLoaders,
+  [COMMUNITY_NAMESPACE]: communityLoaders,
+  [RADIO_NAMESPACE]: radioLoaders,
+  [ACCOUNT_NAMESPACE]: accountLoaders,
+};
+
 const pending = new Map<string, Promise<Catalog>>();
-const pendingAdmin = new Map<string, Promise<ResourceKey>>();
-const pendingStudio = new Map<string, Promise<ResourceKey>>();
-const pendingListen = new Map<string, Promise<ResourceKey>>();
-const pendingDiscover = new Map<string, Promise<ResourceKey>>();
-const pendingGovernance = new Map<string, Promise<ResourceKey>>();
-const pendingSettings = new Map<string, Promise<ResourceKey>>();
-const pendingLibrary = new Map<string, Promise<ResourceKey>>();
-const pendingChannel = new Map<string, Promise<ResourceKey>>();
+const pendingSeparate = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
-  cache: Map<string, Promise<ResourceKey>>,
+  namespace: string,
   language: string,
 ): Promise<ResourceKey> {
   const loader = loaders[language];
   if (!loader) {
     return Promise.resolve({});
   }
-  let catalog = cache.get(language);
+  const key = `${namespace}/${language}`;
+  let catalog = pendingSeparate.get(key);
   if (!catalog) {
     catalog = loader().then((module) => module.default);
-    catalog.catch(() => cache.delete(language));
-    cache.set(language, catalog);
+    catalog.catch(() => pendingSeparate.delete(key));
+    pendingSeparate.set(key, catalog);
   }
   return catalog;
-}
-
-function loadAdminCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(adminLoaders, pendingAdmin, language);
-}
-
-function loadStudioCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(studioLoaders, pendingStudio, language);
-}
-
-function loadListenCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(listenLoaders, pendingListen, language);
-}
-
-function loadDiscoverCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(discoverLoaders, pendingDiscover, language);
-}
-
-function loadGovernanceCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(governanceLoaders, pendingGovernance, language);
-}
-
-function loadSettingsCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(settingsLoaders, pendingSettings, language);
-}
-
-function loadLibraryCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(libraryLoaders, pendingLibrary, language);
-}
-
-function loadChannelCatalog(language: string): Promise<ResourceKey> {
-  return loadSeparateCatalog(channelLoaders, pendingChannel, language);
 }
 
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
 ): Promise<ResourceKey> {
-  if (namespace === ADMIN_NAMESPACE) {
-    return loadAdminCatalog(language);
-  }
-  if (namespace === STUDIO_NAMESPACE) {
-    return loadStudioCatalog(language);
-  }
-  if (namespace === LISTEN_NAMESPACE) {
-    return loadListenCatalog(language);
-  }
-  if (namespace === DISCOVER_NAMESPACE) {
-    return loadDiscoverCatalog(language);
-  }
-  if (namespace === GOVERNANCE_NAMESPACE) {
-    return loadGovernanceCatalog(language);
-  }
-  if (namespace === SETTINGS_NAMESPACE) {
-    return loadSettingsCatalog(language);
-  }
-  if (namespace === LIBRARY_NAMESPACE) {
-    return loadLibraryCatalog(language);
-  }
-  if (namespace === CHANNEL_NAMESPACE) {
-    return loadChannelCatalog(language);
+  const loaders = separateCatalogLoaders[namespace];
+  if (loaders) {
+    return loadSeparateCatalog(loaders, namespace, language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }

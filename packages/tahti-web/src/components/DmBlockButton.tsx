@@ -19,7 +19,7 @@ export function DmBlockButton({
   blocked: boolean;
   onChange: (blocked: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -32,7 +32,7 @@ export function DmBlockButton({
         return;
       }
       onChange(false);
-      toast.success(t('dm.unblockedNamed', { name: displayName }));
+      toast.success(t('community:dm.unblockedNamed', { name: displayName }));
     });
   };
 
@@ -46,7 +46,7 @@ export function DmBlockButton({
         return;
       }
       onChange(true);
-      toast.success(t('dm.blockedNamed', { name: displayName }));
+      toast.success(t('community:dm.blockedNamed', { name: displayName }));
     });
   };
 
@@ -60,14 +60,14 @@ export function DmBlockButton({
         className="gap-1.5"
       >
         <BanIcon size={14} aria-hidden />
-        {blocked ? t('dm.unblock') : t('dm.block')}
+        {blocked ? t('community:dm.unblock') : t('community:dm.block')}
       </Button>
       <ConfirmDialog
         destructive
         isOpen={confirming}
-        title={t('dm.blockConfirmTitle', { name: displayName })}
-        description={t('dm.blockConfirmDescription')}
-        confirmLabel={t('dm.block')}
+        title={t('community:dm.blockConfirmTitle', { name: displayName })}
+        description={t('community:dm.blockConfirmDescription')}
+        confirmLabel={t('community:dm.block')}
         onCancel={() => setConfirming(false)}
         onConfirm={block}
       />

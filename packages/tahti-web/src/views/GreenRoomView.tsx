@@ -11,7 +11,7 @@ import {
 import { fetchProfile } from '../api/client';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageLoading } from '../components/PageStates';
-import { webT } from '../lib/webT';
+import { communityT } from '../lib/webT';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { usePlayerStore } from '../stores/playerStore';
 
@@ -21,7 +21,7 @@ import { usePlayerStore } from '../stores/playerStore';
  * server-side — this view only reflects the state it is handed.
  */
 export function GreenRoomView({ username }: { username: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [access, setAccess] = useState<GreenRoomAccess | null>(null);
   const [channelSlug, setChannelSlug] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -87,7 +87,7 @@ export function GreenRoomView({ username }: { username: string }) {
       variant="secondary"
       onClick={() => setAttempt((n) => n + 1)}
     >
-      {t('greenRoom.checkAgain')}
+      {t('community:greenRoom.checkAgain')}
     </Button>
   );
 
@@ -99,13 +99,15 @@ export function GreenRoomView({ username }: { username: string }) {
     />
   );
   const subtitle = access
-    ? webT()('greenRoom30j.preShowPreview', { name: access.artistDisplayName })
-    : webT()('greenRoom30j.inviteOnly');
+    ? communityT()('community:greenRoom30j.preShowPreview', {
+        name: access.artistDisplayName,
+      })
+    : communityT()('community:greenRoom30j.inviteOnly');
 
   if (loading) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
@@ -118,7 +120,7 @@ export function GreenRoomView({ username }: { username: string }) {
   if (needsLogin) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
@@ -128,7 +130,7 @@ export function GreenRoomView({ username }: { username: string }) {
           description={t('empties.logInToJoinThisGreen')}
           action={
             <Button size="sm" onClick={() => openAuth('login')}>
-              {t('greenRoom.logIn')}
+              {t('community:greenRoom.logIn')}
             </Button>
           }
         />
@@ -139,7 +141,7 @@ export function GreenRoomView({ username }: { username: string }) {
   if (error || !access) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
@@ -157,14 +159,14 @@ export function GreenRoomView({ username }: { username: string }) {
   if (!access.greenRoomEnabled) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
         {backLink}
         <PageEmpty
           title={t('empties.notOpenYet')}
-          description={webT()('greenRoom30j.notOpened', {
+          description={communityT()('community:greenRoom30j.notOpened', {
             name: access.artistDisplayName,
           })}
           action={checkAgain}
@@ -176,14 +178,14 @@ export function GreenRoomView({ username }: { username: string }) {
   if (!access.hasAccess) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
         {backLink}
         <PageEmpty
           title={t('empties.inviteRequired')}
-          description={t('greenRoomViewLabels.youAreNotOnThe', {
+          description={t('community:greenRoomViewLabels.youAreNotOnThe', {
             artistDisplayName: access.artistDisplayName,
           })}
         />
@@ -194,7 +196,7 @@ export function GreenRoomView({ username }: { username: string }) {
   if (access.channelState === 'LIVE') {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
@@ -202,7 +204,7 @@ export function GreenRoomView({ username }: { username: string }) {
         <PageEmpty
           icon="radio"
           title={t('empties.onAir')}
-          description={webT()('greenRoom30j.nowLive', {
+          description={communityT()('community:greenRoom30j.nowLive', {
             name: access.artistDisplayName,
           })}
           action={
@@ -213,7 +215,7 @@ export function GreenRoomView({ username }: { username: string }) {
                 params={{ slug: channelSlug }}
                 size="sm"
               >
-                {t('greenRoom.tuneIn')}
+                {t('community:greenRoom.tuneIn')}
               </ButtonLink>
             ) : undefined
           }
@@ -225,7 +227,7 @@ export function GreenRoomView({ username }: { username: string }) {
   if (access.channelState !== 'PREVIEW' || !access.hlsUrl) {
     return (
       <ViewShell
-        title={t('greenRoom.greenRoom')}
+        title={t('community:greenRoom.greenRoom')}
         subtitle={subtitle}
         classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
       >
@@ -233,9 +235,12 @@ export function GreenRoomView({ username }: { username: string }) {
         <PageEmpty
           icon="radio"
           title={t('empties.waitingForPreview')}
-          description={t('greenRoomViewLabels.theGreenRoomOpensWhen', {
-            artistDisplayName: access.artistDisplayName,
-          })}
+          description={t(
+            'community:greenRoomViewLabels.theGreenRoomOpensWhen',
+            {
+              artistDisplayName: access.artistDisplayName,
+            },
+          )}
         />
       </ViewShell>
     );
@@ -243,21 +248,21 @@ export function GreenRoomView({ username }: { username: string }) {
 
   return (
     <ViewShell
-      title={t('greenRoom.greenRoom')}
+      title={t('community:greenRoom.greenRoom')}
       subtitle={subtitle}
       classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
     >
       {backLink}
       <div className="border-border bg-background-secondary/40 flex flex-col gap-4 rounded-xl border p-5">
         <p className="text-foreground-secondary text-sm">
-          {t('greenRoom.youAposReInThe')}
+          {t('community:greenRoom.youAposReInThe')}
         </p>
         <Button
           onClick={() =>
             play({
               id: `green-room:${channelSlug}`,
               kind: 'live',
-              title: webT()('greenRoom30j.previewTitle', {
+              title: communityT()('community:greenRoom30j.previewTitle', {
                 name: access.artistDisplayName,
               }),
               artist: access.artistDisplayName,
@@ -267,7 +272,7 @@ export function GreenRoomView({ username }: { username: string }) {
             })
           }
         >
-          {t('greenRoom.playPreviewStream')}
+          {t('community:greenRoom.playPreviewStream')}
         </Button>
       </div>
     </ViewShell>

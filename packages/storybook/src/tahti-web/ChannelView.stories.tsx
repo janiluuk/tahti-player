@@ -12,7 +12,7 @@ const meta: Meta<typeof ChannelView> = {
     docs: {
       description: {
         component:
-          'The public channel page, assembled from Channel Designer layout blocks (see `channelPageLayout.ts`). Chat is the page tab / right rail, not a layout block. Each block is rendered by `ChannelView`’s own `renderBlock` switch.',
+          'The public channel page, assembled from Channel Designer layout blocks (see `channel:channelPageLayout.ts`). Chat is the page tab / right rail, not a layout block. Each block is rendered by `ChannelView`’s own `renderBlock` switch.',
       },
     },
   },

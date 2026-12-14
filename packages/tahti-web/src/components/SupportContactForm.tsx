@@ -16,7 +16,7 @@ import { useAuthStore } from '../stores/authStore';
 type FeedbackTopic =
   'MORE_INFO' | 'MEMBERSHIP' | 'TECHNICAL' | 'FINANCIAL' | 'OTHER';
 
-function topics(t: TFunction<'web'>): Array<{
+function topics(t: TFunction<['web', 'help']>): Array<{
   value: FeedbackTopic;
   label: string;
   category: SupportTicketCategory;
@@ -25,31 +25,31 @@ function topics(t: TFunction<'web'>): Array<{
   return [
     {
       value: 'MORE_INFO',
-      label: t('supportContactForm.askMoreInfo'),
+      label: t('help:supportContactForm.askMoreInfo'),
       category: 'OTHER',
-      subjectHint: t('supportContactForm.askMoreInfoSubject'),
+      subjectHint: t('help:supportContactForm.askMoreInfoSubject'),
     },
     {
       value: 'MEMBERSHIP',
-      label: t('supportContactForm.membershipGoverning'),
+      label: t('help:supportContactForm.membershipGoverning'),
       category: 'OTHER',
-      subjectHint: t('supportContactForm.membershipGoverningSubject'),
+      subjectHint: t('help:supportContactForm.membershipGoverningSubject'),
     },
     {
       value: 'TECHNICAL',
-      label: t('supportContactForm.technical'),
+      label: t('help:supportContactForm.technical'),
       category: 'TECHNICAL',
       subjectHint: '',
     },
     {
       value: 'FINANCIAL',
-      label: t('supportContactForm.billingPayouts'),
+      label: t('help:supportContactForm.billingPayouts'),
       category: 'FINANCIAL',
       subjectHint: '',
     },
     {
       value: 'OTHER',
-      label: t('supportContactForm.other'),
+      label: t('help:supportContactForm.other'),
       category: 'OTHER',
       subjectHint: '',
     },
@@ -63,7 +63,7 @@ export function SupportContactForm({
 }: {
   onSubmitted?: () => void;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const email = useAuthStore((s) => s.user?.email);
   const topicOptions = topics(t);
   const [contactEmail, setContactEmail] = useState('');
@@ -83,12 +83,12 @@ export function SupportContactForm({
     return (
       <div className="border-border bg-background-secondary/30 rounded-lg border p-4 text-sm">
         <p className="font-medium">
-          {t('supportContact.weReceivedYourMessage')}
+          {t('help:supportContact.weReceivedYourMessage')}
         </p>
         <p className="text-foreground-secondary mt-1">
           {email
-            ? t('supportContactFormText.replyTimeWithRequests')
-            : t('supportContactFormText.replyTime')}
+            ? t('help:supportContactFormText.replyTimeWithRequests')
+            : t('help:supportContactFormText.replyTime')}
         </p>
       </div>
     );
@@ -120,12 +120,12 @@ export function SupportContactForm({
       }}
     >
       <SectionTitle
-        title={t('supportContact.feedbackTitle')}
+        title={t('help:supportContact.feedbackTitle')}
         wrap
         className="font-display"
       />
       <p className="text-foreground-secondary -mt-1 text-sm">
-        {t('supportContact.feedbackBlurb')}
+        {t('help:supportContact.feedbackBlurb')}
       </p>
       {!email && (
         <Input
@@ -134,14 +134,14 @@ export function SupportContactForm({
           autoCorrect="off"
           spellCheck={false}
           autoComplete="email"
-          label={t('supportContact.yourEmail')}
+          label={t('help:supportContact.yourEmail')}
           value={contactEmail}
           onChange={(e) => setContactEmail(e.target.value)}
           required
         />
       )}
       <Select
-        label={t('supportContact.topic')}
+        label={t('help:supportContact.topic')}
         options={topicOptions.map((option) => ({
           id: option.value,
           label: option.label,
@@ -157,7 +157,7 @@ export function SupportContactForm({
         }}
       />
       <Input
-        label={t('supportContact.subject')}
+        label={t('help:supportContact.subject')}
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
         required
@@ -165,7 +165,7 @@ export function SupportContactForm({
       />
       <Textarea
         submitOnModEnter
-        label={t('supportContact.message')}
+        label={t('help:supportContact.message')}
         tone="secondary"
         className="min-h-[8rem]"
         value={message}
@@ -184,8 +184,8 @@ export function SupportContactForm({
         }
       >
         {pending
-          ? t('supportContactFormStates.sending')
-          : t('supportContactFormStates.sendMessage')}
+          ? t('help:supportContactFormStates.sending')
+          : t('help:supportContactFormStates.sendMessage')}
       </Button>
       {error && <InlineError>{error}</InlineError>}
     </form>

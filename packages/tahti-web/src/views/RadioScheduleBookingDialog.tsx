@@ -49,15 +49,17 @@ export function RadioScheduleBookingDialog({
   onCancelBooking: (id: string) => void;
   onSave: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   return (
     <Dialog.Root isOpen={Boolean(booking)} onClose={onClose}>
       {booking &&
         (cancelConfirming ? (
           <>
-            <Dialog.Title>{t('radioSchedule.cancelThisBooking')}</Dialog.Title>
+            <Dialog.Title>
+              {t('radio:radioSchedule.cancelThisBooking')}
+            </Dialog.Title>
             <Dialog.Description>
-              {t('radioScheduleViewBatch33.cancelDescription', {
+              {t('radio:radioScheduleViewBatch33.cancelDescription', {
                 time: formatHour(new Date(booking.startAt).getHours()),
                 date: new Date(booking.startAt).toLocaleDateString(
                   dateLocaleTag(),
@@ -75,7 +77,7 @@ export function RadioScheduleBookingDialog({
                 disabled={busy}
                 onClick={() => onCancelConfirmingChange(false)}
               >
-                {t('radioSchedule.keepBooking')}
+                {t('radio:radioSchedule.keepBooking')}
               </Button>
               <Button
                 intent="danger"
@@ -111,11 +113,11 @@ export function RadioScheduleBookingDialog({
                 {booking.showTitle && (
                   <p className="text-sm">
                     <span className="text-foreground-secondary">
-                      {t('radioScheduleViewLeftovers.show')}{' '}
+                      {t('radio:radioScheduleViewLeftovers.show')}{' '}
                     </span>
                     {booking.showTitle}
                     {booking.episodeNumber != null
-                      ? t('radioScheduleViewLeftovers.episodeNumber', {
+                      ? t('radio:radioScheduleViewLeftovers.episodeNumber', {
                           number: booking.episodeNumber,
                         })
                       : ''}
@@ -123,40 +125,43 @@ export function RadioScheduleBookingDialog({
                 )}
                 <FilterChips
                   items={[
-                    { id: 'LIVE_SET', label: t('radioScheduleView.liveSet') },
-                    { id: 'TALK', label: t('radioScheduleView.talk') },
+                    {
+                      id: 'LIVE_SET',
+                      label: t('radio:radioScheduleView.liveSet'),
+                    },
+                    { id: 'TALK', label: t('radio:radioScheduleView.talk') },
                   ]}
                   selected={editShowType}
                   onChange={(id) => onEditShowTypeChange(id as ShowType)}
                   disabled={busy}
-                  aria-label={t('radioSchedule.showType')}
+                  aria-label={t('radio:radioSchedule.showType')}
                 />
                 <Input
-                  aria-label={t('radioSchedule.note')}
+                  aria-label={t('radio:radioSchedule.note')}
                   value={editNote}
                   onChange={(e) => onEditNoteChange(e.target.value)}
                   disabled={busy}
                   placeholder={
                     editShowType === 'TALK'
-                      ? t('radioScheduleViewBatch33.editNoteTalk')
-                      : t('radioScheduleViewBatch33.editNoteSet')
+                      ? t('radio:radioScheduleViewBatch33.editNoteTalk')
+                      : t('radio:radioScheduleViewBatch33.editNoteSet')
                   }
                 />
               </div>
               <Dialog.Actions>
-                <Dialog.Close>{t('radioSchedule.close')}</Dialog.Close>
+                <Dialog.Close>{t('radio:radioSchedule.close')}</Dialog.Close>
                 <Button
                   intent="danger"
                   variant="secondary"
                   disabled={busy}
                   onClick={() => onCancelConfirmingChange(true)}
                 >
-                  {t('radioSchedule.cancelBooking')}
+                  {t('radio:radioSchedule.cancelBooking')}
                 </Button>
                 <SaveButton
                   disabled={busy}
                   saving={busy}
-                  label={t('radioSchedule.saveChanges')}
+                  label={t('radio:radioSchedule.saveChanges')}
                   type="submit"
                 />
               </Dialog.Actions>

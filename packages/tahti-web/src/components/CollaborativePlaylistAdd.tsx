@@ -25,7 +25,7 @@ export function CollaborativePlaylistAdd({
   existingSoundIds: readonly string[];
   onAdded: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const signedIn = Boolean(useAuthStore((state) => state.user));
   const [picked, setPicked] = useState<CatalogTrack | null>(null);
   const [note, setNote] = useState('');
@@ -61,16 +61,16 @@ export function CollaborativePlaylistAdd({
 
   return (
     <section
-      aria-label={t('collaborativePlaylist.title')}
+      aria-label={t('community:collaborativePlaylist.title')}
       className="flex flex-col gap-2"
     >
       <h2>
-        <Eyebrow>{t('collaborativePlaylist.title')}</Eyebrow>
+        <Eyebrow>{t('community:collaborativePlaylist.title')}</Eyebrow>
       </h2>
       {signedIn ? (
         <>
           <p className="text-foreground-secondary text-xs">
-            {t('collaborativePlaylist.signedInHint')}
+            {t('community:collaborativePlaylist.signedInHint')}
           </p>
           <CatalogTrackSearch
             pick
@@ -94,10 +94,12 @@ export function CollaborativePlaylistAdd({
                 </span>
               </p>
               <Input
-                label={t('collaborativePlaylist.noteLabel')}
+                label={t('community:collaborativePlaylist.noteLabel')}
                 value={note}
                 maxLength={200}
-                placeholder={t('collaborativePlaylist.notePlaceholder')}
+                placeholder={t(
+                  'community:collaborativePlaylist.notePlaceholder',
+                )}
                 onChange={(event) => setNote(event.target.value)}
               />
               <div className="flex flex-wrap justify-end gap-2">
@@ -126,7 +128,7 @@ export function CollaborativePlaylistAdd({
           <Link to="/login" className="underline">
             {t('actions.signIn')}
           </Link>{' '}
-          {t('collaborativePlaylist.signInPrompt')}
+          {t('community:collaborativePlaylist.signInPrompt')}
         </p>
       )}
     </section>

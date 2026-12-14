@@ -26,7 +26,7 @@ import { formatScheduleWindow } from '../lib/scheduleTime';
 import { syncDocumentMetadata } from '../lib/seo';
 
 export function VenueDetailView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const [venue, setVenue] = useState<VenueProfile | null | undefined>(
     undefined,
   );
@@ -67,7 +67,7 @@ export function VenueDetailView({ slug }: { slug: string }) {
           setLoadError(
             err instanceof Error
               ? err.message
-              : i18n.t('web:venueDetailViewBatch33.loadError'),
+              : i18n.t('discover:venueDetailViewBatch33.loadError'),
           );
         }
       });
@@ -80,7 +80,7 @@ export function VenueDetailView({ slug }: { slug: string }) {
     <PageBackLink
       to="/discover"
       search={{ tab: 'venues' }}
-      label={t('venueDetailView.allVenues')}
+      label={t('discover:venueDetailView.allVenues')}
     />
   );
 
@@ -114,16 +114,19 @@ export function VenueDetailView({ slug }: { slug: string }) {
           headingLevel={1}
           icon="alert"
           title={t('empties.venueNotFound')}
-          description={t('venueDetailViewLabels.noVerifiedVenueMatchesSlug', {
-            slug,
-          })}
+          description={t(
+            'discover:venueDetailViewLabels.noVerifiedVenueMatchesSlug',
+            {
+              slug,
+            },
+          )}
           action={
             <Link
               to="/discover"
               search={{ tab: 'venues' }}
               className="text-sm font-medium underline-offset-2 hover:underline"
             >
-              {t('venueDetailView.browseVenues')}
+              {t('discover:venueDetailView.browseVenues')}
             </Link>
           }
         />
@@ -140,7 +143,7 @@ export function VenueDetailView({ slug }: { slug: string }) {
       ? [
           {
             key: 'capacity',
-            label: t('venueDetailViewFields.capacity'),
+            label: t('discover:venueDetailViewFields.capacity'),
             value: venue.capacity,
             icon: UsersIcon,
           },
@@ -165,7 +168,7 @@ export function VenueDetailView({ slug }: { slug: string }) {
             </ClampedText>
           ) : (
             <p className="text-foreground-secondary">
-              {t('venueDetailView.thisVenueHasnAposT')}
+              {t('discover:venueDetailView.thisVenueHasnAposT')}
             </p>
           )
         }
@@ -180,7 +183,7 @@ export function VenueDetailView({ slug }: { slug: string }) {
             href={venue.externalLinks.website}
             className="text-sm font-medium"
           >
-            {t('venueDetailView.venueWebsite')}
+            {t('discover:venueDetailView.venueWebsite')}
           </ExternalLink>
         ) : null}
       </EntitySocialHeader>
@@ -207,7 +210,7 @@ function VenueUpcomingShows({
   slug: string;
   broadcasts: VenueUpcomingBroadcast[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const feedUrl = venueCalendarFeedUrl(slug);
   return (
     <section
@@ -219,17 +222,17 @@ function VenueUpcomingShows({
           id="venue-upcoming-title"
           className="font-display text-lg font-bold"
         >
-          {t('venueDetailView.upcomingShows')}
+          {t('discover:venueDetailView.upcomingShows')}
         </h2>
         <div className="flex items-center gap-1.5">
           <ButtonAnchor href={feedUrl} size="sm" variant="secondary" download>
             <CalendarPlusIcon size={14} aria-hidden className="mr-1.5" />
-            {t('venueDetailView.addToCalendar')}
+            {t('discover:venueDetailView.addToCalendar')}
           </ButtonAnchor>
           <CopyButton
             text={feedUrl}
-            aria-label={t('venueDetailView.copyCalendarFeedLink')}
-            toastMessage={t('venueDetailViewBatch33.feedCopied')}
+            aria-label={t('discover:venueDetailView.copyCalendarFeedLink')}
+            toastMessage={t('discover:venueDetailViewBatch33.feedCopied')}
           />
         </div>
       </div>
@@ -245,7 +248,7 @@ function VenueUpcomingShows({
                 </time>
                 {show.state === 'LIVE' ? (
                   <Badge variant="pill" color="red">
-                    {t('venueDetailView.liveNow')}
+                    {t('discover:venueDetailView.liveNow')}
                   </Badge>
                 ) : null}
               </span>

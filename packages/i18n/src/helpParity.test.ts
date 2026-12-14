@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
+import help_en_US from './locales/help/en_US.json';
+import help_fi_FI from './locales/help/fi_FI.json';
 
 type Leaves = Map<string, unknown>;
 
@@ -20,6 +22,9 @@ function collectLeaves(value: unknown, prefix = '', into: Leaves = new Map()) {
 
 function isHelpOrForArtistsKey(path: string): boolean {
   const [root, namespace = ''] = path.split('.');
+  if (root === 'help') {
+    return true;
+  }
   if (root !== 'web') {
     return false;
   }
@@ -41,13 +46,13 @@ function isFilled(value: unknown): boolean {
 }
 
 describe('Help and For artists Finnish parity', () => {
-  const english = collectLeaves(en_US);
-  const finnish = collectLeaves(fi_FI);
+  const english = collectLeaves({ ...en_US, help: help_en_US });
+  const finnish = collectLeaves({ ...fi_FI, help: help_fi_FI });
   const keys = [...english.keys()].filter(isHelpOrForArtistsKey);
 
   it('finds the Help and For artists keys it is meant to guard', () => {
     expect(keys.length).toBeGreaterThan(40);
-    expect(keys).toContain('web.helpHub.hubHeading');
+    expect(keys).toContain('help.helpHub.hubHeading');
     expect(keys).toContain('web.seo.forArtists');
   });
 

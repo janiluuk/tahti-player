@@ -58,7 +58,7 @@ import { SongRequestButton } from './SongRequestButton';
 const TAHTI_RADIO_LOGO = '/logo-black.png';
 
 export function TahtiRadioStationView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'radio']);
   const [station, setStation] = useState<PublicChannel | null>(null);
   const [relay, setRelay] = useState<RadioNowPlaying | null>(null);
   const [recent, setRecent] = useState<RadioRecentlyPlayedItem[]>([]);
@@ -224,7 +224,9 @@ export function TahtiRadioStationView() {
           <div className="group relative shrink-0" data-testid="station-cover">
             <MediaArtwork
               src={stationLogo}
-              alt={t('radioStationViewBatch33.logoAlt', { name: stationName })}
+              alt={t('radio:radioStationViewBatch33.logoAlt', {
+                name: stationName,
+              })}
               size="lg"
               onPlay={togglePlay}
               isPlaying={isPlaying}
@@ -325,9 +327,12 @@ export function TahtiRadioStationView() {
                   to="/radio"
                   size="icon-sm"
                   variant="secondary"
-                  aria-label={t('radioStationViewBatch33.programmeGuide', {
-                    name: stationName,
-                  })}
+                  aria-label={t(
+                    'radio:radioStationViewBatch33.programmeGuide',
+                    {
+                      name: stationName,
+                    },
+                  )}
                   data-testid="station-schedule"
                 >
                   <CalendarDaysIcon size={16} aria-hidden />
@@ -427,7 +432,7 @@ export function TahtiRadioStationView() {
         }))}
         labels={{
           filterPlaceholder: t('listen.filterStations'),
-          nothingFound: t('radioStationViewBatch33.noStationsMatch'),
+          nothingFound: t('radio:radioStationViewBatch33.noStationsMatch'),
         }}
         filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
         renderItem={(item) => {

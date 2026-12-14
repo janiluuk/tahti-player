@@ -46,7 +46,7 @@ function ReplyForm({
   onPosted: () => void;
   textareaRef?: RefObject<HTMLTextAreaElement>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [body, setBody] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -83,8 +83,8 @@ function ReplyForm({
     >
       <Textarea
         ref={textareaRef}
-        label={t('discussionTopic.yourReply')}
-        description={t('discussionTopic.useUsernameToMentionA')}
+        label={t('community:discussionTopic.yourReply')}
+        description={t('community:discussionTopic.useUsernameToMentionA')}
         submitOnModEnter
         value={body}
         maxLength={REPLY_MAX}
@@ -99,8 +99,8 @@ function ReplyForm({
       <div>
         <Button type="submit" disabled={sending || !body.trim()}>
           {sending
-            ? t('discussionTopicViewStates.posting')
-            : t('discussionTopicViewStates.postReply')}
+            ? t('community:discussionTopicViewStates.posting')
+            : t('community:discussionTopicViewStates.postReply')}
         </Button>
       </div>
     </form>
@@ -116,7 +116,7 @@ function EditReplyForm({
   post: DiscussionPost;
   onDone: (saved: DiscussionPost | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [body, setBody] = useState(post.body);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -144,7 +144,7 @@ function EditReplyForm({
       }}
     >
       <Textarea
-        label={t('discussionTopic.editYourReply')}
+        label={t('community:discussionTopic.editYourReply')}
         submitOnModEnter
         value={body}
         maxLength={REPLY_MAX}
@@ -159,8 +159,8 @@ function EditReplyForm({
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={saving || !changed}>
           {saving
-            ? t('discussionTopicViewStates.saving')
-            : t('discussionTopicViewStates.save')}
+            ? t('community:discussionTopicViewStates.saving')
+            : t('community:discussionTopicViewStates.save')}
         </Button>
         <Button
           type="button"
@@ -168,7 +168,7 @@ function EditReplyForm({
           variant="text"
           onClick={() => onDone(null)}
         >
-          {t('discussionTopic.cancel')}
+          {t('community:discussionTopic.cancel')}
         </Button>
       </div>
     </form>
@@ -182,7 +182,7 @@ function FollowControls({
   topic: DiscussionTopicDetail;
   onChange: (following: boolean, muted: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const [busy, setBusy] = useState(false);
 
   const run = async (
@@ -210,14 +210,14 @@ function FollowControls({
           void run(
             () => setDiscussionFollow(topic.id, !topic.following),
             topic.following
-              ? t('discussionTopicViewStates.youNoLongerFollowThis')
-              : t('discussionTopicViewStates.youFollowThisTopicNew'),
+              ? t('community:discussionTopicViewStates.youNoLongerFollowThis')
+              : t('community:discussionTopicViewStates.youFollowThisTopicNew'),
           )
         }
       >
         {topic.following
-          ? t('discussionTopicViewStates.unfollow')
-          : t('discussionTopicViewStates.follow')}
+          ? t('community:discussionTopicViewStates.unfollow')
+          : t('community:discussionTopicViewStates.follow')}
       </Button>
       {topic.following ? (
         <Button
@@ -228,14 +228,16 @@ function FollowControls({
             void run(
               () => setDiscussionMute(topic.id, !topic.muted),
               topic.muted
-                ? t('discussionTopicViewStates.repliesNotifyYouAgain')
-                : t('discussionTopicViewStates.mutedYouStillFollowIt'),
+                ? t('community:discussionTopicViewStates.repliesNotifyYouAgain')
+                : t(
+                    'community:discussionTopicViewStates.mutedYouStillFollowIt',
+                  ),
             )
           }
         >
           {topic.muted
-            ? t('discussionTopicViewStates.unmute')
-            : t('discussionTopicViewStates.muteNotifications')}
+            ? t('community:discussionTopicViewStates.unmute')
+            : t('community:discussionTopicViewStates.muteNotifications')}
         </Button>
       ) : null}
     </div>
@@ -243,7 +245,7 @@ function FollowControls({
 }
 
 export function DiscussionTopicView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   const user = useAuthStore((s) => s.user);
   const [topic, setTopic] = useState<DiscussionTopicDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -324,7 +326,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
     <div className="flex w-full flex-col gap-4">
       <PageBackLink
         to="/governance/discussions"
-        label={t('discussionTopic.discussions')}
+        label={t('community:discussionTopic.discussions')}
       />
       <ViewShell
         title={topic?.title ?? i18n.t('web:motionDiscussionStates.discussion')}
@@ -339,7 +341,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
               <Button
                 onClick={() => useAuthModalStore.getState().open('login')}
               >
-                {t('discussionTopic.signIn')}
+                {t('community:discussionTopic.signIn')}
               </Button>
             }
           />
@@ -367,7 +369,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
                   <MessagesSquareIcon size={16} aria-hidden />
                 </span>
                 <span>
-                  {t('discussionTopicViewBatch30.openedBy')}{' '}
+                  {t('community:discussionTopicViewBatch30.openedBy')}{' '}
                   <span className="text-foreground font-semibold">
                     {topic.createdBy}
                   </span>
@@ -375,7 +377,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
                 <ListingDate value={topic.createdAt} />
                 {topic.status === 'CLOSED' ? (
                   <Badge variant="pill" color="secondary">
-                    {t('discussionTopic.closed')}
+                    {t('community:discussionTopic.closed')}
                   </Badge>
                 ) : null}
               </p>
@@ -394,10 +396,10 @@ export function DiscussionTopicView({ id }: { id: string }) {
 
             <section
               className="flex flex-col gap-3"
-              aria-label={t('discussionTopic.replies')}
+              aria-label={t('community:discussionTopic.replies')}
             >
               <h2 className="font-display text-lg font-bold">
-                {t('discussionTopicViewBatch30.replyCount', {
+                {t('community:discussionTopicViewBatch30.replyCount', {
                   count: Math.max(topic.postCount, topic.posts.length),
                 })}
               </h2>
@@ -429,8 +431,10 @@ export function DiscussionTopicView({ id }: { id: string }) {
                         onClick={() => void showEarlier()}
                       >
                         {loadingEarlier
-                          ? t('discussionTopicViewStates.loading')
-                          : t('discussionTopicViewStates.showEarlierReplies')}
+                          ? t('community:discussionTopicViewStates.loading')
+                          : t(
+                              'community:discussionTopicViewStates.showEarlierReplies',
+                            )}
                       </Button>
                     </div>
                   ) : null}
@@ -453,7 +457,9 @@ export function DiscussionTopicView({ id }: { id: string }) {
                               <ListingDate value={post.createdAt} />
                               {post.editedAt ? (
                                 <span>
-                                  {t('discussionTopicViewBatch30.edited')}
+                                  {t(
+                                    'community:discussionTopicViewBatch30.edited',
+                                  )}
                                 </span>
                               ) : null}
                             </p>
@@ -463,7 +469,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
                                   targetType="DISCUSSION_POST"
                                   targetId={post.id}
                                   label={t(
-                                    'discussionTopicViewBatch30.theReplyBy',
+                                    'community:discussionTopicViewBatch30.theReplyBy',
                                     {
                                       author: post.author,
                                     },
@@ -476,7 +482,9 @@ export function DiscussionTopicView({ id }: { id: string }) {
                               topic.status === 'OPEN' &&
                               editingId !== post.id ? (
                                 <EditIconButton
-                                  label={t('discussionTopic.editYourReply')}
+                                  label={t(
+                                    'community:discussionTopic.editYourReply',
+                                  )}
                                   variant="text"
                                   onClick={() => setEditingId(post.id)}
                                 />
@@ -486,12 +494,12 @@ export function DiscussionTopicView({ id }: { id: string }) {
                                   size="sm"
                                   variant="text"
                                   aria-label={t(
-                                    'discussionTopicViewLabels.removeTheReplyByAuthor',
+                                    'community:discussionTopicViewLabels.removeTheReplyByAuthor',
                                     { author: post.author },
                                   )}
                                   onClick={() => setRemoving(post)}
                                 >
-                                  {t('discussionTopic.remove')}
+                                  {t('community:discussionTopic.remove')}
                                 </Button>
                               ) : null}
                             </span>
@@ -532,7 +540,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
                 className="text-foreground-secondary flex items-center gap-2 text-sm"
               >
                 <LockIcon size={16} aria-hidden className="shrink-0" />
-                {t('discussionTopic.theBoardClosedThisTopic')}
+                {t('community:discussionTopic.theBoardClosedThisTopic')}
               </Box>
             ) : (
               <Box variant="tertiary" className="flex-col">
@@ -548,13 +556,13 @@ export function DiscussionTopicView({ id }: { id: string }) {
         <ConfirmDialog
           destructive
           isOpen={removing !== null}
-          title={t('discussionTopic.removeThisReply')}
+          title={t('community:discussionTopic.removeThisReply')}
           description={
             removing && !removing.mine
-              ? t('discussionTopicViewStates.itIsDeletedForEvery')
-              : t('discussionTopicViewStates.itIsDeletedForEvery2')
+              ? t('community:discussionTopicViewStates.itIsDeletedForEvery')
+              : t('community:discussionTopicViewStates.itIsDeletedForEvery2')
           }
-          confirmLabel={t('discussionTopic.remove')}
+          confirmLabel={t('community:discussionTopic.remove')}
           onCancel={() => setRemoving(null)}
           onConfirm={confirmRemove}
         />

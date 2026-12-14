@@ -53,7 +53,7 @@ export function ChannelPlaylistBlock({
   display = 'tracklist',
   editing,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const navigate = useNavigate();
   const play = usePlayerStore((state) => state.play);
   const enqueue = usePlayerStore((state) => state.enqueue);
@@ -85,7 +85,7 @@ export function ChannelPlaylistBlock({
         setLoadError(
           err instanceof Error
             ? err.message
-            : t('channelPlaylistBlockLeftovers.couldNotLoadPlaylist'),
+            : t('channel:channelPlaylistBlockLeftovers.couldNotLoadPlaylist'),
         );
         setLoading(false);
       });
@@ -113,7 +113,9 @@ export function ChannelPlaylistBlock({
         title={t('loadErrors.couldNotLoadPlaylist')}
         description={
           editing
-            ? t('channelPlaylistBlockBatch35.pickAnother', { error: loadError })
+            ? t('channel:channelPlaylistBlockBatch35.pickAnother', {
+                error: loadError,
+              })
             : loadError
         }
         onRetry={() => setAttempt((n) => n + 1)}
@@ -127,8 +129,8 @@ export function ChannelPlaylistBlock({
         title={t('empties.playlistUnavailable')}
         description={
           editing
-            ? t('channelPlaylistBlockStates.thisPlaylistCouldNotBe')
-            : t('channelPlaylistBlockStates.thisPlaylistIsPrivateOr')
+            ? t('channel:channelPlaylistBlockStates.thisPlaylistCouldNotBe')
+            : t('channel:channelPlaylistBlockStates.thisPlaylistIsPrivateOr')
         }
       />
     );
@@ -164,7 +166,7 @@ export function ChannelPlaylistBlock({
           }}
           className="text-primary-strong text-xs font-semibold underline-offset-2 hover:underline"
         >
-          {t('channelPlaylistBlockBatch35.openPlaylist')}
+          {t('channel:channelPlaylistBlockBatch35.openPlaylist')}
         </Link>
       </div>
       {playables.length === 0 ? (

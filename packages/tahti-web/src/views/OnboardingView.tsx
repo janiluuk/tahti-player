@@ -66,7 +66,7 @@ function artistKindOptions(t: TFunction<'web'>): SelectableTile[] {
 type SlugStatus = 'idle' | 'checking' | 'available' | 'taken' | 'invalid';
 
 export function OnboardingView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'help']);
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const openAuth = useAuthModalStore((s) => s.open);
@@ -178,7 +178,7 @@ export function OnboardingView() {
         if (!provisioned.ok) {
           toast.error(
             provisioned.error ||
-              t('onboardingViewBatch30.couldNotCreateChannel'),
+              t('help:onboardingViewBatch30.couldNotCreateChannel'),
           );
           return;
         }
@@ -192,7 +192,8 @@ export function OnboardingView() {
         const renamed = await updateChannelSlug(slug.trim());
         if (!renamed.ok) {
           toast.error(
-            renamed.error || t('onboardingViewBatch30.couldNotUpdateDomain'),
+            renamed.error ||
+              t('help:onboardingViewBatch30.couldNotUpdateDomain'),
           );
           return;
         }
@@ -212,7 +213,8 @@ export function OnboardingView() {
       });
       if (!profileResult.ok) {
         toast.error(
-          profileResult.error || t('onboardingViewBatch30.couldNotSaveProfile'),
+          profileResult.error ||
+            t('help:onboardingViewBatch30.couldNotSaveProfile'),
         );
         return;
       }
@@ -224,7 +226,7 @@ export function OnboardingView() {
       toast.error(
         err instanceof Error && err.message
           ? err.message
-          : t('onboardingViewBatch30.finishSetupFailed'),
+          : t('help:onboardingViewBatch30.finishSetupFailed'),
       );
     } finally {
       setSaving(false);
@@ -240,8 +242,8 @@ export function OnboardingView() {
     return (
       <PageEmpty
         headingLevel={1}
-        title={t('onboarding.welcomeToTahti')}
-        description={t('onboarding.signInToSetUp')}
+        title={t('help:onboarding.welcomeToTahti')}
+        description={t('help:onboarding.signInToSetUp')}
         action={
           <Button onClick={() => openAuth('login')}>
             {t('moderateChannelView.logIn')}
@@ -253,7 +255,7 @@ export function OnboardingView() {
 
   return (
     <ViewShell
-      title={t('onboarding.welcomeToTahti')}
+      title={t('help:onboarding.welcomeToTahti')}
       classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl' }}
     >
       {loading ? (
@@ -266,13 +268,13 @@ export function OnboardingView() {
             items={[
               {
                 id: 'profile',
-                label: t('onboardingView.profile'),
+                label: t('help:onboardingView.profile'),
                 icon: <UserIcon size={14} />,
                 content: (
                   <div className="flex flex-col gap-6">
                     <div className="flex items-center gap-4">
                       <RoundImageUploadButton
-                        label={t('onboarding.profilePhoto')}
+                        label={t('help:onboarding.profilePhoto')}
                         value={avatarUrl}
                         sizeClassName="h-16 w-16"
                         accept={AVATAR_UPLOAD_ACCEPT}
@@ -292,7 +294,7 @@ export function OnboardingView() {
                         }}
                       />
                       <p className="text-foreground-secondary text-xs">
-                        {t('onboarding.optionalJpegPngOrWebp')}
+                        {t('help:onboarding.optionalJpegPngOrWebp')}
                       </p>
                     </div>
                     <div className="flex flex-col gap-1.5 text-sm">
@@ -300,10 +302,10 @@ export function OnboardingView() {
                         className="text-foreground-secondary text-xs uppercase"
                         aria-hidden
                       >
-                        {t('onboarding.iAmA')}
+                        {t('help:onboarding.iAmA')}
                       </span>
                       <SelectableTiles
-                        aria-label={t('onboarding.iAmA')}
+                        aria-label={t('help:onboarding.iAmA')}
                         items={artistKindOptions(t)}
                         selected={artistKind}
                         onChange={(id) =>
@@ -313,14 +315,16 @@ export function OnboardingView() {
                       />
                       {artistKind === 'COLLECTIVE' && (
                         <p className="text-foreground-secondary text-xs">
-                          {t('onboardingViewBatch30.inviteBandMembersLater')}
+                          {t(
+                            'help:onboardingViewBatch30.inviteBandMembersLater',
+                          )}
                         </p>
                       )}
                     </div>
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div className="flex flex-col gap-4">
                         <Input
-                          label={t('onboarding.displayName')}
+                          label={t('help:onboarding.displayName')}
                           value={displayName}
                           onChange={(e) => setDisplayName(e.target.value)}
                         />
@@ -331,7 +335,9 @@ export function OnboardingView() {
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
                         rows={9}
-                        placeholder={t('onboarding.tellListenersWhatYouDo')}
+                        placeholder={t(
+                          'help:onboarding.tellListenersWhatYouDo',
+                        )}
                       />
                     </div>
                   </div>
@@ -339,16 +345,19 @@ export function OnboardingView() {
               },
               {
                 id: 'location',
-                label: t('onboardingView.locationDomain'),
+                label: t('help:onboardingView.locationDomain'),
                 icon: <MapPinIcon size={14} />,
                 content: (
                   <div className="flex flex-col gap-4">
                     <Select
-                      label={t('onboarding.country')}
+                      label={t('help:onboarding.country')}
                       value={countryCode}
                       onValueChange={setCountryCode}
                       options={[
-                        { id: '', label: t('onboardingView.preferNotToSay') },
+                        {
+                          id: '',
+                          label: t('help:onboardingView.preferNotToSay'),
+                        },
                         ...COUNTRIES.map((c) => ({
                           id: c.code,
                           label: `${flagEmoji(c.code)} ${c.name}`,
@@ -357,17 +366,19 @@ export function OnboardingView() {
                     />
                     <Input
                       autoComplete="address-level2"
-                      label={t('onboarding.cityLocation')}
+                      label={t('help:onboarding.cityLocation')}
                       value={defaultLocation}
                       onChange={(e) => setDefaultLocation(e.target.value)}
-                      description={t('onboarding.optionalShownOnYourPublic')}
+                      description={t(
+                        'help:onboarding.optionalShownOnYourPublic',
+                      )}
                     />
                     <div className="flex flex-col gap-1.5">
                       <Input
                         autoCapitalize="none"
                         autoCorrect="off"
                         spellCheck={false}
-                        label={t('onboarding.yourTahtiDomain')}
+                        label={t('help:onboarding.yourTahtiDomain')}
                         value={slug}
                         onChange={(e) =>
                           setSlug(
@@ -376,7 +387,7 @@ export function OnboardingView() {
                               .replace(/[^a-z0-9-]/g, ''),
                           )
                         }
-                        description={t('onboardingViewBatch30.slugHint')}
+                        description={t('help:onboardingViewBatch30.slugHint')}
                       />
                       {slugChanged && (
                         <p
@@ -390,24 +401,24 @@ export function OnboardingView() {
                           }`}
                         >
                           {slugStatus === 'checking' &&
-                            t('onboardingViewBatch30.slugChecking')}
+                            t('help:onboardingViewBatch30.slugChecking')}
                           {slugStatus === 'available' &&
-                            t('onboardingViewBatch30.slugAvailable')}
+                            t('help:onboardingViewBatch30.slugAvailable')}
                           {slugStatus === 'taken' &&
-                            t('onboardingViewBatch30.slugTaken')}
+                            t('help:onboardingViewBatch30.slugTaken')}
                           {slugStatus === 'invalid' &&
-                            t('onboardingViewBatch30.slugTooShort')}
+                            t('help:onboardingViewBatch30.slugTooShort')}
                         </p>
                       )}
                       <div className="border-border bg-background-secondary/40 mt-1 flex flex-col gap-1 rounded-lg border p-3 text-xs">
                         <span>
-                          {t('onboardingViewBatch30.yourChannel')}{' '}
+                          {t('help:onboardingViewBatch30.yourChannel')}{' '}
                           <span className="font-mono">
                             {slug.trim() || user.username}.tahti.live
                           </span>
                         </span>
                         <span>
-                          {t('onboardingViewBatch30.yourEmailWillBe')}{' '}
+                          {t('help:onboardingViewBatch30.yourEmailWillBe')}{' '}
                           <span className="font-mono">{emailPreview}</span>
                         </span>
                       </div>
@@ -417,12 +428,12 @@ export function OnboardingView() {
               },
               {
                 id: 'genres',
-                label: t('onboardingView.genres'),
+                label: t('help:onboardingView.genres'),
                 icon: <MusicIcon size={14} />,
                 content: (
                   <div className="flex flex-col gap-2">
                     <p className="text-foreground-secondary text-sm">
-                      {t('onboardingViewBatch30.pickGenres', {
+                      {t('help:onboardingViewBatch30.pickGenres', {
                         max: MAX_GENRES,
                       })}
                     </p>
@@ -432,15 +443,15 @@ export function OnboardingView() {
               },
               {
                 id: 'appearance',
-                label: t('onboardingView.appearance'),
+                label: t('help:onboardingView.appearance'),
                 icon: <PaletteIcon size={14} />,
                 content: (
                   <div className="flex flex-col gap-3">
                     <p className="text-foreground-secondary text-sm">
-                      {t('onboarding.lightOrDarkWeStarted')}
+                      {t('help:onboarding.lightOrDarkWeStarted')}
                     </p>
                     <SelectableTiles
-                      aria-label={t('onboarding.appearance')}
+                      aria-label={t('help:onboarding.appearance')}
                       items={appearanceOptions(t)}
                       selected={colorMode}
                       onChange={(id) => setColorMode(id as ColorMode)}
@@ -451,21 +462,21 @@ export function OnboardingView() {
               },
               {
                 id: 'defaults',
-                label: t('onboardingView.defaults'),
+                label: t('help:onboardingView.defaults'),
                 icon: <Settings2Icon size={14} />,
                 content: (
                   <div className="flex flex-col gap-4">
                     {(
                       [
                         [
-                          t('onboardingViewBatch30.showFollowers'),
-                          t('onboardingViewBatch30.showFollowersHint'),
+                          t('help:onboardingViewBatch30.showFollowers'),
+                          t('help:onboardingViewBatch30.showFollowersHint'),
                           showFollowers,
                           setShowFollowers,
                         ],
                         [
-                          t('onboardingViewBatch30.showFollowing'),
-                          t('onboardingViewBatch30.showFollowingHint'),
+                          t('help:onboardingViewBatch30.showFollowing'),
+                          t('help:onboardingViewBatch30.showFollowingHint'),
                           showFollowing,
                           setShowFollowing,
                         ],
@@ -498,15 +509,15 @@ export function OnboardingView() {
               disabled={saving}
               onClick={() => void finish(true)}
             >
-              {t('onboarding.skipForNow')}
+              {t('help:onboarding.skipForNow')}
             </Button>
             <Button
               disabled={saving || (slugChanged && slugStatus === 'taken')}
               onClick={() => void finish(false)}
             >
               {saving
-                ? t('onboardingViewStates.saving')
-                : t('onboardingViewStates.finishSetup')}
+                ? t('help:onboardingViewStates.saving')
+                : t('help:onboardingViewStates.finishSetup')}
             </Button>
           </div>
         </>

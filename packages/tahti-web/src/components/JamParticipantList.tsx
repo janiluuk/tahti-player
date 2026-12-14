@@ -25,7 +25,7 @@ export function JamParticipantList({
   onRemove,
   pendingUserIds,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'community']);
   return (
     <>
       <div className="mb-3 flex items-center gap-2">
@@ -49,17 +49,17 @@ export function JamParticipantList({
               <span className="text-xs font-semibold">{name}</span>
               {p.role === 'HOST' && (
                 <Badge variant="pill" color="blue">
-                  {t('jamParticipantList.host')}
+                  {t('community:jamParticipantList.host')}
                 </Badge>
               )}
               {isGuest && onSetControl ? (
                 <span className="text-foreground-secondary flex items-center gap-1.5 text-xs">
-                  {t('jamParticipantList.canControl')}
+                  {t('community:jamParticipantList.canControl')}
                   <Toggle
                     checked={p.canControl === true}
                     disabled={pendingUserIds?.has(p.userId)}
                     label={t(
-                      'jamParticipantListLabels.letNameControlPlayback',
+                      'community:jamParticipantListLabels.letNameControlPlayback',
                       { name },
                     )}
                     onChange={(checked) => onSetControl(p.userId, checked)}
@@ -67,21 +67,24 @@ export function JamParticipantList({
                 </span>
               ) : isGuest && p.canControl === true ? (
                 <Badge variant="pill" color="green">
-                  {t('jamParticipantList.canControl')}
+                  {t('community:jamParticipantList.canControl')}
                 </Badge>
               ) : null}
               {isGuest && onRemove ? (
                 <Tooltip
-                  content={t('jamParticipantListLabels.removeNameFromTheJam', {
-                    name,
-                  })}
+                  content={t(
+                    'community:jamParticipantListLabels.removeNameFromTheJam',
+                    {
+                      name,
+                    },
+                  )}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="ghost"
                     aria-label={t(
-                      'jamParticipantListLabels.removeNameFromTheJam',
+                      'community:jamParticipantListLabels.removeNameFromTheJam',
                       { name },
                     )}
                     disabled={pendingUserIds?.has(p.userId)}
