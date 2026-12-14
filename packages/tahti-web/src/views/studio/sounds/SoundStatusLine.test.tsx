@@ -43,6 +43,20 @@ describe('SoundStatusLine', () => {
     expect(screen.queryByTestId('sound-status-pill')).toBeNull();
   });
 
+  it('explains a track held by the copyright check', () => {
+    render(
+      <SoundStatusLine
+        item={sound({ status: 'PROCESSING', rightsState: 'HELD' })}
+      />,
+    );
+    expect(screen.getByTestId('sound-status-pill')).toHaveTextContent(
+      'Not released',
+    );
+    expect(
+      screen.getByText(/matches a recording that is already out/),
+    ).toBeInTheDocument();
+  });
+
   it('leaves the date to the clock in the stats when asked', () => {
     const { container } = render(
       <SoundStatusLine item={sound()} showUploaded={false} />,
@@ -59,6 +73,16 @@ describe('SoundStatusPill', () => {
     [{ status: 'PENDING' }, 'processing', 'Processing'],
     [{ status: 'ERROR' }, 'failed', 'Processing failed'],
     [{ status: 'READY', isPublic: false }, 'private', 'Private'],
+    [
+      { status: 'PROCESSING', rightsState: 'CHECKING' },
+      'rights-checking',
+      'Checking rights',
+    ],
+    [
+      { status: 'PROCESSING', rightsState: 'HELD' },
+      'rights-held',
+      'Not released',
+    ],
   ] as const)('%o shows a %s pill', (overrides, status, text) => {
     render(<SoundStatusPill item={sound(overrides as Partial<StudioSound>)} />);
     const pill = screen.getByTestId('sound-status-pill');

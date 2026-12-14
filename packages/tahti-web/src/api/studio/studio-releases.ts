@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { rightsErrorMessage } from '../../lib/rightsErrors';
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { mockProfile } from '../mock';
@@ -262,7 +263,8 @@ export async function patchStudioRelease(
     return {
       ok: false,
       error:
-        err instanceof Error ? err.message : webT()('apiErrors.patchFailed'),
+        rightsErrorMessage(err) ??
+        (err instanceof Error ? err.message : webT()('apiErrors.patchFailed')),
     };
   }
 }

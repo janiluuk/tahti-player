@@ -18,6 +18,9 @@ export type StudioSound = {
   status: string;
   /** Why processing failed, in plain words. Absent from APIs that predate it. */
   processingError?: string | null;
+  /** Copyright check: CHECKING keeps a new track unreleased, HELD means it
+   * matched a recording that is already out. */
+  rightsState?: 'UNCHECKED' | 'CHECKING' | 'CLEAR' | 'HELD' | 'CLEARED';
   durationSec?: number | null;
   sourceFormat?: string | null;
   sourceBitrateKbps?: number | null;

@@ -10,6 +10,7 @@ export type AdminModerationTabId =
   | 'content-reports'
   | 'feature-requests'
   | 'missed-shows'
+  | 'rights'
   | 'themes'
   | 'appeals';
 
@@ -31,6 +32,7 @@ export const ADMIN_MODERATION_TABS: AdminModerationTabItem[] = [
   { id: 'content-reports', labelKey: 'admin:adminModeration.contentReports' },
   { id: 'feature-requests', labelKey: 'admin:adminModeration.featureRequests' },
   { id: 'missed-shows', labelKey: 'admin:adminModeration.missedShows' },
+  { id: 'rights', labelKey: 'admin:adminModeration.rights' },
   { id: 'themes', labelKey: 'admin:adminModeration.themes' },
   { id: 'appeals', labelKey: 'admin:adminModeration.appeals' },
 ];

@@ -152,8 +152,46 @@
     "contentReports": "Content reports",
     "featureRequests": "Feature requests",
     "missedShows": "Missed shows",
+    "rights": "Rights",
     "themes": "Themes",
     "appeals": "Appeals"
+  },
+  "adminRights": {
+    "viewAria": "Rights checks to show",
+    "view": {
+      "held": "Held",
+      "review": "To review",
+      "all": "All checks"
+    },
+    "summary": "Last 30 days: {{clean}} clean, {{matched}} matched, {{clues}} with clues, {{failed}} failed · {{held}} held now, {{checking}} being checked",
+    "queueTitle": "Rights checks ({{count}})",
+    "loading": "Loading rights checks…",
+    "empty": {
+      "held": "Nothing is held. Every new track passed its copyright check.",
+      "review": "No matches or clues to look at.",
+      "all": "No tracks have been checked yet."
+    },
+    "outcome": {
+      "CLEAN": "Clean",
+      "MATCH": "Matches a recording",
+      "SIGNALS": "Clues to check",
+      "UNCHECKED": "Not checked",
+      "ERROR": "Check failed"
+    },
+    "subject": {
+      "SOUND": "Track upload",
+      "SOUND_VERSION": "Replacement audio",
+      "RELEASE_TRACK": "Release track"
+    },
+    "cleared": "Cleared",
+    "matches": "Matches {{match}}",
+    "matchesScore": "Matches {{match}} ({{score}}%)",
+    "clues": "Clues: {{clues}}",
+    "isrc": "ISRC {{isrc}}",
+    "label": "Label {{label}}",
+    "release": "Release",
+    "clear": "Clear",
+    "clearTitle": "Clear the hold on {{title}}"
   },
   "adminMissedShows": {
     "filterAll": "All",

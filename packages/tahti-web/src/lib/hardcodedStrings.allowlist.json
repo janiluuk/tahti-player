@@ -161,6 +161,12 @@
     "Northern Lights",
     "Tundra Static"
   ],
+  "api/admin/admin-rights.ts": [
+    "Big Label",
+    "Demo Artist",
+    "Night Drive",
+    "Other Artist"
+  ],
   "api/admin/admin-selects.ts": [
     "Aurora Drift",
     "DJ Moonlight",

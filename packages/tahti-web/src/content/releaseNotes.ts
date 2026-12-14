@@ -137,6 +137,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Studio',
         highlights: [
           'Money in Studio, on track pages and in the grant reports is written the way your language writes it, such as 4,99 € in Finnish, and the payouts summary is translated.',
+          'New tracks are checked for copyright before they go out: a track that matches a recording someone else has already released is held back, so your channel and the co-op stay clear of takedowns. If a held track is yours, the board can review and release it.',
           'Audit for release also tells you when parts of a mix cancel out on phone speakers and club systems, and when a track is squashed flat or so dynamic that quiet parts get lost, and you can start it from any row in Studio → Music → Tracks.',
           'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
           'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
@@ -182,6 +183,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Admin',
         highlights: [
           'Radio shows can also pick tracks by tag and by a tempo range, so a late-night show can air every chill track between 90 and 110 BPM without hand-picking each one.',
+          'Moderation has a Rights tab: tracks held by the copyright check, with what they matched and any store or label clues in the file, ready to release after review.',
           'Admin → Radio → Shows lets the board create named Tahti Radio shows from playlist tracks and genres and give each one weekly air times; overlapping times are refused.',
           'Support tickets show their full subject in the list, with Needs reply and Open on the line below, so you can tell tickets apart at a glance.',
           'Storage server tiles stay two across when the page is split in half, so sizes like 182.0 GB no longer break over two lines.',

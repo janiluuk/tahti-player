@@ -7,6 +7,7 @@ import {
   PaletteIcon,
   RadioIcon,
   ScaleIcon,
+  ShieldAlertIcon,
   TicketIcon,
   UsersIcon,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ import {
   fetchAdminFeatureRequests,
   fetchAdminMissedShows,
   fetchAdminRadioSubmissions,
+  fetchAdminRightsChecks,
   fetchAdminThemes,
   type AdminDashboard,
 } from '../../../api/admin';
@@ -29,6 +31,7 @@ import { AdminGate } from '../../../components/AdminGate';
 import { AdminPageLayout } from '../../../components/AdminNav';
 import { peekSnapshot } from '../../../lib/useSnapshotFetch';
 import { AdminMissedShowsPanel } from '../AdminMissedShowsView';
+import { AdminRightsReviewPanel } from '../AdminRightsReviewView';
 import {
   ADMIN_MODERATION_TABS,
   DEFAULT_ADMIN_MODERATION_TAB,
@@ -61,6 +64,8 @@ function tabContent(id: AdminModerationTabId) {
       return <FeatureRequestsTab />;
     case 'missed-shows':
       return <AdminMissedShowsPanel />;
+    case 'rights':
+      return <AdminRightsReviewPanel />;
     case 'themes':
       return <ThemesTab />;
     case 'appeals':
@@ -76,6 +81,7 @@ const MODERATION_TAB_ICONS: Record<AdminModerationTabId, typeof UsersIcon> = {
   'content-reports': FlagIcon,
   'feature-requests': LightbulbIcon,
   'missed-shows': FileWarningIcon,
+  rights: ShieldAlertIcon,
   themes: PaletteIcon,
   appeals: ScaleIcon,
 };
@@ -109,6 +115,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
       missed: Awaited<ReturnType<typeof fetchAdminMissedShows>>,
       themes: Awaited<ReturnType<typeof fetchAdminThemes>>,
       appeals: Awaited<ReturnType<typeof fetchAdminPatternFraudAppeals>>,
+      rights: Awaited<ReturnType<typeof fetchAdminRightsChecks>>,
     ) => {
       const support = dashboard.kpis.openTickets;
       const beta = dashboard.kpis.betaQueue;
@@ -118,6 +125,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
       const missedCount = missed.data.length;
       const themesCount = themes.ok ? themes.themes.length : 0;
       const appealsCount = appeals.data.length;
+      const rightsCount = rights.data.heldCount;
       setQueueCounts({
         support,
         beta,
@@ -127,6 +135,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
         'missed-shows': missedCount,
         themes: themesCount,
         appeals: appealsCount,
+        rights: rightsCount,
       });
       setPendingCount(
         support +
@@ -136,7 +145,8 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
           featuresCount +
           missedCount +
           themesCount +
-          appealsCount,
+          appealsCount +
+          rightsCount,
       );
     };
 
@@ -156,8 +166,18 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
       fetchAdminMissedShows('OPEN'),
       fetchAdminThemes('PENDING_REVIEW'),
       fetchAdminPatternFraudAppeals('OPEN'),
+      fetchAdminRightsChecks('held'),
     ]).then(
-      ([dashboard, radio, reports, features, missed, themes, appeals]) => {
+      ([
+        dashboard,
+        radio,
+        reports,
+        features,
+        missed,
+        themes,
+        appeals,
+        rights,
+      ]) => {
         if (cancelled) {
           return;
         }
@@ -169,6 +189,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
           missed,
           themes,
           appeals,
+          rights,
         );
       },
     );

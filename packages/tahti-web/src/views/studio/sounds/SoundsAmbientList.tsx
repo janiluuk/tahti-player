@@ -28,7 +28,7 @@ import { dateLocaleTag } from '../../../lib/locale';
 import { persistSoftCover } from '../../../lib/persistSoftCover';
 import { formatDuration } from '../../../lib/playableToTrack';
 import { usePlayerStore } from '../../../stores/playerStore';
-import { isProcessingSound } from './soundProcessing';
+import { isProcessingSound, isRightsHeld } from './soundProcessing';
 import { SoundsListTable } from './SoundsListTable';
 import { soundStatusExtras } from './soundStatusExtras';
 import type { StudioSoundsState } from './useStudioSoundsState';
@@ -89,6 +89,31 @@ export function SoundTitle({ item }: { item: StudioSound }) {
  * private. A public, ready track gets none. */
 export function SoundStatusPill({ item }: { item: StudioSound }) {
   const { t } = useTranslation(['web', 'studio']);
+  if (isRightsHeld(item)) {
+    return (
+      <Badge
+        variant="pill"
+        color="red"
+        data-testid="sound-status-pill"
+        data-status="rights-held"
+      >
+        {t('studio:library.rightsHeld')}
+      </Badge>
+    );
+  }
+  if (item.rightsState === 'CHECKING') {
+    return (
+      <Badge
+        variant="pill"
+        color="yellow"
+        animated
+        data-testid="sound-status-pill"
+        data-status="rights-checking"
+      >
+        {t('studio:library.rightsChecking')}
+      </Badge>
+    );
+  }
   if (isProcessingSound(item)) {
     return (
       <Badge
@@ -156,6 +181,11 @@ export function SoundStatusLine({
       {failed && item.processingError ? (
         <InlineError textSize="xs" announce={false}>
           {item.processingError}
+        </InlineError>
+      ) : null}
+      {isRightsHeld(item) ? (
+        <InlineError textSize="xs" announce={false}>
+          {t('studio:library.rightsHeldHelp')}
         </InlineError>
       ) : null}
     </>
