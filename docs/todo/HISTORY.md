@@ -7668,3 +7668,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - The API stores the bundled default covers as absolute `tahti.live` URLs, so on any other host they loaded at full size and the colour sampler fetched them with CORS, which `tahti.live` does not allow. `imageRenditionUrl` now maps any `/artwork-presets/artwork-NN.webp` URL to this app's own copies (`.w256`/`.w384`/`.w640`), and `sameOriginArtworkSrc` gives the palette and dominant-colour hooks the same same-origin path.
 - Guard: `e2e/listen-covers-loaded.spec.ts` fails if any visible Listen card has no loaded cover, before and after scrolling.
+
+## 2026-12-14 — Next 100n–100q: deletion notices, submission note, OpenAPI responses everywhere
+
+- Account deletion requests notify every board member in their language; Admin → Moderation → Radio submissions shows the submission note (tahti-org#1256, tahti-player#2387).
+- OpenAPI success schemas across tahti-org#1256–#1260: gaps 155 → 1. The last batch (100q) adds `dto/responses/studio.ts` DTOs, reuses sibling DTOs, and documents CSV, image proxies, audio streams, SSE, MCP, text/plain checks, redirects and 204s by media type. Wide Prisma rows use `.passthrough()`; nullable unions in response schemas 500, so nullable dates are `z.string().nullable()`.
+- Only `POST /api/me/sound/:id/editor/bounce` stays without a success schema: it is the removed stub that answers 410 until its 2027-01-01 sunset.
