@@ -144,3 +144,9 @@ Never leave **Status:** done files in docs/todo/.
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | open | [nonprofit-compliance.md](nonprofit-compliance.md) | Finnish nonprofit/GDPR/consumer gaps: register and publish the association identity and bylaws, withdrawal right on fan subscriptions, hCaptcha and transfer disclosure, cookie and legal-basis audit, Finnish legal text; lawyer and accountant review needed |
+
+## Event pages
+
+| Status  | File | One-line |
+| ------- | ---- | -------- |
+| open | [event-page-source-note.md](event-page-source-note.md) | Drop the imported-source note under the event title; "Järjestäjän sivu" links to the organiser's main page, not the listing |
