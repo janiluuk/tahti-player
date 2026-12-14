@@ -2,7 +2,7 @@ import { ReplyIcon, SendIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button } from '@tahti-player/ui';
+import { Badge, Button, Textarea } from '@tahti-player/ui';
 
 import {
   fetchAdminMailMessage,
@@ -249,9 +249,9 @@ export function MailTab() {
                 <label className="sr-only" htmlFor="admin-mail-reply">
                   {t('admin:mailTab.replyLabel')}
                 </label>
-                <textarea
+                <Textarea
                   id="admin-mail-reply"
-                  className="border-border bg-background focus:ring-accent mb-2 min-h-[6rem] w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2"
+                  className="mb-2 min-h-[6rem] w-full text-sm"
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   placeholder={t('admin:mailTab.replyPlaceholder')}

@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Buttons on phones are easier to tap: radio expand, favorite, queue, help tips and Studio track filter pills have larger touch targets on small screens.',
           'NRJ, Radio Nova, Radio Rock and Radio Suomipop station pages now list the shows coming up next with their times too, from the stations’ own schedules.',
           'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',

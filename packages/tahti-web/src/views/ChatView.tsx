@@ -92,8 +92,10 @@ function ChatRoomTab({
 }) {
   const { t } = useTranslation(['web', 'community']);
   return (
-    <button
+    <Button
       type="button"
+      variant="plain"
+      size="flexible"
       role="tab"
       aria-selected={active}
       data-testid={`chat-room-tab-${slug}`}
@@ -115,7 +117,7 @@ function ChatRoomTab({
           {unread > 99 ? '99+' : unread}
         </span>
       ) : null}
-    </button>
+    </Button>
   );
 }
 

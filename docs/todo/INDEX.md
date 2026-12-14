@@ -62,6 +62,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Open queue from the 2026-11-03 session: board track-edit product call, embed track API fix (tahti-org), server-side peaks. Track page like and recently played search shipped. |
 | open | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for admin themes, Vendors, Map, artist Listen order and Radio slots (2026-12-02); left: collection player placement (product decision) |
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |
+| open    | [ux-mobile-web-audit-2026-12.md](ux-mobile-web-audit-2026-12.md) | Desktop & mobile (60-route) UX audit: mobile touch targets (<32px), ChannelView missing `<h1>`, Discover artist/venue broken images, 2 raw HTML controls, PWA manifest, mobile e2e guard |
 
 ## Blocked on a decision, credentials or manual testing
 
@@ -81,6 +82,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-pro-library.md](desktop-pro-library.md) | Real-music validation + Phases 6–7 untouched |
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
+| open    | [desktop-web-gap-map.md](desktop-web-gap-map.md) | Full desktop vs web gap map: web DJ/playlist/PWA parity, desktop deep-links/tray/shortcuts/signing/offline fallback, and unwired Rust backend modules (`history`, `ytdlp`, `stream_server`) |
 
 ## Collected leftovers (Next 100t)
 
