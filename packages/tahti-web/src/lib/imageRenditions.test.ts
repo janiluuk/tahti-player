@@ -1,4 +1,4 @@
-import { imageRenditionUrl } from './imageRenditions';
+import { imageRenditionUrl, sameOriginArtworkSrc } from './imageRenditions';
 
 const ORIGIN = 'https://cdn.example';
 
@@ -49,5 +49,37 @@ describe('imageRenditionUrl', () => {
     expect(
       imageRenditionUrl('/artwork-presets/artwork-12.w256.webp', 256, ORIGIN),
     ).toBeNull();
+  });
+
+  it('maps a default cover stored on another origin to the local copies', () => {
+    expect(
+      imageRenditionUrl(
+        'https://tahti.live/artwork-presets/artwork-12.webp',
+        384,
+        ORIGIN,
+      ),
+    ).toBe('/artwork-presets/artwork-12.w384.webp');
+  });
+});
+
+describe('sameOriginArtworkSrc', () => {
+  it('turns a default cover on any origin into the local path', () => {
+    expect(
+      sameOriginArtworkSrc(
+        'https://tahti.live/artwork-presets/artwork-05.webp',
+      ),
+    ).toBe('/artwork-presets/artwork-05.webp');
+    expect(sameOriginArtworkSrc('/artwork-presets/artwork-05.webp')).toBe(
+      '/artwork-presets/artwork-05.webp',
+    );
+  });
+
+  it('leaves every other URL unchanged', () => {
+    const cover =
+      'https://cdn.tahti.live/tahti/media/a.jpg?X-Amz-Signature=abc';
+    expect(sameOriginArtworkSrc(cover)).toBe(cover);
+    expect(sameOriginArtworkSrc('https://tahti.live/a.png')).toBe(
+      'https://tahti.live/a.png',
+    );
   });
 });

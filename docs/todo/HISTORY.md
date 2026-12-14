@@ -7663,3 +7663,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - tahti-org: `trustProxy` now trusts loopback/link-local/private hops, so the API sees the visitor and not the pi4 proxy (all prod sessions were `192.168.2.6`, sharing one rate-limit bucket and no country). Radio shows match tags and a BPM window as well as genres (`radioShowRuleWhere`, migration `20261216090000_radio_show_tags_bpm`). `GET /api/v1/internet-radio/coming-up` parses Radio Helsinki's schedule feed. Governance, background job, moderator, share, green room, event tag, fan sub and board notices follow the recipient's `uiLocale`. OpenAPI: radio show body documented, every route tagged from its path.
 - tahti-web 0.0.614: admin radio show tags/BPM inputs, station Coming up list, Devices named by browser and system, Finnish post-sign-in prompt, euro amounts, new-tab hint, mention tip, and About / How Tahti works pages. Leftovers in `next-100k-batch-2026-12.md`.
+
+## 2026-12-14 — Default covers load from this site (preset CORS and blank cards)
+
+- The API stores the bundled default covers as absolute `tahti.live` URLs, so on any other host they loaded at full size and the colour sampler fetched them with CORS, which `tahti.live` does not allow. `imageRenditionUrl` now maps any `/artwork-presets/artwork-NN.webp` URL to this app's own copies (`.w256`/`.w384`/`.w640`), and `sameOriginArtworkSrc` gives the palette and dominant-colour hooks the same same-origin path.
+- Guard: `e2e/listen-covers-loaded.spec.ts` fails if any visible Listen card has no loaded cover, before and after scrolling.
