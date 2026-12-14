@@ -664,6 +664,7 @@
     "Production bundle contains mock marker: ${marker}",
     "Production deploys cannot enable diagnostics"
   ],
+  "lib/deviceLabel.ts": ["Samsung Internet"],
   "lib/dspServices.ts": ["Amazon Music", "Apple Music", "YouTube Music"],
   "lib/jam/bridge.ts": [
     "No queue item has the id ${String(id)}.",

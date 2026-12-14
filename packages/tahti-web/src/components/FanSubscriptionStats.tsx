@@ -20,7 +20,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { FanPayoutStats } from '../api/revenue';
-import { dateLocaleTag } from '../lib/locale';
+import { dateLocaleTag, formatEuros } from '../lib/locale';
 import type { RevenueOrderRow } from '../lib/revenueOrders';
 import { ListingDate } from './ListingDate';
 import { PageEmpty } from './PageStates';
@@ -31,8 +31,6 @@ type FanSubscriptionStatsProps = {
   exportUrl?: string;
   footnote?: ReactNode;
 };
-
-const euros = (cents: number): string => `€${(cents / 100).toFixed(2)}`;
 
 function payoutStateColor(
   state: string,
@@ -93,12 +91,12 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
         />
         <FanStat
           label={t('studio:fanSubStats.thisMonth')}
-          value={euros(stats.thisMonthNetCents)}
+          value={formatEuros(stats.thisMonthNetCents)}
           icon={CircleDollarSignIcon}
         />
         <FanStat
           label={t('studio:fanSubStats.paidOutYtd')}
-          value={euros(stats.paidYtdNetCents)}
+          value={formatEuros(stats.paidYtdNetCents)}
           icon={CalendarCheckIcon}
         />
         <FanStat
@@ -110,15 +108,16 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
 
       <div className="text-foreground-secondary flex flex-wrap items-center justify-between gap-2 text-xs">
         <p>
-          Paid in the last 30 days:{' '}
-          {stats.paidLast30Days.toLocaleString(dateLocaleTag())}
+          {t('studio:fanSubStats.paidLast30Days', {
+            count: stats.paidLast30Days,
+          })}
+          {' · '}
           {stats.failed > 0 ? (
             <span className="text-accent-red-strong">
-              {' '}
-              · Failed payouts: {stats.failed.toLocaleString(dateLocaleTag())}
+              {t('studio:fanSubStats.failedPayouts', { count: stats.failed })}
             </span>
           ) : (
-            ' · No failed payouts'
+            t('studio:fanSubStats.noFailedPayouts')
           )}
         </p>
         {exportUrl ? (
@@ -174,10 +173,14 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
                       {order.description}
                     </DataTableCell>
                     <DataTableCell className="tabular-nums">
-                      {order.grossCents == null ? '—' : euros(order.grossCents)}
+                      {order.grossCents == null
+                        ? '—'
+                        : formatEuros(order.grossCents)}
                     </DataTableCell>
                     <DataTableCell className="font-semibold tabular-nums">
-                      {order.state === 'PENDING' ? '—' : euros(order.netCents)}
+                      {order.state === 'PENDING'
+                        ? '—'
+                        : formatEuros(order.netCents)}
                     </DataTableCell>
                     <DataTableCell>
                       <Badge

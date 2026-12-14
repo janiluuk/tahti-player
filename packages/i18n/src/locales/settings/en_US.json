@@ -445,6 +445,8 @@
       "devicesRefreshError": "Could not refresh your devices",
       "devicesIntro": "Each sign-in keeps its own session. Signing in elsewhere no longer signs you out here. We email you when a device you haven't used before signs in.",
       "unknownDevice": "Unknown device",
+      "browserOnSystem": "{{browser}} on {{os}}",
+      "commandLineDevice": "Command line or script",
       "thisDevice": "This device",
       "signedIn": "Signed in",
       "lastActive": "Last active",

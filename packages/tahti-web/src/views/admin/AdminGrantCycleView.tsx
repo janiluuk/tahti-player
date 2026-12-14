@@ -33,7 +33,7 @@ import { AdminPageLayout } from '../../components/AdminNav';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { grantStateLabel } from '../../lib/grantState';
-import { dateLocaleTag } from '../../lib/locale';
+import { dateLocaleTag, formatEuros } from '../../lib/locale';
 import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 const MIN_UNITS = 5;
@@ -225,7 +225,7 @@ export function AdminGrantCycleView() {
                                     ×5
                                   </DataTableCell>
                                   <DataTableCell>
-                                    €{artist.fanSubEuros}
+                                    {formatEuros(artist.fanSubEuros * 100)}
                                   </DataTableCell>
                                   <DataTableCell>
                                     {artist.units.toLocaleString(

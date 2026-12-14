@@ -20,7 +20,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint; org public-cover flag + dry migrate (#1214); left: live apply + ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | Encoder unstuck via temp transcode on vimage (vimage7 down); yaniho import-sets resumed in logs-run2; left: vimage7 back, CLI silent-exit, finish Sets/embeds |
-| partial | [session-ip-country-api.md](session-ip-country-api.md) | Devices IP/country UI + privacy copy (0.0.573) + API live (`tahti-org#1228`); left: live signed-in Devices visual check |
+| partial | [session-ip-country-api.md](session-ip-country-api.md) | Devices IP/country UI + privacy copy (0.0.573) + API live (`tahti-org#1228`); left: re-check Devices after the Next 100k proxy-trust fix deploys (prod sessions all showed the pi4 proxy IP) |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
@@ -81,6 +81,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
+| partial | [next-100k-batch-2026-12.md](next-100k-batch-2026-12.md) | Next 100k (2026-12-14): proxy-trust fix (per-visitor IP), radio show tag/BPM filters + Radio Helsinki coming up, Finnish notifications and pages; left: post-deploy Devices + station checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | 15+ filter + Konekellari/Klubitus (tahti-org#1238), venue positions (#1239, prod filled 191/195); importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |
@@ -127,7 +128,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
 | partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 483.9 KB gzip (budget 500 KB): discover + governance + settings + library locale splits, lazy track menu, light `RadioTrackTable`; left: remaining `web` catalogue split, overlay stack convergence |
-| partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Station page (0.0.607), named shows + station history (0.0.611, tahti-org#1247), and show name in player bar/mini player/Listen row (0.0.613) shipped; left: deploy + beta check, internet-station programme guides |
+| partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Station page (0.0.607), named shows + station history (0.0.611, tahti-org#1247), and show name in player bar/mini player/Listen row (0.0.613) shipped; tag/BPM filters + Radio Helsinki coming up (Next 100k); left: deploy + beta check, more stations' guides |
 | partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 
 ## Fold rule (copy into CLAUDE / chat)

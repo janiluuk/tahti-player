@@ -6,7 +6,7 @@ import { cn, Meter, statToneClasses } from '@tahti-player/ui';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { Eyebrow } from '../../../components/tahti/Eyebrow';
 import { StatNumber } from '../../../components/tahti/StatNumber';
-import { dateLocaleTag } from '../../../lib/locale';
+import { dateLocaleTag, formatEuros } from '../../../lib/locale';
 import { DownloadGatesPanel } from './DownloadGatesPanel';
 import { ENGAGEMENT_UNIT_TONES } from './metricTones';
 import type { StatsData } from './useStatsData';
@@ -156,7 +156,7 @@ export function EngagementSection({ state }: { state: StatsData }) {
           </span>
           <strong>
             {grant?.eligible
-              ? `€${((grant.estimateCents ?? 0) / 100).toFixed(2)}`
+              ? formatEuros(grant.estimateCents ?? 0)
               : t('studio:overviewTab.units', { count: grant?.units ?? 0 })}
           </strong>
         </div>

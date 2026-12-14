@@ -3322,6 +3322,9 @@
   "fanSubStats": {
     "exportSubscribers": "Vie tilaajat",
     "payoutHistory": "Tilityshistoria",
+    "paidLast30Days": "Maksettu viimeisen 30 päivän aikana: {{count}}",
+    "failedPayouts": "Epäonnistuneita maksuja: {{count}}",
+    "noFailedPayouts": "Ei epäonnistuneita maksuja",
     "date": "Päivämäärä",
     "description": "Kuvaus",
     "gross": "Brutto",

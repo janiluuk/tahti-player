@@ -1,3 +1,5 @@
+import { formatEuros } from './locale';
+
 const STRIPE_PCT = 0.029;
 const STRIPE_FIXED_CENTS = 30;
 const ORG_FEE_PCT = 0.02;
@@ -21,5 +23,5 @@ export function computeFanSubSplit(grossCents: number): FanSubSplit {
 }
 
 export function eurosFromCents(cents: number): string {
-  return `€${(cents / 100).toFixed(2)}`;
+  return formatEuros(cents);
 }

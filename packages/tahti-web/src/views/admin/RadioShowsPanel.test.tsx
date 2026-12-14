@@ -11,6 +11,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   clockToMinute,
   minuteToClock,
+  parseBpm,
   parseGenres,
   RadioShowsPanel,
 } from './RadioShowsPanel';
@@ -38,6 +39,9 @@ const SHOW = {
   coverUrl: null,
   soundIds: ['snd1'],
   genres: ['jazz'],
+  tags: [],
+  bpmMin: null,
+  bpmMax: null,
   tracks: [{ id: 'snd1', title: 'Slow', artistName: 'Aino' }],
   slots: [{ dayOfWeek: 3, startMinute: 20 * 60, durationMinutes: 120 }],
 };
@@ -64,6 +68,10 @@ describe('RadioShowsPanel', () => {
     expect(clockToMinute('07:30')).toBe(450);
     expect(clockToMinute('25:00')).toBeNull();
     expect(parseGenres(' Jazz, ambient ,jazz,, ')).toEqual(['jazz', 'ambient']);
+    expect(parseBpm('')).toBeNull();
+    expect(parseBpm(' 128 ')).toBe(128);
+    expect(parseBpm('12')).toBeUndefined();
+    expect(parseBpm('fast')).toBeUndefined();
   });
 
   it('lists shows with their weekly time', async () => {
@@ -84,6 +92,40 @@ describe('RadioShowsPanel', () => {
           name: 'Mitä täällä tapahtuu',
           soundIds: ['snd1', 'snd2'],
           genres: ['jazz'],
+        }),
+        's1',
+      ),
+    );
+  });
+
+  it('saves tags and a tempo window, and refuses a reversed one', async () => {
+    render(<RadioShowsPanel />);
+    await screen.findByTestId('radio-shows-list');
+    fireEvent.click(screen.getByRole('button', { name: /^Edit Mitä/ }));
+    fireEvent.change(await screen.findByLabelText('Tags'), {
+      target: { value: 'Night, chill' },
+    });
+    fireEvent.change(screen.getByLabelText('Slowest BPM'), {
+      target: { value: '130' },
+    });
+    fireEvent.change(screen.getByLabelText('Fastest BPM'), {
+      target: { value: '120' },
+    });
+    fireEvent.click(screen.getByTestId('radio-show-save'));
+    expect(
+      await screen.findByText(/Slowest BPM must be lower/),
+    ).toBeInTheDocument();
+    expect(api.saveAdminRadioShow).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText('Slowest BPM'), {
+      target: { value: '100' },
+    });
+    fireEvent.click(screen.getByTestId('radio-show-save'));
+    await waitFor(() =>
+      expect(api.saveAdminRadioShow).toHaveBeenCalledWith(
+        expect.objectContaining({
+          tags: ['night', 'chill'],
+          bpmMin: 100,
+          bpmMax: 120,
         }),
         's1',
       ),

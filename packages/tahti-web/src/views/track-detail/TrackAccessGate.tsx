@@ -4,13 +4,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, ButtonLink } from '@tahti-player/ui';
 
 import type { TrackAccessGate as Gate } from '../../api/types';
-
-function priceLabel(cents: number | null | undefined, optional: boolean) {
-  if (optional) {
-    return 'name your price';
-  }
-  return cents != null ? `€${(cents / 100).toFixed(2)}` : null;
-}
+import { formatEuros } from '../../lib/locale';
 
 export function TrackAccessGate({
   gate,
@@ -33,7 +27,13 @@ export function TrackAccessGate({
 }) {
   const { t } = useTranslation(['web', 'channel']);
   const purchase = gate.reason === 'PURCHASE';
-  const price = purchase ? priceLabel(priceCents, priceOptional) : null;
+  const price = !purchase
+    ? null
+    : priceOptional
+      ? t('trackPageBatch31.nameYourOwnPrice')
+      : priceCents != null
+        ? formatEuros(priceCents)
+        : null;
   const canBuy = purchase && Boolean(gate.tierId) && Boolean(onBuy);
   const subscribeLink = (
     <ButtonLink

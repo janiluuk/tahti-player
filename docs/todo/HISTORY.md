@@ -7659,3 +7659,7 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Listen cards and track rows fetch their covers immediately instead of waiting for scroll (`MediaArtworkLoadingProvider` set to `eager` by `CardsRow` cards and Listen sections; vertical lists elsewhere stay lazy). `CardsRowItemMotion` drops its `layout` animation so items stop flying around during the initial fill.
 - Radio row on Listen uses still skeletons and waits for the Tahti station request before rendering, so no card is inserted late.
 
+## 2026-12-14 — Next 100k: per-visitor IP behind the LAN proxies, radio show tag/BPM rules, internet-station coming up, Finnish notifications
+
+- tahti-org: `trustProxy` now trusts loopback/link-local/private hops, so the API sees the visitor and not the pi4 proxy (all prod sessions were `192.168.2.6`, sharing one rate-limit bucket and no country). Radio shows match tags and a BPM window as well as genres (`radioShowRuleWhere`, migration `20261216090000_radio_show_tags_bpm`). `GET /api/v1/internet-radio/coming-up` parses Radio Helsinki's schedule feed. Governance, background job, moderator, share, green room, event tag, fan sub and board notices follow the recipient's `uiLocale`. OpenAPI: radio show body documented, every route tagged from its path.
+- tahti-web 0.0.614: admin radio show tags/BPM inputs, station Coming up list, Devices named by browser and system, Finnish post-sign-in prompt, euro amounts, new-tab hint, mention tip, and About / How Tahti works pages. Leftovers in `next-100k-batch-2026-12.md`.

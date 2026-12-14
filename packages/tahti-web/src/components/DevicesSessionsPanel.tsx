@@ -11,6 +11,7 @@ import {
   revokeDeviceSession,
   type DeviceSession,
 } from '../api/sessions';
+import { describeDevice } from '../lib/deviceLabel';
 import { currentLocale } from '../lib/locale';
 import { ConfirmDialog } from './ConfirmDialog';
 import { ListingDate } from './ListingDate';
@@ -109,11 +110,22 @@ export function DevicesSessionsPanel() {
 
       <ul className="flex flex-col gap-2" data-testid="device-sessions">
         {sessions.map((session) => {
-          const label =
-            session.deviceLabel?.trim() ||
-            t('settings:settingsBody.account.unknownDevice');
+          const rawLabel = session.deviceLabel?.trim() ?? '';
+          const device = rawLabel ? describeDevice(rawLabel) : null;
+          const label = !device
+            ? t('settings:settingsBody.account.unknownDevice')
+            : device.kind === 'commandLine'
+              ? t('settings:settingsBody.account.commandLineDevice')
+              : device.kind === 'browser'
+                ? device.os
+                  ? t('settings:settingsBody.account.browserOnSystem', {
+                      browser: device.browser,
+                      os: device.os,
+                    })
+                  : device.browser
+                : device.label;
           const country = countryName(session.countryCode);
-          const DeviceIcon = PHONE_LABEL.test(label)
+          const DeviceIcon = PHONE_LABEL.test(rawLabel || label)
             ? SmartphoneIcon
             : MonitorIcon;
           return (
@@ -131,7 +143,12 @@ export function DevicesSessionsPanel() {
                 </Box>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <div className="flex min-w-0 items-center gap-2">
-                    <p className="truncate text-sm leading-tight font-bold">
+                    <p
+                      className="truncate text-sm leading-tight font-bold"
+                      title={
+                        rawLabel && rawLabel !== label ? rawLabel : undefined
+                      }
+                    >
                       {label}
                     </p>
                     {session.current ? (

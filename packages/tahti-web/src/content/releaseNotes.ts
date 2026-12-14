@@ -46,6 +46,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'About Tahti and How Tahti works read in Finnish when the app is in Finnish, as do the about and legal links at the bottom of those pages.',
+          'Radio Helsinki’s station page lists the shows coming up next with their times, straight from the station’s own schedule.',
           'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
           'The Radio row on Listen holds still while it loads and then fills in once, so station cards don’t wobble or shuffle into place as the page opens.',
@@ -131,6 +133,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Money in Studio, on track pages and in the grant reports is written the way your language writes it, such as 4,99 € in Finnish, and the payouts summary is translated.',
           'Audit for release also tells you when parts of a mix cancel out on phone speakers and club systems, and when a track is squashed flat or so dynamic that quiet parts get lost, and you can start it from any row in Studio → Music → Tracks.',
           'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
           'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
@@ -154,6 +157,10 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Notifications arrive in the language you use Tahti in: co-op votes, finished uploads, shares, invites and board notices all speak Finnish when your app does.',
+          'Screen readers announce links that open a new tab in your own language, and the tip for tagging people with @ in a bio is translated.',
+          'The Finish setting up your profile prompt after signing in now appears in your own language instead of English.',
+          'Settings → Security → Devices names each sign-in by browser and system, such as Firefox on Linux, instead of a long browser code.',
           'A link to Settings → About opens What’s new straight away instead of landing on Account.',
           'While you wait for your sign-up email, a short guided step lets you pick light or dark and a starter theme, and you see it straight away behind the window.',
           'Settings → Account → Reports shows where each report you sent stands and tells you when the board closes it, and artists see reports about their own work without the sender’s name.',
@@ -171,6 +178,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Radio shows can also pick tracks by tag and by a tempo range, so a late-night show can air every chill track between 90 and 110 BPM without hand-picking each one.',
           'Admin → Radio → Shows lets the board create named Tahti Radio shows from playlist tracks and genres and give each one weekly air times; overlapping times are refused.',
           'Support tickets show their full subject in the list, with Needs reply and Open on the line below, so you can tell tickets apart at a glance.',
           'Storage server tiles stay two across when the page is split in half, so sizes like 182.0 GB no longer break over two lines.',
@@ -183,6 +191,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'Each visitor now gets their own request allowance, and Devices can show which country a sign-in came from, instead of everyone counting as one visitor behind our proxy.',
           'Help explains what is new from the last weeks, in English and Finnish: crossfades and gentle pause, the events map and club listings, questions for artists, the Chat tab, DJ sets sections and Audit for release.',
           'Tahti opens faster: the first visit downloads about 50 KB less (gzipped), because the Add widget and Add station dialogs and the drag-to-reorder tools now load only when you use them.',
           'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',

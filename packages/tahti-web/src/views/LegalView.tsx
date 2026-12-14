@@ -6,12 +6,14 @@ import { PageBackLink } from '../components/PageBackLink';
 import { PageHeader } from '../components/PageHeader';
 import { PageEmpty } from '../components/PageStates';
 import { getLegalPage } from '../content/legal';
+import { useContentLocale } from '../lib/contentLocale';
 
 const PRODUCTION = 'https://tahti.live';
 
 export function LegalView({ slug }: { slug: string }) {
   const { t } = useTranslation('web');
-  const page = getLegalPage(slug);
+  const locale = useContentLocale();
+  const page = getLegalPage(slug, locale);
   if (!page) {
     return (
       <div className="mx-auto flex max-w-3xl flex-col gap-4">

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { formatEuros } from '@tahti-web/lib/locale';
 import { TransparencyGrantYearView } from '@tahti-web/views/TransparencyGrantYearView';
 import { expect, within } from 'storybook/test';
 
@@ -40,11 +41,13 @@ export const Report: Story = {
     await expect(
       await canvas.findByRole('cell', { name: 'Artist grant A' }),
     ).toBeVisible();
-    await expect(canvas.getByRole('cell', { name: '€1200.00' })).toBeVisible();
+    await expect(
+      canvas.getByRole('cell', { name: formatEuros(120000) }),
+    ).toBeVisible();
     await expect(
       canvas.getByRole('cell', { name: 'Artist grant B' }),
     ).toBeVisible();
-    await expect(canvas.getByText('€2000.00')).toBeVisible();
+    await expect(canvas.getByText(formatEuros(200000))).toBeVisible();
     await expect(canvas.getByText('2025-03-01')).toBeVisible();
     await expect(
       canvas.getByRole('columnheader', { name: 'Published as' }),

@@ -18,7 +18,7 @@ export type RadioShowAiring = {
   description: string | null;
   coverUrl: string | null;
   startsAt: string;
-  endsAt: string;
+  endsAt: string | null;
 };
 
 export type RadioShowSummary = {
@@ -38,6 +38,9 @@ export type RadioShows = {
 export type AdminRadioShow = RadioShowSummary & {
   soundIds: string[];
   genres: string[];
+  tags: string[];
+  bpmMin: number | null;
+  bpmMax: number | null;
   tracks: Array<{ id: string; title: string; artistName: string }>;
 };
 
@@ -47,6 +50,9 @@ export type AdminRadioShowInput = {
   coverUrl: string | null;
   soundIds: string[];
   genres: string[];
+  tags: string[];
+  bpmMin: number | null;
+  bpmMax: number | null;
   slots: RadioShowSlot[];
 };
 
@@ -129,6 +135,31 @@ export async function fetchStationHistory(
   }
 }
 
+export type StationProgramme = {
+  title: string;
+  startsAt: string;
+  endsAt: string | null;
+  url: string | null;
+};
+
+/** The station's next programmes from its own schedule feed; empty when
+ * Tahti cannot read one for this station. */
+export async function fetchStationComingUp(
+  programmingUrl: string,
+): Promise<StationProgramme[]> {
+  if (isForceMock()) {
+    return [];
+  }
+  try {
+    const data = await getJson<{ programmes: StationProgramme[] }>(
+      `/api/v1/internet-radio/coming-up?url=${encodeURIComponent(programmingUrl)}`,
+    );
+    return data?.programmes ?? [];
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchAdminRadioShows(): Promise<{
   data: AdminRadioShow[];
   meta: FetchMeta;
@@ -143,7 +174,15 @@ export async function fetchAdminRadioShows(): Promise<{
     const data = await getJson<{ shows: AdminRadioShow[] }>(
       '/api/admin/tahti-radio/shows',
     );
-    return { data: data.shows ?? [], meta: { source: 'api' } };
+    return {
+      data: (data.shows ?? []).map((show) => ({
+        ...show,
+        tags: show.tags ?? [],
+        bpmMin: show.bpmMin ?? null,
+        bpmMax: show.bpmMax ?? null,
+      })),
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return { data: [], meta: failMeta(err) };
   }
