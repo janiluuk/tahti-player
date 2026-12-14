@@ -20,7 +20,12 @@ function unloadedVisibleCovers(page: import('@playwright/test').Page) {
       .filter(inView)
       .filter((el) => {
         const img = el.querySelector('img');
-        return !img || !img.complete || img.naturalWidth === 0;
+        return (
+          !img ||
+          !img.complete ||
+          img.naturalWidth === 0 ||
+          Number(getComputedStyle(img).opacity) < 1
+        );
       }).length;
   });
 }
