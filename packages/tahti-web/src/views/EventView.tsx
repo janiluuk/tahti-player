@@ -53,7 +53,7 @@ import {
 import { useEscapeBack } from '../hooks/useEscapeBack';
 import { useImageShape } from '../hooks/useImageShape';
 import { cn } from '../lib/cn';
-import { eventSourceLabel, eventSourceSite } from '../lib/eventSource';
+import { eventOrganiserHomepage, eventSourceLabel } from '../lib/eventSource';
 import { facebookEventUrl } from '../lib/facebookEvent';
 import { formatEventWhen } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
@@ -149,11 +149,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
     (participant) => participant.status === 'ACCEPTED',
   );
   const ticketUrl = event.ticketUrl ?? event.eventUrl;
-  const sourceSite = eventSourceSite(event.importedFrom);
-  const sourceLink =
-    eventSourceLabel(event.importedFrom) && event.eventUrl
-      ? event.eventUrl
-      : null;
+  const organiserLink = eventOrganiserHomepage(event);
   return (
     <section
       data-testid="event-facts"
@@ -220,16 +216,14 @@ function EventFacts({ event }: { event: CalendarEvent }) {
           {event.ticketUrl ? t('events.tickets') : t('events.eventLink')}
         </ExternalLink>
       ) : null}
-      {sourceLink ? (
+      {organiserLink ? (
         <ExternalLink
-          href={sourceLink}
+          href={organiserLink}
           className="text-primary-strong inline-flex w-fit items-center gap-1.5"
           data-testid="event-source-link"
         >
           <GlobeIcon size={15} aria-hidden className="shrink-0" />
-          {sourceSite
-            ? t('eventSource.openOn', { site: sourceSite })
-            : t('eventSource.organiserPage')}
+          {t('eventSource.organiserPage')}
         </ExternalLink>
       ) : null}
     </section>
@@ -316,9 +310,7 @@ export function EventView({ eventId }: { eventId: string }) {
     <ViewShell
       title={event.title}
       subtitle={
-        sourceLabel ? (
-          <span data-testid="event-source">{sourceLabel}</span>
-        ) : event.channelSlug ? (
+        sourceLabel ? undefined : event.channelSlug ? (
           <Link
             to="/channel/$slug"
             params={{ slug: event.channelSlug }}

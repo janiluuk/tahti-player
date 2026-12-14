@@ -59,19 +59,48 @@ export function eventSourceLabel(
   }
 }
 
-const SOURCE_SITES: Record<string, string> = {
-  facebook: 'Facebook',
-  discord: 'Discord',
-  konekellari: 'Konekellari',
-  klubitus: 'Klubitus',
-};
+const LISTING_HOSTS = [
+  'facebook.com',
+  'fb.me',
+  'discord.com',
+  'discord.gg',
+  'klubitus.org',
+  'hel.fi',
+  'espoo.fi',
+  'vantaa.fi',
+  'tiketti.fi',
+  'lippu.fi',
+  'ticketmaster.fi',
+  'biletti.fi',
+  'eventbrite.com',
+  'eventbrite.fi',
+];
 
-/** Site name for a listing whose link opens its page on that site rather
- * than an organiser's own page, or null. */
-export function eventSourceSite(
-  importedFrom: string | null | undefined,
-): string | null {
-  return (importedFrom && SOURCE_SITES[importedFrom]) || null;
+function isListingHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^www\./, '');
+  return LISTING_HOSTS.some(
+    (listing) => host === listing || host.endsWith(`.${listing}`),
+  );
+}
+
+/** Front page of the organiser's own site for an imported listing, or null
+ * when the listing lives on a calendar, social or ticket site instead. */
+export function eventOrganiserHomepage(event: {
+  importedFrom?: string | null;
+  eventUrl?: string | null;
+}): string | null {
+  if (!event.importedFrom || !event.eventUrl) {
+    return null;
+  }
+  try {
+    const url = new URL(event.eventUrl);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      return null;
+    }
+    return isListingHost(url.hostname) ? null : `${url.origin}/`;
+  } catch {
+    return null;
+  }
 }
 
 /** Label for a source filter option, including artist-posted. */

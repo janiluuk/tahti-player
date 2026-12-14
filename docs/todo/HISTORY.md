@@ -7674,3 +7674,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Account deletion requests notify every board member in their language; Admin → Moderation → Radio submissions shows the submission note (tahti-org#1256, tahti-player#2387).
 - OpenAPI success schemas across tahti-org#1256–#1260: gaps 155 → 1. The last batch (100q) adds `dto/responses/studio.ts` DTOs, reuses sibling DTOs, and documents CSV, image proxies, audio streams, SSE, MCP, text/plain checks, redirects and 204s by media type. Wide Prisma rows use `.passthrough()`; nullable unions in response schemas 500, so nullable dates are `z.string().nullable()`.
 - Only `POST /api/me/sound/:id/editor/bounce` stays without a success schema: it is the removed stub that answers 410 until its 2027-01-01 sunset.
+
+## 2026-12-14 — Next 100r: event page organiser link, Finnish beta invite, documented action bodies
+
+- Event pages for imported listings drop the source note under the title. "Organiser's page" (`eventOrganiserHomepage` in `lib/eventSource.ts`) opens the front page of the site the listing points to, and is left out when that site is a calendar, social or ticket aggregator (hel.fi, espoo.fi, vantaa.fi, Facebook, Discord, Klubitus, ticket sellers); the listing itself stays under the event link. `eventSourceSite` and the `openOn` string are gone (0.0.621).
+- Beta approval mail in the applicant's language: `BetaApplication.uiLocale` (from the form or `Accept-Language`), copied to the new account; `betaApprovedEmail` in `@tahti/shared` (tahti-org Next 100r).
+- OpenAPI request bodies for action routes that validate a named body schema in the handler (tahti-org Next 100r). Next 100m (OpenAPI media types) folded here: its only leftover, success schemas, closed in Next 100q.

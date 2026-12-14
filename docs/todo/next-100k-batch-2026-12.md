@@ -17,5 +17,4 @@ Code shipped in one tahti-org PR and one tahti-player PR (branch `feat/next-100k
 1. [ ] After the org deploy: Settings → Security → Devices on tahti.live shows a real IP and country for a new sign-in (`session-ip-country-api.md`).
 2. [ ] After deploy: Radio Helsinki station page lists Coming up; a beta radio show with tags/BPM picks matching tracks.
 3. [ ] Ops (carried): grafana.tahti.live still 502 (2026-12-14); DKIM `mailo`/`k1`/`default` still CNAME to the apex (only `mail._domainkey` has a key).
-4. [ ] OpenAPI gaps still open: 213 routes without a success schema, 140 without a request body schema.
-5. [ ] Remaining English notification copy (about 70 other `notification.create` sites in org already go through `notification-copy.ts` or are admin-only; spot-check with a Finnish account).
+4. [ ] Remaining English notification copy (about 70 other `notification.create` sites in org already go through `notification-copy.ts` or are admin-only; spot-check with a Finnish account).
