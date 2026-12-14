@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge } from '@tahti-player/ui';
+import { Badge, LinkifiedText } from '@tahti-player/ui';
 
 import type { PublicTrackDetail } from '../../api/types';
 import { KeyCell } from '../../components/desktop-library/KeyCell';
@@ -128,8 +128,11 @@ export function TrackDetailsBlock({
           <h3 className="text-foreground-secondary mb-2 text-xs tracking-wide uppercase">
             {t('channel:trackDetailsBlock.artistCommentary')}
           </h3>
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">
-            {commentary}
+          <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">
+            <LinkifiedText
+              text={commentary}
+              linkClassName="text-primary-strong inline break-all hover:underline"
+            />
           </p>
         </div>
       ) : null}

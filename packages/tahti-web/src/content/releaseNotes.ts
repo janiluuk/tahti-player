@@ -49,6 +49,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',
           'About Tahti and How Tahti works read in Finnish when the app is in Finnish, as do the about and legal links at the bottom of those pages.',
           'Radio Helsinki’s station page lists the shows coming up next with their times, straight from the station’s own schedule.',
+          'Links in an artist’s notes on a track page are clickable and wrap neatly instead of running off the side of the page.',
           'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
           'The Radio row on Listen holds still while it loads and then fills in once, so station cards don’t wobble or shuffle into place as the page opens.',
