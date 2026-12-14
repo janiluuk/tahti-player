@@ -21,6 +21,13 @@ describe('Skeleton', () => {
     );
   });
 
+  it('stays still when pulse is off', () => {
+    render(<Skeleton pulse={false} className="h-24 w-40" />);
+    const block = screen.getByTestId('skeleton');
+    expect(block).toHaveClass('bg-background-input', 'h-24', 'w-40');
+    expect(block).not.toHaveClass('animate-pulse');
+  });
+
   it('stacks lines with a shorter last line', () => {
     render(<Skeleton shape="line" lines={3} />);
     const group = screen.getByTestId('skeleton');

@@ -2,6 +2,10 @@ import { m, useReducedMotion } from 'motion/react';
 import { forwardRef, type ReactNode } from 'react';
 
 import { cn } from '../../utils';
+import {
+  MediaArtworkLoadingProvider,
+  useMediaArtworkLoading,
+} from '../MediaArtwork';
 
 const EXIT_MS = 0.22;
 
@@ -12,7 +16,9 @@ type CardsRowItemMotionProps = {
   children: ReactNode;
 };
 
-/** Fades + lightly scales out when a CardsRow item leaves (unfavorite, filter, etc.). */
+/** Fades + lightly scales out when a CardsRow item leaves (unfavorite, filter, etc.).
+ * Cards (`div`) load their artwork eagerly so a row never waits to scroll;
+ * list rows (`li`) inherit the surrounding loading mode. */
 export const CardsRowItemMotion = forwardRef<
   HTMLDivElement & HTMLLIElement,
   CardsRowItemMotionProps
@@ -21,12 +27,12 @@ export const CardsRowItemMotion = forwardRef<
   ref,
 ) {
   const reduceMotion = useReducedMotion();
+  const inheritedArtworkLoading = useMediaArtworkLoading();
   const MotionTag = as === 'li' ? m.li : m.div;
 
   return (
     <MotionTag
       ref={ref}
-      layout={!reduceMotion}
       initial={false}
       animate={{ opacity: 1, scale: 1 }}
       exit={
@@ -39,7 +45,11 @@ export const CardsRowItemMotion = forwardRef<
       data-cards-row-item={itemId}
       data-testid="cards-row-item-motion"
     >
-      {children}
+      <MediaArtworkLoadingProvider
+        value={as === 'li' ? inheritedArtworkLoading : 'eager'}
+      >
+        {children}
+      </MediaArtworkLoadingProvider>
     </MotionTag>
   );
 });

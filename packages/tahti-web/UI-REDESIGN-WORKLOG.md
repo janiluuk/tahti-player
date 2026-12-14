@@ -7441,3 +7441,9 @@ Add widget lists Spotify/SoundCloud playlists after connect; one tap adds the ro
 ## 2026-12-05 — theme-boot inline
 
 `theme-boot.js` is inlined into `index.html` by a Vite plugin and allowed in the nginx CSP by sha256, so it no longer blocks first paint (0.0.524). Edit `public/theme-boot.js` and `themeBootInline.test.ts` tells you the new hash for `deploy/nginx.conf`.
+
+## 2026-12-14 — Listen artwork loads up front, static radio skeleton (0.0.614)
+
+- `MediaArtwork` reads a new `MediaArtworkLoadingProvider` (`eager` | `lazy`, default `lazy`). `CardsRow` card rails and grids and the Listen sections set it to `eager`, so every cover on Listen starts loading on first paint instead of waiting for scroll; vertical list rows elsewhere stay lazy. Lazy images below the fold or past a horizontal rail's edge never fetched until scrolled, which left half the page blank after a reload.
+- `CardsRowItemMotion` no longer uses `layout` animation, so items stop flying around when the list fills in.
+- Radio row on Listen: skeleton cards and the filter placeholder are still (`Skeleton pulse={false}`), and the row waits for the curated presets and the Tahti station request before rendering, so the Tahti card is not inserted after the rest.

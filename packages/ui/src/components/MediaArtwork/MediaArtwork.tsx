@@ -38,6 +38,20 @@ const MediaArtworkDefaultContext = createContext<MediaArtworkDefaultSrc | null>(
 
 export const MediaArtworkDefaultProvider = MediaArtworkDefaultContext.Provider;
 
+export type MediaArtworkLoading = 'eager' | 'lazy';
+
+const MediaArtworkLoadingContext = createContext<MediaArtworkLoading>('lazy');
+
+/** Image loading for artwork under it. Card rails and grids use `eager`, so
+ * every card in a row fetches its cover at once instead of waiting to scroll
+ * into view; long vertical lists keep the `lazy` default. */
+export const MediaArtworkLoadingProvider = MediaArtworkLoadingContext.Provider;
+
+/** The image loading mode from the nearest `MediaArtworkLoadingProvider`. */
+export function useMediaArtworkLoading(): MediaArtworkLoading {
+  return useContext(MediaArtworkLoadingContext);
+}
+
 export type MediaArtworkRenditionWidth = 256 | 384 | 640 | 1280;
 
 /** Maps an image URL to a server-made smaller copy, or null when the URL has
@@ -246,6 +260,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   const [animating, setAnimating] = useState(false);
   const defaultSrcFor = useContext(MediaArtworkDefaultContext);
   const renditionFor = useContext(MediaArtworkRenditionContext);
+  const loading = useContext(MediaArtworkLoadingContext);
   const [failedSrcs, setFailedSrcs] = useState<readonly string[]>([]);
   useEffect(() => {
     setFailedSrcs((prev) => (prev.length === 0 ? prev : []));
@@ -434,6 +449,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
             enabled
             src={resolvedSrc}
             alt={alt ?? ''}
+            loading={loading}
             onError={onImageError}
             className="absolute inset-0"
             imgClassName={cn(
@@ -455,7 +471,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
           <img
             src={resolvedSrc}
             alt={alt ?? ''}
-            loading="lazy"
+            loading={loading}
             decoding="async"
             onError={onImageError}
             className={cn(

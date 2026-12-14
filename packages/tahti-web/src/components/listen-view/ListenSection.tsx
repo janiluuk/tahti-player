@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  MediaArtworkLoadingProvider,
   SectionTitle,
   Skeleton,
   type CardsRowBadgeColor,
@@ -33,6 +34,8 @@ export type ListenSectionProps = {
   actions?: ReactNode;
 
   skeleton?: ListenSectionSkeleton;
+  /** Keep the cards skeleton still instead of pulsing while loading. */
+  staticSkeleton?: boolean;
   /** The ready `CardsRow` will have enough items for its filter, which
    * wraps onto its own line under the title on phones: loading reserves
    * that line too. */
@@ -58,12 +61,19 @@ export function ListenSection({
   'data-testid': testId,
   actions,
   skeleton = 'cards',
+  staticSkeleton = false,
   expectFilter = false,
   children,
 }: ListenSectionProps) {
   const { t } = useTranslation(['web', 'listen']);
   if (status === 'ready' && !empty) {
-    return <ContentReveal>{children}</ContentReveal>;
+    return (
+      <ContentReveal>
+        <MediaArtworkLoadingProvider value="eager">
+          {children}
+        </MediaArtworkLoadingProvider>
+      </ContentReveal>
+    );
   }
   const heading = (
     <SectionTitle title={title} badge={badge} badgeColor={badgeColor} />
@@ -91,6 +101,7 @@ export function ListenSection({
           {status === 'loading' && expectFilter ? (
             <Skeleton
               data-testid="listen-section-filter-skeleton"
+              pulse={!staticSkeleton}
               className="h-10 basis-full rounded-md sm:hidden"
             />
           ) : null}
@@ -98,7 +109,7 @@ export function ListenSection({
       )}
       {status === 'loading' ? (
         skeleton === 'list' ? null : (
-          <CardsRowSkeleton chrome={false} cards={5} />
+          <CardsRowSkeleton chrome={false} cards={5} pulse={!staticSkeleton} />
         )
       ) : status === 'error' ? (
         <PageError

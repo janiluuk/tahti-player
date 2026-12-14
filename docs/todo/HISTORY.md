@@ -7653,3 +7653,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - Performance audit round 2 (`frontend-perf-audit-2.md`, partial): moved 156 groups (43.7 KB raw) out of `en_US.json` / `fi_FI.json` into lazy namespaces — added 22 groups (16.6 KB: `pageTour*`, `soulseekCard*`, `themeVisualization`, `hearthisCard*`, `oAuthServiceCard*`, `spotifyCard*`, `googleDriveImport*`, `dspUrlPasteCard`, `serverSetupHelp*`) to `settings`, 28 groups (10.2 KB: `duplicatesDialog*`, `trackOrganize*`, `playlistImport*`, `backupRestore*`, `playlistView*`, `localPlaylists*`) to `library`, and introduced a new lazy `channel` namespace (106 groups, 17.0 KB for `ChannelView`, `ArtistView`, `TrackDetailView`, `ModerateChannelView`, `EmbedChannelView`, `ChannelDesigner`, `ChannelSetupDialog`). Initial `/` JS dropped from 483.9 → 470.4 KB gzip (`languageStore` 124.5 → 110.3 KB gzip) and `DEFAULT_BUDGET_KB` tightened from 500 → 490 KB gzip.
 - Build hygiene: extracted leaf `packages/tahti-web/src/api/api-base.ts` so `fetch-api.ts`, `auth-session-client.ts`, and `http.ts` have no Rollup circular re-export warnings.
+
+## 2026-12-14 — Listen artwork loads on first paint & still radio skeleton (0.0.614)
+
+- Listen cards and track rows fetch their covers immediately instead of waiting for scroll (`MediaArtworkLoadingProvider` set to `eager` by `CardsRow` cards and Listen sections; vertical lists elsewhere stay lazy). `CardsRowItemMotion` drops its `layout` animation so items stop flying around during the initial fill.
+- Radio row on Listen uses still skeletons and waits for the Tahti station request before rendering, so no card is inserted late.
+

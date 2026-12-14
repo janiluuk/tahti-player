@@ -11,18 +11,23 @@ export type SkeletonProps = Omit<
   /** For `line`: how many bars to stack. The last one is shorter, like the
    * end of a paragraph. */
   lines?: number;
+  /** Pulse while loading (default). Pass `false` for a still placeholder. */
+  pulse?: boolean;
 };
 
 const PULSE = 'bg-background-input animate-pulse motion-reduce:animate-none';
+const STILL = 'bg-background-input';
 
 /** Placeholder shape shown while content loads. Hidden from assistive tech:
  * mark the loading region itself with `aria-busy` and a label. */
 export const Skeleton: FC<SkeletonProps> = ({
   shape = 'block',
   lines = 1,
+  pulse = true,
   className,
   ...rest
 }) => {
+  const surface = pulse ? PULSE : STILL;
   if (shape === 'line' && lines > 1) {
     return (
       <div
@@ -36,7 +41,7 @@ export const Skeleton: FC<SkeletonProps> = ({
           <div
             key={index}
             className={cn(
-              PULSE,
+              surface,
               'h-3 rounded-full',
               index === lines - 1 ? 'w-3/5' : 'w-full',
             )}
@@ -51,7 +56,7 @@ export const Skeleton: FC<SkeletonProps> = ({
       data-testid="skeleton"
       data-shape={shape}
       className={cn(
-        PULSE,
+        surface,
         shape === 'line' ? 'h-3 w-full rounded-full' : 'rounded-card',
         className,
       )}
