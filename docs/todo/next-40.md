@@ -17,7 +17,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Image renditions
 
-14. [ ] [Keep originals for re-cropping](image-original-recrop.md) — partial, build.
+14. [ ] [Keep originals for re-cropping](HISTORY.md) — partial, build.
 15. [x] Image renditions: deploy and drain watch — last run left 101 of 200-per-night (2026-12-12, next-50u; folded, next run clears it).
 
 ## 3D visualizers
@@ -28,7 +28,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Desktop library
 
-22. [ ] [Queue: real windowing above 100 items](library-queue-windowing.md) — partial, verify (trace in the desktop app).
+22. [ ] [Queue: real windowing above 100 items](HISTORY.md) — partial, verify (trace in the desktop app).
 23. [ ] [Desktop library on Windows and macOS](library-platform-validation.md) — blocked, verify.
 24. [ ] [Smart playlists on a real 10k+ library](library-smart-playlists-real-check.md) — blocked, verify.
 26. [ ] [Desktop release-build performance baseline](desktop-release-baseline.md) — blocked, verify.
@@ -44,14 +44,14 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 31. [ ] [Release Player: one real tag run](release-player-tag-run.md) — blocked, ops.
 32. [x] Snap build check — folded into HISTORY 2026-12-03.
 34. [x] CI: watch runs with vitest isolate:false — folded 2026-12-06 (shuffle fixes + `check ci-master`)
-35. [ ] [CI: journeys in their own workflow](ci-journeys-own-workflow.md) — open, decision.
+35. [ ] [CI: journeys in their own workflow](HISTORY.md) — open, decision.
 
 ## Listening party
 
-36. [x] [Listening party: does party listening count?](listening-party-stats-decision.md) — decided 2026-12-03: stays ignored (DECISIONS).
+36. [x] [Listening party: does party listening count?](HISTORY.md) — decided 2026-12-03: stays ignored (DECISIONS).
 38. [ ] [Listening party: verify against the real API](listening-party-real-api-verify.md) — blocked, verify.
 
 ## Launch and hardening
 
 39. [ ] [Real screen-reader pass on listen and studio](screen-reader-pass.md) — blocked, verify.
-40. [ ] [Beta content cleanup](beta-content-cleanup.md) — open, ops.
+40. [ ] [Beta content cleanup](HISTORY.md) — open, ops.

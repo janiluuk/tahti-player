@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Slice 27 of [next-40.md](next-40.md). Kind: verify. Parent: [desktop-ui-slowness.md](desktop-ui-slowness.md).
+Slice 27 of [next-40.md](next-40.md). Kind: verify. Parent: [desktop-ui-slowness.md](HISTORY.md).
 
 Release vs debug, active theme, other laggy views.
 

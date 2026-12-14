@@ -69,7 +69,7 @@ Done outside the app (a throwaway page plus a Playwright runner; no code in the 
 ## Related
 
 - The existing player visualizers live in `packages/tahti-web/src/components/ChannelVisualizer.tsx` and `AudioEngine.tsx`.
-- [`audio-editor-waveform-screenshot.md`](audio-editor-waveform-screenshot.md) covers the audio editor, which is a separate feature.
+- [`audio-editor-waveform-screenshot.md`](HISTORY.md) covers the audio editor, which is a separate feature.
 
 ## Decision (user, 2026-12-05)
 

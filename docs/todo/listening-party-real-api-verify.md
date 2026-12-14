@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Slice 38 of [next-40.md](next-40.md). Kind: verify. Parent: [listening-party.md](listening-party.md).
+Slice 38 of [next-40.md](next-40.md). Kind: verify. Parent: [listening-party.md](HISTORY.md).
 
 Party page in every state and a real late join.
 

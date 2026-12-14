@@ -3367,7 +3367,10 @@
       "logIn": "Log in",
       "join": "Join",
       "thanksForSubscribing": "Thanks for subscribing!",
-      "checkoutCancelled": "Checkout cancelled"
+      "checkoutCancelled": "Checkout cancelled",
+      "billingTerms": "Billed monthly through Stripe until you cancel. Cancel any time in Settings → Account → Subs & purchases; your fan access lasts to the end of the month you paid for.",
+      "immediateStartConsent": "Start my fan access now. I understand that this ends my 14-day right to withdraw from the subscription.",
+      "termsLink": "Terms of use"
     },
     "venueDetailView": {
       "browseVenues": "Browse venues",

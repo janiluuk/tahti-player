@@ -2,7 +2,7 @@
 
 **Status:** open
 
-Slice 7 of the next-50 queue. Parent: [`help-pages-finnish-redesign.md`](help-pages-finnish-redesign.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
+Slice 7 of the next-50 queue. Parent: [`help-pages-finnish-redesign.md`](HISTORY.md). Checking this off does not close the parent; fold the parent when its own leftover is gone.
 
 ## Goal
 
