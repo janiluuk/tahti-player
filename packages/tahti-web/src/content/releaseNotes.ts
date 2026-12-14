@@ -46,7 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
-          'NRJ and Radio Nova station pages now list the shows coming up next with their times too, from the stations’ own schedule.',
+          'NRJ, Radio Nova, Radio Rock and Radio Suomipop station pages now list the shows coming up next with their times too, from the stations’ own schedules.',
           'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',
           'About Tahti and How Tahti works read in Finnish when the app is in Finnish, as do the about and legal links at the bottom of those pages.',
