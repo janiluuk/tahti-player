@@ -43,6 +43,38 @@ describe('PrivacyView', () => {
     expect(body.textContent).toContain('deleted when that session ends');
   });
 
+  it('lists every cookie and the download ID kept in the browser', async () => {
+    const router = createRouter({
+      routeTree: createRootRoute({ component: PrivacyView }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+    expect(screen.getByText('Cookies and browser storage')).toBeTruthy();
+    for (const name of [
+      'tahti_session',
+      'tahti_refresh',
+      'tahti_csrf',
+      'tahti_listener_fp',
+    ]) {
+      expect(screen.getByText(name)).toBeTruthy();
+    }
+  });
+
+  it('names hCaptcha among the services that receive data', async () => {
+    const router = createRouter({
+      routeTree: createRootRoute({ component: PrivacyView }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+    const item = screen.getByText('hCaptcha').closest('li');
+    expect(item?.textContent).toContain('sign-in, sign-up');
+    expect(item?.textContent).toContain('IP address and browser details');
+  });
+
   it('says where to download your data and what the export holds', async () => {
     const router = createRouter({
       routeTree: createRootRoute({ component: PrivacyView }),

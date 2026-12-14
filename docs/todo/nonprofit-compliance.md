@@ -1,6 +1,6 @@
 # Nonprofit and legal compliance gaps (Finland)
 
-**Status:** open
+**Status:** partial
 
 Audit of what the public app and repo say about Tahti ry against Finnish and EU requirements for a nonprofit association that runs a paid consumer service with personal data. **Not legal advice.** Each law reference below is a pointer to verify with a Finnish lawyer or accountant before we rely on it. Items marked **decision** need the board, not a code change.
 
@@ -20,13 +20,13 @@ Audit of what the public app and repo say about Tahti ry against Finnish and EU 
 
 ## Privacy (GDPR and Finnish data protection law)
 
-- [ ] **hCaptcha is not disclosed.** It runs on the sign-in and sign-up dialog (`AuthDialog.tsx`) and in chat join (deploy config `VITE_HCAPTCHA_SITEKEY`). `PrivacyView.tsx` lists only Stripe, Hetzner/UpCloud and Revelator. Add hCaptcha with its purpose and legal basis.
+- [x] (Next 100s: listed under "Who we share data with" with what it sees and where it runs) **hCaptcha is not disclosed.** It runs on the sign-in and sign-up dialog (`AuthDialog.tsx`) and in chat join (deploy config `VITE_HCAPTCHA_SITEKEY`). `PrivacyView.tsx` lists only Stripe, Hetzner/UpCloud and Revelator. Add hCaptcha with its purpose and legal basis.
 - [ ] **Transfer statement is probably wrong.** `PrivacyView.tsx` says data is not transferred outside the EU/EEA without SCCs. Stripe and hCaptcha may transfer data to the US. Check each processor's transfer mechanism and state it accurately.
 - [ ] **Legal basis per purpose.** Article 13(1)(c) requires a legal basis for each purpose. The privacy page gives purposes but no legal basis. Add one per row (contract, legitimate interest, consent).
-- [ ] **Cookies and local storage.** The page says there is "one session cookie" and no analytics. Audit every `localStorage`, `sessionStorage`, IndexedDB and Cache API use (e.g. `packages/tahti-web/src/api/getCache.ts`) and decide which need consent under the Finnish electronic communications act (viestintälaki, section 205, verify). Update the cookie section to match what is actually stored.
+- [x] (Next 100s: audit found three cookies (`tahti_session`, `tahti_refresh`, `tahti_csrf`), local-storage settings and page copies, and one random download ID `tahti_listener_fp` stored server-side only as a daily-salted hash; no IndexedDB or Cache API outside the mock app. The page section is now "Cookies and browser storage") **Cookies and local storage.** The page says there is "one session cookie" and no analytics. Audit every `localStorage`, `sessionStorage`, IndexedDB and Cache API use (e.g. `packages/tahti-web/src/api/getCache.ts`) and decide which need consent under the Finnish electronic communications act (viestintälaki, section 205, verify). Update the cookie section to match what is actually stored.
 - [ ] **Newsletter email consent** (artist-run lists, `PrivacyView.tsx` "Newsletter"). Confirm the opt-in and unsubscribe rules for direct marketing under the electronic communications act and what Tahti does as processor for those lists.
 - [ ] **Processor agreements and records.** Confirm Article 28 data processing agreements with Stripe, Hetzner, UpCloud, Revelator, hCaptcha and any email provider. Keep an Article 30 record of processing.
-- [ ] **Retention checks.** The page promises 30-day retention for server access logs and deletion of session IP data when the session ends. Confirm both are enforced by a job or config, not only by policy.
+- [x] (Next 100s: `auth-row-retention` now clears a session's IP and country the moment no refresh token can revive it (before, they waited out the 7-day grace with the row); Caddy access logs get `roll_keep_for 720h`. Left: Docker json-file logs are size-capped (5 × 20 MB) and Loki retention on vimage6 is unchecked) **Retention checks.** The page promises 30-day retention for server access logs and deletion of session IP data when the session ends. Confirm both are enforced by a job or config, not only by policy.
 
 ## Accessibility
 
@@ -38,7 +38,7 @@ Audit of what the public app and repo say about Tahti ry against Finnish and EU 
 
 ## Repo hygiene (no law, but expected)
 
-- [ ] Add `SECURITY.md` with a private vulnerability reporting channel.
+- [x] (Next 100s: both repos, reporting to tech@tahti.live. GitHub private vulnerability reporting is off on both repos; turning it on is the owner's call) Add `SECURITY.md` with a private vulnerability reporting channel.
 - [ ] Add a code of conduct or link the community guidelines (`GuidelinesBanner`, `/guidelines`) from `CONTRIBUTING`.
 - [x] README "Legal and governance" section linking the public documents (added with this todo).
 
