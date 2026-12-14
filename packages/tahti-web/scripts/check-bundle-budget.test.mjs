@@ -33,7 +33,7 @@ describe('check-bundle-budget', () => {
   });
 
   it('keeps the gzip budget slightly above the measured initial total', () => {
-    expect(DEFAULT_BUDGET_KB).toBeGreaterThan(450);
-    expect(DEFAULT_BUDGET_KB).toBeLessThanOrEqual(480);
+    expect(DEFAULT_BUDGET_KB).toBeGreaterThan(430);
+    expect(DEFAULT_BUDGET_KB).toBeLessThanOrEqual(460);
   });
 });
