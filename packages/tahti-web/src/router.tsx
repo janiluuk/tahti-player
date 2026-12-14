@@ -481,7 +481,10 @@ function viewTransitionTypesSupported(): boolean {
  * rejects its `ready` and `finished` promises; nothing awaits them, so they
  * would surface as page errors. */
 function quietSkippedViewTransitions(): boolean {
-  if (!viewTransitionTypesSupported()) {
+  if (
+    !viewTransitionTypesSupported() ||
+    typeof document.startViewTransition !== 'function'
+  ) {
     return false;
   }
   const start = document.startViewTransition.bind(document);
