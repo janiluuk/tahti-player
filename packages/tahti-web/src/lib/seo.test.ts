@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { applyLocale } from './locale';
 import {
+  canonicalUrlFor,
   DEFAULT_OG_IMAGE,
   metadataForPath,
   musicGroupJsonLd,
@@ -243,5 +244,36 @@ describe('metadataForPath radio description in Finnish', () => {
     } finally {
       await applyLocale('en_US');
     }
+  });
+});
+
+describe('canonicalUrlFor', () => {
+  const apex = { origin: 'https://tahti.live', hostname: 'tahti.live' };
+
+  it('points an artist profile on tahti.live at the artist subdomain', () => {
+    expect(canonicalUrlFor('/u/Anna-Virtanen', apex)).toBe(
+      'https://anna-virtanen.tahti.live/',
+    );
+    expect(
+      canonicalUrlFor('/u/anna/', {
+        origin: 'https://www.tahti.live',
+        hostname: 'www.tahti.live',
+      }),
+    ).toBe('https://anna.tahti.live/');
+  });
+
+  it('keeps every other page, and other hosts, on their own address', () => {
+    expect(canonicalUrlFor('/u/anna/c/set', apex)).toBe(
+      'https://tahti.live/u/anna/c/set',
+    );
+    expect(canonicalUrlFor('/discover', apex)).toBe(
+      'https://tahti.live/discover',
+    );
+    expect(
+      canonicalUrlFor('/u/anna', {
+        origin: 'https://beta.tahti.live',
+        hostname: 'beta.tahti.live',
+      }),
+    ).toBe('https://beta.tahti.live/u/anna');
   });
 });

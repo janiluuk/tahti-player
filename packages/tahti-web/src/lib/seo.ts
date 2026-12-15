@@ -338,8 +338,23 @@ function setJsonLd(data: Record<string, unknown> | null | undefined): void {
   }
 }
 
+/** The address search engines should index for a page. An artist's
+ * profile on tahti.live (`/u/name`) is the same page as `name.tahti.live`,
+ * which the crawler pages also name as canonical. */
+export function canonicalUrlFor(
+  pathname: string,
+  location: { origin: string; hostname: string },
+): string {
+  const host = location.hostname.toLowerCase();
+  const profile = /^\/u\/([a-z0-9-]+)\/?$/i.exec(pathname);
+  if (profile && (host === 'tahti.live' || host === 'www.tahti.live')) {
+    return `https://${profile[1]!.toLowerCase()}.tahti.live/`;
+  }
+  return new URL(pathname, location.origin).toString();
+}
+
 function applyMetadata(pathname: string, metadata: RouteMetadata): void {
-  const canonicalUrl = new URL(pathname, window.location.origin).toString();
+  const canonicalUrl = canonicalUrlFor(pathname, window.location);
   const image = metadata.image ?? DEFAULT_OG_IMAGE;
   document.title = playbackTitle ?? metadata.title;
   document.head

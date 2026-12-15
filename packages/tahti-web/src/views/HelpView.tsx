@@ -46,7 +46,7 @@ import { ContentLanguageToggle } from '../components/ContentLanguageToggle';
 import { HelpKeyboardShortcuts } from '../components/HelpKeyboardShortcuts';
 import { HelpLineLinks } from '../components/HelpLineLinks';
 import { HelpLinkCard } from '../components/HelpLinkCard';
-import { HelpScreens } from '../components/HelpScreens';
+import { HelpSectionScreens } from '../components/HelpScreens';
 import { PageFrame, PageHeader } from '../components/PageHeader';
 import { PageEmpty } from '../components/PageStates';
 import { SupportCenter } from '../components/SupportCenter';
@@ -540,8 +540,6 @@ export function HelpArticleView({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <HelpScreens slug={slug} />
-
       <div className="grid min-w-0 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="h-fit lg:sticky lg:top-4">
           <Box variant="tertiary" shadow="default" className="flex-col gap-3">
@@ -657,6 +655,7 @@ export function HelpArticleView({ slug }: { slug: string }) {
                       </DataTable>
                     </HorizontalScroll>
                   ) : null}
+                  <HelpSectionScreens slug={slug} section={index} />
                 </Box>
               ))
             )}

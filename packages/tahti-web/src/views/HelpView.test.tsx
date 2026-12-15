@@ -61,13 +61,16 @@ describe('HelpView', () => {
     expect(screen.queryByRole('link', { name: /Artist guide/ })).toBeNull();
   });
 
-  it('shows recent screenshots that open the pages a guide covers', async () => {
+  it('shows each screenshot inside the guide section it illustrates', async () => {
     await renderWith(() => <HelpArticleView slug="broadcast" />);
     const links = screen.getAllByTestId('help-screen-link');
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/studio/broadcast',
       '/studio/go-live',
     ]);
+    expect(links[0]!.closest('#section-1')).not.toBeNull();
+    expect(links[1]!.closest('#section-4')).not.toBeNull();
+    expect(screen.queryByTestId('help-screens')).toBeNull();
     expect(
       screen.getByRole('img', { name: 'Screenshot of /studio/broadcast' }),
     ).toHaveAttribute('src', '/help-screens/broadcast-1.jpg');
