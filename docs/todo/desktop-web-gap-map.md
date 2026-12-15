@@ -27,7 +27,7 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 ### Bridgeable on Web (product/UX parity gaps)
 - [ ] **Web DJ / catalog tools for cloud & Studio tracks**: BPM/key/loudness analysis, hot cues, memory cues, beatgrid/first-beat editor, mixable-tracks matcher, and smart playlists (`HotCuePads`, `MemoryCueList`, `FirstBeatEditor`, `MixableTracksSection`, `SmartPlaylists`) currently gate on `getNativeLibrary()?.analysis` and only work on desktop local files. Decide which ones should also work on cloud/Studio tracks in the browser.
 - [ ] **Playlist import/export on Web**: M3U export/import and iTunes/Rekordbox/Traktor/Serato/Engine XML/DB imports are desktop-only. A browser-side M3U / XML file-upload importer could populate Tahti cloud playlists on web.
-- [ ] **Web PWA installability & offline shell**: Web has no Web App Manifest or service worker, so mobile/desktop browser users cannot install Tahti as a standalone app or open cached shell UI offline.
+- [ ] **Web offline listening**: the web app installs (192/512/maskable icons) and shows an offline page when a load fails (2026-12-15); it does not cache the app or music for offline use.
 - [ ] **Clearer web discoverability of desktop-only features**: On web, `/library/local` silently redirects to `/library/favorites` and desktop integrations disappear from Settings without explaining what the desktop app adds. Decide if a subtle "Get the desktop app" note belongs in Library → Files / Settings → Integrations.
 
 ---

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.643',
+    version: '0.0.644',
     sections: [
       {
         id: 'listen',
@@ -240,6 +240,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'Add Tahti to your phone’s home screen or install it as a desktop app straight from the browser, with a proper Tahti icon, and when the connection drops you get a clear “You’re offline” page with a Try again button instead of the browser’s error.',
           'Subscribing to an artist now says up front how billing and cancelling work, and asks you to confirm that fan access starts right away, as consumer law requires.',
           'Terms of service and the privacy policy read in Finnish when the app is in Finnish, and the privacy policy now says on what legal basis each kind of data is used and how payments and the bot check may reach the United States.',
           'The privacy page now names every cookie and what the app keeps in your browser, lists hCaptcha among the services that see your sign-in, and the IP address and country of a sign-in really are cleared the moment that session ends.',

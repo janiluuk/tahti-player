@@ -4,6 +4,7 @@ import '@tahti-player/ui';
 import './styles.css';
 
 import { applySubdomainEntry } from './lib/channelSubdomain';
+import { registerServiceWorker } from './lib/registerServiceWorker';
 
 applySubdomainEntry(window);
 
@@ -19,6 +20,7 @@ const [{ mountTahtiApp }] = await Promise.all([
   ),
 ]);
 void mountTahtiApp(el);
+registerServiceWorker(window, import.meta.env.MODE);
 
 // Both conditions are build-time constants, so production builds drop the
 // hooks module entirely.

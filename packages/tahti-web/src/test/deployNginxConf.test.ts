@@ -46,9 +46,9 @@ describe('deploy/nginx.conf', () => {
     );
   });
 
-  it('sends the one shared CSP from the server block and index.html', () => {
+  it('sends the one shared CSP from the server block, index.html and the service worker', () => {
     const cspHeaders = conf.match(/add_header Content-Security-Policy .*;/g);
-    expect(cspHeaders?.filter((h) => h.includes('$tahti_csp'))).toHaveLength(2);
+    expect(cspHeaders?.filter((h) => h.includes('$tahti_csp'))).toHaveLength(3);
     expect(locationBlock('= /index.html')).toContain(
       'add_header Content-Security-Policy $tahti_csp always;',
     );
@@ -60,6 +60,7 @@ describe('deploy/nginx.conf', () => {
       '= /index.html',
       '^~ /assets/',
       '= /theme-boot.js',
+      '= /sw.js',
       '~* \\.(?:svg|png|jpe?g|webp|ico)$',
       '~ "^/widget-sandbox/([0-9a-f]{64})/?$"',
     ]) {
@@ -67,6 +68,12 @@ describe('deploy/nginx.conf', () => {
       expect(block, selector).toContain('X-Content-Type-Options "nosniff"');
       expect(block, selector).toContain('Referrer-Policy');
     }
+  });
+
+  it('never lets a browser cache the service worker', () => {
+    expect(locationBlock('= /sw.js')).toContain(
+      'add_header Cache-Control "no-cache, must-revalidate" always;',
+    );
   });
 
   it('lets the SPA frame the widget sandbox on the apex and channel hosts', () => {
