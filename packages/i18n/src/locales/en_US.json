@@ -3789,7 +3789,13 @@
       "opensInNewTab": "(opens in a new tab)",
       "notifications": "Notifications",
       "playOrShiftQueue": "{{play}} · Shift+click to queue",
-      "aboutNamed": "About {{name}}"
+      "aboutNamed": "About {{name}}",
+      "itemSize": "Item size",
+      "itemSizeList": "List",
+      "itemSizeSmall": "Small cards",
+      "itemSizeCards": "Cards",
+      "itemSizeLarge": "Large cards",
+      "itemSizeFull": "Full width"
     },
     "ledgerCategory": {
       "REVENUE_SUBSCRIPTION": "Membership and fan subscriptions",

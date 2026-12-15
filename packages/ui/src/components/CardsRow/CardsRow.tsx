@@ -1,12 +1,12 @@
 import isEmpty from 'lodash-es/isEmpty';
+import { ChevronLeft, ChevronRight, Filter } from 'lucide-react';
 import {
-  ChevronLeft,
-  ChevronRight,
-  Filter,
-  ZoomIn,
-  ZoomOut,
-} from 'lucide-react';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 
 import { useExitingItems } from '../../hooks/useExitingItems';
 import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
@@ -25,6 +25,13 @@ import {
 } from '../TrackTable/utils/rowClass';
 import { useUiLabels } from '../UiLabels';
 import { CardsRowItemMotion } from './CardsRowItemMotion';
+import {
+  CARDS_ROW_SIZE_STEPS,
+  setCardsRowSize,
+  sizeForLayout,
+  useSavedCardsRowSize,
+} from './cardsRowSize';
+import { CardsRowSizeControl } from './CardsRowSizeControl';
 import { useCardsRow } from './useCardsRow';
 
 const CARD_EXIT_MS = 150;
@@ -66,8 +73,6 @@ export type CardsRowBadgeColor =
  * `full`: tiles as wide as the column, to browse the artwork. */
 export type CardsRowLayout = 'list' | 'cards' | 'full';
 
-const LAYOUT_ORDER: readonly CardsRowLayout[] = ['list', 'cards', 'full'];
-
 const MOBILE_QUERY = '(max-width: 767px)';
 
 function ListItemBody({ item }: { item: CardsRowItem }) {
@@ -104,7 +109,7 @@ function usePrefersListOnMobile(): boolean {
 }
 
 const OFFSCREEN_CARD_CLASS =
-  'shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]';
+  'shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]';
 
 export type CardsRowProps<T extends CardsRowItem = CardsRowItem> = {
   title: string;
@@ -167,7 +172,19 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   const [internalLayout, setInternalLayout] =
     useState<CardsRowLayout>(uncontrolledDefault);
   const controlled = layoutProp !== undefined;
-  const layout = controlled ? layoutProp : internalLayout;
+  const savedSize = useSavedCardsRowSize();
+  const followSaved =
+    !controlled && allowListToggle && !wrap && savedSize != null;
+  const layout = controlled
+    ? layoutProp
+    : followSaved && !prefersListOnMobile
+      ? CARDS_ROW_SIZE_STEPS[savedSize].layout
+      : internalLayout;
+  const size =
+    !controlled && followSaved && !prefersListOnMobile
+      ? savedSize
+      : sizeForLayout(layout, savedSize);
+  const cardRem = CARDS_ROW_SIZE_STEPS[size]?.cardRem ?? 11.5;
 
   useEffect(() => {
     if (controlled || defaultLayout !== undefined) {
@@ -181,6 +198,17 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
       setInternalLayout(next);
     }
     onLayoutChange?.(next);
+  };
+
+  const setSize = (next: number) => {
+    const step = CARDS_ROW_SIZE_STEPS[next];
+    if (!step) {
+      return;
+    }
+    setCardsRowSize(next);
+    if (step.layout !== layout) {
+      setLayout(step.layout);
+    }
   };
 
   const {
@@ -203,14 +231,6 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   }, [filteredItems]);
 
   const uiLabels = useUiLabels();
-  const layoutLabels: Record<CardsRowLayout, string> = {
-    list: labels.showAsList ?? 'Show as list',
-    cards: labels.showAsCards ?? 'Show as cards',
-    full: labels.showAsFull ?? 'Show full artwork',
-  };
-  const layoutIndex = LAYOUT_ORDER.indexOf(layout);
-  const smallerLayout = LAYOUT_ORDER[layoutIndex - 1];
-  const largerLayout = LAYOUT_ORDER[layoutIndex + 1];
   const isList = layout === 'list' && !wrap;
   const isFull = layout === 'full' || wrap;
   const showScroll = overflowing && layout === 'cards' && !wrap;
@@ -318,39 +338,15 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
           ) : null}
           {allowListToggle && !wrap ? (
             <div
-              className="hidden shrink-0 items-center gap-2 sm:flex"
+              className="hidden shrink-0 items-center sm:flex"
               data-testid="cards-row-zoom"
             >
-              <Tooltip
-                content={layoutLabels[smallerLayout ?? layout]}
-                side="top"
-              >
-                <Button
-                  data-testid="cards-row-zoom-out"
-                  size="icon-sm"
-                  variant="secondary"
-                  disabled={!smallerLayout}
-                  aria-label={layoutLabels[smallerLayout ?? layout]}
-                  onClick={() => smallerLayout && setLayout(smallerLayout)}
-                >
-                  <ZoomOut size={16} aria-hidden />
-                </Button>
-              </Tooltip>
-              <Tooltip
-                content={layoutLabels[largerLayout ?? layout]}
-                side="top"
-              >
-                <Button
-                  data-testid="cards-row-zoom-in"
-                  size="icon-sm"
-                  variant="secondary"
-                  disabled={!largerLayout}
-                  aria-label={layoutLabels[largerLayout ?? layout]}
-                  onClick={() => largerLayout && setLayout(largerLayout)}
-                >
-                  <ZoomIn size={16} aria-hidden />
-                </Button>
-              </Tooltip>
+              <CardsRowSizeControl
+                size={size}
+                onSizeChange={setSize}
+                label={uiLabels.itemSize}
+                stepLabels={uiLabels.itemSizeSteps}
+              />
             </div>
           ) : null}
         </div>
@@ -460,7 +456,13 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
         <div
           ref={scrollContainerRef}
           className="scrollbar-hide flex gap-2 overflow-x-auto overflow-y-visible [scroll-behavior:smooth] pr-1 pb-2"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          style={
+            {
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              '--card-row-width': `${cardRem}rem`,
+            } as CSSProperties
+          }
         >
           {rows.map(({ item, exiting }) =>
             renderItem ? (

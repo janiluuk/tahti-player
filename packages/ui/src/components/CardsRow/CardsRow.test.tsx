@@ -1,7 +1,27 @@
-import { screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { CardsRowWrapper as Wrapper } from './CardsRow.test-wrapper';
+
+function wheel(deltaY: number, times: number) {
+  for (let i = 0; i < times; i += 1) {
+    act(() => {
+      fireEvent.wheel(screen.getByTestId('cards-row-size'), { deltaY });
+    });
+  }
+}
+const grow = (times: number) => wheel(-100, times);
+const shrink = (times: number) => wheel(100, times);
+
+beforeEach(() => {
+  window.localStorage.removeItem('tahti.cardsRow.size');
+});
 
 describe('CardsRow', () => {
   beforeEach(() => {
@@ -134,7 +154,7 @@ describe('CardsRow', () => {
 
     expect(screen.queryByTestId('cards-row-filter')).toBeNull();
     expect(screen.getByTestId('cards-row-scroll-left')).toBeInTheDocument();
-    await userEvent.click(screen.getByTestId('cards-row-zoom-out'));
+    shrink(2);
     expect(Wrapper.container).toHaveAttribute('data-layout', 'list');
     expect(screen.queryByTestId('cards-row-filter')).toBeNull();
   });
@@ -165,24 +185,37 @@ describe('CardsRow', () => {
     expect(screen.getByTestId('cards-row-filter')).toBeInTheDocument();
   });
 
-  it('zooms between list, cards and full artwork, greying out the ends', async () => {
+  it('opens an item size slider from one button and steps through the sizes', async () => {
     Wrapper.mount({ defaultLayout: 'cards' });
-    const zoomIn = () => screen.getByTestId('cards-row-zoom-in');
-    const zoomOut = () => screen.getByTestId('cards-row-zoom-out');
-
-    expect(Wrapper.container).toHaveAttribute('data-layout', 'cards');
-    expect(zoomIn()).toHaveAccessibleName('Show full artwork');
-    expect(zoomOut()).toHaveAccessibleName('Show as list');
-    await userEvent.click(zoomIn());
+    const button = screen.getByTestId('cards-row-size');
+    expect(button).toHaveAccessibleName('Item size: Cards');
+    await userEvent.click(button);
+    expect(await screen.findByTestId('cards-row-size-panel')).toBeTruthy();
+    grow(2);
     expect(Wrapper.container).toHaveAttribute('data-layout', 'full');
     expect(screen.getByTestId('cards-row-full')).toBeInTheDocument();
-    expect(zoomIn()).toBeDisabled();
-    await userEvent.click(zoomOut());
-    await userEvent.click(zoomOut());
+    shrink(4);
     expect(Wrapper.container).toHaveAttribute('data-layout', 'list');
     expect(screen.getByTestId('cards-row-list')).toBeInTheDocument();
-    expect(zoomOut()).toBeDisabled();
-    expect(zoomIn()).toBeEnabled();
+    shrink(1);
+    expect(Wrapper.container).toHaveAttribute('data-layout', 'list');
+  });
+
+  it('remembers the chosen size and changes the card width', () => {
+    Wrapper.mount({ defaultLayout: 'cards' });
+    grow(1);
+    expect(window.localStorage.getItem('tahti.cardsRow.size')).toBe('3');
+    const card = screen.getAllByTestId('card')[0]!;
+    expect(
+      getComputedStyle(card.closest('.scrollbar-hide')!).getPropertyValue(
+        '--card-row-width',
+      ),
+    ).toBe('14.5rem');
+    cleanup();
+    Wrapper.mount();
+    expect(screen.getByTestId('cards-row-size')).toHaveAccessibleName(
+      'Item size: Large cards',
+    );
   });
 });
 
@@ -257,8 +290,8 @@ describe('CardsRow with custom cards', () => {
   });
 
   it('draws list rows with the TrackTable stripes and dividers', async () => {
-    Wrapper.mount();
-    await userEvent.click(screen.getByTestId('cards-row-zoom-out'));
+    Wrapper.mount({ defaultLayout: 'cards' });
+    shrink(2);
     const rows = screen.getByTestId('cards-row-list').querySelectorAll('li');
     expect(rows[0].className).toMatch(/bg-background-secondary/);
     expect(rows[1].className).toMatch(/(^| )bg-background( |$)/);

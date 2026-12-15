@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, within } from 'storybook/test';
 
 import { Card, CardsRow } from '@tahti-player/ui';
 
@@ -11,12 +11,22 @@ const meta = {
     docs: {
       description: {
         component:
-          'Horizontally scrolling card row (Listen rails, radio presets). Toolbar icon toggles cards ↔ compact list; phones default to list. `badgeColor` keys the title pill (live = green, radio = cyan, history = yellow). Missing states: per-item overlay/actions slot on the default Card path.',
+          'Horizontally scrolling card row (Listen rails, radio presets). One size button opens a slider (list, three card sizes, full artwork); the wheel steps it and the choice is remembered; phones default to list. `badgeColor` keys the title pill (live = green, radio = cyan, history = yellow). Missing states: per-item overlay/actions slot on the default Card path.',
       },
     },
   },
   tags: ['autodocs'],
+  beforeEach: () => {
+    window.localStorage.removeItem('tahti.cardsRow.size');
+  },
 } satisfies Meta<typeof CardsRow>;
+
+const stepSize = (canvasElement: HTMLElement, steps: number) => {
+  const button = within(canvasElement).getByTestId('cards-row-size');
+  for (let i = 0; i < Math.abs(steps); i += 1) {
+    fireEvent.wheel(button, { deltaY: steps > 0 ? -100 : 100 });
+  }
+};
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -120,7 +130,7 @@ export const MobileView: Story = {
       'list',
     );
     await expect(canvas.getByTestId('cards-row-list')).toBeVisible();
-    await userEvent.click(canvas.getByTestId('cards-row-zoom-in'));
+    stepSize(canvasElement, 1);
     await expect(canvas.getByTestId('cards-row')).toHaveAttribute(
       'data-layout',
       'cards',
@@ -176,7 +186,7 @@ export const ShortRowNoFilter: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByTestId('cards-row-filter')).toBeNull();
-    await userEvent.click(canvas.getByTestId('cards-row-zoom-in'));
+    stepSize(canvasElement, 1);
     await expect(canvas.queryByTestId('cards-row-filter')).toBeNull();
   },
 };
@@ -240,9 +250,10 @@ export const TahtiRadioRow: Story = {
   },
 };
 
-/** The size button cycles cards → full artwork → list; full artwork stretches
- * each tile to the column so phones show one big cover per row. */
-export const FullArtwork: Story = {
+/** One size button opens a slider from a list through three card sizes to
+ * full artwork, which stretches each tile to the column. The mouse wheel
+ * steps it too, and the choice is remembered for every row. */
+export const ItemSizeSlider: Story = {
   args: {
     title: 'Top Albums',
     items,
@@ -251,19 +262,21 @@ export const FullArtwork: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Show full artwork' }),
-    );
+    const button = canvas.getByTestId('cards-row-size');
+    await expect(button).toHaveAccessibleName('Item size: Cards');
+    await userEvent.click(button);
+    await expect(
+      within(document.body).getByTestId('cards-row-size-panel'),
+    ).toBeVisible();
+    stepSize(canvasElement, 2);
     await expect(canvas.getByTestId('cards-row')).toHaveAttribute(
       'data-layout',
       'full',
     );
     await expect(canvas.getByTestId('cards-row-full')).toBeInTheDocument();
-    await expect(canvas.getByTestId('cards-row-zoom-in')).toBeDisabled();
-    await userEvent.click(canvas.getByTestId('cards-row-zoom-out'));
-    await userEvent.click(canvas.getByRole('button', { name: 'Show as list' }));
+    stepSize(canvasElement, -4);
     await expect(canvas.getByTestId('cards-row-list')).toBeInTheDocument();
-    await expect(canvas.getByTestId('cards-row-zoom-out')).toBeDisabled();
+    await expect(window.localStorage.getItem('tahti.cardsRow.size')).toBe('0');
   },
 };
 

@@ -3789,7 +3789,13 @@
       "opensInNewTab": "(avautuu uuteen välilehteen)",
       "notifications": "Ilmoitukset",
       "playOrShiftQueue": "{{play}} · Vaihto+napsautus lisää jonoon",
-      "aboutNamed": "Tietoa: {{name}}"
+      "aboutNamed": "Tietoa: {{name}}",
+      "itemSize": "Kohteiden koko",
+      "itemSizeList": "Lista",
+      "itemSizeSmall": "Pienet kortit",
+      "itemSizeCards": "Kortit",
+      "itemSizeLarge": "Isot kortit",
+      "itemSizeFull": "Koko leveys"
     },
     "ledgerCategory": {
       "REVENUE_SUBSCRIPTION": "Jäsen- ja fanitilaukset",
