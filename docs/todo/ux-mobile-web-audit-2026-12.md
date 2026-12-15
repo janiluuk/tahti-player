@@ -26,7 +26,7 @@ Measured on `390×844` mobile viewport:
 
 - [x] **Missing `<h1>` on Channel view**: verified `ChannelHeroBlock` (`nameAsHeading`), `ChannelFallbackHeader` (`<h1 className="sr-only">`), and `ChannelNotFound` (`headingLevel={1}`) all render `<h1>`.
 - [x] **Broken/unloaded avatars on Discover → Artists**: added explicit `width="200" height="200"` to `public/mock/dj-moonlight/avatar.svg` so Chromium reports non-zero intrinsic dimensions.
-- [ ] **Non-mock Discover → Venues images**: `/discover?tab=venues` reported `3` unloaded images on desktop (`1` on mobile) against the live API — verify fallback artwork / rendition handling on venue cards.
+- [x] **Non-mock Discover → Venues images**: verified `VenuesDirectory` uses `MediaArtwork` with `seed={venue.slug}` fallback and added `renditionWidth={640}` for faster card thumbnails.
 
 ### P2 — Remaining `@tahti-player/ui` primitive swaps
 
