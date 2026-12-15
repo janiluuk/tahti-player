@@ -18,6 +18,9 @@ describe('help screenshots', () => {
     );
     for (const [slug, screens] of Object.entries(HELP_SCREENS)) {
       expect(slugs.has(slug), slug).toBe(true);
+      const sectionCount =
+        HELP_ARTICLES.find((article) => article.slug === slug)?.sections
+          .length ?? 0;
       screens.forEach((screen, index) => {
         const pathname = screen.path.split('?')[0]!;
         const known =
@@ -25,6 +28,10 @@ describe('help screenshots', () => {
           (pathname.startsWith('/settings/') &&
             routes.has('/settings/$section'));
         expect(known, `${slug} ${screen.path}`).toBe(true);
+        expect(
+          screen.section >= 0 && screen.section < sectionCount,
+          `${slug} ${screen.path} section ${screen.section}`,
+        ).toBe(true);
         expect(
           fs.existsSync(path.join(publicDir, helpScreenImage(slug, index))),
           `${slug} screenshot ${index + 1}`,
