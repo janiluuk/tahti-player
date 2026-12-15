@@ -213,7 +213,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Luo kanavasi',
         body: [
           'Aseta Studiossa kanavasi tunnus. Julkinen kanavasi on /channel/oma-tunnus ja artistiprofiilisi /u/käyttäjänimi.',
-          'Studion työkaluilla lähetät, hallitset musiikkia, suunnittelet ohjelmia, opit tuntemaan yleisösi ja suunnittelet kanavasi ulkoasun.',
+          'Studion työkaluilla striimaat, hallitset musiikkia, suunnittelet ohjelmia, opit tuntemaan yleisösi ja suunnittelet kanavasi ulkoasun.',
         ],
       },
       {
@@ -335,7 +335,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Ennen julkaisua avaa kappale Studiossa ja valitse ⋯ (pikamuokkaukset) → Tarkista julkaisua varten, tai Studio → Musiikki → Kappaleet -listassa rivin valikko → Äänityökalut → Tarkista julkaisua varten.',
           'Tarkistus kuuntelee alkuperäisen tiedoston selaimessasi ja mittaa äänenvoimakkuuden, huiput, leikkautumisen, DC-siirtymän (keskeltä siirtynyt aaltomuoto), hiljaisuuden alussa ja lopussa, voimakkuuden vaihtelun sekä sen, kumoutuuko osa miksauksesta monona.',
-          'Jokainen ongelma kerrotaan selkokielellä, esimerkiksi Hiljaisempi kuin useimmat suoratoistokappaleet: nosta 7 dB, ja sille on valmiiksi rastitettu korjaus: normalisointi −14 LUFS:iin, limitteri −1 dBTP:hen, DC-siirtymän poisto, hiljaisuuden leikkaus tai lyhyt häivytys.',
+          'Jokainen ongelma kerrotaan selkokielellä, esimerkiksi Hiljaisempi kuin useimmat striimauskappaleet: nosta 7 dB, ja sille on valmiiksi rastitettu korjaus: normalisointi −14 LUFS:iin, limitteri −1 dBTP:hen, DC-siirtymän poisto, hiljaisuuden leikkaus tai lyhyt häivytys.',
           'Vertaa ennen kuin päätät: alkuperäinen ja viimeistelty aaltomuoto ovat päällekkäin samassa mittakaavassa, Toista soittaa ne, ja Alkuperäinen / Viimeistelty -valinta pysyy samassa kohdassa kappaletta. Luvut näyttävät ennen → jälkeen.',
           'Käytä tallentaa viimeistellyn äänen uutena versiona ja asettaa sen heti kuuluvaksi kuulijoille. Alkuperäinen jää Versioihin, joten voit vaihtaa takaisin.',
         ],
@@ -351,7 +351,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Tarkista julkaisua varten',
         body: [
           'Studio → Musiikki → Kappaleet: avaa kappaleen valikko → Äänityökalut → Tarkista julkaisua varten, tai käytä samaa toimintoa kappaleen sivulla.',
-          'Tarkistus kuuntelee alkuperäisen äänesi ja kertoo äänekkyyden suhteessa siihen, millä suoratoistopalvelut soittavat, huiput jotka voivat säröytyä pakkauksessa, leikkautuneet näytteet, DC-siirtymän, hiljaisuuden ennen ja jälkeen musiikin, osat jotka kumoutuvat monona (puhelimen kaiuttimet, klubien äänentoistot) sekä miksaukset, jotka on puristettu litteiksi tai ovat niin dynaamisia, että hiljaiset kohdat katoavat.',
+          'Tarkistus kuuntelee alkuperäisen äänesi ja kertoo äänekkyyden suhteessa siihen, millä striimauspalvelut soittavat, huiput jotka voivat säröytyä pakkauksessa, leikkautuneet näytteet, DC-siirtymän, hiljaisuuden ennen ja jälkeen musiikin, osat jotka kumoutuvat monona (puhelimen kaiuttimet, klubien äänentoistot) sekä miksaukset, jotka on puristettu litteiksi tai ovat niin dynaamisia, että hiljaiset kohdat katoavat.',
           'Jokaiselle ongelmalle on ehdotettu korjaus. Vertaa alkuperäistä ja viimeisteltyä -toiminnolla voit vaihtaa niiden välillä samasta kohdasta ennen päätöstä.',
           'Käytä tallentaa viimeistellyn äänen uutena versiona ja tekee siitä kuuntelijoille soivan version. Alkuperäinen jää Versiot-kohtaan, joten voit palata siihen milloin vain.',
         ],
@@ -400,7 +400,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Tuonnin jälkeen',
         body: [
-          'Tuodut kappaleet käsitellään kuten lataukset: Tahti tekee suoratoistoversiot ja aaltomuodon ja tarkistaa tekijänoikeuden alaiset äänitteet ennen julkaisua.',
+          'Tuodut kappaleet käsitellään kuten lataukset: Tahti tekee striimausversiot ja aaltomuodon ja tarkistaa tekijänoikeuden alaiset äänitteet ennen julkaisua.',
           'Tuonnit ovat aluksi yksityisiä. Tee niistä julkisia kappaleen valikosta tai lisää ne ensin julkaisuun.',
           'Tuo vain musiikkia, johon sinulla on oikeudet. DJ-setit, joissa on muiden artistien musiikkia, ovat Tahdissa sallittuja; katso Lataus ja käsittely.',
         ],
@@ -458,7 +458,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'MusicBrainz on yhteisön ylläpitämä musiikkitietokanta. Käytä sitä, jos haluat julkaisusi ja artistitietosi avoimeen julkiseen tietokantaan.',
           'Discogs on toinen yhteisötietokanta, erityisen hyödyllinen fyysisille julkaisuille ja vanhoille painoksille.',
           'Älylinkit kokoavat kuuntelupaikat, kuten Spotifyn, Apple Musicin, Bandcampin, SoundCloudin, YouTube Musicin ja Tidalin, yhdelle Tahti-sivulle.',
-          'Toimitus lähettää kelpoiset julkaisutiedot jakelupalveluun, kuten Revelatoriin. Se on automaattinen tapa toimittaa musiikkia tuetuille suoratoistopalveluille; maksuja tai vaatimuksia voi olla.',
+          'Toimitus lähettää kelpoiset julkaisutiedot jakelupalveluun, kuten Revelatoriin. Se on automaattinen tapa toimittaa musiikkia tuetuille striimauspalveluille; maksuja tai vaatimuksia voi olla.',
         ],
       },
       {
@@ -503,7 +503,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Miten se toimii',
         body: [
-          'Lähetä kerran Tahtiin. Lisää monistriimin kohteet kohdassa Studio → Striimaus → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
+          'Striimaa kerran Tahtiin. Lisää monistriimin kohteet kohdassa Studio → Striimaus → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
           'Rastita jokainen kohde, johon tämä lähetys menee. Kun Muista valintani seuraaviin lähetyksiin on päällä, valinnat pysyvät ensi kerralla; ota se pois, niin ne palautuvat ennalleen lähetyksen päätyttyä. Mene liveen -vahvistus nimeää kaikki palvelut, joihin lähetys menee myös.',
           'Kohteet saavat äänesi ja kuvaksi lähetyksesi kuvan ja nimen, joten myös pelkkää ääntä lähettävät sovellukset, kuten Traktor, voivat lähettää YouTubeen ja Twitchiin.',
           'Tuettuja kohteita ovat YouTube Live, Twitch, Facebook Live, Kick, Mixcloud ja muut, kun RTMP-avaimet ovat saatavilla.',
@@ -674,7 +674,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Avaa Osuuskunta sivupalkista (/governance). Aloite alkaa luonnoksena, jota jäsenet kannattavat; kun kannattajia on tarpeeksi, hallitus avaa sen äänestykseen.',
           'Lue aloite, keskustele siitä kommenteissa ja äänestä sen ollessa auki. Aloitteen sivulla näkyvät kannattajat, tulostodistus sen sulkeuduttua ja kokous, jossa se käsiteltiin.',
-          'Osuuskunnan sivulla Lähetä aloiteluonnos ja Pyydä korjausta avaavat lomakkeensa painikkeesta, ja Vaatii huomiotasi näyttää määrät merkkeinä. Alasivut, kuten Ehdota ideaa ja Keskustelut, käyttävät koko sivun ja tavallista paluunuolta.',
+          'Osuuskunnan sivulla Keskustelut ja Lähetä aloiteluonnos ovat omilla välilehdillään yleiskatsauksen alla, ja Vaatii huomiotasi näyttää määrät merkkeinä. Alasivut, kuten Ehdota ideaa, käyttävät koko sivun ja tavallista paluunuolta.',
         ],
       },
       {
@@ -851,7 +851,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Jos joku esiintyy sinuna tai äänesi tekoälyklooni ilmestyy, ilmoita siitä kappaleen ⋮-valikosta tai kirjoita osoitteeseen support@tahti.live. Valittu hallitus lukee jokaisen ilmoituksen; algoritmi ei päätä mitään.',
           'Valitse syyksi Esiintyy minuna tai toisena artistina. Asetukset → Tili → Ilmoitukset näyttää, missä vaiheessa kukin lähettämäsi ilmoitus on, ja saat ilmoituksen, kun hallitus sulkee sen. Sisällöstäsi tehdyt ilmoitukset näkyvät siellä myös, ilman lähettäjän nimeä.',
           'Spotify-artistiprofiilin voi liittää vain yhteen Tahti-tiliin. Jos omasi on jo varattu, kirjoita osoitteeseen support@tahti.live, niin hallitus selvittää, kenelle se kuuluu.',
-          'Julkaisuja ei voi lähettää suoratoistokauppoihin sellaisen artistin nimellä, joka oli Tahdissa ensin, joten kukaan ei voi julkaista nimissäsi sielläkään.',
+          'Julkaisuja ei voi lähettää striimauskauppoihin sellaisen artistin nimellä, joka oli Tahdissa ensin, joten kukaan ei voi julkaista nimissäsi sielläkään.',
         ],
       },
     ],
@@ -987,7 +987,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Profiilin välilehdet',
         body: [
           'Identiteetti alkaa profiilisi otsakkeesta: Vaihda taustakuva ja Vaihda profiilikuva. Niiden alla ovat Perustiedot, Tarina ja Ihmiset.',
-          'Linkeissä ovat verkkosivusi, somekanavasi ja suoratoistoprofiilisi. Linkkisivu kokoaa kaikki linkkisi yhdelle sivulle, jonka voit jakaa biossasi.',
+          'Linkeissä ovat verkkosivusi, somekanavasi ja striimausprofiilisi. Linkkisivu kokoaa kaikki linkkisi yhdelle sivulle, jonka voit jakaa biossasi.',
           'Brändissä ovat logosi (avatarissa, kansikuvassa tai molemmissa) ja Julkaisujen visuaalit, uusien julkaisujen oletustyyli.',
           'Galleria ja pressikitti sisältää julkiset kuvat ja lehdistöpaketin, jonka promoottorit lataavat ZIP-tiedostona.',
         ],
