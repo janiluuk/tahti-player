@@ -32,6 +32,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import { usePhonePlayerMinimized } from '../hooks/usePhonePlayerMinimized';
 import { usePlaybackErrorToast } from '../hooks/usePlaybackErrorToast';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
+import { useSwipeDownToDismiss } from '../hooks/useSwipeDownToDismiss';
 import { soundIdFromPlayableId } from '../lib/soundId';
 import { streamFailureLabel } from '../lib/streamFailure';
 import { useAuthStore } from '../stores/authStore';
@@ -92,6 +93,11 @@ export function ConnectedPlayerBar() {
     : isMobile
       ? bottomQueueOpen
       : signedOutPopoverOpen;
+
+  const swipe = useSwipeDownToDismiss(
+    isMobile && status !== 'playing' && status !== 'loading',
+    hidePlayerBar,
+  );
 
   const current = queue.find((q) => q.id === currentId);
   const playable = current ? playableFromQueueItem(current) : null;
@@ -398,6 +404,9 @@ export function ConnectedPlayerBar() {
         )}
         data-testid="mobile-player-bar"
         data-minimized=""
+
+        style={swipe.style}
+        {...swipe.handlers}
       >
         {isLive || embed ? null : <MiniStripProgress />}
         <div className="flex h-12 w-full items-center gap-2 pr-1 pl-3">
@@ -472,6 +481,9 @@ export function ConnectedPlayerBar() {
           'bg-background-secondary border-border border-t',
         )}
         data-testid="mobile-player-bar"
+
+        style={swipe.style}
+        {...swipe.handlers}
       >
         {seekBar ? <div className="px-4 pt-2">{seekBar}</div> : null}
         <div className="flex w-full items-center gap-3 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Box, MediaArtwork } from '@tahti-player/ui';
+import { Box, MediaArtwork, useMediaQuery } from '@tahti-player/ui';
 import type { VisualizerMode } from '@tahti-player/visualizer';
 
 import type { PublicChannel } from '../../api/types';
@@ -23,6 +23,8 @@ import { CoverAmbience } from '../visuals/CoverAmbience';
 export type RadioHeroLiveChannel = { slug: string; name: string };
 
 const COVER_RENDITION_WIDTH = 640;
+
+const PHONE_QUERY = '(max-width: 639px)';
 
 const VIZ_TRIGGER_CLASS =
   'size-10 rounded-full border-0 bg-background/55 text-foreground shadow-none backdrop-blur-md hover:bg-background/80 sm:size-11';
@@ -55,6 +57,8 @@ export function RadioVisualizerHero({
   compact?: boolean;
 }) {
   const { t } = useTranslation('web');
+  const phone = useMediaQuery(PHONE_QUERY);
+  const controlsBelow = compact && phone;
   const thumbClass =
     'bg-surface-secondary rounded-xl shadow-lg ring-1 ring-white/15';
   const compactThumbClass =
@@ -168,7 +172,7 @@ export function RadioVisualizerHero({
         className={cn(
           'relative z-10 flex flex-1 p-4',
           compact
-            ? 'items-center gap-3 p-3 sm:items-end sm:gap-6 sm:p-4'
+            ? 'items-center gap-3 p-3 max-sm:flex-wrap sm:items-end sm:gap-6 sm:p-4'
             : embedded
               ? 'flex-col justify-end gap-3 sm:p-5'
               : 'flex-col justify-end gap-5 sm:p-6',
@@ -227,7 +231,7 @@ export function RadioVisualizerHero({
             )}
           >
             {info}
-            {compact ? (
+            {compact && !controlsBelow ? (
               <div className="flex flex-wrap items-center gap-2 py-1 sm:gap-3">
                 {vizControls}
                 {actions}
@@ -235,9 +239,18 @@ export function RadioVisualizerHero({
             ) : null}
           </div>
         </div>
+        {controlsBelow ? (
+          <div
+            className="flex basis-full flex-nowrap items-center gap-2"
+            data-testid="radio-hero-controls"
+          >
+            {vizControls}
+            {actions}
+          </div>
+        ) : null}
         {compact ? null : (
           <div
-            className="flex flex-wrap items-center gap-4 pt-1"
+            className="flex items-center gap-4 pt-1 max-sm:flex-nowrap max-sm:gap-2 sm:flex-wrap"
             data-testid="radio-hero-controls"
           >
             {vizControls}
