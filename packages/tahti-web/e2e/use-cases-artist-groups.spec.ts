@@ -72,6 +72,7 @@ test('artist: submits a sound to a group that approves sounds first', async ({
 }) => {
   await open(page, '/studio/sounds/arch-mock-2');
   await page.getByRole('tab', { name: 'Playlists' }).click();
+  await page.getByTestId('sound-playlists-groups-open').click();
   const finland = page.getByRole('button', { name: /Finland DJ's/ });
   await expect(finland).toHaveAttribute('aria-pressed', 'false');
   await finland.click();

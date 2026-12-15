@@ -150,6 +150,7 @@ export function VenuesDirectory({ demo }: VenuesDirectoryProps = {}) {
                 <MediaArtwork
                   size="fill"
                   src={photo}
+                  renditionWidth={640}
                   alt=""
                   seed={venue.slug}
                   onArtworkClick={() =>

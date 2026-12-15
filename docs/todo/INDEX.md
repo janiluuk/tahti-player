@@ -58,8 +58,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | open    | [admin-multi-mailbox.md](admin-multi-mailbox.md) | Allow multiple email accounts to be read from the admin page, scan public addresses to verify they work and appear, and add a mailbox filter bar |
-| open    | [event-view-orange-border-flicker.md](event-view-orange-border-flicker.md) | Investigate and remove the orange border around the event full view that flickers when switching between events |
-| open    | [track-view-collapse-playlist-actions.md](track-view-collapse-playlist-actions.md) | Hide the add-to-group-or-playlist action in the track view behind an icon button to unclutter the view |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
@@ -98,8 +96,6 @@ Every `partial` todo was closed on 2026-12-14; what each still needed lives here
 | open    | [live-checks.md](live-checks.md) | Checks on beta/production and real devices for shipped work (Devices IP, radio shows, Selects, parties, Re-crop, Android nav bar, desktop release build, CI watching) |
 | open    | [ops-leftovers.md](ops-leftovers.md) | DKIM, mail cert renewal check, support inbox, log retention, backups and MinIO flags, OAuth/hCaptcha/Discord/Facebook secrets, AI DJ deploy, yaniho imports |
 | blocked | [decisions-needed.md](decisions-needed.md) | Association registration and bylaws, accountant and lawyer reviews (incl. the new legal text), copyright provider and licences, Spotify ownership proof, product calls |
-| open    | [engineering-leftovers.md](engineering-leftovers.md) | Shell code split, overlay stack, party Liquidsoap playout, AI DJ queue, Yle radio guide, more event sources, artist groups entry (product call) |
-| open    | [engineering-leftovers.md](engineering-leftovers.md) | Shell code split, overlay stack, AI DJ event classification, ICS feeds to configure, admin Discord view, desktop waveform embed |
 | open    | [engineering-leftovers.md](engineering-leftovers.md) | Shell code split, overlay stack, AI DJ event classification, ICS feeds to configure, artist groups sidebar entry, desktop waveform embed |
 
 ## Fold rule (copy into CLAUDE / chat)
