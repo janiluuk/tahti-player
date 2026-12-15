@@ -85,15 +85,15 @@ Your channel, your music, your income. Everything lives in **Studio**.
 <picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/studio-home--light.png" /><img src="./docs/screenshots/readme/studio-home.png" alt="Studio home with recent activity, broadcasts and section tiles" /></picture>
 
 **Music**
-- **Upload** tracks, or import sets from hearthis.at with their cover art.
+- **Upload** tracks, or **import** them from hearthis.at (with their cover art), SoundCloud, Mixcloud, Bandcamp and Google Drive, and release details from Spotify. See Help → [Import your music from other services](https://tahti.live/help/importing-music).
 - **Crop images as you upload.** Covers, profile pictures and banners open a simple crop step and are resized to fit, so they always look right.
 - **Track editor.** Trim, cut and fade on a zoomable waveform, split stems, and render a new version.
-- **Mastering** in the browser before you publish.
-- **Audit for release.** Checks loudness, peaks, clipping, silence and mono safety, suggests fixes, lets you A/B the original against the polished version, and saves the polished one as your new live version.
-- **Releases and albums** with track order and full credits, distribution to streaming services, smart links and embeds for your website.
+- **Reference mastering.** Tahti's servers master a track to a reference track you pick, with Matchering; flip between the master and your original at the same moment before saving it as a new version.
+- **Audit for release.** Checks loudness, peaks, clipping, DC offset, silence, mono safety and dynamics, suggests fixes, lets you A/B the original against the polished version, and saves the polished one as your new live version. See Help → [Mastering and release audit](https://tahti.live/help/mastering-and-audit).
+- **Releases and albums** with track order and full credits, smart links and embeds for your website, and **distribution**: one Revelator delivery to Spotify, Apple Music, Deezer and YouTube Music, plus MusicBrainz and Discogs catalog guides. See Help → [Releasing music](https://tahti.live/help/releasing).
 
 **Broadcast**
-- **Go live** from OBS or the browser with a step-by-step wizard, stream to other platforms at the same time, and record every show.
+- **Go live** from OBS, Traktor, Mixxx or the browser with a step-by-step wizard that shows only the settings your app asks for, stream to other platforms at the same time (tick them once and Tahti remembers), and record every show.
 - **Green room.** Invite guests and check their audio before you go on air.
 - **Schedule and shows.** Plan broadcasts, series and episodes, list your events and host listening parties.
 - **24/7 radio.** Your channel keeps playing your music when you're offline.
@@ -162,7 +162,7 @@ Tahti is a nonprofit, and its members decide how it is run.
 
 Everything from the web app, plus:
 
-- **Local music library.** Import folders, iTunes / Music.app libraries and hearthis.at or SoundCloud sets, with smart playlists and volume normalization.
+- **Local music library.** Import folders, iTunes / Music.app libraries, Rekordbox, Engine DJ and Traktor collections, M3U/PLS and VirtualDJ playlists, and hearthis.at or SoundCloud sets, with smart playlists and volume normalization.
 - **DJ tools.** Camelot and Open Key, BPM with tap tempo, mixable-track suggestions and playlist preparation.
 - **Control from anywhere.** A phone remote, MPD clients and Discord status.
 - **AI agents.** A built-in [MCP](https://modelcontextprotocol.io/) server, so AI agents on your computer can control playback and search Tahti. See [`packages/docs/integrations/mcp-server.md`](./packages/docs/integrations/mcp-server.md).

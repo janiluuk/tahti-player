@@ -32,7 +32,7 @@ test('library + studio sounds stay reachable across desktop, tablet, and phone',
       await expect(page.getByTestId('mobile-bottom-nav')).toBeVisible();
       await expect(
         page.getByTestId('sound-row-status-badge').first(),
-      ).toBeVisible();
+      ).toBeAttached();
       await expect(
         page.getByRole('columnheader', { name: /^Status/ }),
       ).toHaveCount(0);

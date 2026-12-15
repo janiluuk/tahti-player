@@ -14,6 +14,8 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
+| blocked | [broadcast-ingest-reachable.md](broadcast-ingest-reachable.md) | OBS (RTMP 1935) and Traktor (plain Icecast) can't reach prod: router port forwards needed; nobody has gone live yet |
+| blocked | [import-and-distribution-keys.md](import-and-distribution-keys.md) | SoundCloud/Mixcloud/Bandcamp/Drive/Spotify imports and Revelator delivery have no keys on prod; only hearthis.at and mastering work |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
@@ -55,6 +57,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [admin-multi-mailbox.md](admin-multi-mailbox.md) | Allow multiple email accounts to be read from the admin page, scan public addresses to verify they work and appear, and add a mailbox filter bar |
+| open    | [event-view-orange-border-flicker.md](event-view-orange-border-flicker.md) | Investigate and remove the orange border around the event full view that flickers when switching between events |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |

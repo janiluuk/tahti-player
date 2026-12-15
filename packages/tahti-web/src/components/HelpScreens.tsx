@@ -5,9 +5,9 @@ import { useTranslation } from '@tahti-player/i18n';
 import { ImageReveal } from '@tahti-player/ui';
 
 import {
-  HELP_SCREENS,
   HELP_SCREENS_CAPTURED_AT,
   helpScreenImage,
+  helpScreensForSection,
 } from '../content/helpScreens';
 import { dateLocaleTag } from '../lib/locale';
 
@@ -16,43 +16,42 @@ function splitPath(path: string): { pathname: string; search: string } {
   return { pathname: pathname!, search };
 }
 
-/** The pages a help article is about: a recent screenshot of each, linking
- * straight to the page. */
-export function HelpScreens({ slug }: { slug: string }) {
+/** Screenshots of the pages one help section is about, shown inside that
+ * section, each linking straight to its page. */
+export function HelpSectionScreens({
+  slug,
+  section,
+}: {
+  slug: string;
+  section: number;
+}) {
   const { t } = useTranslation(['web', 'help']);
-  const screens = HELP_SCREENS[slug];
-  if (!screens || screens.length === 0) {
+  const screens = helpScreensForSection(slug, section);
+  if (screens.length === 0) {
     return null;
   }
-  const captured = new Date(`${HELP_SCREENS_CAPTURED_AT}T00:00:00`);
+  const captured = new Date(
+    `${HELP_SCREENS_CAPTURED_AT}T00:00:00`,
+  ).toLocaleDateString(dateLocaleTag(), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
   return (
-    <section
-      aria-labelledby="help-screens-title"
-      data-testid="help-screens"
-      className="flex flex-col gap-3"
+    <ul
+      aria-label={t('help:helpView.seeItInTahti')}
+      data-testid="help-section-screens"
+      className={
+        screens.length > 1
+          ? 'grid gap-4 sm:grid-cols-2'
+          : 'grid max-w-2xl gap-4'
+      }
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="help-screens-title"
-          className="font-display text-lg font-bold tracking-tight"
-        >
-          {t('help:helpView.seeItInTahti')}
-        </h2>
-        <p className="text-foreground-secondary text-xs">
-          {t('help:helpView.screensCaptured', {
-            date: captured.toLocaleDateString(dateLocaleTag(), {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            }),
-          })}
-        </p>
-      </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {screens.map((screen, index) => {
-          const { pathname, search } = splitPath(screen.path);
-          return (
-            <li key={screen.path}>
+      {screens.map((screen) => {
+        const { pathname, search } = splitPath(screen.path);
+        return (
+          <li key={screen.path}>
+            <figure className="flex flex-col gap-1.5">
               <Link
                 to={pathname}
                 search={Object.fromEntries(new URLSearchParams(search))}
@@ -60,7 +59,7 @@ export function HelpScreens({ slug }: { slug: string }) {
                 className="group/help-screen border-border bg-background-secondary shadow-shadow block overflow-hidden rounded-md border-(length:--border-width) transition-transform hover:-translate-y-0.5"
               >
                 <ImageReveal
-                  src={helpScreenImage(slug, index)}
+                  src={helpScreenImage(slug, screen.index)}
                   alt={t('help:helpView.screenshotOf', { path: screen.path })}
                   loading="lazy"
                   className="aspect-[16/10] w-full"
@@ -74,10 +73,13 @@ export function HelpScreens({ slug }: { slug: string }) {
                   </span>
                 </span>
               </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+              <figcaption className="text-foreground-secondary text-xs">
+                {t('help:helpView.screensCaptured', { date: captured })}
+              </figcaption>
+            </figure>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

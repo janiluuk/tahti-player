@@ -44,6 +44,8 @@ export const HELP_GROUPS: Array<{
       'studio-channel',
       'channel-design',
       'uploads-and-processing',
+      'importing-music',
+      'mastering-and-audit',
       'earnings',
     ],
   },

@@ -805,9 +805,15 @@
   "multistreamPanel": {
     "addMultistreamDestination": "Lisää monilähetyksen kohde",
     "chooseAPlatformToConfigure": "Valitse määritettävä alusta.",
-    "destinationsForThisSessionAdd": "Tämän lähetyksen kohteet. Lisää tai muokkaa niitä täällä; tallennetut kohteet ovat Studiossa → Kanava.",
+    "destinationsForThisSessionAdd": "Rastita palvelut, joihin tämä lähetys menee myös. Tallennetut kohteet löytyvät myös kohdasta Studio → Kanava.",
     "addDestination": "Lisää kohde",
-    "removeDestination": "Poista kohde"
+    "removeDestination": "Poista kohde",
+    "sendToNamed": "Lähetä tämä lähetys palveluun {{name}}",
+    "sendsThisBroadcast": "Saa tämän lähetyksen",
+    "notThisTime": "Ei tällä kertaa",
+    "rememberChoices": "Muista valintani seuraaviin lähetyksiin",
+    "rememberOnHint": "Rastittamasi palvelut pysyvät valittuina myös seuraavassa lähetyksessä.",
+    "rememberOffHint": "Valinnat koskevat vain tätä lähetystä; ne palautuvat ennalleen, kun lähetys päättyy."
   },
   "creditsEditor": {
     "creditsRoles": "Tekijät ja roolit",
@@ -1249,10 +1255,6 @@
     "openTheGreenRoom": "Avaa green room",
     "goLive": "Mene liveen"
   },
-  "broadcastCredentialsPanelStates": {
-    "hideBroadcastingOptions": "Piilota lähetysasetukset",
-    "showBroadcastingOptions": "Näytä lähetysasetukset"
-  },
   "greenRoomInviteFormStates": {
     "updating": "Päivitetään…",
     "inviteAnyoneNewFromMy": "Kutsu uudet kutsujoukostani"
@@ -1260,12 +1262,6 @@
   "greenRoomSessionPanelStates": {
     "joined": "Liittynyt",
     "notJoined": "Ei liittynyt"
-  },
-  "multistreamPanelStates": {
-    "enabled": "Käytössä",
-    "disabled": "Ei käytössä",
-    "disable": "Poista käytöstä",
-    "enable": "Ota käyttöön"
   },
   "recordingPanelStates": {
     "onSavedWhenTheBroadcast": "Päällä · tallennetaan, kun lähetys päättyy",
@@ -2147,7 +2143,8 @@
   "studioGoLive": {
     "confirmTitle": "Mennäänkö liveen?",
     "confirmDescription": "Lähetyksesi korvaa kanavan rotaation, ja kuulijat alkavat kuulla sen heti.",
-    "confirmLabel": "Mene liveen"
+    "confirmLabel": "Mene liveen",
+    "alsoSendsTo": "Se lähtee myös palveluihin {{names}}."
   },
   "goLivePage": {
     "loading": "Ladataan Striimaa-liveä",
@@ -2160,9 +2157,9 @@
     },
     "help": {
       "open": "Miten striimaaminen toimii",
-      "connect": "Yhdistä OBS, Streamlabs, Traktor, Mixxx tai muu Icecast-yhteensopiva sovellus Striimitunnukset-kohdan palvelimella ja striimiavaimella (tai mountilla ja salasanalla). Valitse sovelluksesi sieltä nähdäksesi sitä vastaavat kentät.",
+      "connect": "Valitse Lähetystunnuksissa OBS, Traktor tai Muu sovellus. Näet vain sovelluksen kysymät kentät ja ohjeet niiden täyttämiseen, ja Tahti muistaa valintasi.",
       "obs": "Käytätkö OBS:ää? Striimitunnukset-kohdan \"Valmis OBS-asetus\" -lataus sisältää näkymäpohjan, johon tämän kanavan nykyiset tunnukset on jo täytetty.",
-      "multistream": "Kohteet peilaavat lähetyksen muille alustoille. Käytä tallennettuja kohteita Studiossa → Kanava, tai lisää vain tätä istuntoa varten."
+      "multistream": "Kohteet lähettävät lähetyksesi myös muihin palveluihin. Rastita haluamasi; pidä Muista valintani päällä, niin ne pysyvät valittuina ensi kerralla, tai ota se pois, niin ne koskevat vain tätä lähetystä."
     },
     "share": {
       "copy": "Kopioi kanavan linkki",
@@ -3996,5 +3993,28 @@
     "makeLive": "Ota käyttöön kuunneltavaksi",
     "nowLive": "Kuulijat kuulevat nyt masteroidun version.",
     "notSavedYet": "Mikään ei muutu ennen kuin tallennat. Tallentamaton master poistetaan 7 päivän kuluttua."
+  },
+  "broadcastSetup": {
+    "pickApp": "Valitse sovellus, jolla lähetät, niin näet vain sen kysymät asetukset. Tahti muistaa valintasi.",
+    "appLabel": "Lähetyssovellus",
+    "otherApp": "Muu sovellus",
+    "obs": {
+      "step1": "Avaa OBS:ssä Settings → Stream ja valitse Service-kohtaan Custom.",
+      "step2": "Liitä yllä olevat Server ja Stream key ja paina Apply.",
+      "step3": "Paina Start Streaming. Tahti soittaa äänesi; alla olevat kohteet näyttävät lähetyksesi kuvan, eivät kameraasi."
+    },
+    "traktor": {
+      "address": "Osoite",
+      "port": "Portti",
+      "mountPath": "Mount-polku",
+      "step1": "Avaa Traktorissa Preferences → Broadcasting.",
+      "step2": "Kopioi yllä olevat osoite, portti, mount-polku ja salasana Server Settings -kohtaan.",
+      "step3": "Valitse Format-kohtaan Ogg Vorbis, 44100 Hz, vähintään 192 kbps.",
+      "step4": "Sulje asetukset ja paina Audio Recorder -paneelin lähetyspainiketta (antenni). Se syttyy, kun Tahti kuulee sinut."
+    },
+    "icecast": {
+      "step1": "Valitse Mixxxissä, buttissa tai muussa Icecast-sovelluksessa Icecast 2 ja liitä yllä olevat palvelin, mount ja salasana.",
+      "step2": "Aloita lähetys sovelluksessa. Enkooderi-vaihe muuttuu vihreäksi, kun Tahti kuulee sinut."
+    }
   }
 }

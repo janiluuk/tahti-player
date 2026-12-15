@@ -1,6 +1,4 @@
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
   HeadphonesIcon,
   RadioIcon,
   RotateCcwKeyIcon,
@@ -10,7 +8,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Tooltip } from '@tahti-player/ui';
+import { Button, SegmentedControl, Tooltip } from '@tahti-player/ui';
 
 import {
   rotateIcecastPassword,
@@ -20,6 +18,7 @@ import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { ObsPresetButton } from '../../../components/ObsPresetButton';
 import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { icecastAddress, useBroadcastSoftware } from './broadcastSoftware';
 import { CopyField } from './CopyField';
 import type { GoLiveState } from './useGoLiveState';
 
@@ -27,18 +26,9 @@ type Credential = 'rtmp' | 'icecast';
 
 export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
   const { t } = useTranslation(['web', 'studio']);
-  const {
-    settings,
-    setSettings,
-    settingsError,
-    reload,
-    channelState,
-    credentialsExpanded,
-    setCredentialsExpanded,
-    ingest,
-    setIngest,
-    slug,
-  } = state;
+  const { settings, setSettings, settingsError, reload, channelState, slug } =
+    state;
+  const [software, setSoftware] = useBroadcastSoftware();
 
   const [pendingRotate, setPendingRotate] = useState<Credential | null>(null);
   const [rotating, setRotating] = useState(false);
@@ -100,6 +90,35 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
     </Tooltip>
   );
 
+  const stepKeys = {
+    obs: [
+      'studio:broadcastSetup.obs.step1',
+      'studio:broadcastSetup.obs.step2',
+      'studio:broadcastSetup.obs.step3',
+    ],
+    traktor: [
+      'studio:broadcastSetup.traktor.step1',
+      'studio:broadcastSetup.traktor.step2',
+      'studio:broadcastSetup.traktor.step3',
+      'studio:broadcastSetup.traktor.step4',
+    ],
+    icecast: [
+      'studio:broadcastSetup.icecast.step1',
+      'studio:broadcastSetup.icecast.step2',
+    ],
+  } as const;
+
+  const setupSteps = () => (
+    <ol
+      className="text-foreground-secondary mt-4 flex list-decimal flex-col gap-1.5 pl-5 text-sm"
+      data-testid={`broadcast-setup-steps-${software}`}
+    >
+      {stepKeys[software].map((key) => (
+        <li key={key}>{t(key)}</li>
+      ))}
+    </ol>
+  );
+
   const renderCredentials = () => {
     if (!settings && settingsError) {
       return (
@@ -113,122 +132,23 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
     if (!settings) {
       return <PageLoading label={t('studio:loading.loadingStreamSettings')} />;
     }
-    if (ingest === 'obs') {
+    if (software === 'obs') {
       return (
-        <div className="flex flex-col gap-2">
-          <CopyField
-            label={t('studio:broadcastCredentials.server')}
-            value={settings.rtmp.server}
-          />
-          <CopyField
-            label={t('studio:broadcastCredentials.streamKey')}
-            value={settings.rtmp.streamKey}
-          />
-        </div>
-      );
-    }
-    return (
-      <div className="flex flex-col gap-2">
-        <CopyField
-          label={t('studio:broadcastCredentials.server')}
-          value={settings.icecast.server}
-        />
-        <CopyField
-          label={t('studio:broadcastCredentials.mount')}
-          value={settings.icecast.mount}
-        />
-        <CopyField
-          label={t('studio:broadcastCredentials.password')}
-          value={settings.icecast.password}
-          action={rotateButton('icecast')}
-        />
-      </div>
-    );
-  };
-
-  return (
-    <StudioPanel
-      title={t('studio:broadcastCredentials.connectBroadcastingSoftware')}
-      action={
-        <Tooltip
-          content={
-            credentialsExpanded
-              ? t(
-                  'studio:broadcastCredentialsPanelStates.hideBroadcastingOptions',
-                )
-              : t(
-                  'studio:broadcastCredentialsPanelStates.showBroadcastingOptions',
-                )
-          }
-        >
-          <Button
-            size="icon-sm"
-            variant="secondary"
-            onClick={() => setCredentialsExpanded((current) => !current)}
-            aria-label={
-              credentialsExpanded
-                ? t(
-                    'studio:broadcastCredentialsPanelStates.hideBroadcastingOptions',
-                  )
-                : t(
-                    'studio:broadcastCredentialsPanelStates.showBroadcastingOptions',
-                  )
-            }
-            aria-expanded={credentialsExpanded}
-          >
-            {credentialsExpanded ? (
-              <ChevronUpIcon size={16} aria-hidden />
-            ) : (
-              <ChevronDownIcon size={16} aria-hidden />
-            )}
-          </Button>
-        </Tooltip>
-      }
-    >
-      {settings && (
-        <div className="flex flex-col gap-2">
-          <CopyField
-            label={t('studio:broadcastCredentials.server')}
-            value={settings.rtmp.server}
-          />
-          <CopyField
-            label={t('studio:broadcastCredentials.streamKey')}
-            value={settings.rtmp.streamKey}
-            maskable
-            action={rotateButton('rtmp')}
-          />
-        </div>
-      )}
-      {credentialsExpanded && (
         <>
-          <div className="mt-4 mb-4 flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant={ingest === 'obs' ? 'default' : 'secondary'}
-              onClick={() => setIngest('obs')}
-            >
-              <VideoIcon size={14} aria-hidden className="mr-1.5" />
-              OBS
-            </Button>
-            <Button
-              size="sm"
-              variant={ingest === 'traktor' ? 'default' : 'secondary'}
-              onClick={() => setIngest('traktor')}
-            >
-              <HeadphonesIcon size={14} aria-hidden className="mr-1.5" />
-              Traktor
-            </Button>
-            <Button
-              size="sm"
-              variant={ingest === 'icecast' ? 'default' : 'secondary'}
-              onClick={() => setIngest('icecast')}
-            >
-              <RadioIcon size={14} aria-hidden className="mr-1.5" />
-              Icecast
-            </Button>
+          <div className="flex flex-col gap-2">
+            <CopyField
+              label={t('studio:broadcastCredentials.server')}
+              value={settings.rtmp.server}
+            />
+            <CopyField
+              label={t('studio:broadcastCredentials.streamKey')}
+              value={settings.rtmp.streamKey}
+              maskable
+              action={rotateButton('rtmp')}
+            />
           </div>
-          {renderCredentials()}
-          {ingest === 'obs' && settings && slug ? (
+          {setupSteps()}
+          {slug ? (
             <div className="border-border bg-background-secondary/40 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
               <p className="text-sm font-semibold">
                 {t('studio:broadcastCredentials.readyMadeObsSetup')}
@@ -237,7 +157,88 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
             </div>
           ) : null}
         </>
-      )}
+      );
+    }
+    if (software === 'traktor') {
+      const address = icecastAddress(settings.icecast.server);
+      return (
+        <>
+          <div className="flex flex-col gap-2">
+            <CopyField
+              label={t('studio:broadcastSetup.traktor.address')}
+              value={address.host}
+            />
+            <CopyField
+              label={t('studio:broadcastSetup.traktor.port')}
+              value={address.port}
+            />
+            <CopyField
+              label={t('studio:broadcastSetup.traktor.mountPath')}
+              value={settings.icecast.mount}
+            />
+            <CopyField
+              label={t('studio:broadcastCredentials.password')}
+              value={settings.icecast.password}
+              maskable
+              action={rotateButton('icecast')}
+            />
+          </div>
+          {setupSteps()}
+        </>
+      );
+    }
+    return (
+      <>
+        <div className="flex flex-col gap-2">
+          <CopyField
+            label={t('studio:broadcastCredentials.server')}
+            value={settings.icecast.server}
+          />
+          <CopyField
+            label={t('studio:broadcastCredentials.mount')}
+            value={settings.icecast.mount}
+          />
+          <CopyField
+            label={t('studio:broadcastCredentials.password')}
+            value={settings.icecast.password}
+            maskable
+            action={rotateButton('icecast')}
+          />
+        </div>
+        {setupSteps()}
+      </>
+    );
+  };
+
+  return (
+    <StudioPanel
+      title={t('studio:broadcastCredentials.connectBroadcastingSoftware')}
+      description={t('studio:broadcastSetup.pickApp')}
+    >
+      <SegmentedControl
+        aria-label={t('studio:broadcastSetup.appLabel')}
+        className="mb-4"
+        options={[
+          {
+            id: 'obs',
+            label: 'OBS',
+            icon: <VideoIcon size={14} aria-hidden />,
+          },
+          {
+            id: 'traktor',
+            label: 'Traktor',
+            icon: <HeadphonesIcon size={14} aria-hidden />,
+          },
+          {
+            id: 'icecast',
+            label: t('studio:broadcastSetup.otherApp'),
+            icon: <RadioIcon size={14} aria-hidden />,
+          },
+        ]}
+        value={software}
+        onChange={setSoftware}
+      />
+      <div key={software}>{renderCredentials()}</div>
       <ConfirmDialog
         isOpen={pendingRotate !== null}
         destructive

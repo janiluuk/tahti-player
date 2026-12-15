@@ -4,7 +4,6 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork, Tooltip, Waveform } from '@tahti-player/ui';
 
 import { useRowPeaks } from '../hooks/useRowPeaks';
-import { useWaveformLevel } from '../hooks/useWaveformLevel';
 import { cn } from '../lib/cn';
 import { commentAuthorAccent } from '../lib/commentMarkers';
 import { formatDuration } from '../lib/playableToTrack';
@@ -69,7 +68,6 @@ export function PlayerWaveform({
   const filled = useRowPeaks(fillItems);
   const resolvedPeaks = ownPeaks ?? (fillId ? (filled[fillId] ?? null) : null);
   const media = isCurrent ? audioElement : null;
-  const level = useWaveformLevel(isCurrent);
   const progress =
     isCurrent && totalDuration > 0 ? currentTime / totalDuration : 0;
 
@@ -99,7 +97,6 @@ export function PlayerWaveform({
         height={height}
         tintRgb={tintRgb}
         tintScheme={tintScheme}
-        level={level}
         className={className}
         aria-label={
           label
