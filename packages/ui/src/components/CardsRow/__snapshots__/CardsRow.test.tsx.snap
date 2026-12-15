@@ -129,111 +129,77 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
         </div>
       </div>
       <div
-        class="hidden shrink-0 items-center gap-2 sm:flex"
+        class="hidden shrink-0 items-center sm:flex"
         data-testid="cards-row-zoom"
       >
-        <div>
-          <button
-            aria-label="Show as list"
-            class="focus-visible:ring-primary inline-flex cursor-pointer touch-manipulation items-center rounded-md whitespace-nowrap transition-all duration-100 ease-out outline-none focus-visible:ring-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none border-border shadow-shadow not-disabled:hover:translate-x-shadow-x not-disabled:hover:translate-y-shadow-y bg-secondary text-secondary-foreground border-(length:--border-width) not-disabled:hover:shadow-none not-disabled:hover:brightness-95 size-8 justify-center"
-            data-headlessui-state=""
-            data-testid="cards-row-zoom-out"
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-zoom-out"
-              fill="none"
-              height="16"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="16"
-              xmlns="http://www.w3.org/2000/svg"
+        <div
+          class="relative"
+          data-headlessui-state=""
+        >
+          <div>
+            <button
+              aria-expanded="false"
+              aria-label="Item size: Cards"
+              class="focus-visible:ring-primary inline-flex cursor-pointer touch-manipulation items-center rounded-md whitespace-nowrap transition-all duration-100 ease-out outline-none focus-visible:ring-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none border-border shadow-shadow not-disabled:hover:translate-x-shadow-x not-disabled:hover:translate-y-shadow-y bg-secondary text-secondary-foreground border-(length:--border-width) not-disabled:hover:shadow-none not-disabled:hover:brightness-95 size-8 justify-center"
+              data-headlessui-state=""
+              data-testid="cards-row-size"
+              id="headlessui-popover-button-:r4:"
+              type="button"
             >
-              <circle
-                cx="11"
-                cy="11"
-                r="8"
-              />
-              <line
-                x1="21"
-                x2="16.65"
-                y1="21"
-                y2="16.65"
-              />
-              <line
-                x1="8"
-                x2="14"
-                y1="11"
-                y2="11"
-              />
-            </svg>
-          </button>
-        </div>
-        <div>
-          <button
-            aria-label="Show full artwork"
-            class="focus-visible:ring-primary inline-flex cursor-pointer touch-manipulation items-center rounded-md whitespace-nowrap transition-all duration-100 ease-out outline-none focus-visible:ring-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none border-border shadow-shadow not-disabled:hover:translate-x-shadow-x not-disabled:hover:translate-y-shadow-y bg-secondary text-secondary-foreground border-(length:--border-width) not-disabled:hover:shadow-none not-disabled:hover:brightness-95 size-8 justify-center"
-            data-headlessui-state=""
-            data-testid="cards-row-zoom-in"
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              class="lucide lucide-zoom-in"
-              fill="none"
-              height="16"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="16"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle
-                cx="11"
-                cy="11"
-                r="8"
-              />
-              <line
-                x1="21"
-                x2="16.65"
-                y1="21"
-                y2="16.65"
-              />
-              <line
-                x1="11"
-                x2="11"
-                y1="8"
-                y2="14"
-              />
-              <line
-                x1="8"
-                x2="14"
-                y1="11"
-                y2="11"
-              />
-            </svg>
-          </button>
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-zoom-in"
+                fill="none"
+                height="16"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="16"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="8"
+                />
+                <line
+                  x1="21"
+                  x2="16.65"
+                  y1="21"
+                  y2="16.65"
+                />
+                <line
+                  x1="11"
+                  x2="11"
+                  y1="8"
+                  y2="14"
+                />
+                <line
+                  x1="8"
+                  x2="14"
+                  y1="11"
+                  y2="11"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
   <div
     class="scrollbar-hide flex gap-2 overflow-x-auto overflow-y-visible [scroll-behavior:smooth] pr-1 pb-2"
-    style="scrollbar-width: none;"
+    style="scrollbar-width: none; --card-row-width: 11.5rem;"
   >
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="1"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -317,12 +283,12 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="2"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -406,12 +372,12 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="3"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -495,12 +461,12 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="4"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -584,12 +550,12 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="5"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -673,12 +639,12 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
+      class="shrink-0 [contain-intrinsic-size:auto_var(--card-row-width,11.5rem)_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="6"
       data-testid="cards-row-item-motion"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-[var(--card-row-width,11.5rem)] text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"

@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 
 import {
   DEFAULT_ENABLED_STATION_IDS,
+  STATIONS_ADDED_IN_V7,
   type RadioStation,
 } from '../content/radioStations';
 import { webT } from '../lib/webT';
@@ -315,9 +316,18 @@ export const useListenerWidgetsStore = create<ListenerWidgetsState>()(
     }),
     {
       name: 'tahti-web-listener-widgets',
-      version: 6,
+      version: 7,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<ListenerWidgetsState>;
+        if (
+          version < 7 &&
+          version >= 2 &&
+          Array.isArray(state.enabledStationIds)
+        ) {
+          state.enabledStationIds = [
+            ...new Set([...state.enabledStationIds, ...STATIONS_ADDED_IN_V7]),
+          ];
+        }
         if (version < 6) {
           const swap = (ids: string[]) => [
             ...new Set(

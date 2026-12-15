@@ -237,7 +237,7 @@ export const Card: FC<CardProps> = ({
       className={cn(
         MEDIA_ROW_GROUP,
         'border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow',
-        layout === 'full' ? 'w-full' : 'w-46',
+        layout === 'full' ? 'w-full' : 'w-[var(--card-row-width,11.5rem)]',
         isNeutral
           ? 'bg-background-secondary text-foreground'
           : 'text-primary-foreground bg-primary',

@@ -143,6 +143,32 @@ export const ProgressWithoutMedia: Story = {
   },
 };
 
+const beatLevel = () => {
+  const beat = (performance.now() / 468) % 1;
+  return 0.35 + 0.65 * Math.exp(-beat * 5);
+};
+
+/** While the track plays, the bars swell a little with its loudness around
+ * the baseline; the shape stays readable. */
+export const AudioReactive: Story = {
+  args: {
+    peaks: SAMPLE_PEAKS,
+    durationSec: 180,
+    progress: 0.4,
+    height: 96,
+    level: beatLevel,
+  },
+  play: async ({ canvasElement }) => {
+    const wave = within(canvasElement).getByRole('img', { name: 'Waveform' });
+    await waitFor(() => expect(wave).toHaveAttribute('data-state', 'ready'));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await waitFor(() =>
+        expect(wave).toHaveAttribute('data-audio-reactive', 'true'),
+      );
+    }
+  },
+};
+
 /** Played bars take the cover's hue; unplayed bars its opposite, muted. */
 export const CoverTint: Story = {
   args: {

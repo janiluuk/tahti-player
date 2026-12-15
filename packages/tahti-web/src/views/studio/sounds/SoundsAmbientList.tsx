@@ -237,6 +237,7 @@ function SoundRowActions({
     busyId,
     downloadItem,
     togglePin,
+    makePublic,
     setEditingId,
     setStatsItem,
     setPendingDeleteItem,
@@ -289,6 +290,7 @@ function SoundRowActions({
         hasEmbed={hasEmbed}
         onTogglePin={() => void togglePin(item)}
         onDelete={() => setPendingDeleteItem(item)}
+        onMakePublic={() => void makePublic(item)}
       />
     </div>
   );

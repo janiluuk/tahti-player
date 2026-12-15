@@ -11,7 +11,10 @@ import {
 } from '@tahti-player/ui';
 
 import type { StudioSound } from '../../../api/studio-types';
-import { StudioSoundRowMenu } from '../../../components/StudioSoundRowMenu';
+import {
+  soundIsPublic,
+  StudioSoundRowMenu,
+} from '../../../components/StudioSoundRowMenu';
 import { usePersistedCatalogTable } from '../../../hooks/usePersistedCatalogTable';
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { EMBED_PROVIDER_LABEL, embedSrcFor } from '../../../lib/embedSrc';
@@ -58,18 +61,25 @@ function statusCell(sound: StudioSound) {
   );
 }
 
-/** Phones show status as a pill under the title instead of its own column. */
+/** Phones show status under the title instead of in columns, and only when
+ * it needs attention: processing, failed, or not public. */
 function statusBadge(sound: StudioSound) {
   if (isProcessingSound(sound)) {
     return <TrackProcessing label={studioT()('studio:library.processing')} />;
   }
-  return sound.status === 'ERROR' ? (
-    <Badge variant="pill" color="red">
-      {studioT()('studio:soundsListTableText.failed')}
-    </Badge>
-  ) : (
-    <Badge variant="pill" color="secondary">
-      {studioT()('studio:soundsListTableText.ready')}
+  if (sound.status === 'ERROR') {
+    return (
+      <Badge variant="pill" color="red">
+        {studioT()('studio:soundsListTableText.failed')}
+      </Badge>
+    );
+  }
+  if (soundIsPublic(sound)) {
+    return null;
+  }
+  return (
+    <Badge variant="pill" color="secondary" data-status="private">
+      {visibilityLabel(sound)}
     </Badge>
   );
 }
@@ -121,6 +131,7 @@ function SoundsListTableView({
     playEmbedItem,
     busyId,
     togglePin,
+    makePublic,
     setPendingDeleteItem,
     selectedIds,
     setSelectedIds,
@@ -256,7 +267,11 @@ function SoundsListTableView({
   const table = usePersistedCatalogTable('tahti.librarySounds.table', columns);
   const shownColumns = useMemo(
     () =>
-      isPhone ? columns.filter((column) => column.id !== 'status') : columns,
+      isPhone
+        ? columns.filter(
+            (column) => column.id !== 'status' && column.id !== 'visibility',
+          )
+        : columns,
     [columns, isPhone],
   );
   const rows = useMemo(
@@ -288,6 +303,7 @@ function SoundsListTableView({
           hasEmbed={Boolean(sound.embedProvider && sound.embedUri)}
           onTogglePin={() => void togglePin(sound)}
           onDelete={() => setPendingDeleteItem(sound)}
+          onMakePublic={() => void makePublic(sound)}
         />
       )}
     />

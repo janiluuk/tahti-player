@@ -567,6 +567,26 @@ export function useStudioSoundsState() {
     );
   };
 
+  const makePublic = async (item: StudioSound) => {
+    setBusyId(item.id);
+    const result = await patchStudioSound(item.id, { isPublic: true });
+    setBusyId(null);
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
+    setItems((prev) =>
+      prev.map((row) =>
+        row.id === item.id
+          ? { ...result.data, isPublic: true, visibility: 'PUBLIC' }
+          : row,
+      ),
+    );
+    toast.success(
+      i18n.t('studio:studioSoundRowMenu.madePublic', { title: item.title }),
+    );
+  };
+
   const clearSelection = () => {
     setSelectedIds(new Set());
     setAllMatchingSelected(false);
@@ -725,6 +745,7 @@ export function useStudioSoundsState() {
     playEmbedItem,
     downloadItem,
     togglePin,
+    makePublic,
     confirmDelete,
     confirmBulkDelete,
     applyBulkEdit,

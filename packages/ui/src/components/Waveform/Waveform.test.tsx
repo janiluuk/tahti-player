@@ -321,3 +321,39 @@ it('enables waveform seeking when a listing track starts playing', async () => {
   await vi.waitFor(() => expect(instances).toHaveLength(2));
   expect(instances[1]!.options.interact).toBe(true);
 });
+
+describe('Waveform audio level', () => {
+  it('swells the bars with the level around the baseline and settles back when it stops', async () => {
+    const frames: FrameRequestCallback[] = [];
+    const raf = vi
+      .spyOn(window, 'requestAnimationFrame')
+      .mockImplementation((cb) => {
+        frames.push(cb);
+        return frames.length;
+      });
+    const runFrames = (n: number) => {
+      for (let i = 0; i < n; i += 1) {
+        frames.shift()?.(0);
+      }
+    };
+    const level = vi.fn(() => 1);
+    const { rerender } = render(
+      <Waveform peaks={[10, 200, 40]} durationSec={12} level={level} />,
+    );
+    const wave = await screen.findByRole('img', { name: 'Waveform' });
+    expect(wave.dataset.audioReactive).toBe('true');
+    const host = document.createElement('div');
+    wave.prepend(host);
+    act(() => runFrames(30));
+    expect(level).toHaveBeenCalled();
+    const scale = Number(/scaleY\(([\d.]+)\)/.exec(host.style.transform)?.[1]);
+    expect(scale).toBeGreaterThan(1.1);
+    expect(scale).toBeLessThanOrEqual(1.12);
+    expect(host.style.transformOrigin).toBe('center 70%');
+
+    rerender(<Waveform peaks={[10, 200, 40]} durationSec={12} />);
+    expect(wave.dataset.audioReactive).toBeUndefined();
+    expect(host.style.transform).toBe('');
+    raf.mockRestore();
+  });
+});

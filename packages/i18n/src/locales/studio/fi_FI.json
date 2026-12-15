@@ -3622,7 +3622,12 @@
     "openInProEditor": "Avaa Pro Editorissa",
     "referenceMastering": "Referenssimasterointi",
     "delete": "Poista",
-    "more": "Lisää"
+    "more": "Lisää",
+    "makePublic": "Julkaise julkisena",
+    "makePublicTitle": "Julkaistaanko “{{title}}” julkisena?",
+    "makePublicDescription": "Kuka tahansa voi löytää ja kuunnella sen kanavallasi, ja seuraajasi saavat ilmoituksen uudesta kappaleesta.",
+    "makePublicConfirm": "Julkaise",
+    "madePublic": "“{{title}}” on nyt julkinen."
   },
   "multitrackTimeline": {
     "addANativeArchiveSource": "Lisää arkistolähde aloittaaksesi istunnon.",

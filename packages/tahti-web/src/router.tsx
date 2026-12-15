@@ -469,12 +469,45 @@ const routeTree = rootRoute.addChildren([
   embedUserColRoute,
 ]);
 
+function viewTransitionTypesSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.CSS?.supports === 'function' &&
+    window.CSS.supports('selector(:active-view-transition-type(route))')
+  );
+}
+
+/** A quick second navigation skips the running page transition, which
+ * rejects its `ready` and `finished` promises; nothing awaits them, so they
+ * would surface as page errors. */
+function quietSkippedViewTransitions(): boolean {
+  if (
+    !viewTransitionTypesSupported() ||
+    typeof document.startViewTransition !== 'function'
+  ) {
+    return false;
+  }
+  const start = document.startViewTransition.bind(document);
+  document.startViewTransition = ((
+    ...args: Parameters<typeof document.startViewTransition>
+  ) => {
+    const transition = start(...args);
+    transition.ready.catch(() => undefined);
+    transition.finished.catch(() => undefined);
+    return transition;
+  }) as typeof document.startViewTransition;
+  return true;
+}
+
 export const router = createRouter({
   routeTree,
   /** Warm lazy route chunks when the user hovers or focuses a link — feels
    * like an installed app instead of waiting on every first click. */
   defaultPreload: 'intent',
   defaultPreloadDelay: 50,
+  defaultViewTransition: quietSkippedViewTransitions()
+    ? { types: ({ pathChanged }) => (pathChanged ? ['route'] : false) }
+    : false,
   defaultErrorComponent: ({ error, reset }) => (
     <AppErrorFallback error={error} reset={reset} />
   ),
