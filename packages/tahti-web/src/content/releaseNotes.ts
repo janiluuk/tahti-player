@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Help guides show each screenshot inside the step it belongs to, so you see the page right where the guide talks about it, with a link straight to it.',
           'On phones, swipe the player bar down to put it away once the music has stopped, so it no longer covers the bottom of the page.',
           'On phones the radio player’s buttons stay on one tidy row, and Request a song becomes a round icon beside them instead of wrapping onto a line of its own.',
           'Pausing a track the moment it starts now really pauses it, instead of the music carrying on a split second later.',
