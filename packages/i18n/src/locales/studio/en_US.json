@@ -3622,7 +3622,12 @@
     "openInProEditor": "Open in Pro Editor",
     "referenceMastering": "Reference mastering",
     "delete": "Delete",
-    "more": "More"
+    "more": "More",
+    "makePublic": "Make public",
+    "makePublicTitle": "Make “{{title}}” public?",
+    "makePublicDescription": "Anyone can find and play it on your channel, and your followers get a notification about the new track.",
+    "makePublicConfirm": "Make public",
+    "madePublic": "“{{title}}” is public now."
   },
   "multitrackTimeline": {
     "addANativeArchiveSource": "Add a native archive source to begin a session.",
