@@ -200,7 +200,7 @@ export function MailTab() {
             aria-pressed={selectedBoxes.length === 0}
             onClick={() => setSelectedBoxes([])}
           >
-            {t('actions.all')}
+            {t('admin:adminMissedShows.filterAll')}
           </Button>
           {status.aliases.map((address) => {
             const active = selectedBoxes.includes(address.toLowerCase());
