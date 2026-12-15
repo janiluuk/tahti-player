@@ -7762,3 +7762,4 @@ Each `partial` file below was folded here and deleted. What it still needed move
 - 2026-12-15 · Desktop gap map: Back/Forward in narrow desktop windows was already fixed (`AppTopNav` shows them for `isDesktopApp()` at every width); line removed.
 - 2026-12-15 · UX audit (mobile and web, 60 routes) closed: touch targets, Channel `<h1>`, Discover images, the last raw controls, manifest and phone E2E guard all shipped; the real-phone 360px check moved to live-checks.
 - 2026-12-15 · hCaptcha state verified on prod: API secret is the local-stack placeholder (not enforced) and the web build has no sitekey, so they match; the real key pair stays in ops-leftovers.
+- 2026-12-15 · Desktop gap map: the offline banner with an Open local files action already shipped (#2397, `DesktopOfflineBanner`); line removed.

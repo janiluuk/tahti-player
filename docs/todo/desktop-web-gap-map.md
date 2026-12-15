@@ -38,7 +38,6 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 - [ ] **No system tray or background playback**: Closing the window exits the app; there is no tray icon, minimize-to-tray, or tray playback controls.
 - [ ] **No global media / keyboard shortcuts**: `tauri-plugin-global-shortcut` is not registered, so hardware media keys / global play-pause-next shortcuts rely solely on webview `navigator.mediaSession` support (inconsistent across Linux/Windows/macOS webviews).
 - [ ] **macOS code signing & notarization**: `packages/player/src-tauri/tauri.conf.json` still uses `"signingIdentity": "-"` (ad-hoc signing), which triggers Gatekeeper warnings on macOS.
-- [ ] **Offline UX in desktop shell**: When launched without internet, the desktop app still boots into cloud Listen/Discover routes with no dedicated offline banner or automatic fallback to Local Files (`/library/files?kind=local`).
 - [ ] **Cross-platform verification**: Linux is the only tested desktop OS; macOS and Windows builds, updater flows, asset-protocol local playback, and keychain fallback still need real-hardware passes (see also `library-platform-validation.md` and `desktop-release-baseline.md`).
 
 ---
