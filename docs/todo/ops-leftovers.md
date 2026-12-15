@@ -6,19 +6,14 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 
 ## Mail and monitoring
 
-- [ ] Check `~/infra/mail/mail-logs/cert-renew.log` on vimage6 after the 2026-12-15 03:17 cron run (crontab `17 3 1,15 * *`, still in place; the cert had expired 2026-09-03 because the log folder was not writable; renewed by hand to 2027-03-14, IMAPS serves that cert). The last log line is "Another instance of Certbot is already running" from the manual run on 2026-12-14 16:28; the script runs under `set -e`, so a repeat of that would skip the cert copy and the mailserver restart.
-- [ ] `ops/EMAIL.md` still lists the old home IP (91.154.165.175); MX resolves to 91.152.4.230.
 - [ ] DKIM: `mailo` / `k1` / `default` `._domainkey` CNAME to the apex (only `mail._domainkey` has a key) with DMARC `p=quarantine`; point the Mailgun selector at Mailgun's DKIM host, then send one real signup to Gmail and Outlook.
-- [ ] Support inbox: set `SUPPORT_IMAP_*` on the API host to the `jani@tahti.live` mailbox password the owner set on 2026-12-14, redeploy, read and reply from `/admin/moderation/mail`. (All 13 public @tahti.live aliases exist on vimage6 since 2026-12-14.)
 - [ ] Log retention: Loki on vimage6 keeps 30 days since 2026-12-15 (`compactor.retention_enabled` + `limits_config.retention_period: 720h`; old config in `loki.yml.bak-20261215`). Docker json-file logs are still only size-capped (5 × 20 MB per container), with no age limit.
 
 ## Storage and backups
 
-- [ ] Remove the leaked `tahti-restore-test-*` containers; after tahti-org#1042 run `sudo /srv/tahti/scripts/backup.sh vimage6` once and check `status`; the local MinIO mirror folder is empty.
 - [ ] `MINIO_PUBLIC_COLLECTION_COVERS=1` + `migrate:public-collection-covers --apply` (also makes DJ-set covers stop expiring in cached pages, OG images and RSS).
-- [ ] MinIO CORS assert on prod needs `mc` (`tahti-ops check minio-cors`).
 - [ ] `EVENT_RETENTION_APPLY=1` after a dry run shows sane counts.
-- [ ] vimage7 is back (2026-12-14: nvidia-container-toolkit installed, stem separator on the GPU, transcode worker taking jobs); remove the temporary transcode worker on vimage.
+- [ ] vimage7 transcode worker runs month-old code (image built 2026-11-19, not a git checkout): it takes media-lane jobs despite `--queues=transcode` and never registers in Admin → Workers, so `tahti-temp-transcode` on vimage is still the only registered transcode worker. Redeploy with `REMOTE_HOST=vimage7 scripts/deploy_worker_remote.sh` from a clean tahti-org main (needs the owner's go-ahead; it rsyncs with --delete and rebuilds the images), check that `vimage7-transcode` shows online, then remove `tahti-temp-transcode` on vimage.
 
 ## Secrets and sign-in
 
