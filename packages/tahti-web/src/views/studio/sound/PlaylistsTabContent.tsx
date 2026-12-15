@@ -1,7 +1,8 @@
-import { ArchiveIcon, RadioTowerIcon } from 'lucide-react';
+import { ArchiveIcon, ListPlusIcon, RadioTowerIcon } from 'lucide-react';
+import { useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Button, Dialog, Tooltip } from '@tahti-player/ui';
 
 import { MaterialGroupsField } from '../../../components/MaterialGroupsField';
 import { MaterialSetsField } from '../../../components/MaterialSetsField';
@@ -15,6 +16,7 @@ export function PlaylistsTabContent({
   isAudioClip: boolean;
 }) {
   const { t } = useTranslation(['web', 'studio']);
+  const [open, setOpen] = useState(false);
   const {
     item,
     rotationBusy,
@@ -28,13 +30,22 @@ export function PlaylistsTabContent({
     return null;
   }
 
+  const label = t('actions.addToPlaylistItem', { title: item.title });
+
   return (
-    <div className="flex flex-col gap-5">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <MaterialSetsField soundId={item.id} headingLevel={2} />
-        <MaterialGroupsField soundId={item.id} headingLevel={2} />
-      </div>
-      <div className="border-border grid gap-3 border-t pt-4 sm:grid-cols-2">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <Tooltip content={label} side="top">
+          <Button
+            size="icon-sm"
+            variant="secondary"
+            aria-label={label}
+            onClick={() => setOpen(true)}
+            data-testid="sound-playlists-groups-open"
+          >
+            <ListPlusIcon size={16} aria-hidden />
+          </Button>
+        </Tooltip>
         {!isAudioClip ? (
           <Button
             variant={item.isFallback ? 'secondary' : 'text'}
@@ -57,6 +68,21 @@ export function PlaylistsTabContent({
           {t('studio:playlistsTabContent.moveToPrivateStash')}
         </Button>
       </div>
+
+      <Dialog.Root
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        className="max-w-2xl"
+      >
+        <Dialog.Title>{label}</Dialog.Title>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <MaterialSetsField soundId={item.id} headingLevel={2} />
+          <MaterialGroupsField soundId={item.id} headingLevel={2} />
+        </div>
+        <Dialog.Actions>
+          <Dialog.Close>{t('actions.close')}</Dialog.Close>
+        </Dialog.Actions>
+      </Dialog.Root>
     </div>
   );
 }
