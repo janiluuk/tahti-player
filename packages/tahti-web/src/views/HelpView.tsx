@@ -540,14 +540,14 @@ export function HelpArticleView({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <div className="grid min-w-0 gap-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
         <aside className="h-fit lg:sticky lg:top-4">
-          <Box variant="tertiary" shadow="default" className="flex-col gap-3">
+          <Box variant="tertiary" shadow="default" className="flex-col gap-2.5">
             <div className="text-sm font-bold">
               {t('help:helpView.inThisGuide')}
             </div>
             <nav
-              className="flex flex-col gap-1.5"
+              className="flex flex-col gap-1"
               aria-label={t('help:helpView.articleSections')}
             >
               {toc.map((item, index) => (
@@ -572,12 +572,12 @@ export function HelpArticleView({ slug }: { slug: string }) {
         </aside>
 
         <article className="min-w-0">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             {isKeyboard ? (
               <Box
                 variant="tertiary"
                 shadow="default"
-                className="scroll-mt-4 flex-col gap-3 sm:p-6"
+                className="scroll-mt-4 flex-col gap-2.5 sm:p-5"
               >
                 <HelpKeyboardShortcuts />
               </Box>
@@ -589,20 +589,20 @@ export function HelpArticleView({ slug }: { slug: string }) {
                   variant="tertiary"
                   shadow="default"
                   className={cn(
-                    'scroll-mt-4 flex-col gap-3 border-l-4 sm:p-6',
+                    'scroll-mt-4 flex-col gap-2.5 border-l-4 sm:p-5',
                     toneClasses.border,
                   )}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <span
                       className={cn(
-                        'font-display inline-flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold',
+                        'font-display inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold',
                         toneClasses.solid,
                       )}
                     >
                       {index + 1}
                     </span>
-                    <h2 className="font-display min-w-0 text-xl font-bold tracking-tight">
+                    <h2 className="font-display min-w-0 text-lg font-bold tracking-tight">
                       {section.heading}
                     </h2>
                   </div>

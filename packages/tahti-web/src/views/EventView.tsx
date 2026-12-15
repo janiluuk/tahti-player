@@ -299,10 +299,9 @@ export function EventView({ eventId }: { eventId: string }) {
   const facebookLink = facebookEventUrl(event.eventUrl);
   const backdrop = (
     <EventBannerBackdrop
-      key={event.id}
       src={event.imageUrl}
       seed={event.id}
-      className="tahti-backdrop-fade-in inset-x-0 top-0 bottom-auto h-[min(85vh,56rem)]"
+      className="inset-x-0 top-0 bottom-auto h-[min(85vh,56rem)]"
     />
   );
 

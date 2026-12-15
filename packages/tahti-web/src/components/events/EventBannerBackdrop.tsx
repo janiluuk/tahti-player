@@ -37,7 +37,7 @@ export function EventBannerBackdrop({
         className,
       )}
     >
-      <div className="tahti-event-backdrop-drift absolute -inset-[15%] opacity-80 blur-2xl saturate-150">
+      <div className="tahti-event-backdrop-drift absolute -inset-[15%] opacity-50 blur-2xl">
         <MediaArtwork
           src={src}
           renditionWidth={1280}

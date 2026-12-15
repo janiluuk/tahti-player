@@ -107,7 +107,7 @@ const PLUGIN_HELP_FI: Record<string, PluginHelpTranslation> = {
     name: 'Osoitteen / DSP-linkin liittäminen',
     stateLabel: READY,
     description:
-      'Täyttää julkaisun älylinkin palvelupainikkeet liitetystä suoratoistopalvelun osoitteesta.',
+      'Täyttää julkaisun älylinkin palvelupainikkeet liitetystä striimauspalvelun osoitteesta.',
     help: 'Liitä Spotify-, Bandcamp- tai vastaava osoite, kun rakennat julkaisun älylinkkiä.',
   },
   'YouTube Live': multicast(
@@ -116,7 +116,7 @@ const PLUGIN_HELP_FI: Record<string, PluginHelpTranslation> = {
   ),
   Twitch: multicast(
     'Twitch',
-    'Lisää Twitch-kohde ingest-lähetysavaimellasi, niin live-lähetys peilautuu sinne, kun lähetät Tahdissa.',
+    'Lisää Twitch-kohde ingest-lähetysavaimellasi, niin live-lähetys peilautuu sinne, kun striimaat Tahdissa.',
   ),
   'Facebook Live': multicast(
     'Facebook Live',
