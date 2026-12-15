@@ -8,7 +8,7 @@ Capture: [`scripts/capture-readme-guide.mjs`](../scripts/capture-readme-guide.mj
 
 - [Listener and account](#listener-and-account) (20)
 - [Public channel and community](#public-channel-and-community) (5)
-- [Artist studio](#artist-studio) (31)
+- [Artist studio](#artist-studio) (33)
 - [Administration](#administration) (27)
 
 ## Listener and account
@@ -317,6 +317,8 @@ Check service health and operational status.
 | [Studio / Library / Recordings](#studio-recordings) | `/studio/recordings` |
 | [Studio / Library / Upload](#studio-upload) | `/library/upload` |
 | [Studio / Library / Editor](#studio-editor) | `/studio/editor` |
+| [Studio / Library / Mastering](#studio-mastering) | `/studio/mastering/arch-mock-1` |
+| [Studio / Library / Release audit](#studio-track-audit) | `/studio/sounds/arch-mock-1?audit=true` |
 | [Studio / Library / Stash](#studio-stash) | `/studio/stash` |
 | [Studio / Perform / Go live](#studio-go-live) | `/studio/go-live` |
 | [Studio / Perform / Schedule](#studio-schedule) | `/studio/schedule` |
@@ -501,6 +503,26 @@ Add tracks, releases, clips and imports.
 Open an audio session or import from the library.
 
 `/studio/editor`
+
+### Studio / Library / Mastering
+
+<a id="studio-mastering"></a>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="./readme-shots/studio-mastering--light.png" /><img src="./readme-shots/studio-mastering.png" alt="Studio / Library / Mastering" width="1680" /></picture>
+
+Master a finished track and A/B it against the original before it goes out.
+
+`/studio/mastering/arch-mock-1`
+
+### Studio / Library / Release audit
+
+<a id="studio-track-audit"></a>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="./readme-shots/studio-track-audit--light.png" /><img src="./readme-shots/studio-track-audit.png" alt="Studio / Library / Release audit" width="1680" /></picture>
+
+Check loudness, peaks and silence, then apply fixes as a new version.
+
+`/studio/sounds/arch-mock-1?audit=true`
 
 ### Studio / Library / Stash
 

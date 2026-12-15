@@ -385,6 +385,24 @@
     "errors": []
   },
   {
+    "path": "/studio/mastering/arch-mock-1",
+    "file": "studio-mastering.png",
+    "id": "studio-mastering",
+    "title": "Studio / Library / Mastering",
+    "narration": "Master a finished track and A/B it against the original before it goes out.",
+    "hasContent": true,
+    "errors": []
+  },
+  {
+    "path": "/studio/sounds/arch-mock-1?audit=true",
+    "file": "studio-track-audit.png",
+    "id": "studio-track-audit",
+    "title": "Studio / Library / Release audit",
+    "narration": "Check loudness, peaks and silence, then apply fixes as a new version.",
+    "hasContent": true,
+    "errors": []
+  },
+  {
     "path": "/studio/stash",
     "file": "studio-stash.png",
     "id": "studio-stash",
