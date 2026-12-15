@@ -294,7 +294,7 @@ test('governance: a member can submit an advisory motion draft', async ({
   await signIn(page);
   await page.goto('/governance');
 
-  await page.getByRole('button', { name: 'Submit a motion draft' }).click();
+  await page.getByRole('tab', { name: 'Submit a motion draft' }).click();
   await page.getByPlaceholder('Motion title').fill('Improve member notices');
   await page
     .getByPlaceholder('Explain the proposal')
