@@ -53,7 +53,7 @@ export const Member: Story = {
       canvas.queryByRole('textbox', { name: 'Motion title' }),
     ).not.toBeInTheDocument();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Submit a motion draft' }),
+      canvas.getByRole('tab', { name: 'Submit a motion draft' }),
     );
     await expect(
       canvas.getByRole('textbox', { name: 'Motion title' }),

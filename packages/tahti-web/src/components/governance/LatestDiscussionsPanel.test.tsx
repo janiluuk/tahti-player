@@ -41,12 +41,17 @@ describe('LatestDiscussionsPanel', () => {
     ).toHaveAttribute('href', '/governance/discussions');
   });
 
-  it('renders nothing without open topics', async () => {
+  it('shows an empty state with a link to all discussions when there are no open topics', async () => {
     vi.spyOn(discussions, 'fetchDiscussionTopics').mockResolvedValue({
       data: [],
       meta: { source: 'api', reason: 'Members only' },
     });
-    await renderWithRouter(<LatestDiscussionsPanel />);
-    expect(screen.queryByText('Latest discussions')).not.toBeInTheDocument();
+    await renderWithRouter(<LatestDiscussionsPanel />, {
+      paths: ['/governance/discussions'],
+    });
+    expect(
+      await screen.findAllByRole('link', { name: 'All discussions' }),
+    ).not.toHaveLength(0);
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 });
