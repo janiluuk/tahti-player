@@ -360,6 +360,18 @@ const routes = [
     'Open an audio session or import from the library.',
   ],
   [
+    '/studio/mastering/arch-mock-1',
+    'studio-mastering',
+    'Studio / Library / Mastering',
+    'Master a finished track and A/B it against the original before it goes out.',
+  ],
+  [
+    '/studio/sounds/arch-mock-1?audit=true',
+    'studio-track-audit',
+    'Studio / Library / Release audit',
+    'Check loudness, peaks and silence, then apply fixes as a new version.',
+  ],
+  [
     '/studio/stash',
     'studio-stash',
     'Studio / Library / Stash',
@@ -608,6 +620,45 @@ const routes = [
 ];
 
 const VIEWPORT = { width: 1680, height: 1050 };
+const AUDIT_AUDIO_FIXTURE = join(
+  packageRoot,
+  'e2e/fixtures/mastering-target-quiet.wav',
+);
+const MOCK_DEMO_AUDIO = /^https:\/\/www\.soundhelix\.com\//;
+const MASTERING_REFERENCE_FIXTURE = join(
+  packageRoot,
+  'e2e/fixtures/mastering-reference-loud.wav',
+);
+
+const SHOT_SETUP = {
+  'studio-mastering': async () => {
+    await page
+      .locator('input[type=file]')
+      .first()
+      .setInputFiles(MASTERING_REFERENCE_FIXTURE);
+    await page.getByTestId('mastering-start').click();
+    await page
+      .locator('[role=status]')
+      .first()
+      .waitFor({ state: 'visible', timeout: 10000 })
+      .catch(() => {});
+    await page
+      .locator('[role=status]')
+      .first()
+      .waitFor({ state: 'hidden', timeout: 40000 })
+      .catch(() => {});
+  },
+};
+
+async function serveAuditAudio(target) {
+  await target.route(MOCK_DEMO_AUDIO, (route) =>
+    route.fulfill({
+      path: AUDIT_AUDIO_FIXTURE,
+      contentType: 'audio/wav',
+      headers: { 'access-control-allow-origin': '*' },
+    }),
+  );
+}
 
 let browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -615,6 +666,7 @@ let browser = await chromium.launch({
 });
 let page = await browser.newPage({ viewport: VIEWPORT });
 await prepareCapturePage(page);
+await serveAuditAudio(page);
 await page.emulateMedia({ reducedMotion: 'reduce' });
 
 async function seedSession() {
@@ -646,6 +698,7 @@ async function recreatePage() {
   }
   page = await browser.newPage({ viewport: VIEWPORT });
   await prepareCapturePage(page);
+  await serveAuditAudio(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await seedSession();
 }
@@ -657,10 +710,14 @@ async function waitForSettled() {
     .waitForFunction(
       () => {
         const text = document.body.innerText.trim();
-        return text.length > 40 && !/Loading\b/.test(text);
+        return (
+          text.length > 40 &&
+          !/Loading\b/.test(text) &&
+          !/Listening to your track/.test(text)
+        );
       },
       undefined,
-      { timeout: 12000 },
+      { timeout: 30000 },
     )
     .catch(() => {});
   await page.waitForTimeout(800);
@@ -711,6 +768,10 @@ for (const [path, file, title, narration] of routes) {
         timeout: 30000,
       });
       await waitForSettled();
+      if (SHOT_SETUP[file]) {
+        await SHOT_SETUP[file]();
+        await waitForSettled();
+      }
       const bodyText = await page.locator('body').innerText();
       if (bodyText.trim().length <= 40 && attempt < SHOT_ATTEMPTS) {
         // A blank page here is a renderer that died without closing the tab.
