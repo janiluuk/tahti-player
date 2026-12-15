@@ -203,6 +203,7 @@ test('artist library starts with a searchable archive and track tools', async ({
   await expect(
     page.getByRole('button', { name: /^(Add to|Remove from) rotation$/ }),
   ).toBeVisible();
+  await page.getByTestId('sound-playlists-groups-open').click();
   await expect(
     page.getByRole('button', { name: /^Favorites mix/ }),
   ).toHaveAttribute('aria-pressed', 'true');
