@@ -75,6 +75,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
           'data-checked:bg-primary bg-background-secondary',
           'data-disabled:cursor-not-allowed data-disabled:opacity-50',
           'group',
+          "pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-2.5 pointer-coarse:before:content-['']",
           className,
         )}
         {...rest}
