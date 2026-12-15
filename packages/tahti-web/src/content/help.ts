@@ -589,6 +589,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'Tahti ry member',
         body: [
           'Unlimited live time and cooperative support through membership.',
+          'Artists with a channel and board members get their own username@tahti.live address for bookings, press and fans. Turn it on in Studio → Fans → Mail, then read, reply and write mail right there, with no separate mail app or password.',
           'Membership is support for the org, not a consumer “plan”. Current terms live under Settings → Account → Membership.',
           'Members see more on Governance (/governance): the current board, board elections (stand for election or withdraw while nominations are open), the published annual reports, and the association’s registered details and auditors.',
           'Something wrong in your member details or a published record? Use Request a correction on Governance; the board’s answer appears there, and you can withdraw a request while it waits.',

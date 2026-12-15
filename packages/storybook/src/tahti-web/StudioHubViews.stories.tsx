@@ -43,6 +43,7 @@ export const Fans: Story = {
     ).getAllByRole('link');
     await expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/studio/comments',
+      '/studio/mail',
       '/studio/updates',
       '/studio/updates?tab=newsletter',
       '/studio/chat',

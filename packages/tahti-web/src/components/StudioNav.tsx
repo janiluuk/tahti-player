@@ -63,6 +63,7 @@ const SECTION_PREFIXES: Record<string, readonly string[]> = {
     '/studio/insights',
     '/studio/fans',
     '/studio/appeals',
+    '/studio/mail',
     '/studio/updates',
     '/studio/audience',
     '/studio/revenue',
@@ -331,6 +332,7 @@ export function isStudioFansGroup(current: string | undefined): boolean {
     pathname === '/studio/fans' ||
     pathname === '/studio/appeals' ||
     pathname === '/studio/comments' ||
+    pathname === '/studio/mail' ||
     pathname === '/studio/updates' ||
     pathname === '/studio/audience' ||
     pathname === '/studio/revenue' ||

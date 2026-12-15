@@ -1,6 +1,6 @@
 # Backup audit: every monitored host, rebuildable from scratch
 
-**Status:** open
+**Status:** partial
 
 Goal: every host Prometheus monitors (vimage, vimage2–7, tahti.local, pi4, pi5,
 web) has consistent, verified, monitored backups that cover everything needed
@@ -9,6 +9,56 @@ to rebuild the same system on new hardware, user data included. Rule: **3-2-1**
 job reports success to monitoring, every class restored at least once per
 quarter. Companion: [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md)
 (object storage move).
+
+## Done 2026-12-15
+
+- **vimage6's own data is backed up** (was: nothing). `~/backups/backup-vimage6.sh`
+  (cron 04:30, user jani) dumps MariaDB (`--all-databases`), takes SQLite
+  `.backup` copies of Gitea and Grafana, saves crontab and container
+  definitions, then runs restic (Docker image `vimage6-backup`) over mail
+  (`~/infra/mail`: maildirs, state, config, certs, provisioner), `/opt/gitea`
+  (repos, LFS, packages), `/opt/monitoring` (configs, dashboards; not the
+  Prometheus/Loki data), Docker volumes (Roundcube, Caddy, sparkki pgdata),
+  `/etc` and `~/.ssh`. Repo `~/backups/restic`, encrypted, keep 14 daily /
+  8 weekly / 12 monthly, weekly `check --read-data-subset 5%`. First snapshot
+  26.1 GiB, 304,985 files.
+- **Second copy on another machine and disk:** vimage root pulls that repo at
+  06:00 (`/usr/local/sbin/pull-vimage6-backup.sh`, `/etc/cron.d/vimage6-backup-pull`)
+  to `/share/disk1/backups/vimage6-restic` with a key that vimage6 only allows
+  `rrsync -ro ~/backups/restic`. Verified there: `restic check` clean, restored
+  `gitea.db` passes `integrity_check`, all maildir files present.
+- **vimage config and secrets are backed up** (was: not at all):
+  `/usr/local/sbin/backup-vimage-config.sh` (cron 05:15) restic over `/srv`
+  (stack.env files, compose; not data/node_modules/.git), `/etc`,
+  `/usr/local`, `/root`, `/var/spool/cron` → `/share/disk2/backups/vimage-config-restic`,
+  pushed to vimage6 `~/tahti-backups/vimage-config-restic`. Restored
+  `stack.env` matches the live file.
+- **Each repo's password lives on the other host too** (vimage6 →
+  `/root/.config/restic/vimage6.pass` on vimage; vimage →
+  `~/backups/vimage-config.pass` on vimage6). Still to do: copy both into the
+  password manager.
+- **giggi/sparkki off-host copies fixed:** `backup-other-services.sh` pushed to
+  an absolute path under the rrsync-restricted key, so every push since
+  2026-08-17 failed. Paths are relative now; copies on vimage6 are current.
+- **Prometheus on vimage6 was gone** (no container since the outage): started
+  again from `/opt/monitoring/docker-compose.yml`, history intact. Added
+  `TahtiServiceBackupStale` (>26 h), `TahtiServiceBackupCritical` (>48 h)
+  over `tahti_ops_backup_last_success_timestamp_seconds{service=…}` (tahti,
+  giggi, sparkki, vimage6, vimage-config) and `TahtiBackupPullFailed`.
+  **Prometheus has no Alertmanager**, so alerts only show in Prometheus/Grafana;
+  nobody gets mail or a push yet.
+
+## Still open (needs the user)
+
+- **Offsite:** nothing leaves the house. Every copy is on vimage or vimage6.
+  Needs a provider and credentials (Hetzner Storage Box / B2 / R2) for
+  `restic copy` of all repos plus the Tahti MinIO mirror.
+- **vimage7 (.106):** answers ping but resets ssh and every exporter port; the
+  remote transcode/stem workers there can't be checked or backed up. Needs a
+  console look.
+- **Alert delivery:** Alertmanager (or Grafana contact point) to ops@ / phone.
+- Other hosts in the table below (pi4 NPM + PhotoPrism, pi5, web, vimage2/3/5)
+  are unchanged.
 
 ## Findings (read-only survey, 2026-12-06)
 
