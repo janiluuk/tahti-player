@@ -733,7 +733,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Open Co-op in the sidebar (/governance). A motion starts as a draft that members second; once it has enough seconds the board opens it for voting.',
           'Read a motion, discuss it in its comments, and vote while it is open. Its page shows who seconded it, the result certificate once it closes, and the meeting it was taken up at.',
-          'On the Co-op page, Submit a motion draft and Request a correction open their forms from a button, and Needs your attention shows its counts as pills. Sub-pages such as Suggest an idea and Discussions use the full page and the usual back arrow.',
+          'On the Co-op page, Discussions and Submit a motion draft each have their own tab under the overview, and Needs your attention shows its counts as pills. Sub-pages such as Suggest an idea use the full page and the usual back arrow.',
         ],
       },
       {
