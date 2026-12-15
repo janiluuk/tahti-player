@@ -304,6 +304,7 @@ test('governance: a member can submit an advisory motion draft', async ({
   await expect(
     page.getByText('Motion draft submitted for board review.'),
   ).toBeVisible();
+  await page.getByRole('tab', { name: 'Governance', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Improve member notices' }),
   ).toBeVisible();

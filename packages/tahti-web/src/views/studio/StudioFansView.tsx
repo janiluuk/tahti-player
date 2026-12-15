@@ -2,6 +2,7 @@ import {
   BanknoteIcon,
   CircleHelpIcon,
   HeartIcon,
+  MailIcon,
   MessageCircleQuestionIcon,
   MessageSquareIcon,
   NewspaperIcon,
@@ -37,6 +38,13 @@ export function StudioFansView() {
         unread > 0
           ? t('studioComments.unreadBadge', { count: unread })
           : undefined,
+    },
+    {
+      id: 'mail',
+      href: '/studio/mail',
+      icon: MailIcon,
+      title: t('studioMail.title'),
+      description: t('studioMail.cardDescription'),
     },
     {
       id: 'posts',

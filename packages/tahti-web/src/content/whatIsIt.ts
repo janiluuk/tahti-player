@@ -111,7 +111,7 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
       { value: '90%', label: 'of surplus → artist grants' },
     ],
     moneyBody:
-      'Free tier or member: listening is always free. Members get lossless FLAC and uncapped live hours. The small fan-sub fee covers cards and ops — and rolls into the grant pool.',
+      'Free tier or member: listening is always free. Members get lossless FLAC and uncapped live hours, and every artist can have their own name@tahti.live address. The small fan-sub fee covers cards and ops — and rolls into the grant pool.',
     whyLinkEyebrow: 'Deeper read',
     whyLinkTitle: 'Why Tahti exists',
     whyLinkBody:
@@ -198,7 +198,7 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
       { value: '90 %', label: 'ylijäämästä → apurahat' },
     ],
     moneyBody:
-      'Ilmaistaso tai jäsen: kuuntelu on aina ilmaista. Jäsenet saavat häviöttömän FLAC:in ja rajattoman liveajan. Pieni fanitilausmaksu kattaa kortit ja ylläpidon — ja menee apurahapottiin.',
+      'Ilmaistaso tai jäsen: kuuntelu on aina ilmaista. Jäsenet saavat häviöttömän FLAC:in ja rajattoman liveajan, ja jokainen artisti voi saada oman nimi@tahti.live-osoitteen. Pieni fanitilausmaksu kattaa kortit ja ylläpidon — ja menee apurahapottiin.',
     whyLinkEyebrow: 'Syvempi lukeminen',
     whyLinkTitle: 'Miksi Tahti on olemassa',
     whyLinkBody:

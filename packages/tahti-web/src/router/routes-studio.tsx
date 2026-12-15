@@ -38,6 +38,7 @@ import {
   StudioFansView,
   StudioGoLiveView,
   StudioHomeView,
+  StudioMailView,
   StudioMasteringView,
   StudioPlaylistEditorView,
   StudioProEditorView,
@@ -602,6 +603,12 @@ export const studioCommentsRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/studio/comments',
   component: StudioCommentsView,
+});
+
+export const studioMailRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/studio/mail',
+  component: StudioMailView,
 });
 
 export const studioAppealsRoute = createRoute({
