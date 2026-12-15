@@ -33,6 +33,30 @@ export const RADIO_STATIONS: RadioStation[] = [
     nowPlayingIcyOnly: true,
   },
   {
+    id: 'christmas-fm',
+    name: 'Christmas FM',
+    logoUrl: '/radio-logos/christmas-fm.webp',
+    language: 'English',
+    bitrateKbps: 128,
+    codec: 'MP3',
+    genre: 'Christmas',
+    streamUrl: 'https://christmasfm.cdnstream1.com/2547_128.mp3',
+    detailUrl: 'https://christmasfm.com/',
+    nowPlayingIcyOnly: true,
+  },
+  {
+    id: 'heart-80s',
+    name: 'Heart 80s',
+    logoUrl: '/radio-logos/heart-80s.webp',
+    language: 'English',
+    bitrateKbps: 128,
+    codec: 'MP3',
+    genre: '80s',
+    streamUrl: 'https://media-ssl.musicradio.com/Heart80sMP3',
+    detailUrl: 'https://www.heart.co.uk/80s/',
+    nowPlayingIcyOnly: true,
+  },
+  {
     id: 'ylex',
     name: 'YleX',
     logoUrl: '/radio-logos/ylex.webp',
@@ -99,6 +123,10 @@ export const RADIO_STATIONS: RadioStation[] = [
 export const DEFAULT_ENABLED_STATION_IDS: string[] = RADIO_STATIONS.map(
   (station) => station.id,
 );
+
+/** Stations added to the defaults after launch, switched on once for
+ * visitors whose saved station list predates them. */
+export const STATIONS_ADDED_IN_V7: string[] = ['christmas-fm', 'heart-80s'];
 
 export function radioStation(id: string): RadioStation | undefined {
   return RADIO_STATIONS.find((s) => s.id === id);
