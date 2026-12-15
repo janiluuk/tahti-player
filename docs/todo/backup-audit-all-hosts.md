@@ -48,17 +48,41 @@ quarter. Companion: [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md)
   **Prometheus has no Alertmanager**, so alerts only show in Prometheus/Grafana;
   nobody gets mail or a push yet.
 
+## Done 2026-12-15 (second pass)
+
+- **pi4:** `~/bin/stage-pi4-backup.sh` (cron 05:00) dumps mariadb-old and
+  PhotoPrism's database (using PhotoPrism's own login, because the container's
+  root password no longer works) and copies app configs (NPM + certs, Home
+  Assistant, Ghost, Pi-hole, Guacamole, Grafana), `/opt` and `/etc` into
+  `~/backup-staging`. vimage pulls that read-only into restic
+  `/share/disk1/backups/pi4-restic`.
+- **web.local SSD:** `/mnt/ssd/backups` (238 GB NVMe, write-only `-no-del`
+  key). vimage `backup-extra-copies.sh` (cron 06:30) copies the pi4,
+  tahti-data (Postgres dumps + MinIO mirror), vimage6 and vimage-config restic
+  repos there, and copies pi4's repo to vimage6.
+- **Alerts** go to ops@tahti.live through Alertmanager on vimage6 (verified).
+- **MinIO local mirror** was missing 340 objects (MinIO refused reads under
+  the nightly full re-copy); now incremental with retries (tahti-org#1281).
+- **Restore drill** re-run: PASS.
+- Scripts: tahti-org `ops/backups/` (#1281, #1282).
+
 ## Still open (needs the user)
 
-- **Offsite:** nothing leaves the house. Every copy is on vimage or vimage6.
+- **Offsite:** nothing leaves the house. Every copy is on vimage, vimage6 or web.local.
   Needs a provider and credentials (Hetzner Storage Box / B2 / R2) for
   `restic copy` of all repos plus the Tahti MinIO mirror.
 - **vimage7 (.106):** answers ping but resets ssh and every exporter port; the
   remote transcode/stem workers there can't be checked or backed up. Needs a
   console look.
-- **Alert delivery:** Alertmanager (or Grafana contact point) to ops@ / phone.
-- Other hosts in the table below (pi4 NPM + PhotoPrism, pi5, web, vimage2/3/5)
-  are unchanged.
+- **Offsite (still):** web.local is a second machine in the same house, not
+  offsite.
+- **PhotoPrism originals:** `/mnt/storage` (the external photo disk) is not
+  mounted on pi4, so the photos themselves aren't backed up; only the
+  PhotoPrism database is.
+- **Restic passwords** (`/root/.config/restic/*.pass` on vimage, copies on
+  vimage6) belong in the user's password manager too.
+- **Host-down alerts:** need the list of hosts that are meant to be off.
+- pi5, web, vimage2/3/5 are unchanged.
 
 ## Findings (read-only survey, 2026-12-06)
 
