@@ -22,7 +22,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 ## C. Live / visual checks (fold the leaf when checked)
 
 8. [x] `track-hero-storybook-check` — layout matches goal (`lg:w-72` artwork + `track-hero-actions`); Storybook `Listener`/`Owner` plays cover the surface (local Storybook blocked by ENOSPC watchers)
-9. [ ] `listener-world-map-live-check` — no listen session has had a country since 2026-10-10. API half fixed in tahti-org#1281 (skips private proxy hops in `X-Forwarded-For`). Left: the home router masquerades most forwarded traffic (pi4's proxy logs 192.168.2.1 as the client), so the router's port forward to pi4:8443 must keep the source address; then recheck Audience
+9. [ ] `listener-world-map-live-check` — path checked 2026-12-15: the router keeps outside addresses (conntrack shows Googlebot's real IP at pi4), NPM sends `X-Forwarded-For` straight to the api on :15011, and geoip resolves. The 192.168.2.1 clients are LAN hairpin traffic, which correctly gets no country, and the recent listens are mostly from inside the house. tahti-org#1281 also skips private hops. Left: confirm Studio → Stats → Audience after a real outside listen
 10. [x] `beta-content-cleanup-run` — done earlier (HISTORY: no test content on the front page)
 11. [x] `events-import-prod-run` — prod extract 109 imported, published 12→521 (2026-12-04); leftover nightly fill in events-import-daily
 
