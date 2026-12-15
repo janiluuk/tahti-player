@@ -3,7 +3,14 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Dialog, Input, Textarea } from '@tahti-player/ui';
+import {
+  Button,
+  Dialog,
+  Input,
+  Textarea,
+  Tooltip,
+  useMediaQuery,
+} from '@tahti-player/ui';
 
 import {
   fetchStationLibrary,
@@ -15,9 +22,17 @@ import { useAuthStore } from '../../stores/authStore';
 /** "Request a song" for a platform station. Shown only while the AI DJ takes
  * requests; the request plays with a shoutout the next time the track comes
  * round in the rotation. */
-export function SongRequestButton({ slug }: { slug: string }) {
+export function SongRequestButton({
+  slug,
+  iconOnPhone = false,
+}: {
+  slug: string;
+  /** A round icon button on phones, to sit in the radio hero's icon row. */
+  iconOnPhone?: boolean;
+}) {
   const { t } = useTranslation('web');
   const signedIn = useAuthStore((s) => Boolean(s.user));
+  const phone = useMediaQuery('(max-width: 639px)');
   const [open, setOpen] = useState(false);
   const [available, setAvailable] = useState(false);
   const [query, setQuery] = useState('');
@@ -69,10 +84,24 @@ export function SongRequestButton({ slug }: { slug: string }) {
 
   return (
     <>
-      <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
-        <MessageSquareHeartIcon size={14} aria-hidden className="mr-1.5" />
-        {t('songRequest.open')}
-      </Button>
+      {iconOnPhone && phone ? (
+        <Tooltip content={t('songRequest.open')} side="top">
+          <Button
+            size="icon"
+            variant="ghost"
+            aria-label={t('songRequest.open')}
+            onClick={() => setOpen(true)}
+            className="size-10 rounded-full border-white/30 bg-transparent text-white hover:bg-white/15"
+          >
+            <MessageSquareHeartIcon size={18} aria-hidden />
+          </Button>
+        </Tooltip>
+      ) : (
+        <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+          <MessageSquareHeartIcon size={14} aria-hidden className="mr-1.5" />
+          {t('songRequest.open')}
+        </Button>
+      )}
       <Dialog
         isOpen={open}
         onClose={close}

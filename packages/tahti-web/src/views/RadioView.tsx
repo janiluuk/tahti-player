@@ -690,7 +690,7 @@ export function RadioView() {
                     canEditPlaylist ? t('radio.editPlaylist') : undefined
                   }
                 />
-                <SongRequestButton slug={TAHTI_RADIO_SLUG} />
+                <SongRequestButton slug={TAHTI_RADIO_SLUG} iconOnPhone />
               </>
             }
             notice={
