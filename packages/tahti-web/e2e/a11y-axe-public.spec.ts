@@ -27,18 +27,21 @@ const THIRD_PARTY_EMBEDS = ['iframe[title="SoundCloud profile"]'];
 
 for (const [viewportName, viewport] of Object.entries(AXE_VIEWPORTS)) {
   for (const [persona, signInAs] of Object.entries(PERSONAS)) {
-    for (const [pageName, path] of Object.entries(PUBLIC_PAGES)) {
-      test(`public ${pageName} ${path} has no serious axe violations (${persona}, ${viewportName})`, async ({
-        page,
-      }) => {
-        await page.setViewportSize(viewport);
-        await signInAs(page);
-        await page.goto(path);
-        await settle(page);
-        await expectNoSeriousAxeViolations(page, {
-          exclude: THIRD_PARTY_EMBEDS,
+    test(`public pages have no serious axe violations (${persona}, ${viewportName})`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await page.setViewportSize(viewport);
+      await signInAs(page);
+      for (const [pageName, path] of Object.entries(PUBLIC_PAGES)) {
+        await test.step(`${pageName} (${path})`, async () => {
+          await page.goto(path);
+          await settle(page);
+          await expectNoSeriousAxeViolations(page, {
+            exclude: THIRD_PARTY_EMBEDS,
+          });
         });
-      });
-    }
+      }
+    });
   }
 }
