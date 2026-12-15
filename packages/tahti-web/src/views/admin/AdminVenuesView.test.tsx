@@ -14,6 +14,9 @@ vi.mock('../../components/AdminNav', () => ({
     <>{children}</>
   ),
 }));
+vi.mock('./AdminEventSourcesPanel', () => ({
+  AdminEventSourcesPanel: () => null,
+}));
 vi.mock('../../api/admin', () => ({
   fetchAdminVenues: vi.fn(async () => ({
     data: [

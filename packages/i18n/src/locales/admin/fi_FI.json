@@ -2886,5 +2886,22 @@
       "sat": "lauantai",
       "sun": "sunnuntai"
     }
+  },
+  "adminEventSources": {
+    "title": "Tapahtumalähteet",
+    "description": "Mistä tuodut tapahtumat tulevat: kaupunkien tapahtumahakemistot, Discord-palvelimet ja -kanavat sekä kalenterisyötteet, jotka tuonnille on määritetty. Lähteet lisätään palvelimen asetuksissa.",
+    "loading": "Ladataan tapahtumalähteitä…",
+    "couldNotLoad": "Tapahtumalähteitä ei voitu ladata",
+    "none": "Tapahtumalähteitä ei ole vielä määritetty.",
+    "removed": "Ei enää käytössä",
+    "lastAdded": "viimeksi lisätty",
+    "counts_one": "{{count}} tapahtuma, {{upcoming}} tulossa",
+    "counts_other": "{{count}} tapahtumaa, {{upcoming}} tulossa",
+    "kind": {
+      "directory": "Kaupungin tapahtumahakemisto",
+      "discord-server": "Discord-palvelin",
+      "discord-channel": "Discord-kanava",
+      "calendar": "Kalenterisyöte"
+    }
   }
 }
