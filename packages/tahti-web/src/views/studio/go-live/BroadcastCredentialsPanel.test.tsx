@@ -8,7 +8,7 @@ import {
   within,
 } from '@testing-library/react';
 import { useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as broadcast from '../../../api/broadcast';
 import { BroadcastCredentialsPanel } from './BroadcastCredentialsPanel';
@@ -28,16 +28,10 @@ function Harness({ channelState }: { channelState: string }) {
   const [settings, setSettings] = useState<broadcast.StreamSettings | null>(
     SETTINGS,
   );
-  const [expanded, setExpanded] = useState(true);
-  const [ingest, setIngest] = useState<GoLiveState['ingest']>('icecast');
   const state = {
     settings,
     setSettings,
     channelState,
-    credentialsExpanded: expanded,
-    setCredentialsExpanded: setExpanded,
-    ingest,
-    setIngest,
     displayName: 'Artist',
     slug: 'slug',
   } as unknown as GoLiveState;
@@ -48,6 +42,10 @@ function Harness({ channelState }: { channelState: string }) {
     </>
   );
 }
+
+beforeEach(() => {
+  window.localStorage.removeItem('tahti.goLive.software');
+});
 
 describe('BroadcastCredentialsPanel rotation', () => {
   afterEach(() => {
@@ -84,6 +82,7 @@ describe('BroadcastCredentialsPanel rotation', () => {
     const rotate = vi
       .spyOn(broadcast, 'rotateIcecastPassword')
       .mockResolvedValue({ ok: true, password: 'new-pass' });
+    window.localStorage.setItem('tahti.goLive.software', 'icecast');
     render(<Harness channelState="OFFLINE" />);
 
     fireEvent.click(
@@ -97,7 +96,36 @@ describe('BroadcastCredentialsPanel rotation', () => {
       );
     });
     expect(rotate).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Show Password' }));
     expect(screen.getByText('new-pass')).toBeTruthy();
+  });
+});
+
+describe('BroadcastCredentialsPanel software choice', () => {
+  afterEach(() => {
+    cleanup();
+    window.localStorage.removeItem('tahti.goLive.software');
+  });
+
+  it('shows OBS fields and steps by default, without a hidden options toggle', () => {
+    render(<Harness channelState="OFFLINE" />);
+    expect(screen.getByText('rtmp://ingest/live')).toBeTruthy();
+    expect(screen.getByTestId('broadcast-setup-steps-obs')).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: 'Show broadcasting options' }),
+    ).toBeNull();
+  });
+
+  it('gives Traktor its address, port and mount path apart, and remembers the pick', () => {
+    const { unmount } = render(<Harness channelState="OFFLINE" />);
+    fireEvent.click(screen.getByRole('radio', { name: /Traktor/ }));
+    expect(screen.getByText('icecast')).toBeTruthy();
+    expect(screen.getByText('443')).toBeTruthy();
+    expect(screen.getByText('/slug')).toBeTruthy();
+    expect(screen.getByTestId('broadcast-setup-steps-traktor')).toBeTruthy();
+    unmount();
+    render(<Harness channelState="OFFLINE" />);
+    expect(screen.getByTestId('broadcast-setup-steps-traktor')).toBeTruthy();
   });
 });
 
@@ -112,10 +140,6 @@ describe('BroadcastCredentialsPanel load failure', () => {
       reload,
       setSettings: vi.fn(),
       channelState: 'OFFLINE',
-      credentialsExpanded: true,
-      setCredentialsExpanded: vi.fn(),
-      ingest: 'obs',
-      setIngest: vi.fn(),
       slug: 'slug',
     } as unknown as GoLiveState;
     render(<BroadcastCredentialsPanel state={state} />);

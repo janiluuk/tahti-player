@@ -805,9 +805,15 @@
   "multistreamPanel": {
     "addMultistreamDestination": "Add multistream destination",
     "chooseAPlatformToConfigure": "Choose a platform to configure.",
-    "destinationsForThisSessionAdd": "Destinations for this session. Add or edit targets here; saved destinations live under Studio → Channel.",
+    "destinationsForThisSessionAdd": "Tick the platforms that should also get this broadcast. Your saved destinations are under Studio → Channel too.",
     "addDestination": "Add destination",
-    "removeDestination": "Remove destination"
+    "removeDestination": "Remove destination",
+    "sendToNamed": "Send this broadcast to {{name}}",
+    "sendsThisBroadcast": "Gets this broadcast",
+    "notThisTime": "Not this time",
+    "rememberChoices": "Remember my choices for next broadcasts",
+    "rememberOnHint": "The platforms you tick stay ticked for your next broadcast.",
+    "rememberOffHint": "These ticks are for this broadcast only; they go back to how they were when it ends."
   },
   "creditsEditor": {
     "creditsRoles": "Credits & roles",
@@ -1249,10 +1255,6 @@
     "openTheGreenRoom": "Open the green room",
     "goLive": "Go live"
   },
-  "broadcastCredentialsPanelStates": {
-    "hideBroadcastingOptions": "Hide broadcasting options",
-    "showBroadcastingOptions": "Show broadcasting options"
-  },
   "greenRoomInviteFormStates": {
     "updating": "Updating…",
     "inviteAnyoneNewFromMy": "Invite anyone new from my invite pool"
@@ -1260,12 +1262,6 @@
   "greenRoomSessionPanelStates": {
     "joined": "Joined",
     "notJoined": "Not joined"
-  },
-  "multistreamPanelStates": {
-    "enabled": "Enabled",
-    "disabled": "Disabled",
-    "disable": "Disable",
-    "enable": "Enable"
   },
   "recordingPanelStates": {
     "onSavedWhenTheBroadcast": "On · saved when the broadcast ends",
@@ -2147,7 +2143,8 @@
   "studioGoLive": {
     "confirmTitle": "Go live now?",
     "confirmDescription": "Your broadcast replaces the channel rotation and listeners start hearing it immediately.",
-    "confirmLabel": "Go live"
+    "confirmLabel": "Go live",
+    "alsoSendsTo": "It also goes out to {{names}}."
   },
   "goLivePage": {
     "loading": "Loading Go live",
@@ -2160,9 +2157,9 @@
     },
     "help": {
       "open": "How broadcasting works",
-      "connect": "Connect OBS, Streamlabs, Traktor, Mixxx or another Icecast-compatible app with the server and stream key (or mount and password) under Stream credentials. Pick your app there to see the matching fields.",
+      "connect": "Under Stream credentials, pick OBS, Traktor or Other app. You see only the fields that app asks for, with the steps to fill them in, and Tahti remembers your pick.",
       "obs": "Using OBS? The \"Ready-made OBS setup\" download under Stream credentials bundles a scene preset with this channel's current credentials already filled in.",
-      "multistream": "Destinations mirror your broadcast to other platforms. Reuse saved destinations from Studio → Channel, or add one for this session only."
+      "multistream": "Destinations send your broadcast to other platforms too. Tick the ones you want; leave Remember my choices on to keep them ticked next time, or turn it off to use them for this broadcast only."
     },
     "share": {
       "copy": "Copy channel link",
@@ -3996,5 +3993,28 @@
     "makeLive": "Make it the live version",
     "nowLive": "Listeners now hear the mastered version.",
     "notSavedYet": "Nothing changes until you save. An unsaved master is deleted after 7 days."
+  },
+  "broadcastSetup": {
+    "pickApp": "Pick the app you broadcast with to see only the settings it asks for. Tahti remembers your pick.",
+    "appLabel": "Broadcasting app",
+    "otherApp": "Other app",
+    "obs": {
+      "step1": "In OBS, open Settings → Stream and set Service to Custom.",
+      "step2": "Paste the Server and Stream key above, then click Apply.",
+      "step3": "Press Start Streaming. Tahti plays your sound; destinations below show your show artwork, not your camera."
+    },
+    "traktor": {
+      "address": "Address",
+      "port": "Port",
+      "mountPath": "Mount path",
+      "step1": "In Traktor, open Preferences → Broadcasting.",
+      "step2": "Copy Address, Port, Mount path and Password above into Server Settings.",
+      "step3": "Set Format to Ogg Vorbis, 44100 Hz, 192 kbps or higher.",
+      "step4": "Close Preferences and click the broadcast (antenna) button in the Audio Recorder panel. It lights up once Tahti hears you."
+    },
+    "icecast": {
+      "step1": "In Mixxx, butt or another Icecast app, choose Icecast 2 and paste the Server, Mount and Password above.",
+      "step2": "Start broadcasting in the app. The Encoder step turns green once Tahti hears you."
+    }
   }
 }

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.639',
+    version: '0.0.640',
     sections: [
       {
         id: 'listen',
@@ -156,6 +156,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Going live asks which app you broadcast with (OBS, Traktor or another Icecast app) and shows only the settings that app needs, with short steps; Traktor gets its address, port and mount path as separate fields. Tahti remembers your pick.',
+          'Choose where else a broadcast goes with a tick per platform, and keep Remember my choices on to reuse them next time, or turn it off to use them for this broadcast only. The Go live confirmation names every platform it also goes to.',
           'Mastering to a reference track now runs on Tahti’s servers with Matchering, so it sounds the same as the desktop tool. You hear the master and your original side by side, flipping between them at the same moment, and nothing changes until you save it as a new version.',
           'Payout notices, the Sunday weekly recap and membership reminders come in your language, with euro amounts written the Finnish way when you use Tahti in Finnish, and the renewal reminder takes you straight to Settings → Account.',
           'Add-on authors hear the board’s decision on their add-on in their own language.',
