@@ -55,8 +55,10 @@ Items marked **verify** were never confirmed done; check before closing them.
 - [ ] **Post-switch regression (verify).** The no-drop ledger (the archived
   `GAP-MAPPING.md`, see [`docs/ARCHIVE.md`](../ARCHIVE.md)) was never ticked on the final host:
   login/TOTP, membership checkout, fan subscribe and portal returns, Stripe
-  Connect, OAuth source returns, email links (`APP_URL`), embeds on a
-  third-party page, go-live and upload.
+  Connect, OAuth source returns, go-live and upload. Checked 2026-12-15:
+  email links use `APP_URL=https://tahti.live`; `/embed/*` sends
+  `frame-ancestors *` (the app itself `'self'`), so embeds frame on
+  third-party pages.
 - [ ] **Accessibility:** a real screen-reader pass on listen and studio
   critical paths (also P2 #23 below). A code audit fixed the first batch
   (0.0.411); a pass with VoiceOver or NVDA on a real device is still open.
