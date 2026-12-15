@@ -549,6 +549,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Rajaton liveaika ja osuuskunnan tukeminen jäsenyyden kautta. Ajantasaiset ehdot ovat kohdassa Asetukset → Tili → Jäsenyys.',
           'Jäsenyys on yhdistyksen tukemista, ei kuluttajan "tilaus".',
+          'Kanavan omaavat artistit ja hallituksen jäsenet saavat oman käyttäjänimi@tahti.live-osoitteen keikkoja, mediaa ja faneja varten. Ota se käyttöön kohdassa Studio → Fanit → Posti ja lue, vastaa ja kirjoita postia suoraan siellä, ilman erillistä sähköpostiohjelmaa tai salasanaa.',
           'Jäsenet näkevät Hallinto-sivulla (/governance) enemmän: nykyisen hallituksen, hallitusvaalit (asetu ehdolle tai vetäydy ehdokasasettelun aikana), julkaistut vuosikertomukset sekä yhdistyksen rekisteritiedot ja tilintarkastajat.',
           'Onko jäsentiedoissasi tai julkaistussa tiedossa virhe? Käytä Hallinto-sivun Pyydä korjausta -toimintoa; hallituksen vastaus näkyy siellä, ja voit perua pyynnön sen odottaessa.',
         ],

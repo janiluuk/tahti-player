@@ -111,6 +111,7 @@ Your channel, your music, your income. Everything lives in **Studio**.
 **Fans and income**
 - **Fan subscriptions** with tiers, paid tracks and a store, paid out through Stripe.
 - **Posts, newsletter and fans chat** for your subscribers. New releases can post themselves to Mastodon and Bluesky.
+- **Your own @tahti.live address.** Artists and board members turn on `username@tahti.live` in Studio → Fans → Mail and read, reply and write mail there, with no separate mail app or password.
 - **Comments & questions.** One inbox for what listeners wrote on your tracks, channel and events, unanswered questions first; reply in the thread.
 - **Stats and insights.** Plays, listeners, which links get clicked and how downloads convert.
 - **Groups.** Start or join an artist collective and add your sounds to its shared playlist.
