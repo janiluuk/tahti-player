@@ -14,7 +14,8 @@ const meta: Meta<typeof AdminContentView> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Catalog counts, the newest content and the latest recorded broadcasts. */
+/** Catalog counts, the newest content, the latest recorded broadcasts and
+ * platform listening with the listener world map. */
 export const Default: Story = {
   render: () => (
     <div className="p-6">
@@ -38,5 +39,9 @@ export const Default: Story = {
     ).toBeVisible();
     await expect(canvas.getByText('Late-night broadcast')).toBeVisible();
     await expect(canvas.getByText('DJ Moonlight · 114:00')).toBeVisible();
+    await waitFor(() =>
+      expect(canvas.getByText('Where listeners are')).toBeVisible(),
+    );
+    await expect(canvas.getAllByText('Estonia').length).toBeGreaterThan(0);
   },
 };

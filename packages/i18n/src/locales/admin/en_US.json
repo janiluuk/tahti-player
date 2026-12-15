@@ -1232,7 +1232,8 @@
     "listening": "Listening",
     "howMuchPeopleListenOn": "How much people listen on Tahti, where, and which channels they spend the time with. Bots are left out.",
     "listeningPeriod": "Listening period",
-    "listenedOn": "Listened on"
+    "listenedOn": "Listened on",
+    "whereListenersAre": "Where listeners are"
   },
   "adminAddonsView": {
     "addOns": "Add-ons",

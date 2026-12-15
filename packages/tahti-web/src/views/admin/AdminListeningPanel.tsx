@@ -10,6 +10,7 @@ import {
   type AdminListening,
   type AdminListeningRange,
 } from '../../api/admin/admin-listening';
+import { ListenerWorldMap } from '../../components/ListenerWorldMap';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { StatNumber } from '../../components/tahti/StatNumber';
@@ -21,7 +22,8 @@ const RANGES = [
   { id: 'all', labelKey: 'library.allTime' },
 ] as const;
 
-/** Platform listening for the board, from listen sessions (Admin → Content). */
+/** Platform listening for the board, from listen sessions (Admin → Content),
+ * with the same listener world map artists see for their own work. */
 export function AdminListeningPanel() {
   const { t } = useTranslation(['web', 'admin']);
   const [range, setRange] = useState<AdminListeningRange>('30');
@@ -99,6 +101,12 @@ export function AdminListeningPanel() {
                 </div>
               ))}
             </dl>
+            <section className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold">
+                {t('admin:adminListeningPanel.whereListenersAre')}
+              </h3>
+              <ListenerWorldMap data={data.geo ?? []} />
+            </section>
             <div className="grid gap-6 lg:grid-cols-2">
               <ShareList
                 formatShare={formatPercent}

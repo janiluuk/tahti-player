@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.642',
+    version: '0.0.643',
     sections: [
       {
         id: 'listen',
@@ -158,6 +158,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Your listener map in Stats → Audience now counts people who listen in the web player, not only downloads, so it shows where your listeners really are.',
           'Artists and board members can turn on their own username@tahti.live address in Studio → Fans → Mail, then read, reply and write mail right there, with no separate mail app or password.',
           'Help has two new guides, in English and Finnish: Mastering and release audit, and Import your music from other services. Broadcast setup and Multistream walk through the new OBS and Traktor steps.',
           'Going live asks which app you broadcast with (OBS, Traktor or another Icecast app) and shows only the settings that app needs, with short steps; Traktor gets its address, port and mount path as separate fields. Tahti remembers your pick.',
@@ -214,6 +215,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Content → Listening shows where the whole platform’s listeners are on the same world map artists see for their own music, for the last 7 days, 30 days or all time.',
           'Venues in Admin now list every event source, Discord servers and channels, calendar feeds and city directories, with how many events each brought in and when it last added one, so a quiet source stands out.',
           'The board hears right away when a member asks for their account to be deleted, so the request is handled before it sits unseen in the support queue.',
           'A track that comes back to Radio submissions shows why, such as its audio file having gone missing, so the board knows what to check before approving it again.',
