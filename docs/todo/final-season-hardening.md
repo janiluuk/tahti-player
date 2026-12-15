@@ -42,11 +42,6 @@ Items marked **verify** were never confirmed done; check before closing them.
   disabled and the 166.6 MB Screen atlas is removed from the artifact. Left:
   decide on a production-named container/path or image and whether vending the SPA into
   tahti-org (Option A, decided 2026-08-17, never started) is still wanted.
-- [ ] **hCaptcha sitekey (verify).** CI passes repo var `HCAPTCHA_SITEKEY` as
-  `VITE_HCAPTCHA_SITEKEY` on the production bundle. Manual deploys run
-  `packages/tahti-web/scripts/check-hcaptcha-env.mjs` (fails if
-  `HCAPTCHA_SECRET` is set without `VITE_HCAPTCHA_SITEKEY`). Left: confirm
-  production's API secret state matches the site key.
 - [ ] **Apex vs marketing site.** The apex serves the SPA, but
   `tahti-org/website/` still exists and `deploy-production.yml` still
   deploys it. Decide whether to retire `website/` or put it back on the apex.
@@ -60,8 +55,10 @@ Items marked **verify** were never confirmed done; check before closing them.
 - [ ] **Post-switch regression (verify).** The no-drop ledger (the archived
   `GAP-MAPPING.md`, see [`docs/ARCHIVE.md`](../ARCHIVE.md)) was never ticked on the final host:
   login/TOTP, membership checkout, fan subscribe and portal returns, Stripe
-  Connect, OAuth source returns, email links (`APP_URL`), embeds on a
-  third-party page, go-live and upload.
+  Connect, OAuth source returns, go-live and upload. Checked 2026-12-15:
+  email links use `APP_URL=https://tahti.live`; `/embed/*` sends
+  `frame-ancestors *` (the app itself `'self'`), so embeds frame on
+  third-party pages.
 - [ ] **Accessibility:** a real screen-reader pass on listen and studio
   critical paths (also P2 #23 below). A code audit fixed the first batch
   (0.0.411); a pass with VoiceOver or NVDA on a real device is still open.

@@ -27,6 +27,7 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 
 ## On a real device
 
+- [ ] Real phone at 360×740 (Android + iOS Safari safe-area insets): Pro Editor, Mastering, Channel Designer and dense Admin tables (the emulated sweep on 2026-12-15 found no sideways scroll and fixed the undersized taps).
 - [ ] Android phone with gesture navigation: the bottom bar clears the swipe indicator; if the APK WebView reports a 0 inset edge to edge, pass the native inset in as a CSS variable.
 - [ ] iOS Safari and Android Chrome: the 720p background video copy plays inline and the WebGL effects hold 30 fps.
 - [ ] Firefox on a real low-end or software-WebGL machine (headless runs still report a GPU).

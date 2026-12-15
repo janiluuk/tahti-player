@@ -18,7 +18,7 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 ## Secrets and sign-in
 
 - [ ] Google and Facebook OAuth apps + secrets, then the web flow end to end (real redirects, cookies, `returnTo` with a query).
-- [ ] hCaptcha: production web build has an empty sitekey, so signup is not bot-protected; pair a real sitekey and secret.
+- [ ] hCaptcha: production web build has an empty sitekey and the API holds the local-stack placeholder secret (checked 2026-12-15), so signup works but is not bot-protected; set repo var `HCAPTCHA_SITEKEY` and a real `HCAPTCHA_SECRET` together.
 - [ ] Auth refresh tokens: flip `VITE_AUTH_PREFER_TOKENS` / `VITE_AUTH_DROP_COOKIE_SESSION` on beta, then prod, after the owner's go-ahead.
 - [ ] `TURBO_TOKEN` secret for tahti-player's Turbo remote cache.
 
