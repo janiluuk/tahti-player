@@ -1,6 +1,6 @@
 # Next 30d batch (2026-12)
 
-**Status:** open
+**Status:** partial
 
 Follow-on after Next 30c (#2244 / tahti-org#1180–#1181). Leftovers from
 30b that are still open, plus the next buildable engineering slices from
@@ -10,27 +10,27 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 1. [ ] `private-hls-secure-link-prototype` (org) — signer + hls-auth + `stampPrivateHlsPlaylistBody`; left: Caddy forward_auth + wire rewrite + Go live PRIVATE check
 2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
-3. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
+3. [ ] `csrf-report-mode-prod-enable` (org) — **report on prod since 2026-12-15** (web sends `X-CSRF-Token`, api recreated, `stack.env.bak-csrf-report`); left: 7-day Loki watch, then the 72 h gate and `enforce` (earliest 2026-12-22)
 4. [x] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
 
 ## B. Image / media leftovers
 
 5. [x] `image-recrop-post-images` — post image re-crop UI parity (org + web)
-6. [ ] `image-originals-cors-assert` (org) — staging: run `tahti-ops check minio-cors` / assert script, then browser Re-crop check
+6. [x] `image-originals-cors-assert` (org) — MinIO CE has no bucket CORS; global CORS allows PUT from tahti.live and exposes ETag (live preflight, 2026-12-15); assert script learns the live check in tahti-org#1281
 7. [x] `image-replaced-original-cleanup` (org) — nightly `image-originals-cleanup` drops superseded single-slot originals; post unlisted via `IMAGE_ORIGINALS_MULTI_SLOT` (default dry-run)
 
 ## C. Live / visual checks (fold the leaf when checked)
 
 8. [x] `track-hero-storybook-check` — layout matches goal (`lg:w-72` artwork + `track-hero-actions`); Storybook `Listener`/`Owner` plays cover the surface (local Storybook blocked by ENOSPC watchers)
-9. [ ] `listener-world-map-live-check` — Studio → Stats → Audience on a real session
-10. [ ] `beta-content-cleanup-run` — remove test releases from the front page
+9. [ ] `listener-world-map-live-check` — no listen session has had a country since 2026-10-10. API half fixed in tahti-org#1281 (skips private proxy hops in `X-Forwarded-For`). Left: the home router masquerades most forwarded traffic (pi4's proxy logs 192.168.2.1 as the client), so the router's port forward to pi4:8443 must keep the source address; then recheck Audience
+10. [x] `beta-content-cleanup-run` — done earlier (HISTORY: no test content on the front page)
 11. [x] `events-import-prod-run` — prod extract 109 imported, published 12→521 (2026-12-04); leftover nightly fill in events-import-daily
 
 ## D. MinIO / ops asserts
 
-12. [ ] `minio-cors-prod-assert` (org) — script ready (`tahti-ops check minio-cors`); run on prod
-13. [ ] `minio-dr-prod-assert` (org) — script ready (`tahti-ops check minio-dr`); run on prod
-14. [ ] `first-100-leaked-restore-containers` (org) — leftover from first-100-users-infra
+12. [x] `minio-cors-prod-assert` (org) — passes on prod with the live check (2026-12-15)
+13. [ ] `minio-dr-prod-assert` (org) — ran on prod 2026-12-15: the local mirror missed 340 objects (MinIO refused reads under the nightly full re-copy; fixed in tahti-org#1281 and re-mirrored). Left: offsite `tahti-dr` alias needs a provider and credentials from the user
+14. [x] `first-100-leaked-restore-containers` (org) — no leftover containers on prod; drill re-run 2026-12-15 PASS (restore 33 s, 156 tables, 26 users)
 
 ## E. OpenAPI / DX follow-ups
 
@@ -43,7 +43,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 18. [x] `yaniho-dj-set-series-style` — shipped in 50m (Studio collection ⋮ Mark as DJ set series)
 19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds (blocked on product decision)
 20. [x] `pattern-detection-grants-notify` (org) — PatternFraudAppeal API + Studio/Admin appeals + board/artist notices (folded `pattern-detection-grants-ui.md`)
-21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace
+21. [x] `selects-rotation-prod-confirm` — rotation was empty; Fill rotation → Replace on prod added 10 tracks from 10 artists (2026-12-15)
 22. [x] `radio-admin-playlist-deploy` — tahti-org#1159 merged; folded `radio-admin-playlist-ux.md`
 
 ## G. Desktop / player
