@@ -100,4 +100,4 @@ fold the leaf when the pick is recorded here.
 | 2026-12-06 | **Living backdrop default transition stays `fade` until the owner picks.** Settings already let listeners choose. | Do not invent a new default. | `full-player-living-backdrop.md` |
 | 2026-12-06 | **Guided onboarding steps after Join are deferred.** No membership/onboarding wizard until the owner picks the pitch. | Signup leftovers stay product calls. | `signup-to-first-upload-audit.md` |
 | 2026-12-06 | **Channel page redesign direction is deferred** until the owner picks mockup A/B/C. | Live bugs can still ship separately. | `channel-page-redesign.md` |
-| 2026-12-06 | **Cross-section phone navigation trail is deferred.** Back-link convention stays; phone trail needs a design call. | | `navigation-flow-audit.md` |
+| 2026-12-06 | **Cross-section phone navigation trail is not built.** Back-link convention stays; the phone bottom bar already switches Listen ↔ Studio, so no trail or top-bar switch is added. | | navigation audit closed 2026-12-15 |
