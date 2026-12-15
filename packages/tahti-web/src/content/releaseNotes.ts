@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.639',
+    version: '0.0.640',
     sections: [
       {
         id: 'listen',
@@ -50,6 +50,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'On phones the radio player’s buttons stay on one tidy row, and Request a song becomes a round icon beside them instead of wrapping onto a line of its own.',
           'Pausing a track the moment it starts now really pauses it, instead of the music carrying on a split second later.',
           'On phones and tablets, switches, Show more and Studio schedule entries are easier to hit with a finger.',
+          'In Studio on your phone, Tracks only labels the tracks that are private, and the track menu has Make public: it asks first, because your followers get notified.',
           'When someone you follow reposts a track or a DJ set, it shows up in your feed with who shared it and whose music it is, so the music your friends and favourite artists pass on reaches you too.',
           'Discover’s Feed tab has a Recently reposted row with the tracks and sets people are passing on right now, ready to play or queue.',
           'The waveform of the track you’re playing now moves gently with the music, swelling a little on loud parts, while the shape of the track stays easy to read. It stays still if your device asks for reduced motion.',
