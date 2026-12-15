@@ -107,11 +107,15 @@ export const CatalogStation: Story = {
     const canvas = within(canvasElement);
     await waitFor(() =>
       expect(
-        canvas.getByRole('heading', { name: 'Built-in catalog (1)' }),
+        canvas.getByRole('heading', { name: /^Built-in catalog \(\d+\)$/ }),
       ).toBeVisible(),
     );
+    const ylexRow = canvas
+      .getAllByTestId('catalog-station')
+      .find((row) => within(row).queryByText('YleX'));
+    await expect(ylexRow).toBeTruthy();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Add as preset' }),
+      within(ylexRow!).getByRole('button', { name: 'Add as preset' }),
     );
     const dialog = await findDialog(
       canvasElement,

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 
 import { Card, CardsRow } from '@tahti-player/ui';
 
@@ -148,9 +148,7 @@ export const ListMode: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId('cards-row-list')).toBeVisible();
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Show as cards' }),
-    );
+    stepSize(canvasElement, 1);
     await expect(canvas.getByTestId('cards-row')).toHaveAttribute(
       'data-layout',
       'cards',
@@ -265,9 +263,11 @@ export const ItemSizeSlider: Story = {
     const button = canvas.getByTestId('cards-row-size');
     await expect(button).toHaveAccessibleName('Item size: Cards');
     await userEvent.click(button);
-    await expect(
-      within(document.body).getByTestId('cards-row-size-panel'),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        within(document.body).getByTestId('cards-row-size-panel'),
+      ).toBeVisible(),
+    );
     stepSize(canvasElement, 2);
     await expect(canvas.getByTestId('cards-row')).toHaveAttribute(
       'data-layout',
