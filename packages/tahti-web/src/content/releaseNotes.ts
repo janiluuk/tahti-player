@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.640',
+    version: '0.0.641',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Search engines now see an artist’s whole biography, where they are based, their links, releases, tracks and upcoming shows, so people can find artists on Tahti by searching for them.',
           'Help guides show each screenshot inside the step it belongs to, so you see the page right where the guide talks about it, with a link straight to it.',
           'On phones, swipe the player bar down to put it away once the music has stopped, so it no longer covers the bottom of the page.',
           'On phones the radio player’s buttons stay on one tidy row, and Request a song becomes a round icon beside them instead of wrapping onto a line of its own.',
