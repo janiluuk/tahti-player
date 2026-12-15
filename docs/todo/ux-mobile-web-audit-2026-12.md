@@ -24,8 +24,8 @@ Measured on `390×844` mobile viewport:
 
 ### P1 — Accessibility & broken images
 
-- [ ] **Missing `<h1>` on Channel view**: `/channel/$slug` (`packages/tahti-web/src/views/ChannelView.tsx`) rendered with no `<h1>` element — ensure the channel title renders as `<h1>` for screen-reader and heading-hierarchy compliance.
-- [ ] **Broken/unloaded avatars on Discover → Artists**: `/discover?tab=artists` reported `9` unloaded/broken `<img>` elements on desktop (`4` on mobile) in mock mode (`mock/dj-moonlight/avatar.svg` and inline SVG data URLs) and `12` on non-mock localhost. Audit `DirectoryArtistCardGrid` / `MediaArtwork` image loading and mock fixtures so no artist card ever renders a broken image.
+- [x] **Missing `<h1>` on Channel view**: verified `ChannelHeroBlock` (`nameAsHeading`), `ChannelFallbackHeader` (`<h1 className="sr-only">`), and `ChannelNotFound` (`headingLevel={1}`) all render `<h1>`.
+- [x] **Broken/unloaded avatars on Discover → Artists**: added explicit `width="200" height="200"` to `public/mock/dj-moonlight/avatar.svg` so Chromium reports non-zero intrinsic dimensions.
 - [ ] **Non-mock Discover → Venues images**: `/discover?tab=venues` reported `3` unloaded images on desktop (`1` on mobile) against the live API — verify fallback artwork / rendition handling on venue cards.
 
 ### P2 — Remaining `@tahti-player/ui` primitive swaps
@@ -35,6 +35,6 @@ Measured on `390×844` mobile viewport:
 
 ### P2 — Mobile web / PWA polish & regression coverage
 
-- [ ] **Web App Manifest & mobile meta**: `packages/tahti-web/index.html` has icons and `viewport-fit=cover` but no `<link rel="manifest">` and no `<meta name="theme-color">` — add a manifest and theme-color sync for Add-to-Home-Screen mobile installs.
-- [ ] **Mobile viewport E2E guard**: add a Playwright mobile (`390×844`) layout-hygiene spec to `packages/tahti-web/e2e/` asserting zero horizontal overflow, zero bottom-nav/mini-player overlap, `<h1>` presence, and minimum touch-target size across primary routes.
+- [x] **Web App Manifest & mobile meta**: shipped in `#2418` (`public/manifest.webmanifest` + `index.html`).
+- [x] **Mobile viewport E2E guard**: shipped in `#2418` (`packages/tahti-web/e2e/phone-layout-hygiene.spec.ts`).
 - [ ] **Small-phone (`360px`) & heavy-editor check**: manually verify Pro Editor (`/studio/sounds/$id/editor`), Mastering (`/studio/mastering/$id`), Channel Designer (`/studio/channel/design`), and dense Admin tables at `360×740` on a real phone (Android + iOS Safari safe-area insets).
