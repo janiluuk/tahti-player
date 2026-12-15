@@ -641,7 +641,11 @@ export function GovernanceView() {
         <AssociationPanel />
         <CorrectionsPanel />
       </div>
+    </div>
+  );
 
+  const motionsSection = (
+    <div className="flex flex-col gap-3">
       {motions.length === 0 &&
         (loadErrors.motions ? (
           <PageError
@@ -654,7 +658,7 @@ export function GovernanceView() {
         ))}
 
       {motions.length > 0 && (
-        <div className="flex flex-col gap-3">
+        <>
           {loadErrors.motions ? (
             <LoadErrorCaption message={loadErrors.motions} onRetry={reload} />
           ) : null}
@@ -683,7 +687,7 @@ export function GovernanceView() {
                 : t('governance:governanceViewStates.loadMoreMotions')}
             </Button>
           ) : null}
-        </div>
+        </>
       )}
     </div>
   );
@@ -755,6 +759,8 @@ export function GovernanceView() {
           ]}
         />
       )}
+
+      {user && !loading && !forbidden && motionsSection}
     </>
   );
 
