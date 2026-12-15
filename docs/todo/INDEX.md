@@ -57,6 +57,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [admin-multi-mailbox.md](admin-multi-mailbox.md) | Allow multiple email accounts to be read from the admin page, scan public addresses to verify they work and appear, and add a mailbox filter bar |
+| open    | [event-view-orange-border-flicker.md](event-view-orange-border-flicker.md) | Investigate and remove the orange border around the event full view that flickers when switching between events |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |

@@ -122,7 +122,7 @@ export function TrackHero({
   const { repost } = engagement;
 
   return (
-    <section className="relative overflow-hidden px-6 pt-8 pb-6 md:px-10">
+    <section className="relative overflow-hidden px-4 pt-14 pb-6 sm:px-6 sm:pt-8 md:px-10">
       {showBackdropImage ? (
         <MediaArtwork
           src={detail?.backgroundUrl}
@@ -197,16 +197,16 @@ export function TrackHero({
             {t('channel:trackHero.privateViewingViaShareLink')}
           </Badge>
         ) : null}
-        <div className="flex flex-col items-start gap-5 pl-14 sm:flex-row sm:gap-7">
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:gap-7 sm:pl-14">
           <div
-            className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-md shadow-2xl sm:w-52 md:w-60 lg:w-72"
+            className="relative aspect-square w-full max-w-64 shrink-0 self-center overflow-hidden rounded-md shadow-2xl sm:w-52 sm:max-w-none sm:self-auto md:w-60 lg:w-72"
             data-testid="track-hero-artwork"
           >
             <MediaArtwork src={cover} alt="" />
           </div>
 
-          <div className="w-full min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="flex w-full min-w-0 flex-1 flex-col">
+            <div className="order-1 flex flex-wrap items-center gap-3 sm:gap-4">
               {accessGate || embedSrc ? null : (
                 <Button
                   variant="text"
@@ -286,7 +286,7 @@ export function TrackHero({
             </div>
 
             <div
-              className="mt-3 flex flex-wrap items-center gap-1.5"
+              className="order-3 mt-4 flex flex-wrap items-center gap-1.5 sm:order-2 sm:mt-3"
               data-testid="track-hero-actions"
             >
               {canEdit ? (
@@ -446,7 +446,7 @@ export function TrackHero({
               ) : null}
             </div>
 
-            <div className="mt-5">
+            <div className="order-2 mt-4 sm:order-3 sm:mt-5">
               {accessGate && detail ? (
                 <TrackAccessGate
                   gate={accessGate}
