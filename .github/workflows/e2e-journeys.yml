@@ -66,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: tahti-web-e2e-mock-dist
-          path: packages/tahti-web/dist/
+          path: packages/tahti-web/dist-e2e-mock/
           if-no-files-found: error
           overwrite: true
           include-hidden-files: true
@@ -95,7 +95,7 @@ jobs:
         uses: actions/download-artifact@v6
         with:
           name: tahti-web-e2e-mock-dist
-          path: packages/tahti-web/dist/
+          path: packages/tahti-web/dist-e2e-mock/
 
       - name: Get installed Playwright version
         id: playwright-version
