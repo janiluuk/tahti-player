@@ -84,7 +84,7 @@ export function FanSubArtistsPanel() {
                     <Link
                       to="/u/$username"
                       params={{ username: row.username }}
-                      className="font-semibold hover:underline"
+                      className="relative font-semibold hover:underline pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']"
                     >
                       {row.displayName || row.username}
                     </Link>

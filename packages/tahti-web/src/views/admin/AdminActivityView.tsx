@@ -275,7 +275,7 @@ export function AdminActivityView() {
         {t('admin:adminActivityViewBatch33.listensNote')}{' '}
         <a
           href={adminActivityExportCsvUrl({ topic: exportTopic })}
-          className="text-primary-strong underline underline-offset-2"
+          className="text-primary-strong relative underline underline-offset-2 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3.5 pointer-coarse:before:content-['']"
         >
           {topic !== 'ALL'
             ? t('admin:adminActivityViewBatch33.exportTopicCsv')

@@ -145,7 +145,7 @@ const LogEntryImpl: FC<LogEntryProps> = ({
         data-testid="log-level"
         className={cn(
           levelBadgeVariants({ level: entry.level }),
-          'cursor-pointer hover:opacity-80',
+          "relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']",
         )}
         aria-label={`Filter by ${entry.level.toUpperCase()}`}
         onClick={() => onLevelClick(entry.level)}
@@ -159,7 +159,7 @@ const LogEntryImpl: FC<LogEntryProps> = ({
             data-testid="log-scope"
             className={cn(
               sourceChipVariants({ type: entry.source.type }),
-              'cursor-pointer hover:opacity-80',
+              "relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']",
             )}
             aria-label={`Filter by ${displayLabel}`}
             onClick={() => onScopeClick(entry.source.scope)}
