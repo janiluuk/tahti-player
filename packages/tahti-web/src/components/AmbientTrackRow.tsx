@@ -24,7 +24,6 @@ import {
   Waveform,
 } from '@tahti-player/ui';
 
-import { useWaveformLevel } from '../hooks/useWaveformLevel';
 import { cn } from '../lib/cn';
 import { dateLocaleTag } from '../lib/locale';
 import { formatDuration } from '../lib/playableToTrack';
@@ -344,7 +343,6 @@ function AmbientTrackRowView({
 }: AmbientTrackRowProps) {
   const { t } = useTranslation('web');
   const rowRef = useRef<HTMLElement>(null);
-  const waveLevel = useWaveformLevel(isPlaying);
   const TitleHeading = headingLevel === 2 ? 'h2' : 'h3';
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -520,7 +518,6 @@ function AmbientTrackRowView({
                       : undefined
                   }
                   tintRgb={rgb}
-                  level={waveLevel}
                   height={layout.waveHeight}
                 />
               </div>
