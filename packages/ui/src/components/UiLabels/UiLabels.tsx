@@ -25,6 +25,9 @@ export type UiLabels = {
   clearFilter: string;
   scrollLeft: string;
   scrollRight: string;
+  /** Card rows: the one button that opens the item size slider. */
+  itemSize: string;
+  itemSizeSteps: [string, string, string, string, string];
   settings: string;
   backToSettingsSections: string;
   filterOptions: string;
@@ -85,6 +88,8 @@ export const defaultUiLabels: UiLabels = {
   clearFilter: 'Clear filter',
   scrollLeft: 'Scroll left',
   scrollRight: 'Scroll right',
+  itemSize: 'Item size',
+  itemSizeSteps: ['List', 'Small cards', 'Cards', 'Large cards', 'Full width'],
   settings: 'Settings',
   backToSettingsSections: 'Back to settings sections',
   filterOptions: 'Filter options',
