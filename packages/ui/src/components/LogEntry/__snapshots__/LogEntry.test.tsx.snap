@@ -19,7 +19,7 @@ exports[`LogEntry > (Snapshot) renders core log entry 1`] = `
   </span>
   <button
     aria-label="Filter by INFO"
-    class="inline-flex w-14 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold uppercase bg-accent-cyan text-accent-foreground cursor-pointer hover:opacity-80"
+    class="inline-flex w-14 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold uppercase bg-accent-cyan text-accent-foreground relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']"
     data-testid="log-level"
     type="button"
   >
@@ -27,7 +27,7 @@ exports[`LogEntry > (Snapshot) renders core log entry 1`] = `
   </button>
   <button
     aria-label="Filter by app"
-    class="block max-w-full min-w-0 truncate rounded-full px-2 py-0.5 text-center text-xs font-medium bg-foreground/10 text-foreground cursor-pointer hover:opacity-80"
+    class="block max-w-full min-w-0 truncate rounded-full px-2 py-0.5 text-center text-xs font-medium bg-foreground/10 text-foreground relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']"
     data-testid="log-scope"
     type="button"
   >
@@ -105,7 +105,7 @@ exports[`LogEntry > (Snapshot) renders plugin log entry 1`] = `
   </span>
   <button
     aria-label="Filter by INFO"
-    class="inline-flex w-14 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold uppercase bg-accent-cyan text-accent-foreground cursor-pointer hover:opacity-80"
+    class="inline-flex w-14 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold uppercase bg-accent-cyan text-accent-foreground relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']"
     data-testid="log-level"
     type="button"
   >
@@ -113,7 +113,7 @@ exports[`LogEntry > (Snapshot) renders plugin log entry 1`] = `
   </button>
   <button
     aria-label="Filter by youtube-music"
-    class="block max-w-full min-w-0 truncate rounded-full px-2 py-0.5 text-center text-xs font-medium bg-accent-orange/50 text-accent-foreground cursor-pointer hover:opacity-80"
+    class="block max-w-full min-w-0 truncate rounded-full px-2 py-0.5 text-center text-xs font-medium bg-accent-orange/50 text-accent-foreground relative cursor-pointer hover:opacity-80 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']"
     data-testid="log-scope"
     type="button"
   >

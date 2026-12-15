@@ -38,3 +38,4 @@ Measured on `390×844` mobile viewport:
 - [x] **Web App Manifest & mobile meta**: shipped in `#2418` (`public/manifest.webmanifest` + `index.html`).
 - [x] **Mobile viewport E2E guard**: shipped in `#2418` (`packages/tahti-web/e2e/phone-layout-hygiene.spec.ts`).
 - [ ] **Small-phone (`360px`) & heavy-editor check**: manually verify Pro Editor (`/studio/sounds/$id/editor`), Mastering (`/studio/mastering/$id`), Channel Designer (`/studio/channel/design`), and dense Admin tables at `360×740` on a real phone (Android + iOS Safari safe-area insets).
+  - 2026-12-15 emulated sweep (mock app, 360×740 touch): 12 heavy Studio and Admin routes have no sideways page scroll. Undersized taps fixed with coarse-pointer hit areas that keep the layout: admin log level and source chips, admin financial name links, the audit CSV link, stem downloads and Open my channel. Toggle switches already had one. Real-phone check still open.

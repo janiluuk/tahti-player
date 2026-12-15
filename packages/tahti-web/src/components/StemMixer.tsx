@@ -252,7 +252,7 @@ export function StemMixer({
                 <ExternalLink
                   href={f.url}
                   aria-label={t('actions.downloadStem', { label: f.label })}
-                  className="text-foreground-secondary p-1.5 no-underline"
+                  className="text-foreground-secondary relative p-1.5 no-underline pointer-coarse:before:absolute pointer-coarse:before:-inset-2.5 pointer-coarse:before:content-['']"
                 >
                   <DownloadIcon size={14} aria-hidden />
                 </ExternalLink>

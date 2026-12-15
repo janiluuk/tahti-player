@@ -51,7 +51,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'On phones, swipe the player bar down to put it away once the music has stopped, so it no longer covers the bottom of the page.',
           'On phones the radio player’s buttons stay on one tidy row, and Request a song becomes a round icon beside them instead of wrapping onto a line of its own.',
           'Pausing a track the moment it starts now really pauses it, instead of the music carrying on a split second later.',
-          'On phones and tablets, switches, Show more and Studio schedule entries are easier to hit with a finger.',
+          'On phones and tablets, switches, Show more, Studio schedule entries, admin log filters and names, stem downloads and Open my channel are easier to hit with a finger.',
           'In Studio on your phone, Tracks only labels the tracks that are private, and the track menu has Make public: it asks first, because your followers get notified.',
           'Card rows have one size button: click it for a slider from a compact list through small, normal and large cards to full-width artwork, or scroll over it to resize. Tahti remembers your pick on every row.',
           'When someone you follow reposts a track or a DJ set, it shows up in your feed with who shared it and whose music it is, so the music your friends and favourite artists pass on reaches you too.',
