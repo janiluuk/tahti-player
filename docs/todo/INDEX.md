@@ -61,6 +61,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
+| open    | [admin-platform-listener-map.md](admin-platform-listener-map.md) | Admin: platform-wide listener world map (all productions), reusing the Studio Audience map; needs an admin listener-geo route in tahti-org |
 | partial | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, CSRF report → enforce watch (from 2026-12-22), world map needs router source-IP fix, offsite DR, desktop checks |
 | blocked | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Only the board track-edit product call is left (embed verify done 2026-12-15). |
 | open | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for admin themes, Vendors, Map, artist Listen order and Radio slots (2026-12-02); left: collection player placement (product decision) |
