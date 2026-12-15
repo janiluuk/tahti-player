@@ -21,8 +21,6 @@ Measured on `390×844` mobile viewport:
 - [x] **Card icon actions**: Listen radio station `Favorite <station>` buttons and Discover → Artists `Add to queue` / `Remove favorite` buttons measure `28×28` — increase touch hit area (at least `36×36` or `44×44` via padding/hit-slop) on coarse pointers / mobile.
 - [x] **Studio Sounds status filter pills**: `1 public` (`64×24`), `2 private` (`71×24`), `3 ready` (`64×24`) on `/studio/sounds` — raise height to `>= 32–36px` on mobile.
 - [x] **Info / help icon triggers**: `About Nameplate`, `About Show page hero` (`/studio/profile/identity`) and `About themes` (`/settings/themes`) measure `20×20` — expand interactive hit area to `>= 36×36` while keeping the `20px` visual icon.
-- [ ] **Compact `Toggle` switches**: `Toggle theme`, `Match system`, `Mute`, `Show page hero` measure `44×24` — wrap or pad touch target height so the tap area is at least `36–44px` on touch devices.
-- [ ] **Inline text action buttons**: Schedule item buttons (`Mock Friday set`: `109×20`) on `/studio/schedule` and `Show more` (`76×20`) on `/u/$username` — add vertical padding on mobile.
 
 ### P1 — Accessibility & broken images
 

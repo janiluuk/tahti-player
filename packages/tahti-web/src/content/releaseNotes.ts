@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.638',
+    version: '0.0.639',
     sections: [
       {
         id: 'listen',
@@ -48,6 +48,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         highlights: [
           'On phones, swipe the player bar down to put it away once the music has stopped, so it no longer covers the bottom of the page.',
           'On phones the radio player’s buttons stay on one tidy row, and Request a song becomes a round icon beside them instead of wrapping onto a line of its own.',
+          'On phones and tablets, switches, Show more and Studio schedule entries are easier to hit with a finger.',
           'When someone you follow reposts a track or a DJ set, it shows up in your feed with who shared it and whose music it is, so the music your friends and favourite artists pass on reaches you too.',
           'Discover’s Feed tab has a Recently reposted row with the tracks and sets people are passing on right now, ready to play or queue.',
           'Artist cards on Discover always fall back cleanly to default artwork if an avatar fails to load, and channel pages keep an accessible page heading even when the hero banner is hidden.',

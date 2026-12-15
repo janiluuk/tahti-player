@@ -138,7 +138,7 @@ export function ScheduledTimes({
                       <Button
                         type="button"
                         variant="text"
-                        className="text-primary-strong h-auto min-w-0 justify-start truncate p-0 text-left text-sm font-semibold"
+                        className="text-primary-strong h-auto min-w-0 justify-start truncate p-0 text-left text-sm font-semibold pointer-coarse:min-h-11"
                         onClick={() => setSelectedShow(item)}
                       >
                         {item.title}

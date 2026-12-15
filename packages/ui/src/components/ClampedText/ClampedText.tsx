@@ -67,7 +67,7 @@ export const ClampedText: FC<ClampedTextProps> = ({
         <Button
           variant="plain"
           size="flexible"
-          className="mt-1 text-sm font-semibold text-current underline underline-offset-2"
+          className="mt-1 text-sm font-semibold text-current underline underline-offset-2 pointer-coarse:min-h-11 pointer-coarse:py-2"
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded((value) => !value)}
