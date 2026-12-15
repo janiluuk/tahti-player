@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { signIn, signInAsListener } from './helpers/auth';
+import { signIn, signInAsListener, signInWithForm } from './helpers/auth';
 
 test('artist More holds Open channel; Follow and email Subscribe stay in the header', async ({
   page,
@@ -19,7 +19,7 @@ test('artist More holds Open channel; Follow and email Subscribe stay in the hea
 test('community guidelines show as a Listen banner, not a toast over nav', async ({
   page,
 }) => {
-  await signInAsListener(page);
+  await signInWithForm(page, 'listener@tahti.live');
   await page.evaluate(() => {
     localStorage.removeItem('tahti-web-mock-notifications-dismissed');
   });

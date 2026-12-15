@@ -3,7 +3,11 @@ import { expect, type Page } from '@playwright/test';
 export const E2E_EMAIL = process.env.TAHTI_E2E_EMAIL ?? 'artist@tahti.live';
 export const E2E_PASSWORD = process.env.TAHTI_E2E_PASSWORD ?? 'demo-password';
 
+/** Local mock runs seed the session; TAHTI_E2E_LOGIN_FORM=1 drives the form. */
 function isLocalMockBaseUrl(): boolean {
+  if (process.env.TAHTI_E2E_LOGIN_FORM === '1') {
+    return false;
+  }
   const baseUrl = process.env.PLAYWRIGHT_BASE_URL ?? '';
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(baseUrl);
 }
@@ -54,70 +58,53 @@ function buildSeededMockUser(
   };
 }
 
+type MockSessionHooks = {
+  setMockSessionUser: (user: Record<string, unknown>) => void;
+};
+
+/**
+ * Local mock runs skip the login form. The mock API keeps its own in-memory
+ * session (the one the app's auth refresh reads), so the seed sets that too,
+ * through the hooks the mock bundle exposes, and then the stored copy.
+ */
 async function seedMockAuth(
   page: Page,
   email: string,
   board = false,
 ): Promise<void> {
   const user = buildSeededMockUser(email, board);
-  const userId = String(user.id);
-  const authPayload = JSON.stringify({ state: { user }, version: 0 });
-  const dismissedPayload = JSON.stringify(['notification-mock-sticky-policy']);
-
-  if (/^https?:\/\/(localhost|127\.0\.0\.1)/.test(page.url())) {
-    await page.evaluate(
-      ({ auth, id, dismissed }) => {
-        localStorage.setItem('tahti-web-auth', auth);
-        localStorage.setItem(`tahti-web-onboarded:${id}`, '1');
-        if (!localStorage.getItem('tahti-web-mock-notifications-dismissed')) {
-          localStorage.setItem(
-            'tahti-web-mock-notifications-dismissed',
-            dismissed,
-          );
-        }
-      },
-      { auth: authPayload, id: userId, dismissed: dismissedPayload },
-    );
-  } else {
-    await page.addInitScript(
-      ({ auth, id, dismissed }) => {
-        try {
-          if (sessionStorage.getItem('__tahtiE2eSeeded')) {
-            return;
-          }
-          sessionStorage.setItem('__tahtiE2eSeeded', '1');
-          localStorage.setItem('tahti-web-auth', auth);
-          localStorage.setItem(`tahti-web-onboarded:${id}`, '1');
-          if (!localStorage.getItem('tahti-web-mock-notifications-dismissed')) {
-            localStorage.setItem(
-              'tahti-web-mock-notifications-dismissed',
-              dismissed,
-            );
-          }
-        } catch {
-          return;
-        }
-      },
-      { auth: authPayload, id: userId, dismissed: dismissedPayload },
-    );
-  }
-
   await page.goto('/');
+  await page.waitForFunction(() => Boolean(window.__tahtiE2e), null, {
+    timeout: 15_000,
+  });
+  await page.evaluate(
+    ({ seeded, id }) => {
+      const hooks = window.__tahtiE2e as unknown as MockSessionHooks;
+      hooks.setMockSessionUser(seeded);
+      localStorage.setItem(
+        'tahti-web-auth',
+        JSON.stringify({ state: { user: seeded }, version: 0 }),
+      );
+      localStorage.setItem(`tahti-web-onboarded:${id}`, '1');
+      localStorage.setItem(
+        'tahti-web-mock-notifications-dismissed',
+        JSON.stringify(['notification-mock-sticky-policy']),
+      );
+    },
+    { seeded: user, id: String(user.id) },
+  );
+  await page.reload();
   await expect(
     page.getByRole('button', { name: /^Signed in as/ }),
   ).toBeVisible();
 }
 
-/** Sign in via the auth dialog and mark the account as onboarded. */
-export async function signIn(
+/** Sign in through the login form, even on local mock runs. */
+export async function signInWithForm(
   page: Page,
   email = E2E_EMAIL,
   password = E2E_PASSWORD,
 ): Promise<void> {
-  if (isLocalMockBaseUrl()) {
-    await seedMockAuth(page, email, false);
-    return;
-  }
   await page.goto('/login');
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
@@ -136,6 +123,19 @@ export async function signIn(
       JSON.stringify(['notification-mock-sticky-policy']),
     );
   });
+}
+
+/** Sign in via the auth dialog and mark the account as onboarded. */
+export async function signIn(
+  page: Page,
+  email = E2E_EMAIL,
+  password = E2E_PASSWORD,
+): Promise<void> {
+  if (isLocalMockBaseUrl()) {
+    await seedMockAuth(page, email, false);
+    return;
+  }
+  await signInWithForm(page, email, password);
 }
 
 export const E2E_LISTENER_EMAIL =
