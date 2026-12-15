@@ -342,16 +342,81 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       },
     ],
   },
+  'mastering-and-audit': {
+    title: 'Masterointi ja julkaisutarkistus',
+    description:
+      'Tarkista kappale ennen julkaisua, korjaa äänekkyys ja huiput ja masteroi se referenssikappaleen mukaan.',
+    sections: [
+      {
+        heading: 'Tarkista julkaisua varten',
+        body: [
+          'Studio → Musiikki → Kappaleet: avaa kappaleen valikko → Äänityökalut → Tarkista julkaisua varten, tai käytä samaa toimintoa kappaleen sivulla.',
+          'Tarkistus kuuntelee alkuperäisen äänesi ja kertoo äänekkyyden suhteessa siihen, millä suoratoistopalvelut soittavat, huiput jotka voivat säröytyä pakkauksessa, leikkautuneet näytteet, DC-siirtymän, hiljaisuuden ennen ja jälkeen musiikin, osat jotka kumoutuvat monona (puhelimen kaiuttimet, klubien äänentoistot) sekä miksaukset, jotka on puristettu litteiksi tai ovat niin dynaamisia, että hiljaiset kohdat katoavat.',
+          'Jokaiselle ongelmalle on ehdotettu korjaus. Vertaa alkuperäistä ja viimeisteltyä -toiminnolla voit vaihtaa niiden välillä samasta kohdasta ennen päätöstä.',
+          'Käytä tallentaa viimeistellyn äänen uutena versiona ja tekee siitä kuuntelijoille soivan version. Alkuperäinen jää Versiot-kohtaan, joten voit palata siihen milloin vain.',
+        ],
+      },
+      {
+        heading: 'Referenssimasterointi',
+        body: [
+          'Avaa kappaleen valikko → Äänityökalut → Referenssimasterointi, tai Masterointi kappaleen sivulla.',
+          'Valitse referenssi: valmis kappale, jonka äänekkyyteen ja sointiin haluat päästä. Tahdin palvelimet masteroivat kappaleesi sen mukaan Matcheringilla, samalla moottorilla kuin työpöytätyökalu, yleensä alle minuutissa.',
+          'Kuulet masterin ja alkuperäisen rinnakkain ja vaihdat niiden välillä samasta kohdasta. Mikään ei muutu ennen kuin tallennat masterin uutena versiona; alkuperäinen jää Versiot-kohtaan.',
+        ],
+      },
+      {
+        heading: 'Kumpaa kannattaa käyttää?',
+        body: [
+          'Tarkista jokainen julkaistava kappale: tarkistus löytää tekniset ongelmat ja tekee pieniä, turvallisia korjauksia.',
+          'Käytä referenssimasterointia, kun kappale kuulostaa yhä hiljaisemmalta tai tunkkaisemmalta kuin saman tyylin musiikki. Tarkista master sen jälkeen huippujen varalta.',
+        ],
+      },
+    ],
+  },
+  'importing-music': {
+    title: 'Tuo musiikkisi muista palveluista',
+    description:
+      'Tuo kappaleita ja settejä SoundCloudista, hearthis.atista, Mixcloudista, Bandcampista, Spotifysta ja Google Drivesta.',
+    sections: [
+      {
+        heading: 'Mistä aloittaa',
+        body: [
+          'Studio → Musiikki → Kappaleet → Tuo, tai Studio → Lataa → Tuo. Valitse palvelu ja seuraa ohjeita; jos profiilissasi on jo linkki palveluun, Tahti käyttää sitä ja siirtyy suoraan kappaleiden valintaan.',
+          'Kerran yhdistämäsi palvelut näkyvät kohdassa Asetukset → Lisäosat → Tuonti yhteyden tilan kanssa.',
+          'Jos palvelulla ei ole Yhdistä-painiketta, sitä ei ole vielä otettu käyttöön tällä palvelimella.',
+        ],
+      },
+      {
+        heading: 'Mitä kustakin palvelusta tulee',
+        body: [
+          'hearthis.at: hae tai avaa kirjastosi ja valitse kappaleet ja setit. Ne säilyttävät hearthis.atin kansikuvansa.',
+          'SoundCloud: kirjoita SoundCloud-profiilisi nimi (esimerkiksi yani-ho) ja valitse tilin ladattavista kappaleista.',
+          'Mixcloud: yhdistä tilisi ja lisää cloudcastisi, tai lisää Mixcloud-ohjelmia kokoelmaan.',
+          'Bandcamp: yhdistä tilisi ja tuo kokonaisia albumeita kappaleineen.',
+          'Google Drive: yhdistä Drive ja valitse sieltä äänitiedostoja.',
+          'Spotify: hae julkaisujasi ja lisää niiden tiedot. Spotify ei luovuta ääntä, joten lataa äänitiedostot itse.',
+        ],
+      },
+      {
+        heading: 'Tuonnin jälkeen',
+        body: [
+          'Tuodut kappaleet käsitellään kuten lataukset: Tahti tekee suoratoistoversiot ja aaltomuodon ja tarkistaa tekijänoikeuden alaiset äänitteet ennen julkaisua.',
+          'Tuonnit ovat aluksi yksityisiä. Tee niistä julkisia kappaleen valikosta tai lisää ne ensin julkaisuun.',
+          'Tuo vain musiikkia, johon sinulla on oikeudet. DJ-setit, joissa on muiden artistien musiikkia, ovat Tahdissa sallittuja; katso Lataus ja käsittely.',
+        ],
+      },
+    ],
+  },
   broadcast: {
     title: 'Lähetyksen asetukset',
     description:
-      'Yhdistä OBS, Streamlabs, Mixxx tai Traktor Tahdin lähetysavaimeen.',
+      'Yhdistä OBS, Traktor, Mixxx tai muu lähetyssovellus vaihe vaiheelta.',
     sections: [
       {
         heading: 'OBS / Streamlabs (RTMP)',
         body: [
-          'Studio → Striimaus → Mene liveen → Striimitunnukset: kopioi Palvelin ja Striimiavain.',
-          'OBS → Asetukset → Lähetys: palveluksi Mukautettu, liitä palvelin ja avain.',
+          'Studio → Striimaus → Mene liveen → Striimitunnukset: valitse OBS. Tahti muistaa valintasi ja näyttää vain OBS:n kysymät kentät ohjeineen.',
+          'OBS → Asetukset → Lähetys: palveluksi Mukautettu, liitä palvelin ja avain ja paina Apply.',
           'Äänen bittinopeus 128–192 kbps AAC. Aloita lähetys; kanava näyttää Live, kun yhteys syntyy.',
           'Lähetyssivulla on "Valmis OBS-asetus" -lataus, jossa on kohtausasetus ja tämän kanavan palvelin ja avain valmiiksi täytettyinä, jos haluat tuoda profiilin kirjoittamatta arvoja käsin.',
         ],
@@ -359,8 +424,9 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Traktor, Mixxx ja muut Icecast-yhteensopivat',
         body: [
-          'Studio → Striimaus → Mene liveen → Striimitunnukset → valitse Traktor tai Icecast nähdäksesi ohjelmaan sopivat Palvelin-, Mount- ja Salasana-kentät.',
-          'Liitä arvot ääniohjelmasi lähetysasetuksiin ja kytke sen On Air -lähetys päälle samaan tapaan kuin OBS:ssä.',
+          'Traktor: valitse Striimitunnuksissa Traktor. Kopioi osoite, portti, mount-polku ja salasana kohtaan Preferences → Broadcasting → Server Settings, valitse Format-kohtaan Ogg Vorbis, 44100 Hz, vähintään 192 kbps, ja paina Audio Recorder -paneelin lähetyspainiketta (antenni).',
+          'Mixxx, butt ja muut Icecast-sovellukset: valitse Muu sovellus ja liitä palvelin, mount ja salasana sovelluksen Icecast 2 -asetuksiin, ja aloita lähetys.',
+          'Tahti soittaa äänesi. OBS:n kuva jää OBS:ään; kohteet näyttävät lähetyksesi kuvan ja nimen.',
         ],
       },
       {
@@ -437,7 +503,9 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Miten se toimii',
         body: [
-          'Lataa kerran Tahtiin. Lisää monistriimin kohteet kohdassa Studio → Striimaus → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
+          'Lähetä kerran Tahtiin. Lisää monistriimin kohteet kohdassa Studio → Striimaus → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
+          'Rastita jokainen kohde, johon tämä lähetys menee. Kun Muista valintani seuraaviin lähetyksiin on päällä, valinnat pysyvät ensi kerralla; ota se pois, niin ne palautuvat ennalleen lähetyksen päätyttyä. Mene liveen -vahvistus nimeää kaikki palvelut, joihin lähetys menee myös.',
+          'Kohteet saavat äänesi ja kuvaksi lähetyksesi kuvan ja nimen, joten myös pelkkää ääntä lähettävät sovellukset, kuten Traktor, voivat lähettää YouTubeen ja Twitchiin.',
           'Tuettuja kohteita ovat YouTube Live, Twitch, Facebook Live, Kick, Mixcloud ja muut, kun RTMP-avaimet ovat saatavilla.',
         ],
       },

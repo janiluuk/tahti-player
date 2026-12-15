@@ -14,6 +14,7 @@ import {
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PageErrorBanner } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
+import { multicastProviderLabel } from '../../plugins/multicast';
 import { BroadcastCredentialsPanel } from './go-live/BroadcastCredentialsPanel';
 import { GoLiveHeader } from './go-live/GoLiveHeader';
 import { goLiveStatus } from './go-live/GoLiveStatusChip';
@@ -216,6 +217,9 @@ export function StudioGoLiveView() {
     signalOk: signalOk || isBroadcastLive,
     reconnecting,
   };
+  const sendingTo = state.targets
+    .filter((target) => target.enabled)
+    .map((target) => target.label || multicastProviderLabel(target.provider));
   const missing = missingRequiredSteps(progress);
   const requested = goLiveStepFromSearch(search);
   const selected = requested ?? openingStep ?? 'show-info';
@@ -404,7 +408,14 @@ export function StudioGoLiveView() {
           <ConfirmDialog
             isOpen={confirmGoLive}
             title={t('studio:studioGoLive.confirmTitle')}
-            description={t('studio:studioGoLive.confirmDescription')}
+            description={
+              sendingTo.length > 0
+                ? `${t('studio:studioGoLive.confirmDescription')} ${t(
+                    'studio:studioGoLive.alsoSendsTo',
+                    { names: sendingTo.join(', ') },
+                  )}`
+                : t('studio:studioGoLive.confirmDescription')
+            }
             confirmLabel={t('studio:studioGoLive.confirmLabel')}
             onCancel={() => setConfirmGoLive(false)}
             onConfirm={() => {

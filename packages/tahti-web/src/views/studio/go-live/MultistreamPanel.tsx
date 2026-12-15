@@ -1,9 +1,9 @@
-import { ListMusicIcon, PlusIcon, PowerIcon, Trash2Icon } from 'lucide-react';
+import { ListMusicIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Dialog, Tooltip } from '@tahti-player/ui';
+import { Button, Checkbox, Dialog, Tooltip } from '@tahti-player/ui';
 
 import {
   deleteRtmpTarget,
@@ -22,6 +22,11 @@ import {
   multicastProviderLabel,
   multicastProviders,
 } from '../../../plugins/multicast';
+import {
+  noteDestinationBefore,
+  useRememberDestinations,
+  writeDestinationRestore,
+} from './broadcastSoftware';
 
 export function MultistreamPanel({
   targets,
@@ -38,6 +43,45 @@ export function MultistreamPanel({
     useState<MulticastConfiguring | null>(null);
   const [pendingDeleteTarget, setPendingDeleteTarget] =
     useState<RtmpTarget | null>(null);
+  const [pendingToggle, setPendingToggle] = useState<string | null>(null);
+  const [remember, setRemember] = useRememberDestinations();
+
+  const targetName = (target: RtmpTarget) =>
+    target.label || multicastProviderLabel(target.provider);
+
+  const onRememberChange = (next: boolean) => {
+    setRemember(next);
+    if (next) {
+      writeDestinationRestore(null);
+    }
+  };
+
+  const toggle = async (target: RtmpTarget, nextEnabled: boolean) => {
+    setPendingToggle(target.id);
+    try {
+      const result = await patchRtmpTarget(target.id, {
+        enabled: nextEnabled,
+      });
+      if (!result.ok) {
+        toast.error(result.error);
+        return;
+      }
+      if (!remember) {
+        noteDestinationBefore(target.id, target.enabled);
+      }
+      const name = targetName(target);
+      toast.success(
+        nextEnabled
+          ? t('studio:toasts.multistreamEnabledNamed', { name })
+          : t('studio:toasts.multistreamDisabledNamed', { name }),
+      );
+      void reload();
+    } catch {
+      toast.error(t('studio:toasts.multistreamCouldNotUpdate'));
+    } finally {
+      setPendingToggle(null);
+    }
+  };
 
   return (
     <>
@@ -90,57 +134,29 @@ export function MultistreamPanel({
                 className="border-border rounded-lg border px-3 py-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">
-                      {target.label || multicastProviderLabel(target.provider)}
-                    </p>
-                    <p className="text-foreground-secondary text-xs">
-                      {target.enabled
-                        ? t('studio:multistreamPanelStates.enabled')
-                        : t('studio:multistreamPanelStates.disabled')}{' '}
-                      · …{target.keyLast4 ?? '????'}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Checkbox
+                      data-testid={`multistream-send-${target.id}`}
+                      checked={target.enabled}
+                      disabled={pendingToggle === target.id}
+                      aria-label={t('studio:multistreamPanel.sendToNamed', {
+                        name: targetName(target),
+                      })}
+                      onChange={(checked) => void toggle(target, checked)}
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">
+                        {targetName(target)}
+                      </p>
+                      <p className="text-foreground-secondary text-xs">
+                        {target.enabled
+                          ? t('studio:multistreamPanel.sendsThisBroadcast')
+                          : t('studio:multistreamPanel.notThisTime')}{' '}
+                        · …{target.keyLast4 ?? '????'}
+                      </p>
+                    </div>
                   </div>
                   <div className="flex gap-1">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => {
-                        const nextEnabled = !target.enabled;
-                        void patchRtmpTarget(target.id, {
-                          enabled: nextEnabled,
-                        })
-                          .then((result) => {
-                            if (!result.ok) {
-                              toast.error(result.error);
-                              return;
-                            }
-                            const name =
-                              target.label ||
-                              multicastProviderLabel(target.provider);
-                            toast.success(
-                              nextEnabled
-                                ? t('studio:toasts.multistreamEnabledNamed', {
-                                    name,
-                                  })
-                                : t('studio:toasts.multistreamDisabledNamed', {
-                                    name,
-                                  }),
-                            );
-                            void reload();
-                          })
-                          .catch(() => {
-                            toast.error(
-                              t('studio:toasts.multistreamCouldNotUpdate'),
-                            );
-                          });
-                      }}
-                    >
-                      <PowerIcon size={14} aria-hidden className="mr-1.5" />
-                      {target.enabled
-                        ? t('studio:multistreamPanelStates.disable')
-                        : t('studio:multistreamPanelStates.enable')}
-                    </Button>
                     <Tooltip
                       content={t('studio:multistreamPanel.removeDestination')}
                       side="top"
@@ -166,6 +182,21 @@ export function MultistreamPanel({
             ))}
           </ul>
         )}
+        {targets.length > 0 ? (
+          <div className="border-border-subtle mt-4 flex flex-col gap-1 border-t pt-3">
+            <Checkbox
+              data-testid="multistream-remember"
+              label={t('studio:multistreamPanel.rememberChoices')}
+              checked={remember}
+              onChange={onRememberChange}
+            />
+            <p className="text-foreground-secondary pl-6 text-xs">
+              {remember
+                ? t('studio:multistreamPanel.rememberOnHint')
+                : t('studio:multistreamPanel.rememberOffHint')}
+            </p>
+          </div>
+        ) : null}
       </StudioPanel>
 
       <Dialog.Root

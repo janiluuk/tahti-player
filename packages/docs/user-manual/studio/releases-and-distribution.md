@@ -41,4 +41,4 @@ If you don't know a value, leave it off; don't invent identifiers.
 
 ## Distribution
 
-**Studio → Distribution** delivers eligible releases to streaming services through Revelator (fees may apply), shows delivery status, connects your Spotify artist profile and lists royalties.
+**Studio → Distribution** delivers eligible releases to streaming services through Revelator (fees may apply): one delivery reaches Spotify, Apple Music, Deezer and YouTube Music. It shows delivery status, connects your Spotify artist profile and lists royalties, and says in plain words which stores are not connected yet. Bandcamp, SoundCloud, Mixcloud and hearthis.at are reached by connecting them under **Settings → Add-ons → Import** instead.

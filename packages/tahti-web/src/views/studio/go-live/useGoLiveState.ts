@@ -13,6 +13,7 @@ import {
   getMockChannelState,
   liveChannelPlayable,
   patchAutoRecordEnabled,
+  patchRtmpTarget,
   postEndBroadcast,
   postGoLive,
   setMockLiveSlug,
@@ -27,8 +28,13 @@ import { usePolling } from '../../../hooks/usePolling';
 import { useAuthStore } from '../../../stores/authStore';
 import { useBroadcastPresenceStore } from '../../../stores/broadcastPresenceStore';
 import { usePlayerStore } from '../../../stores/playerStore';
+import {
+  markDestinationRestoreLive,
+  restoreOneOffDestinations,
+} from './broadcastSoftware';
 
-export type Ingest = 'obs' | 'icecast' | 'traktor';
+const patchTargetEnabled = (id: string, enabled: boolean) =>
+  patchRtmpTarget(id, { enabled });
 
 /** A failure is announced right away (`role="alert"`); success waits its turn. */
 export type GoLiveMessage = { tone: 'error' | 'success'; text: string };
@@ -51,8 +57,6 @@ export function useGoLiveState() {
   const [channelState, setChannelState] = useState(
     user?.channel?.state ?? 'OFFLINE',
   );
-  const [ingest, setIngest] = useState<Ingest>('obs');
-  const [credentialsExpanded, setCredentialsExpanded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<GoLiveMessage | null>(null);
   const [confirmGoLive, setConfirmGoLive] = useState(false);
@@ -127,6 +131,17 @@ export function useGoLiveState() {
     );
     setUsage(usageResult.data);
     setTargets(targetResult.data);
+    const liveNow = useAuthStore.getState().user?.channel?.state === 'LIVE';
+    if (!liveNow) {
+      void restoreOneOffDestinations(
+        targetResult.data,
+        patchTargetEnabled,
+      ).then(async (changed) => {
+        if (changed) {
+          setTargets((await fetchRtmpTargets()).data);
+        }
+      });
+    }
     setTargetsError(
       targetResult.meta.source === 'api'
         ? (targetResult.meta.reason ?? null)
@@ -234,6 +249,7 @@ export function useGoLiveState() {
       return;
     }
     patchLocalChannel('LIVE');
+    markDestinationRestoreLive();
     setMessage({
       tone: 'success',
       text: i18n.t('studio:goLiveStates.liveHandover'),
@@ -257,6 +273,7 @@ export function useGoLiveState() {
     }
     patchLocalChannel('OFFLINE');
     toast.success(i18n.t('studio:goLivePage.toasts.ended'));
+    await restoreOneOffDestinations(targets, patchTargetEnabled);
     void reload();
     if (!isMock) {
       void refresh();
@@ -297,10 +314,6 @@ export function useGoLiveState() {
     targetsError,
     channelState,
     setChannelState,
-    ingest,
-    setIngest,
-    credentialsExpanded,
-    setCredentialsExpanded,
     busy,
     message,
     confirmGoLive,

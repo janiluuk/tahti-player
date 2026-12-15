@@ -1,8 +1,8 @@
 # Export
 
 The list of places a release or track can be pushed out to (Spotify,
-Apple Music, Tidal, Deezer, Amazon Music, YouTube Music, Bandcamp,
-SoundCloud, Mixcloud, hearthis.at) — a metadata registry with a deep-link,
+Apple Music, Deezer, YouTube Music, Bandcamp, SoundCloud, Mixcloud,
+hearthis.at) — a metadata registry with a deep-link,
 **not** a behavioral plugin.
 
 ## Contract
