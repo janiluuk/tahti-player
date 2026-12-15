@@ -16,15 +16,18 @@ const ROUTES = [
 ] as const;
 
 for (const [viewportName, viewport] of Object.entries(AXE_VIEWPORTS)) {
-  for (const route of ROUTES) {
-    test(`admin ${route} has no serious axe violations (${viewportName})`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await signInAsBoard(page);
-      await page.goto(route);
-      await settle(page);
-      await expectNoSeriousAxeViolations(page);
-    });
-  }
+  test(`admin routes have no serious axe violations (${viewportName})`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    await signInAsBoard(page);
+    for (const route of ROUTES) {
+      await test.step(route, async () => {
+        await page.goto(route);
+        await settle(page);
+        await expectNoSeriousAxeViolations(page);
+      });
+    }
+  });
 }
