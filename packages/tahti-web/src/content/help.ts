@@ -371,17 +371,86 @@ export const HELP_ARTICLES: HelpArticle[] = [
     ],
   },
   {
+    slug: 'mastering-and-audit',
+    title: 'Mastering and release audit',
+    description:
+      'Check a track before release, fix loudness and peaks, and master it to a reference track.',
+    productionPath: '/help/mastering-and-audit',
+    sections: [
+      {
+        heading: 'Audit for release',
+        body: [
+          'Studio → Music → Tracks: open a track’s menu → Audio tools → Audit for release, or use Audit for release on the track’s page.',
+          'The audit listens to your original audio and reports loudness against what streaming services play, peaks that may distort after encoding, clipped samples, DC offset, silence before and after the music, parts that cancel out in mono (phone speakers, club systems), and mixes that are squashed flat or so dynamic that quiet parts get lost.',
+          'Each problem comes with a suggested fix. Compare original and polished lets you flip between the two at the same moment before you decide.',
+          'Apply saves the polished audio as a new version and makes it the one listeners hear. The original stays under Versions, so you can switch back any time.',
+        ],
+      },
+      {
+        heading: 'Reference mastering',
+        body: [
+          'Open a track’s menu → Audio tools → Reference mastering, or Mastering on the track’s page.',
+          'Pick a reference: a finished track whose loudness and tone you want to match. Tahti’s servers master your track to it with Matchering, the same engine as the desktop tool, usually in under a minute.',
+          'You hear the master and your original side by side, switching at the same playback position. Nothing changes until you save the master as a new version; the original stays under Versions.',
+        ],
+      },
+      {
+        heading: 'Which one should I use?',
+        body: [
+          'Run the audit on every track you release: it catches technical problems and makes small, safe fixes.',
+          'Use reference mastering when the track still sounds quieter or duller than music in the same style. Audit the master afterwards to check its peaks.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'importing-music',
+    title: 'Import your music from other services',
+    description:
+      'Bring tracks and sets in from SoundCloud, hearthis.at, Mixcloud, Bandcamp, Spotify and Google Drive.',
+    productionPath: '/help/importing-music',
+    sections: [
+      {
+        heading: 'Where to start',
+        body: [
+          'Studio → Music → Tracks → Import, or Studio → Upload → Import. Pick a service and follow the steps; if your profile already links to that service, Tahti uses the link and goes straight to choosing tracks.',
+          'Services you connect once stay listed under Settings → Add-ons → Import, with their connection status.',
+          'A service without a Connect button is not set up on this server yet.',
+        ],
+      },
+      {
+        heading: 'What each service brings in',
+        body: [
+          'hearthis.at: search or open your library and pick tracks and sets. They keep their hearthis.at cover art.',
+          'SoundCloud: enter your SoundCloud profile name (for example yani-ho), then pick from that account’s downloadable tracks.',
+          'Mixcloud: connect your account and add your cloudcasts, or add Mixcloud shows to a collection.',
+          'Bandcamp: connect your account and import whole albums with their tracks.',
+          'Google Drive: connect your Drive and pick audio files from it.',
+          'Spotify: search for your releases and add their details. Spotify does not hand out audio, so upload the audio files yourself.',
+        ],
+      },
+      {
+        heading: 'After the import',
+        body: [
+          'Imported tracks are processed like uploads: Tahti makes the stream versions and the waveform, and checks for copyrighted recordings before they go public.',
+          'Imports start private. Make them public from the track menu, or add them to a release first.',
+          'Only import music you have the rights to. DJ sets with other artists’ music are fine on Tahti; see Upload and processing.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'broadcast',
     title: 'Broadcast setup',
     description:
-      'Connect OBS, Streamlabs, Mixxx, or Traktor to your Tahti stream key.',
+      'Connect OBS, Traktor, Mixxx or another broadcasting app, step by step.',
     productionPath: '/help/broadcast',
     sections: [
       {
         heading: 'OBS / Streamlabs (RTMP)',
         body: [
-          'Studio → Broadcast → Go live → Stream credentials: copy Server and Stream key.',
-          'OBS → Settings → Stream: Service Custom, paste server and key.',
+          'Studio → Broadcast → Go live → Stream credentials: pick OBS. Tahti remembers your pick and shows only the fields OBS asks for, with the steps.',
+          'OBS → Settings → Stream: Service Custom, paste Server and Stream key, Apply.',
           'Audio bitrate 128–192 kbps AAC. Start Streaming — channel shows Live when ingest connects.',
           'Stream credentials has a "Ready-made OBS setup" download that bundles a scene preset with this channel\'s current server and stream key already filled in, if you would rather import a profile than type the values in by hand.',
         ],
@@ -389,8 +458,9 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Traktor, Mixxx, and other Icecast-compatible apps',
         body: [
-          'Studio → Broadcast → Go live → Stream credentials → choose Traktor or Icecast to see the matching Server, Mount, and Password fields for that app.',
-          'Paste those values into the broadcasting section of your audio app, then enable its On Air / broadcast control the same way you would in OBS.',
+          'Traktor: pick Traktor under Stream credentials. Copy Address, Port, Mount path and Password into Preferences → Broadcasting → Server Settings, set Format to Ogg Vorbis, 44100 Hz, 192 kbps or higher, then click the broadcast (antenna) button in the Audio Recorder panel.',
+          'Mixxx, butt and other Icecast apps: pick Other app and paste Server, Mount and Password into the app’s Icecast 2 settings, then start broadcasting.',
+          'Tahti plays your sound. Video from OBS stays in OBS; destinations show your show artwork with the title.',
         ],
       },
       {
@@ -472,6 +542,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'How it works',
         body: [
           'Stream once to Tahti. Add multistream targets in Studio → Broadcast → Go live → Destinations — do not point OBS at YouTube/Twitch keys directly if Tahti is already mirroring.',
+          'Tick each destination that should get this broadcast. With Remember my choices for next broadcasts on, the ticks stay for next time; turn it off and they go back to how they were when the broadcast ends. The Go live confirmation names every platform it also goes to.',
+          'Destinations get your sound with your show artwork and title as the picture, so audio-only apps like Traktor can stream to YouTube and Twitch too.',
           'Supported destinations include YouTube Live, Twitch, Facebook Live, Kick, Mixcloud, and others when RTMP keys are available.',
         ],
       },

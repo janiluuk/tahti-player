@@ -35,6 +35,15 @@ Press the pencil (**Edit details**) to add the **Details** tab: title, content t
 
 The header buttons pin the track to your profile, open the audio editor (quick fixes such as auto-trim, and mastering) and more actions.
 
+## Audit for release and mastering
+
+Both live under a track's menu → **Audio tools** in **Studio → Music → Tracks**, and on the track page.
+
+- **Audit for release** checks loudness against what streaming services play, peaks, clipped samples, DC offset, silence at the start and end, mono safety and dynamics, and suggests fixes. **Compare original and polished** flips between the two at the same moment. **Apply** saves the polished audio as a new version listeners hear; the original stays under **Versions**.
+- **Reference mastering** masters the track on Tahti's servers to a finished reference track you pick, with Matchering, usually in under a minute. You hear the master and the original side by side; nothing changes until you save the master as a new version.
+
+Help → [Mastering and release audit](https://tahti.live/help/mastering-and-audit) has the details.
+
 ## Who can listen and download
 
 The track's edit dialog has three tabs: **Basics** (title, artist, the **Genre**, **Tags**, **Sets** and **Groups** cards and the rest of the details; DJ sets also get **Tracklist**), **Sharing**, and **Advanced** (the audio file and its quick fixes, export to other services, and the remaining settings). In **Sharing**:
@@ -46,7 +55,7 @@ The track's edit dialog has three tabs: **Basics** (title, artist, the **Genre**
 
 ## Import from other services
 
-**Settings → Add-ons → Import** connects SoundCloud, Mixcloud and hearthis.at (and Bandcamp once its API is approved). Imports are queued; **Import progress** on the Upload page shows each one as Queued, Importing, Imported (with a link to the track) or Failed (with the reason).
+Start from **Studio → Music → Tracks → Import** or **Studio → Upload → Import**; if your profile already links to the service, Tahti uses the link and goes straight to choosing tracks. **Settings → Add-ons → Import** connects SoundCloud (enter your profile name, then pick downloadable tracks), Mixcloud, hearthis.at, Google Drive and Bandcamp (whole albums), and Spotify for release details (Spotify gives no audio, so upload the files yourself). A service with no **Connect** button isn't set up on this server yet. Help → [Import your music from other services](https://tahti.live/help/importing-music) walks through each. Imports are queued; **Import progress** on the Upload page shows each one as Queued, Importing, Imported (with a link to the track) or Failed (with the reason).
 
 Tracks from hearthis.at, Mixcloud, Spotify and Bandcamp can also be linked rather than copied: Tahti keeps the link and the provider's player plays them.
 
