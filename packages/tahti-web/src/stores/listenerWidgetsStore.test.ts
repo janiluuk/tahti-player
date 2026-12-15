@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { DEFAULT_ENABLED_STATION_IDS } from '../content/radioStations';
 import {
   LATEST_NEWS_BLOCK_ID,
   mergeBlockOrder,
@@ -253,6 +254,29 @@ describe('listener widgets store', () => {
       thumbnailUrl: 'https://cdn.example/mark.png',
       surfaces: ['feed'],
     });
+  });
+
+  it('switches Christmas FM and Heart 80s on once for saved station lists', () => {
+    const migrate = useListenerWidgetsStore.persist.getOptions().migrate;
+    const upgraded = migrate?.(
+      { enabledStationIds: ['ylex', 'heart-80s'] },
+      6,
+    ) as { enabledStationIds: string[] };
+    expect(upgraded.enabledStationIds).toEqual([
+      'ylex',
+      'heart-80s',
+      'christmas-fm',
+    ]);
+    const current = migrate?.({ enabledStationIds: ['ylex'] }, 7) as {
+      enabledStationIds: string[];
+    };
+    expect(current.enabledStationIds).toEqual(['ylex']);
+  });
+
+  it('turns every default station on for new visitors', () => {
+    expect(DEFAULT_ENABLED_STATION_IDS).toEqual(
+      expect.arrayContaining(['christmas-fm', 'heart-80s', 'jouluradio']),
+    );
   });
 
   it('drops the retired Coming up block from saved Listen orders', () => {
