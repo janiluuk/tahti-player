@@ -28,7 +28,7 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 - [ ] **Web DJ / catalog tools for cloud & Studio tracks**: BPM/key/loudness analysis, hot cues, memory cues, beatgrid/first-beat editor, mixable-tracks matcher, and smart playlists (`HotCuePads`, `MemoryCueList`, `FirstBeatEditor`, `MixableTracksSection`, `SmartPlaylists`) currently gate on `getNativeLibrary()?.analysis` and only work on desktop local files. Decide which ones should also work on cloud/Studio tracks in the browser.
 - [ ] **Playlist import/export on Web**: M3U export/import and iTunes/Rekordbox/Traktor/Serato/Engine XML/DB imports are desktop-only. A browser-side M3U / XML file-upload importer could populate Tahti cloud playlists on web.
 - [ ] **Web offline listening**: the web app installs (192/512/maskable icons) and shows an offline page when a load fails (2026-12-15); it does not cache the app or music for offline use.
-- [ ] **Clearer web discoverability of desktop-only features**: On web, `/library/local` silently redirects to `/library/favorites` and desktop integrations disappear from Settings without explaining what the desktop app adds. Decide if a subtle "Get the desktop app" note belongs in Library → Files / Settings → Integrations.
+- [ ] **Clearer web discoverability of desktop-only features**: On web, `/library/local` silently redirects to `/library/favorites` and desktop integrations disappear from Settings without explaining what the desktop app adds. Decide if a subtle "Get the desktop app" note belongs in Library → Files / Settings → Integrations. Blocked on a download page: tahti-web has no desktop download route and there is no public desktop release yet (2026-12-15).
 
 ---
 
@@ -40,7 +40,6 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 - [ ] **macOS code signing & notarization**: `packages/player/src-tauri/tauri.conf.json` still uses `"signingIdentity": "-"` (ad-hoc signing), which triggers Gatekeeper warnings on macOS.
 - [ ] **Offline UX in desktop shell**: When launched without internet, the desktop app still boots into cloud Listen/Discover routes with no dedicated offline banner or automatic fallback to Local Files (`/library/files?kind=local`).
 - [ ] **Cross-platform verification**: Linux is the only tested desktop OS; macOS and Windows builds, updater flows, asset-protocol local playback, and keychain fallback still need real-hardware passes (see also `library-platform-validation.md` and `desktop-release-baseline.md`).
-- [ ] **Desktop navigation chrome on narrow windows**: Back/Forward buttons in `AppTopNav.tsx` (`hidden sm:flex`) disappear if the desktop window is resized below `640px`, leaving no browser back/forward alternative.
 
 ---
 
