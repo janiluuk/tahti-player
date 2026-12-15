@@ -8,7 +8,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## A. Private media / security
 
-1. [ ] `private-hls-secure-link-prototype` (org) — signer + hls-auth + `stampPrivateHlsPlaylistBody`; left: Caddy forward_auth + wire rewrite + Go live PRIVATE check
+1. [ ] `private-hls-secure-link-prototype` (org) — signer, hls-auth, hls-playlist rewrite and an edge snippet for the real proxy (NPM host 50 on pi4, not Caddy; tahti-org#1291, tested against stubs); left: apply it on pi4 with the owner's go-ahead, set `PRIVATE_HLS_SIGNING_SECRET`, then the Go live PRIVATE check
 2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
 3. [ ] `csrf-report-mode-prod-enable` (org) — **report on prod since 2026-12-15** (web sends `X-CSRF-Token`, api recreated, `stack.env.bak-csrf-report`); left: 7-day Loki watch, then the 72 h gate and `enforce` (earliest 2026-12-22)
 4. [x] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
