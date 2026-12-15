@@ -1232,7 +1232,8 @@
     "listening": "Kuuntelu",
     "howMuchPeopleListenOn": "Kuinka paljon Tahdissa kuunnellaan, missä ja minkä kanavien parissa aikaa vietetään. Botit on jätetty pois.",
     "listeningPeriod": "Kuuntelujakso",
-    "listenedOn": "Kuunneltu"
+    "listenedOn": "Kuunneltu",
+    "whereListenersAre": "Missä kuuntelijat ovat"
   },
   "adminAddonsView": {
     "addOns": "Lisäosat",

@@ -1,6 +1,7 @@
 import type { FetchMeta } from '../client';
 import { getJson } from '../http';
 import { apiErrorMeta, isForceMock } from '../mode';
+import type { ListenerGeoPoint } from '../studio-extras/stats-plays';
 
 export type AdminListeningRange = '7' | '30' | 'all';
 
@@ -18,6 +19,7 @@ export type AdminListening = {
     minutes: number;
     listens: number;
   }[];
+  geo: ListenerGeoPoint[];
 };
 
 /** Where on Tahti a listen happened (`ListenSource`). */
@@ -57,6 +59,14 @@ function mockListening(range: AdminListeningRange): AdminListening {
         listens: 220,
       },
     ],
+    geo: [
+      { countryCode: 'FI', displayName: 'Finland', count: 1210 },
+      { countryCode: 'EE', displayName: 'Estonia', count: 214 },
+      { countryCode: 'SE', displayName: 'Sweden', count: 188 },
+      { countryCode: 'DE', displayName: 'Germany', count: 96 },
+      { countryCode: 'VN', displayName: 'Vietnam', count: 74 },
+      { countryCode: 'LV', displayName: 'Latvia', count: 58 },
+    ],
   };
 }
 
@@ -68,6 +78,7 @@ function emptyListening(range: AdminListeningRange): AdminListening {
     signedInListeners: 0,
     surfaces: [],
     topChannels: [],
+    geo: [],
   };
 }
 

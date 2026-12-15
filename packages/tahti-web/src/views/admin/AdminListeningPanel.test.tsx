@@ -41,6 +41,10 @@ const sample: api.AdminListening = {
   topChannels: [
     { slug: 'northern', name: 'Northern Lights', minutes: 5000, listens: 140 },
   ],
+  geo: [
+    { countryCode: 'FI', displayName: 'Finland', count: 900 },
+    { countryCode: 'EE', displayName: 'Estonia', count: 40 },
+  ],
 };
 
 describe('AdminListeningPanel', () => {
@@ -59,6 +63,9 @@ describe('AdminListeningPanel', () => {
         .getByRole('link', { name: 'Northern Lights' })
         .getAttribute('href'),
     ).toBe('/channel/northern');
+    expect(screen.getByText('Where listeners are')).toBeTruthy();
+    expect(screen.getByRole('img', { name: /listener/i })).toBeTruthy();
+    expect(screen.getAllByText('Estonia').length).toBeGreaterThan(0);
     expect(fetch).toHaveBeenCalledWith('30');
 
     fireEvent.click(screen.getByRole('radio', { name: '7 days' }));
