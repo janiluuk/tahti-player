@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
+import { useExitingItems } from '../../hooks/useExitingItems';
+import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
 import { cn } from '../../utils';
 import { useMediaQuery } from '../../utils/mediaQuery';
 import { Badge } from '../Badge';
@@ -24,6 +26,8 @@ import {
 import { useUiLabels } from '../UiLabels';
 import { CardsRowItemMotion } from './CardsRowItemMotion';
 import { useCardsRow } from './useCardsRow';
+
+const CARD_EXIT_MS = 150;
 
 /** Rows with at least this many items get a filter box. The same count
  * applies in every layout and at every width, so a row never gains or loses
@@ -214,6 +218,8 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
     filterable &&
     (items.length >= filterMinItems || !isEmpty(filterText.trim()));
 
+  const skipMotion = useSkipEnterMotion();
+  const rows = useExitingItems(filteredItems, skipMotion ? 0 : CARD_EXIT_MS);
   const itemsEmpty = isEmpty(filteredItems);
 
   return (
@@ -374,10 +380,11 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
           data-testid="cards-row-list"
           className="border-border text-foreground border-(length:--border-width) [&>li:last-child]:border-b-0"
         >
-          {filteredItems.map((item, index) => (
+          {rows.map(({ item, exiting }, index) => (
             <CardsRowItemMotion
               key={item.id}
               itemId={item.id}
+              exiting={exiting}
               as="li"
               className={cn('list-none', trackRowClass(index, false))}
             >
@@ -421,17 +428,22 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
                 : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
             }
           >
-            {filteredItems.map((item) =>
+            {rows.map(({ item, exiting }) =>
               renderItem ? (
                 <CardsRowItemMotion
                   key={item.id}
                   itemId={item.id}
+                  exiting={exiting}
                   className="min-w-0 *:w-full"
                 >
                   {renderItem(item)}
                 </CardsRowItemMotion>
               ) : (
-                <CardsRowItemMotion key={item.id} itemId={item.id}>
+                <CardsRowItemMotion
+                  key={item.id}
+                  itemId={item.id}
+                  exiting={exiting}
+                >
                   <Card
                     src={item.imageUrl}
                     title={item.title}
@@ -450,11 +462,12 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
           className="scrollbar-hide flex gap-2 overflow-x-auto overflow-y-visible [scroll-behavior:smooth] pr-1 pb-2"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {filteredItems.map((item) =>
+          {rows.map(({ item, exiting }) =>
             renderItem ? (
               <CardsRowItemMotion
                 key={item.id}
                 itemId={item.id}
+                exiting={exiting}
                 className={OFFSCREEN_CARD_CLASS}
               >
                 {renderItem(item)}
@@ -463,6 +476,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
               <CardsRowItemMotion
                 key={item.id}
                 itemId={item.id}
+                exiting={exiting}
                 className={OFFSCREEN_CARD_CLASS}
               >
                 <Card

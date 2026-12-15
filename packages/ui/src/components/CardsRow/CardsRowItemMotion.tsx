@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode } from 'react';
 
+import { cn } from '../../utils';
 import {
   MediaArtworkLoadingProvider,
   useMediaArtworkLoading,
@@ -8,6 +9,7 @@ import {
 type CardsRowItemMotionProps = {
   itemId: string;
   as?: 'div' | 'li';
+  exiting?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -19,7 +21,7 @@ export const CardsRowItemMotion = forwardRef<
   HTMLDivElement & HTMLLIElement,
   CardsRowItemMotionProps
 >(function CardsRowItemMotion(
-  { itemId, as = 'div', className, children },
+  { itemId, as = 'div', exiting = false, className, children },
   ref,
 ) {
   const inheritedArtworkLoading = useMediaArtworkLoading();
@@ -28,7 +30,12 @@ export const CardsRowItemMotion = forwardRef<
   return (
     <Tag
       ref={ref}
-      className={className}
+      className={cn(
+        className,
+        exiting &&
+          'animate-out fade-out-0 zoom-out-95 fill-mode-forwards pointer-events-none duration-150',
+      )}
+      aria-hidden={exiting || undefined}
       data-cards-row-item={itemId}
       data-testid="cards-row-item-motion"
     >

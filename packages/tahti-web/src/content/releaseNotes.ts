@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.636',
+    version: '0.0.631',
     sections: [
       {
         id: 'listen',
@@ -54,6 +54,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Buttons on phones are easier to tap: radio expand, favorite, queue, help tips and Studio track filter pills have larger touch targets on small screens.',
           'When a listening party is on the host’s own station, joining the party plays that station, so everyone hears the same thing at the same moment and the party keeps playing on the channel page too.',
           'Phones can now install Tahti to the home screen with a proper web app manifest and matching browser bar color.',
+          'YleX, Yle Radio 1, Yle Radio Suomi and Yle Klassinen station pages list the shows coming up next, straight from Yle’s own schedule.',
+          'Song requests on AI DJ stations play next, right after the DJ’s shoutout, instead of waiting until the track comes round in the rotation.',
+          'Moving between pages feels smoother: the page you leave fades out as the next one slides in, and a card you remove from a row fades away instead of vanishing. Reduced-motion settings turn both off.',
           'NRJ, Radio Nova, Radio Rock and Radio Suomipop station pages now list the shows coming up next with their times too, from the stations’ own schedules.',
           'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',
