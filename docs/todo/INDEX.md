@@ -15,6 +15,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | blocked | [broadcast-ingest-reachable.md](broadcast-ingest-reachable.md) | OBS (RTMP 1935) and Traktor (plain Icecast) can't reach prod: router port forwards needed; nobody has gone live yet |
+| blocked | [import-and-distribution-keys.md](import-and-distribution-keys.md) | SoundCloud/Mixcloud/Bandcamp/Drive/Spotify imports and Revelator delivery have no keys on prod; only hearthis.at and mastering work |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
