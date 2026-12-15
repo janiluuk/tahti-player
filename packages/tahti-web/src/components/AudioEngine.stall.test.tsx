@@ -70,4 +70,14 @@ describe('AudioEngine when the stream stalls', () => {
     expect(usePlayerStore.getState().status).toBe('error');
     expect(usePlayerStore.getState().error).toBe('Playback error');
   });
+
+  it('keeps a pause pressed while the track is still starting', () => {
+    const { fire } = mount();
+    expect(usePlayerStore.getState().status).toBe('loading');
+    act(() => usePlayerStore.getState().setStatus('paused'));
+    vi.mocked(HTMLMediaElement.prototype.pause).mockClear();
+    fire('playing');
+    expect(usePlayerStore.getState().status).toBe('paused');
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  });
 });

@@ -443,14 +443,15 @@ export function AudioEngine() {
 
     const onPlaying = () => {
       clearTimeout(startTimer);
-      setStatus('playing');
       if (isStation) {
         useStationHealthStore.getState().markOk(url);
       }
+      if (usePlayerStore.getState().status === 'paused') {
+        audio.pause();
+        return;
+      }
+      setStatus('playing');
     };
-    // The element ran out of data mid-stream (slow network, a seek into an
-    // unbuffered part). It fires `playing` again once audio resumes; until
-    // then the player is loading, not playing. A pause is left alone.
     const onWaiting = () => {
       if (usePlayerStore.getState().status === 'playing') {
         setStatus('loading');
