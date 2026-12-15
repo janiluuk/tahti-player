@@ -7,6 +7,7 @@ import { SegmentedControl } from '@tahti-player/ui';
 import { EventCalendar } from '../events/EventCalendar';
 import { PageLoading } from '../PageStates';
 import { CommunityStoriesWidget } from './CommunityStoriesWidget';
+import { RecentRepostsWidget } from './RecentRepostsWidget';
 
 const FeedView = lazy(() =>
   import('../../views/FeedView').then((m) => ({ default: m.FeedView })),
@@ -46,6 +47,7 @@ export function DiscoverFeedPanel({
       ) : (
         <>
           <CommunityStoriesWidget />
+          <RecentRepostsWidget />
           <Suspense
             fallback={
               <PageLoading label={t('discover:discover.loadingFeed')} />

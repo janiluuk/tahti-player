@@ -3155,6 +3155,8 @@
       "sharedTrack": "{{name}} jakoi uuden kappaleen ”{{title}}”.",
       "releasedSomething": "{{name}} julkaisi teoksen ”{{title}}”.",
       "playOrOpen": "Soita se tässä, lisää jonoon tai avaa nähdäksesi kaiken siihen liittyvän.",
+      "repostedTrack": "{{name}} uudelleenjulkaisi kappaleen “{{title}}” ({{artist}}).",
+      "repostedSet": "{{name}} uudelleenjulkaisi setin “{{title}}” ({{artist}}).",
       "news": "Uutiset",
       "sources": "Lähteet",
       "moreNews": "lisää uutisia",
@@ -4292,6 +4294,8 @@
       "releasedRemix": "julkaisi remixin",
       "releasedMusic": "julkaisi uutta musiikkia",
       "releasedTrack": "julkaisi kappaleen",
+      "repostedTrack": "uudelleenjulkaisi kappaleen",
+      "repostedSet": "uudelleenjulkaisi setin",
       "kindTrack": "Kappale",
       "authorsStory": "Tarina: {{name}}",
       "stories": "Tarinat",
@@ -5405,6 +5409,11 @@
     "radioShows": {
       "comingUp": "Tulossa Tahti Radiossa",
       "show": "Ohjelma:"
+    },
+    "recentReposts": {
+      "title": "Uudelleenjulkaistut",
+      "byArtist": "tekijä {{artist}}",
+      "repostedBy": "Uudelleenjulkaisija {{name}}"
     }
   },
   "studioEditor": {

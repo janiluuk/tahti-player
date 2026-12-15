@@ -103,6 +103,50 @@ describe('FeedView', () => {
     );
   });
 
+  it('shows a repost credited to the reposter and plays the track by its artist', async () => {
+    vi.mocked(client.fetchFeed).mockResolvedValue({
+      data: {
+        followingCount: 1,
+        items: [
+          {
+            kind: 'repost',
+            id: 'u9:s1',
+            soundId: 's1',
+            date: new Date(Date.now() - 3_600_000).toISOString(),
+            artist: {
+              username: 'friend',
+              displayName: 'Friend',
+              avatarUrl: null,
+            },
+            title: 'Night Drive',
+            contentType: 'TRACK',
+            bannerUrl: null,
+            channelSlug: 'moon',
+            trackArtist: {
+              username: 'moon',
+              displayName: 'DJ Moonlight',
+              avatarUrl: null,
+            },
+            audioUrl: 'https://cdn.example/night.mp3',
+          },
+        ],
+      },
+      meta: { source: 'api' },
+    });
+    await renderFeed();
+    expect(await screen.findByText('reposted a track')).toBeTruthy();
+    expect(screen.getByText('Friend')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Night Drive' }));
+    const article = await screen.findByTestId('news-article');
+    expect(article.textContent).toContain(
+      'Friend reposted “Night Drive” by DJ Moonlight.',
+    );
+    expect(screen.getByRole('link', { name: 'Open channel' })).toHaveAttribute(
+      'href',
+      '/channel/moon',
+    );
+  });
+
   it('shows the Feed news sources as Latest News and opens an article', async () => {
     useListenerWidgetsStore.setState({
       instances: [

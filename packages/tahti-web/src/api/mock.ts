@@ -40,6 +40,7 @@ import type {
   PublicTrackDetail,
   RadioNowPlaying,
   RadioRecentlyPlayedItem,
+  RepostFeedItem,
   SearchResponse,
   SmartLinkView,
   TrackComment,
@@ -1672,6 +1673,20 @@ function buildMockFeed(): FeedResponse {
           'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
       },
       {
+        kind: 'repost',
+        id: 'midnight-cartography:feed-7',
+        soundId: 'feed-7',
+        date: '2026-08-07T22:10:00.000Z',
+        artist: feedArtist('midnight-cartography'),
+        title: moonlight.trackTitles[1] ?? moonlight.trackTitles[0],
+        contentType: 'DJ_SET',
+        bannerUrl: moonlight.trackArtwork?.[1] ?? null,
+        channelSlug: 'dj-moonlight',
+        trackArtist: feedArtist('dj-moonlight'),
+        audioUrl:
+          'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+      },
+      {
         kind: 'post',
         id: 'feed-6',
         date: '2026-08-05T15:00:00.000Z',
@@ -1807,6 +1822,30 @@ export function mockAnnouncements(): Announcement[] {
 
 export function mockFeed(): FeedResponse {
   return mockFixture('feed', buildMockFeed());
+}
+
+/** GET /api/v1/reposts/recent — what people reposted lately. */
+export function mockRecentReposts(): RepostFeedItem[] {
+  const cartography = stationContent('midnight-cartography');
+  const fromFeed = buildMockFeed().items.filter(
+    (item): item is RepostFeedItem => item.kind === 'repost',
+  );
+  return [
+    ...fromFeed,
+    {
+      kind: 'repost',
+      id: 'dj-moonlight:repost-2',
+      soundId: 'repost-2',
+      date: '2026-08-06T18:00:00.000Z',
+      artist: feedArtist('dj-moonlight'),
+      title: cartography.trackTitles[0],
+      contentType: 'TRACK',
+      bannerUrl: null,
+      channelSlug: 'midnight-cartography',
+      trackArtist: feedArtist('midnight-cartography'),
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    },
+  ];
 }
 
 export function mockTopTracks(sort: 'asc' | 'desc'): DiscoverTrackItem[] {

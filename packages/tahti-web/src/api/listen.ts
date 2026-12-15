@@ -4,6 +4,7 @@ import {
   mockDirectory,
   mockFeed,
   mockLatestTracks,
+  mockRecentReposts,
   mockReplayingChannels,
   mockSearch,
 } from './mock';
@@ -19,6 +20,7 @@ import { DEMO_HLS, TAHTI_RADIO_SLUG } from './playables';
 import type {
   ChannelDirectoryResponse,
   FeedResponse,
+  RepostFeedItem,
   SearchResponse,
   SearchTrackResult,
 } from './types';
@@ -215,6 +217,30 @@ export async function fetchOnAirChannels(): Promise<{
     };
   } catch (err) {
     return withMockFallback(err, allowMockFallback() ? mock : null, empty);
+  }
+}
+
+/** GET /api/v1/reposts/recent — what people reposted lately, for Discover. */
+export async function fetchRecentReposts(): Promise<{
+  data: RepostFeedItem[];
+  meta: FetchMeta;
+}> {
+  if (isForceMock()) {
+    return {
+      data: mockRecentReposts(),
+      meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
+    };
+  }
+  try {
+    const data = await getJson<{ items: RepostFeedItem[] }>(
+      '/api/v1/reposts/recent?limit=12',
+    );
+    return {
+      data: data.items.filter((item) => item.kind === 'repost'),
+      meta: { source: 'api' },
+    };
+  } catch (err) {
+    return { data: [], meta: apiErrorMeta(err) };
   }
 }
 
