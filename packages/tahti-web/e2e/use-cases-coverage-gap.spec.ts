@@ -48,7 +48,7 @@ test('anonymous: queues a track from an artist page without signing in', async (
   await expect(row.getByRole('button', { name: /^In queue/ })).toBeDisabled();
 });
 
-test('listener: a short station list on Radio has no filter box', async ({
+test('listener: a long station list on Radio shows a filter box', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -56,7 +56,7 @@ test('listener: a short station list on Radio has no filter box', async ({
   await page.goto('/radio');
   await acknowledgeGuidelines(page);
   await expect(page.getByText('Radio Helsinki').first()).toBeVisible();
-  await expect(page.getByPlaceholder(/Filter stations/)).toHaveCount(0);
+  await expect(page.getByPlaceholder(/Filter stations/)).toHaveCount(1);
 });
 
 test('listener: the public schedule pages between weeks', async ({ page }) => {
