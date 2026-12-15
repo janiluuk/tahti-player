@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type WaveSurfer from 'wavesurfer.js';
 
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { cn } from '../../utils';
 import { observeThemeChange, readCssVar } from '../../utils/themeChange';
 import { formatTimeSeconds } from '../../utils/time';
@@ -52,6 +53,11 @@ export type WaveformProps = {
   /** Bars stand on a baseline with a faded mirror image below. On by
    * default. */
   reflection?: boolean;
+  /** Live loudness, 0..1, read once a frame while set: the bars swell a
+   * little with the audio around their baseline, so the shape stays
+   * readable. Pass it only while this waveform's track plays. Ignored with
+   * reduced motion. */
+  level?: (() => number) | null;
   className?: string;
   style?: CSSProperties;
   'aria-label'?: string;
@@ -70,6 +76,11 @@ type ColorChoice = {
 };
 
 const PLAYHEAD_HIDE_FRACTION = 0.004;
+
+/** Most the bars grow at full loudness. */
+export const LEVEL_SWELL = 0.12;
+const LEVEL_SMOOTHING = 0.3;
+const REFLECTION_BASELINE = '70%';
 
 function themeColors(
   el: HTMLElement,
@@ -130,6 +141,7 @@ export const Waveform: FC<WaveformProps> = ({
   bold = true,
   peakScale,
   reflection = true,
+  level = null,
   className,
   style,
   'aria-label': ariaLabel = 'Waveform',
@@ -153,6 +165,11 @@ export const Waveform: FC<WaveformProps> = ({
   colorsRef.current = { tintRgb, tintScheme, waveColor, progressColor };
   const drawRef = useRef({ bold, reflection });
   drawRef.current = { bold, reflection };
+
+  const levelRef = useRef(level);
+  levelRef.current = level;
+  const reducedMotion = usePrefersReducedMotion();
+  const modulated = Boolean(level) && !reducedMotion;
 
   const seekable = Boolean(onSeek || media);
   const key = peaksKey(peaks);
@@ -322,6 +339,35 @@ export const Waveform: FC<WaveformProps> = ({
   }, [tintKey, tintScheme, waveColor, progressColor]);
 
   useEffect(() => {
+    const container = containerRef.current;
+    if (!modulated || !container) {
+      return;
+    }
+    let frame = 0;
+    let smoothed = 0;
+    let host: HTMLElement | null = null;
+    const tick = () => {
+      frame = requestAnimationFrame(tick);
+      const read = levelRef.current;
+      const target = read ? clamp01(read()) : 0;
+      smoothed += (target - smoothed) * LEVEL_SMOOTHING;
+      host = (container.firstElementChild as HTMLElement | null) ?? null;
+      if (host) {
+        host.style.transformOrigin = `center ${reflection ? REFLECTION_BASELINE : '50%'}`;
+        host.style.transform = `scaleY(${(1 + smoothed * LEVEL_SWELL).toFixed(4)})`;
+      }
+    };
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      if (host) {
+        host.style.transform = '';
+        host.style.transformOrigin = '';
+      }
+    };
+  }, [modulated, reflection, key, durationSec, media]);
+
+  useEffect(() => {
     const ws = wsRef.current;
     if (ws && ws.options.height !== height) {
       ws.setOptions({ height });
@@ -402,6 +448,7 @@ export const Waveform: FC<WaveformProps> = ({
       aria-label={ariaLabel}
       data-waveform={hasPeaks(peaks) ? 'peaks' : 'empty'}
       data-state={failed ? 'error' : 'ready'}
+      data-audio-reactive={modulated ? 'true' : undefined}
       onKeyDown={handleKeyDown}
       className={cn(
         'focus-visible:ring-primary min-h-12 w-full overflow-hidden rounded-sm outline-none focus-visible:ring-2',
