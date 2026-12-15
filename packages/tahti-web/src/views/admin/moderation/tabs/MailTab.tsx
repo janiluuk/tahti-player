@@ -36,6 +36,24 @@ export function MailTab() {
   const [reply, setReply] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [selectedBoxes, setSelectedBoxes] = useState<string[]>([]);
+
+  const toggleBox = (address: string) => {
+    const normalized = address.toLowerCase();
+    setSelectedBoxes((prev) =>
+      prev.includes(normalized)
+        ? prev.filter((item) => item !== normalized)
+        : [...prev, normalized],
+    );
+  };
+
+  const filteredMessages =
+    selectedBoxes.length === 0
+      ? messages
+      : messages.filter((row) => {
+          const recipient = row.to.toLowerCase();
+          return selectedBoxes.some((box) => recipient.includes(box));
+        });
 
   useEffect(() => {
     let cancelled = false;
@@ -170,21 +188,47 @@ export function MailTab() {
       </div>
 
       {status?.aliases?.length ? (
-        <p className="text-foreground-secondary text-xs">
-          {t('admin:mailTab.aliasesLabel')}: {status.aliases.join(', ')}
-        </p>
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label={t('admin:mailTab.aliasesLabel')}
+          data-testid="admin-mail-box-filter"
+        >
+          <Button
+            size="xs"
+            variant={selectedBoxes.length === 0 ? 'secondary' : 'text'}
+            aria-pressed={selectedBoxes.length === 0}
+            onClick={() => setSelectedBoxes([])}
+          >
+            {t('actions.all')}
+          </Button>
+          {status.aliases.map((address) => {
+            const active = selectedBoxes.includes(address.toLowerCase());
+            return (
+              <Button
+                key={address}
+                size="xs"
+                variant={active ? 'secondary' : 'text'}
+                aria-pressed={active}
+                onClick={() => toggleBox(address)}
+              >
+                {address}
+              </Button>
+            );
+          })}
+        </div>
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <StudioPanel className="max-h-[32rem] overflow-y-auto p-0 sm:p-0">
-          {messages.length === 0 ? (
+          {filteredMessages.length === 0 ? (
             <PageEmpty
               title={t('admin:mailTab.emptyTitle')}
               description={t('admin:mailTab.emptyDescription')}
             />
           ) : (
             <ul className="divide-border divide-y">
-              {messages.map((row) => (
+              {filteredMessages.map((row) => (
                 <li key={row.uid}>
                   <Button
                     variant="text"
@@ -210,7 +254,7 @@ export function MailTab() {
                       ) : null}
                     </div>
                     <div className="text-foreground-secondary truncate text-xs">
-                      {row.from} · <ListingDate value={row.date} />
+                      {row.from} → {row.to} · <ListingDate value={row.date} />
                     </div>
                     {row.snippet ? (
                       <p className="text-foreground-secondary mt-1 line-clamp-2 text-xs">
