@@ -147,6 +147,8 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         local_library::backup::library_backup_pick,
         local_library::backup::library_backup_preview,
         local_library::backup::library_backup_restore,
+        local_library::convert::library_convert_capabilities,
+        local_library::convert::library_convert_track,
         local_library::itunes_import::library_itunes_pick,
         local_library::itunes_import::library_itunes_preview,
         local_library::itunes_import::library_itunes_commit,

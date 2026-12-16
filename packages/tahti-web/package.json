@@ -32,6 +32,7 @@
     "help:screens": "node scripts/capture-help-screens.mjs"
   },
   "dependencies": {
+    "@breezystack/lamejs": "1.2.7",
     "@tahti-player/audio-core": "workspace:*",
     "@tahti-player/audio-editor": "workspace:*",
     "@tahti-player/audio-rack": "workspace:*",

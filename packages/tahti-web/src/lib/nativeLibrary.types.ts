@@ -4,6 +4,7 @@
  * lookup and the read cache.
  */
 
+import type { ConversionTarget } from './audioConversion';
 import type { NativeAnalysis } from './native-library/analysis';
 import type { NativeCatalog } from './native-library/catalog';
 import type {
@@ -86,6 +87,13 @@ export type TahtiNativeLibrary = {
   removeMany: (ids: string[]) => Promise<number>;
   /** Reveals a track's original file in the OS file manager. */
   reveal: (id: string) => Promise<void>;
+  /** Which lower-quality conversions this desktop build can run. Missing in older desktop builds. */
+  convertCapabilities?: () => Promise<{ aac: boolean }>;
+  /** Writes a lower-quality copy next to the original and imports it. Missing in older desktop builds. */
+  convertTrack?: (
+    id: string,
+    target: ConversionTarget,
+  ) => Promise<{ path: string; imported: number }>;
   listUnavailable: () => Promise<NativeLibraryTrack[]>;
   rescan: () => Promise<NativeLibraryTrack[]>;
   relink: (id: string) => Promise<NativeLibraryTrack | null>;

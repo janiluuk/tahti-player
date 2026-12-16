@@ -443,6 +443,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Track/TrackAccessGate` | `tahti-web/TrackAccessGate.stories.tsx` |
 | `Tahti/Desktop/TrackAnalysisSection` | `tahti-web/TrackAnalysisSection.stories.tsx` |
 | `Tahti/Studio/TrackAuditDialog` | `tahti-web/TrackAuditDialog.stories.tsx` |
+| `Tahti/Media/TrackConvertDialog` | `tahti-web/TrackConvertDialog.stories.tsx` |
 | `Tahti/Track/TrackDetailView` | `tahti-web/TrackDetailView.stories.tsx` |
 | `Tahti/Track/TrackEditDialog` | `tahti-web/TrackEditDialog.stories.tsx` |
 | `Tahti/Track/TrackExportPanel` | `tahti-web/TrackExportPanel.stories.tsx` |

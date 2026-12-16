@@ -367,6 +367,8 @@ export const commands = {
 	libraryBackupPick: () => typedError<string | null, string>(__TAURI_INVOKE("library_backup_pick")),
 	libraryBackupPreview: (sourcePath: string, mappings: RootMapping[]) => typedError<RestorePreview, string>(__TAURI_INVOKE("library_backup_preview", { sourcePath, mappings })),
 	libraryBackupRestore: (sourcePath: string, mappings: RootMapping[]) => typedError<RestoreResult, string>(__TAURI_INVOKE("library_backup_restore", { sourcePath, mappings })),
+	libraryConvertCapabilities: () => __TAURI_INVOKE<ConvertCapabilities>("library_convert_capabilities"),
+	libraryConvertTrack: (id: string, target: ConvertTarget) => typedError<ConvertResult, string>(__TAURI_INVOKE("library_convert_track", { id, target })),
 	libraryItunesPick: () => typedError<string | null, string>(__TAURI_INVOKE("library_itunes_pick")),
 	libraryItunesPreview: (sourcePath: string, mappings: RootMapping[]) => typedError<ItunesPreview, string>(__TAURI_INVOKE("library_itunes_preview", { sourcePath, mappings })),
 	libraryItunesCommit: (sourcePath: string, mappings: RootMapping[]) => typedError<ItunesImportResult, string>(__TAURI_INVOKE("library_itunes_commit", { sourcePath, mappings })),
@@ -509,6 +511,17 @@ export type Collision =
 "skip" | 
 /**  Keep both: append " (2)", " (3)"… to the new file name. */
 "suffix";
+
+export type ConvertCapabilities = {
+	aac: boolean,
+};
+
+export type ConvertResult = {
+	path: string,
+	imported: number,
+};
+
+export type ConvertTarget = "flac" | "mp3" | "aac";
 
 /**  What one track's correction looked like, for undo. */
 export type CorrectionSnapshot = {

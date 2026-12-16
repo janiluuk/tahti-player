@@ -1,8 +1,15 @@
-import { FolderOpenIcon, InfoIcon, PlayIcon, TrashIcon } from 'lucide-react';
+import {
+  ArrowRightLeftIcon,
+  FolderOpenIcon,
+  InfoIcon,
+  PlayIcon,
+  TrashIcon,
+} from 'lucide-react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, EditIconButton, Tooltip } from '@tahti-player/ui';
 
+import { conversionTargetsFor } from '../../lib/audioConversion';
 import type { NativeLibraryTrack } from '../../lib/nativeLibrary';
 
 type Props = {
@@ -12,6 +19,7 @@ type Props = {
   onPlay: (track: NativeLibraryTrack) => void;
   onQueue: (track: NativeLibraryTrack) => void;
   onReveal: (track: NativeLibraryTrack) => void;
+  onConvert: (track: NativeLibraryTrack) => void;
   onEdit: (track: NativeLibraryTrack) => void;
   onInspect: (track: NativeLibraryTrack) => void;
   onRemove: (track: NativeLibraryTrack) => void;
@@ -25,6 +33,7 @@ export function TrackRowActions({
   onPlay,
   onQueue,
   onReveal,
+  onConvert,
   onEdit,
   onInspect,
   onRemove,
@@ -83,6 +92,20 @@ export function TrackRowActions({
                 <FolderOpenIcon size={14} aria-hidden />
               </Button>
             </Tooltip>
+            {conversionTargetsFor(track.format).length > 0 ? (
+              <Tooltip content={t('web:trackConvert.menu')} side="top">
+                <Button
+                  size="icon-sm"
+                  variant="text"
+                  aria-label={t('web:trackConvert.rowAction', {
+                    title: track.title,
+                  })}
+                  onClick={() => onConvert(track)}
+                >
+                  <ArrowRightLeftIcon size={14} aria-hidden />
+                </Button>
+              </Tooltip>
+            ) : null}
           </>
         )}
         <EditIconButton

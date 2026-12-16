@@ -33,6 +33,7 @@ type Props = {
   onPlay: (track: NativeLibraryTrack) => void;
   onQueue: (track: NativeLibraryTrack) => void;
   onReveal: (track: NativeLibraryTrack) => void;
+  onConvert: (track: NativeLibraryTrack) => void;
   onRelink: (track: NativeLibraryTrack) => void;
   onInspect: (track: NativeLibraryTrack) => void;
   onBatchDialog: (kind: TrackBatchDialog['kind'], ids: string[]) => void;
@@ -53,6 +54,7 @@ export function NativeTrackTable({
   onPlay,
   onQueue,
   onReveal,
+  onConvert,
   onRelink,
   onInspect,
   onBatchDialog,
@@ -172,6 +174,7 @@ export function NativeTrackTable({
           onPlay={onPlay}
           onQueue={onQueue}
           onReveal={onReveal}
+          onConvert={onConvert}
           onEdit={(target) => onBatchDialog('edit', [target.id])}
           onInspect={onInspect}
           onRemove={(target) => onRemove([target.id], target.title)}
