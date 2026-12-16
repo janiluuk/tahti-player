@@ -16,13 +16,13 @@ describe('ThemeEditor', () => {
     const before = document.getElementById('advanced-theme')?.textContent;
     const { unmount } = render(<ThemeEditor />);
 
-    expect(screen.getByLabelText('Name')).toHaveProperty('value', 'Gruvbox');
+    expect(screen.getByLabelText('Name')).toHaveProperty('value', 'Christmas');
     expect(screen.getByTestId('theme-editor-token-background')).toBeTruthy();
     expect(
       screen.getByRole('heading', { name: 'Import a theme' }),
     ).toBeTruthy();
     expect(document.getElementById('advanced-theme')?.textContent).toContain(
-      'oklch(0.96 0.055 96)',
+      'oklch(0.97 0.012 95)',
     );
     expect(document.getElementById('advanced-theme')?.textContent).toBe(before);
 
