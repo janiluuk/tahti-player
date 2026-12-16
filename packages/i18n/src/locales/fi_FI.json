@@ -3637,7 +3637,8 @@
     },
     "channelChatPanelStates": {
       "joining": "Liitytään…",
-      "joinChat": "Liity chattiin"
+      "joinChat": "Liity chattiin",
+      "join": "Liity"
     },
     "fanChatRoomStates": {
       "subscribersOnly": "Vain tilaajille",

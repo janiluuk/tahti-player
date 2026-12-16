@@ -3637,7 +3637,8 @@
     },
     "channelChatPanelStates": {
       "joining": "Joining…",
-      "joinChat": "Join chat"
+      "joinChat": "Join chat",
+      "join": "Join"
     },
     "fanChatRoomStates": {
       "subscribersOnly": "Subscribers only",

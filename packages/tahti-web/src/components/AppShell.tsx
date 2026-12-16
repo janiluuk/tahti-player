@@ -608,7 +608,8 @@ export function AppShell() {
             <PlayerWorkspace.Main
               className={cn(
                 'tahti-ambient-surface min-h-0 min-w-0 overflow-hidden',
-                !fullBleedRoute && MAIN_PANE_INSET,
+                !fullBleedRoute &&
+                  cn('tahti-content-pane m-2 md:m-3', MAIN_PANE_INSET),
               )}
             >
               <div

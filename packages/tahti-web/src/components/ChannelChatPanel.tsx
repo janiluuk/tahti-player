@@ -1,4 +1,4 @@
-import { SmileIcon } from 'lucide-react';
+import { LogInIcon, SmileIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
@@ -708,10 +708,17 @@ export function ChannelChatPanel({
           {captchaNeeded && captchaConfigured && (
             <div ref={captchaRef} className="min-h-[78px]" />
           )}
-          <Button size="sm" disabled={joining} type="submit">
+          <Button
+            size="xs"
+            disabled={joining}
+            type="submit"
+            aria-label={t('channelChatPanelStates.joinChat')}
+            className="self-end"
+          >
+            <LogInIcon size={12} aria-hidden />
             {joining
               ? t('channelChatPanelStates.joining')
-              : t('channelChatPanelStates.joinChat')}
+              : t('channelChatPanelStates.join')}
           </Button>
         </form>
       ) : (
