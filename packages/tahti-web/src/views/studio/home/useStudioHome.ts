@@ -25,6 +25,7 @@ import type { FeatureRequest, GovernanceMotion } from '../../../api/types';
 import { hasStudioAccess } from '../../../lib/accountRoles';
 import { useAuthStore } from '../../../stores/authStore';
 import { useChannelSetupModalStore } from '../../../stores/channelSetupModalStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 import { Counts, EMPTY_STATS } from './home-helpers';
 
 function apiErrorReason(meta: FetchMeta): string | null {
@@ -34,7 +35,7 @@ function apiErrorReason(meta: FetchMeta): string | null {
 /** Loads and derives every number/list shown on the Studio home dashboard. */
 export function useStudioHome() {
   const { t } = useTranslation(['web', 'studio']);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
   const [counts, setCounts] = useState<Counts>({

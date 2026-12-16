@@ -14,6 +14,8 @@
  * production build drop the `api/mock*` fixtures behind `if (isForceMock())`.
  */
 
+import { isStudioPreviewActive } from '../stores/studioPreviewStore';
+
 export type FetchMeta = {
   source: 'api' | 'mock';
   reason?: string;
@@ -40,6 +42,7 @@ export function allowMockFallback(): boolean {
   return (
     import.meta.env.VITE_FORCE_MOCK === '1' ||
     import.meta.env.VITE_ALLOW_MOCK_FALLBACK === '1' ||
+    isStudioPreviewActive() ||
     (import.meta.env.VITE_ALLOW_MOCK_FALLBACK !== '0' &&
       import.meta.env.DEV === true)
   );
