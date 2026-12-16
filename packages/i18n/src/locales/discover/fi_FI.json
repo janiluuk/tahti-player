@@ -119,7 +119,8 @@
     "allSources": "Kaikki kalenterit",
     "includeAllEvents": "Näytä myös muut kuin musiikkitapahtumat",
     "expandFilters": "Lisää suodattimia",
-    "collapseFilters": "Piilota suodattimet"
+    "collapseFilters": "Piilota suodattimet",
+    "showCityEvents": "Näytä kaupunkien tapahtumat"
   },
   "discoverParties": {
     "startParty": "Järjestä bileet",

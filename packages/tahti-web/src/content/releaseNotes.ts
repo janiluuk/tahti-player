@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.645',
+    version: '0.0.646',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Discover’s event list and Upcoming events widget now show music events from artists and clubs first: the hundreds of listings from the cities’ own event calendars (Helsinki, Espoo, Vantaa) are hidden until you turn on Show city events.',
           'The Upcoming events widget on Discover has a Today only switch, so you can see at a glance what is on tonight.',
           'Search engines now see an artist’s whole biography, where they are based, their links, releases, tracks and upcoming shows, so people can find artists on Tahti by searching for them.',
           'Help guides show each screenshot inside the step it belongs to, so you see the page right where the guide talks about it, with a link straight to it.',

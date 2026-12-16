@@ -173,7 +173,7 @@ describe('filterEvents', () => {
     expect(filterEvents(rows, allKinds).map((row) => row.id)).toEqual(['a']);
   });
 
-  it('defaults to music-looking shows and keeps city listings', () => {
+  it('defaults to music-looking shows and hides city calendar listings', () => {
     const lecture = event('lec', {
       title: 'City planning workshop',
       place: 'Library',
@@ -185,15 +185,55 @@ describe('filterEvents', () => {
       importedFrom: 'linkedevents-helsinki',
       startAt: '2030-06-05T18:00:00.000Z',
     });
-    const rows = [kaiku, garage, tavastia, lecture, listing];
+    const club = event('club', {
+      title: 'Club night',
+      importedFrom: 'biletti',
+      startAt: '2030-06-06T18:00:00.000Z',
+    });
+    const rows = [kaiku, garage, tavastia, lecture, listing, club];
     expect(
       filterEvents(rows, DEFAULT_EVENTS_FILTERS).map((row) => row.id),
-    ).toEqual(['c', 'a', 'list']);
+    ).toEqual(['c', 'a', 'club']);
     expect(
-      filterEvents(rows, { ...DEFAULT_EVENTS_FILTERS, musicOnly: false }).map(
+      filterEvents(rows, { ...DEFAULT_EVENTS_FILTERS, cityEvents: true }).map(
         (row) => row.id,
       ),
-    ).toEqual(['b', 'c', 'a', 'lec', 'list']);
+    ).toEqual(['c', 'a', 'list', 'club']);
+    expect(
+      filterEvents(rows, {
+        ...DEFAULT_EVENTS_FILTERS,
+        musicOnly: false,
+        cityEvents: true,
+      }).map((row) => row.id),
+    ).toEqual(['b', 'c', 'a', 'lec', 'list', 'club']);
+  });
+
+  it('shows city listings when City listings is picked', () => {
+    const helsinki = event('hki', {
+      title: 'Orchestra night',
+      importedFrom: 'linkedevents-helsinki',
+      startAt: '2030-06-05T18:00:00.000Z',
+    });
+    expect(
+      filterEvents([kaiku, helsinki], {
+        ...DEFAULT_EVENTS_FILTERS,
+        hosted: 'listings',
+      }).map((row) => row.id),
+    ).toEqual(['hki']);
+  });
+
+  it('shows a city calendar when it is picked as the source', () => {
+    const espoo = event('esp', {
+      title: 'Jazz evening',
+      importedFrom: 'linkedevents-espoo',
+      startAt: '2030-06-05T18:00:00.000Z',
+    });
+    expect(
+      filterEvents([kaiku, espoo], {
+        ...DEFAULT_EVENTS_FILTERS,
+        source: 'linkedevents-espoo',
+      }).map((row) => row.id),
+    ).toEqual(['esp']);
   });
 
   it('narrows to one calendar source', () => {
@@ -269,12 +309,17 @@ describe('URL search', () => {
       hosted: 'listings' as const,
       source: 'linkedevents-helsinki',
       musicOnly: false,
+      cityEvents: true,
     };
     expect(eventsFiltersFromSearch(eventsFiltersToSearch(filters))).toEqual(
       filters,
     );
     expect(eventsFiltersToSearch(filters).hosted).toBe('listings');
     expect(eventsFiltersToSearch(filters).allEvents).toBe(true);
+    expect(eventsFiltersToSearch(filters).cityEvents).toBe(true);
+    expect(parseEventsSearch({ cityEvents: '1' })).toEqual({
+      cityEvents: true,
+    });
     expect(eventsFiltersToSearch(filters).source).toBe('linkedevents-helsinki');
     expect(parseEventsSearch({ hosted: 'bots' })).toEqual({});
   });

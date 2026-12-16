@@ -1,5 +1,6 @@
 import type { CalendarEvent } from '../../api/event-calendar';
 import {
+  isCityCalendarEvent,
   matchesHosted,
   matchesSource,
   type EventsCalendarSource,
@@ -30,6 +31,8 @@ export type EventsFilters = {
   source: EventsCalendarSource;
   /** Default true: imported listings + artist posts that look like shows. */
   musicOnly: boolean;
+  /** Default false: listings from the cities' own event calendars are hidden. */
+  cityEvents: boolean;
 };
 
 /** URL form of `EventsFilters` under `/discover?tab=events`; defaults are
@@ -46,6 +49,8 @@ export type EventsSearch = {
   source?: Exclude<EventsCalendarSource, ''>;
   /** Present when the listener opts into every kind of event. */
   allEvents?: true;
+  /** Present when the listener shows the cities' calendar listings. */
+  cityEvents?: true;
 };
 
 export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
@@ -59,6 +64,7 @@ export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
   hosted: 'all',
   source: '',
   musicOnly: true,
+  cityEvents: false,
 };
 
 const DAY = 86_400_000;
@@ -118,6 +124,13 @@ export function parseEventsSearch(search: Record<string, unknown>) {
   ) {
     out.allEvents = true;
   }
+  if (
+    search.cityEvents === true ||
+    search.cityEvents === 'true' ||
+    search.cityEvents === '1'
+  ) {
+    out.cityEvents = true;
+  }
   return out;
 }
 
@@ -133,6 +146,7 @@ export function eventsFiltersFromSearch(search: EventsSearch): EventsFilters {
     hosted: search.hosted ?? 'all',
     source: search.source ?? '',
     musicOnly: search.allEvents !== true,
+    cityEvents: search.cityEvents === true,
   };
 }
 
@@ -148,6 +162,7 @@ export function eventsFiltersToSearch(filters: EventsFilters): EventsSearch {
     hosted: filters.hosted,
     source: filters.source || undefined,
     allEvents: filters.musicOnly ? undefined : true,
+    cityEvents: filters.cityEvents ? true : undefined,
   });
 }
 
@@ -294,7 +309,12 @@ export function matchesQuery(event: CalendarEvent, q: string): boolean {
 
 export function hasActiveFilters(
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q'> &
-    Partial<Pick<EventsFilters, 'hosted' | 'region' | 'source' | 'musicOnly'>>,
+    Partial<
+      Pick<
+        EventsFilters,
+        'hosted' | 'region' | 'source' | 'musicOnly' | 'cityEvents'
+      >
+    >,
 ) {
   return Boolean(
     filters.region ||
@@ -303,6 +323,7 @@ export function hasActiveFilters(
     filters.q.trim() ||
     filters.source ||
     filters.musicOnly === false ||
+    filters.cityEvents === true ||
     (filters.hosted && filters.hosted !== 'all'),
   );
 }
@@ -312,7 +333,8 @@ export function hasSecondaryFilters(
   filters: Pick<
     EventsFilters,
     'region' | 'city' | 'venue' | 'hosted' | 'source' | 'musicOnly' | 'past'
-  >,
+  > &
+    Partial<Pick<EventsFilters, 'cityEvents'>>,
 ) {
   return Boolean(
     filters.region ||
@@ -321,6 +343,7 @@ export function hasSecondaryFilters(
     filters.source ||
     filters.past ||
     filters.musicOnly === false ||
+    filters.cityEvents === true ||
     (filters.hosted && filters.hosted !== 'all'),
   );
 }
@@ -330,9 +353,19 @@ export function hasSecondaryFilters(
 export function filterEvents(
   events: CalendarEvent[],
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q' | 'past'> &
-    Partial<Pick<EventsFilters, 'hosted' | 'region' | 'source' | 'musicOnly'>>,
+    Partial<
+      Pick<
+        EventsFilters,
+        'hosted' | 'region' | 'source' | 'musicOnly' | 'cityEvents'
+      >
+    >,
 ): CalendarEvent[] {
   const musicOnly = filters.musicOnly !== false;
+  const source = filters.source ?? '';
+  const showCity =
+    filters.cityEvents === true ||
+    filters.hosted === 'listings' ||
+    source.startsWith('linkedevents-');
   const searching = Boolean(filters.q.trim());
   return events
     .filter(
@@ -340,7 +373,8 @@ export function filterEvents(
         event.status === 'PUBLISHED' &&
         event.visibility === 'PUBLIC' &&
         matchesHosted(event, filters.hosted ?? 'all') &&
-        matchesSource(event, filters.source ?? '') &&
+        matchesSource(event, source) &&
+        (showCity || !isCityCalendarEvent(event)) &&
         inRegion(event, filters.region ?? '') &&
         (!filters.city || same(eventCity(event), filters.city)) &&
         (!filters.venue || same(eventVenueName(event), filters.venue)) &&

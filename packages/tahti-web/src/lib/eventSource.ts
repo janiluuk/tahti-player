@@ -14,6 +14,14 @@ export function isImportedListing(event: {
   return Boolean(event.importedFrom);
 }
 
+/** A listing imported from a city's own event calendar (Linked Events:
+ * Helsinki, Espoo, Vantaa and any other city feed). */
+export function isCityCalendarEvent(event: {
+  importedFrom?: string | null;
+}): boolean {
+  return Boolean(event.importedFrom?.trim().startsWith('linkedevents-'));
+}
+
 /** Stable key used in the source filter Select. */
 export function eventSourceKey(event: {
   importedFrom?: string | null;
