@@ -129,38 +129,34 @@ export function RadioVisualizerHero({
           />
         ) : (
           <>
-            <div
-              key={engineMode}
-              className="absolute inset-0"
-              data-visualizer-mode={engineMode}
-            >
-              <ChannelVisualizer
-                engineMode={engineMode as VisualizerMode}
-                artworkUrl={ambientCoverSrc}
-                followArtworkColor
-                colorSchemeJson={station.colorSchemeJson}
-                visualSettingsJson={station.visualSettingsJson}
-                showModeButtons={false}
-                className="size-full"
-              />
-            </div>
-            {ghostMode ? (
-              <div
-                key={`ghost-${ghostMode}`}
-                aria-hidden
-                className="tahti-radio-ghost absolute inset-0"
-              >
-                <ChannelVisualizer
-                  engineMode={ghostMode}
-                  artworkUrl={ambientCoverSrc}
-                  followArtworkColor
-                  colorSchemeJson={station.colorSchemeJson}
-                  visualSettingsJson={station.visualSettingsJson}
-                  showModeButtons={false}
-                  className="size-full"
-                />
-              </div>
-            ) : null}
+            {(ghostMode && ghostMode !== engineMode
+              ? [engineMode, ghostMode]
+              : [engineMode]
+            ).map((mode) => {
+              const fading = mode !== engineMode;
+              return (
+                <div
+                  key={mode}
+                  aria-hidden={fading || undefined}
+                  className={cn(
+                    'absolute inset-0',
+                    fading && 'tahti-radio-ghost',
+                  )}
+                  data-visualizer-mode={fading ? undefined : mode}
+                  data-visualizer-ghost={fading ? mode : undefined}
+                >
+                  <ChannelVisualizer
+                    engineMode={mode as VisualizerMode}
+                    artworkUrl={ambientCoverSrc}
+                    followArtworkColor
+                    colorSchemeJson={station.colorSchemeJson}
+                    visualSettingsJson={station.visualSettingsJson}
+                    showModeButtons={false}
+                    className="size-full"
+                  />
+                </div>
+              );
+            })}
           </>
         )}
       </div>

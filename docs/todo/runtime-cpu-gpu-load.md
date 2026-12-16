@@ -34,13 +34,16 @@ Steps 1–3: `ChannelVisualizer` passes `still` (nothing playing) and `lowPower`
 
 Probe note: headless Chromium reports SwiftShader, so low-power surfaces show the still gradient and request nothing. Spoof the renderer in an init script (`getParameter` for `RENDERER` 0x1F01 and `UNMASKED_RENDERER_WEBGL` 0x9246 → a hardware GPU name) to measure the real loops; group `requestAnimationFrame` callers by stack to see which loop asks for frames.
 
+## Shipped: one fade, no second build (2026-12-16)
+
+`RadioVisualizerHero` keys each visualizer by mode, so on a switch the outgoing instance stays mounted and takes `tahti-radio-ghost` for 760 ms instead of a fresh `ChannelVisualizer` being built for the old mode. Probe on the mock app, one switch while playing: master created 2 WebGL contexts and its ghost had no canvas yet 400 ms in (it faded nothing); the branch created none for the fade and the old scene is drawn fading out. Two contexts still render during the 760 ms fade; a CSS snapshot would need `preserveDrawingBuffer` and was not worth it.
+
 ## Left
 
 1. [ ] **Playing cost (needs a design call):** measured 2026-12-16 on the mock app, radio playing, `CymaticsVisualizer` in low power (30 fps cap, 1158×438 canvas at DPR 1), GPU-process CPU under SwiftShader: master ~1075 %, bloom blur targets at half resolution ~1114 % (no gain: the blur mips are already small; the cost is the full-resolution blend and copy), bloom off ~762 % (−30 %), but the purple glow around the orb goes away. Options: drop bloom in low power (look change, needs the owner's OK), or replace it with a cheap additive sprite halo. Re-measure on a real GPU at DPR 1.5–2 before deciding, where the blur's fill rate matters more than under SwiftShader.
-2. [ ] **One context during rotation:** fade with a CSS snapshot instead of a second live visualizer (`useFadeGhost` in `RadioVisualizerHero`, 760 ms per cover change).
-3. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
-4. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
-5. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
+2. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
+3. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
+4. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
 
 ## Verify
 
