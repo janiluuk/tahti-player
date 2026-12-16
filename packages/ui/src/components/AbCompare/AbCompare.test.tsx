@@ -74,4 +74,29 @@ describe('AbCompare', () => {
     );
     expect(onSideChange).toHaveBeenLastCalledWith('a');
   });
+
+  it('stacks both waveforms when the master has its own peaks', () => {
+    render(
+      <AbCompare
+        a={{ label: 'Original', src: 'https://x/a.mp3' }}
+        b={{ label: 'Mastered', src: 'https://x/b.wav' }}
+        durationSec={200}
+        peaks={[40, 120, 160]}
+        peaksB={[90, 230, 255]}
+        labels={labels}
+      />,
+    );
+    expect(screen.getByTestId('ab-compare-wave-a')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    expect(screen.getByTestId('ab-compare-wave-b')).not.toHaveAttribute(
+      'data-active',
+    );
+    fireEvent.click(screen.getByTestId('ab-compare-b'));
+    expect(screen.getByTestId('ab-compare-wave-b')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+  });
 });

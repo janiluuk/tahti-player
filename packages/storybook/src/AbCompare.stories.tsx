@@ -49,3 +49,23 @@ export const Default: Story = {
     await expect(a).toHaveAttribute('aria-checked', 'false');
   },
 };
+
+export const StackedWaveforms: Story = {
+  args: {
+    ...Default.args,
+    peaks: PEAKS.map((peak) => peak * 0.7),
+    peaksB: PEAKS.map((peak) => Math.min(1, peak * 1.1)),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId('ab-compare-wave-a')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+    await userEvent.click(canvas.getByTestId('ab-compare-b'));
+    await expect(canvas.getByTestId('ab-compare-wave-b')).toHaveAttribute(
+      'data-active',
+      'true',
+    );
+  },
+};

@@ -83,6 +83,11 @@ export const CompareBeforeSaving: Story = {
     await expect(
       await canvas.findByTestId('ab-compare', undefined, { timeout: 10_000 }),
     ).toBeVisible();
+    await expect(canvas.getByRole('tab', { name: 'Compare' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(canvas.getByTestId('ab-compare-wave-b')).toBeVisible();
     await expect(canvas.getByTestId('ab-compare-a')).toHaveAttribute(
       'aria-checked',
       'true',

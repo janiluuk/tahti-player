@@ -267,7 +267,6 @@
     "matchToReference": "Match to reference",
     "downloadWav": "Download WAV",
     "referenceMastering": "Reference mastering",
-    "track": "Track",
     "referenceTrack": "Reference track",
     "aCommerciallyMasteredTrackOr": "A commercially mastered track (or any reference) you want this track to sound like."
   },
@@ -3990,6 +3989,7 @@
     "failed": "Mastering did not work: {{reason}}",
     "somethingWentWrong": "Something went wrong. Try again.",
     "compareTitle": "Compare original and master",
+    "compareTab": "Compare",
     "compareHint": "Switch between A and B while it plays (or press A and B) to hear the difference at the same spot.",
     "original": "Original",
     "originalHint": "As it is now",
