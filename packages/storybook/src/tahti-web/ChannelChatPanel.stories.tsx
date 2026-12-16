@@ -273,7 +273,7 @@ export const Compact: Story = {
   args: { compact: true },
   play: async ({ canvasElement }) => {
     const { log } = await findLog(canvasElement);
-    await expect(log.parentElement).toHaveClass('max-h-80');
+    await expect(log.parentElement?.parentElement).toHaveClass('max-h-80');
   },
 };
 
@@ -289,6 +289,6 @@ export const Rail: Story = {
   play: async ({ canvasElement }) => {
     const { log } = await findLog(canvasElement);
     await expect(log).toHaveClass('min-h-0');
-    await expect(log.parentElement).toHaveClass('h-full');
+    await expect(log.parentElement?.parentElement).toHaveClass('h-full');
   },
 };
