@@ -1,0 +1,42 @@
+# Runtime CPU/GPU load: the computer works hard while the site is open
+
+**Status:** partial
+
+Reported 2026-12-16: using the site makes the computer "go crazy" (fans, heat, lag). Earlier perf audits (`perf-ux-audit-2026-12`, `frontend-perf-audit-2`) measured load size only. This one is about steady-state work after load.
+
+## Measurement (2026-12-16)
+
+Method: `pnpm build:e2e-mock`, `vite preview --mode e2e-mock`, Playwright Chromium 1440×900 (swiftshader GL), 2.5 s settle then 8 s idle per route. CDP `Performance.getMetrics` gives main-thread busy time. `SystemInfo.getProcessInfo` gives per-process CPU. Wrapped `requestAnimationFrame` counts frames. Script: scratchpad `perf/runtime.mjs` (re-create from this description).
+
+| Route | main thread | renderer CPU | GPU process CPU | rAF/s | canvases |
+| --- | --- | --- | --- | --- | --- |
+| `/`, `/listen`, `/radio` | ~1.8 % | ~3 % | **~1240 %** | 20 | 1 (three.js) |
+| `/listen` playing / full player | 2–3 % | 3–4 % | **~1280 %** | 17 | 1 |
+| `/discover`, `/events`, `/search`, `/schedule`, `/themes`, `/about` | ≤0.4 % | ≤1.8 % | ~0 % | 0 | 0 |
+
+Software GL inflates the GPU figure. On real hardware, the same work shows up as the discrete GPU waking and the fans spinning up. The pattern is clear either way: **one WebGL hero visualizer accounts for nearly all of the steady-state load**. JS, style and layout are not the problem. Node count (~1.7k) and running CSS animations (1–3) are low.
+
+## Root cause
+
+- `RadioVisualizerHero` (Listen home, Radio, Radio player widget) mounts `ChannelVisualizer` → `VisualizerHost` (`@tahti-player/visualizer`, "orb" etc.). The canvas is 1158×438 CSS px at DPR up to 1.5–2, about 1.7k×660 device px.
+- It animates **when nothing is playing**. `suspended={offscreen || !resolvedAudioReactive}` ignores playback. `ThreeVisualizer` falls back to a sine "level" while paused, so it keeps drawing.
+- `powerPreference: 'high-performance'` in `ThreeVisualizer.tsx` and `visualizer/src/quantumLattice.ts` asks for the discrete GPU on dual-GPU laptops.
+- The software-WebGL and slow-frame guards (`hasSoftwareWebGL`, `useBackdropFramesSlow`) only apply when `backdrop` is set, and the hero isn't a backdrop.
+- During mode rotation (`radioVisualizerRotation`), a ghost `ChannelVisualizer` crossfades, so two WebGL contexts render at once.
+
+## Shipped on `perf/visualizer-idle` (0.0.649)
+
+Steps 1–3: `ChannelVisualizer` passes `still` (nothing playing) and `lowPower` (everything except the full-screen player and Jam) to `ThreeVisualizer` and `VisualizerHost`. `@tahti-player/visualizer` has `createFrameBudget` (hold one frame while still, fps cap) in cymatics, the 2D advanced modes (now also behind `createRenderGate`) and quantum lattice. Low power means low-power GPU preference, no MSAA, DPR ≤ 1.5, 24–30 fps. Low-power surfaces on software GL show the still gradient. Picker/store/Themes previews pass `animateWhenIdle`. Probe after: idle `/`, `/listen`, `/radio` GPU process 1240 % → 1.5 %.
+
+## Left
+
+1. [ ] **Stop rAF while held still:** loops still tick at 60/s doing a boolean check (main thread ~0.7 %). Cancel the frame and restart it on `still` change / resize, so idle pages request no frames.
+2. [ ] **Playing cost:** the orb's `UnrealBloomPass` at full resolution is the bulk while playing. For low power, run bloom at half resolution or drop it.
+3. [ ] **One context during rotation:** fade with a CSS snapshot instead of a second live visualizer (`useFadeGhost` in `RadioVisualizerHero`, 760 ms per cover change).
+4. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
+5. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
+6. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
+
+## Verify
+
+Re-run the probe after each step, on the mock build and on beta.tahti.live, on a real laptop with a GPU monitor (`intel_gpu_top` / `nvidia-smi` / Activity Monitor). Expect idle Listen near the `/discover` row.

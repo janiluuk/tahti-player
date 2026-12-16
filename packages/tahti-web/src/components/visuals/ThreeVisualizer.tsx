@@ -23,6 +23,8 @@ export type ThreeVisualizerProps = {
   audioReactive?: boolean;
   /** Full-window ambient path: lower fill-rate and FPS; channel stages stay sharp. */
   backdrop?: boolean;
+  still?: boolean;
+  lowPower?: boolean;
 };
 
 const CAMERA_DISTANCE = 8;
@@ -32,6 +34,8 @@ const BACKDROP_MAX_PIXEL_RATIO = 1;
 // Channel stages: 30 fps. Ambient backdrop: 15 fps under WebKit software fill.
 const FRAME_INTERVAL_MS = 1000 / 30;
 const BACKDROP_FRAME_INTERVAL_MS = 1000 / 15;
+const LOW_POWER_MAX_PIXEL_RATIO = 1.5;
+const LOW_POWER_FRAME_INTERVAL_MS = 1000 / 24;
 /** A new cover's colours: the scene fades out, is rebuilt, and fades in. */
 export const SCHEME_FADE_OUT_MS = 350;
 export const SCHEME_FADE_IN_MS = 700;
@@ -64,6 +68,8 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
   artworkUrl,
   audioReactive = true,
   backdrop = false,
+  still = false,
+  lowPower = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const analyser = usePlayerStore((state) => state.analyser);
@@ -71,8 +77,8 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
   const playing = status === 'playing' || status === 'loading';
   // Read inside the frame loop so play/pause and the analyser arriving don't
   // tear down and rebuild the whole WebGL context.
-  const live = useRef({ analyser, playing, audioReactive });
-  live.current = { analyser, playing, audioReactive };
+  const live = useRef({ analyser, playing, audioReactive, still });
+  live.current = { analyser, playing, audioReactive, still };
   const [shown, setShown] = useState({ scheme, artworkUrl });
   const fading = shown.scheme !== scheme || shown.artworkUrl !== artworkUrl;
 
@@ -94,15 +100,21 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       return;
     }
 
-    const maxPixelRatio = backdrop ? BACKDROP_MAX_PIXEL_RATIO : MAX_PIXEL_RATIO;
+    const maxPixelRatio = backdrop
+      ? BACKDROP_MAX_PIXEL_RATIO
+      : lowPower
+        ? LOW_POWER_MAX_PIXEL_RATIO
+        : MAX_PIXEL_RATIO;
     const frameIntervalMs = backdrop
       ? BACKDROP_FRAME_INTERVAL_MS
-      : FRAME_INTERVAL_MS;
+      : lowPower
+        ? LOW_POWER_FRAME_INTERVAL_MS
+        : FRAME_INTERVAL_MS;
     const renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: !backdrop,
-      powerPreference: 'high-performance',
+      antialias: !backdrop && !lowPower,
+      powerPreference: lowPower || backdrop ? 'low-power' : 'high-performance',
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -129,6 +141,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
     scene.scale.setScalar(settings.scale);
     let frequencyData = new Uint8Array(new ArrayBuffer(128));
     const timer = new THREE.Timer();
+    let heldStill = false;
     const stop = startVisibleRenderLoop(canvas, {
       minFrameMs: frameIntervalMs,
       pauseWhileScrolling: true,
@@ -136,9 +149,14 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
+        heldStill = false;
       },
       render: (now) => {
-        const { analyser, playing, audioReactive } = live.current;
+        const { analyser, playing, audioReactive, still } = live.current;
+        if (still && heldStill) {
+          return;
+        }
+        heldStill = still;
         if (analyser && frequencyData.length !== analyser.frequencyBinCount) {
           frequencyData = new Uint8Array(
             new ArrayBuffer(analyser.frequencyBinCount),
@@ -161,7 +179,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       disposeScene(scene);
       renderer.dispose();
     };
-  }, [backdrop, preset, shown, settings]);
+  }, [backdrop, lowPower, preset, shown, settings]);
 
   return (
     <div

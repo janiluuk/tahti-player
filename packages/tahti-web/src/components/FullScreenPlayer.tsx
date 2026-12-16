@@ -338,6 +338,7 @@ export function FullScreenPlayer({
             />
           ) : (
             <ChannelVisualizer
+              fullQuality
               className="h-full w-full"
               artworkUrl={displayedCoverUrl}
               followArtworkColor

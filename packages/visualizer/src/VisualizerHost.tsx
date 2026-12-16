@@ -43,6 +43,8 @@ export type VisualizerHostProps = {
   showModeButtons?: boolean;
   showStatusBar?: boolean;
   suspended?: boolean;
+  still?: boolean;
+  lowPower?: boolean;
   audioNode?: AudioNode | null;
   fallback?: ReactNode;
 };
@@ -55,6 +57,8 @@ export function VisualizerHost({
   showModeButtons,
   showStatusBar,
   suspended,
+  still,
+  lowPower,
   audioNode,
   fallback,
 }: VisualizerHostProps) {
@@ -105,6 +109,8 @@ export function VisualizerHost({
             <LazyCymatics
               mode={mode as CymaticsMode}
               audioNode={node}
+              still={still}
+              lowPower={lowPower}
               className="absolute inset-0 h-full w-full"
             />
           </Suspense>
@@ -114,6 +120,8 @@ export function VisualizerHost({
               mode={mode as AdvancedMode}
               onModeChange={(m) => setMode(m)}
               suspended={suspended}
+              still={still}
+              lowPower={lowPower}
               showModeButtons={showModeButtons ?? !showModePicker}
               showStatusBar={showStatusBar}
             />

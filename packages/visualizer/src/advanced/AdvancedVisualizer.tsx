@@ -10,7 +10,9 @@ import {
 } from '@tahti-player/audio-core';
 
 import { fitCanvas } from '../canvasScale';
+import { createFrameBudget } from '../frameBudget';
 import { ADVANCED_MODES, type AdvancedMode } from '../modes';
+import { createRenderGate } from '../renderGate';
 import { QuantumLatticeView } from './QuantumLatticeView';
 
 export type { AdvancedMode };
@@ -60,7 +62,11 @@ export type AdvancedVisualizerProps = {
   /** Bottom kHz / RMS / PEAK strip with the fullscreen toggle. Hide where
    * the visualizer sits under other content and cannot be clicked. */
   showStatusBar?: boolean;
+  still?: boolean;
+  lowPower?: boolean;
 };
+
+const LOW_POWER_MAX_FPS = 30;
 
 export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
   mode: modeProp,
@@ -69,8 +75,12 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
   suspended,
   showModeButtons = true,
   showStatusBar = true,
+  still = false,
+  lowPower = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const liveRef = useRef({ suspended, still, lowPower });
+  liveRef.current = { suspended, still, lowPower };
   const wrapperRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
   const [modeState, setModeState] = useState<AdvancedMode>('spectrum');
@@ -134,6 +144,13 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     let timeBuf = new Uint8Array(analyser.fftSize);
     let freqBuf = new Uint8Array(analyser.frequencyBinCount);
     let hudCounter = 0;
+    const gate = createRenderGate(canvas);
+    let drawnWidth = canvas.width;
+    let drawnHeight = canvas.height;
+    const budget = createFrameBudget({
+      still: () => liveRef.current.still,
+      maxFps: () => (liveRef.current.lowPower ? LOW_POWER_MAX_FPS : undefined),
+    });
 
     const readFreq = (nowMs: number) => {
       if (isExternalPlaybackActive() && !hasExternalAnalyser()) {
@@ -153,7 +170,19 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
 
     const render = () => {
       rafRef.current = requestAnimationFrame(render);
-      if (suspended) {
+      if (liveRef.current.suspended || !gate.visible()) {
+        return;
+      }
+      if (
+        gate.resumed() ||
+        canvas.width !== drawnWidth ||
+        canvas.height !== drawnHeight
+      ) {
+        drawnWidth = canvas.width;
+        drawnHeight = canvas.height;
+        budget.invalidate();
+      }
+      if (!budget.shouldDraw(performance.now())) {
         return;
       }
       const nextAnalyser = getAnalyser();
@@ -363,10 +392,14 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         setPeakDb(pd);
         setRmsDb(rd);
       }
+      budget.drew();
     };
 
     rafRef.current = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      gate.dispose();
+    };
   }, [mode]);
 
   const modeLabels: Record<AdvancedMode, string> = {
@@ -411,7 +444,9 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
         {/* Quantum Lattice WebGL mode overlays the 2D canvas when selected */}
-        {mode === 'quantum' && <QuantumLatticeView />}
+        {mode === 'quantum' && (
+          <QuantumLatticeView still={still} lowPower={lowPower} />
+        )}
 
         {/* O / S / R / Q mode buttons — vertical column, top-left */}
         {showModeButtons ? (
