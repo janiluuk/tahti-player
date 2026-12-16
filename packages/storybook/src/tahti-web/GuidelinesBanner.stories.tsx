@@ -147,19 +147,16 @@ export const ArrivesAfterFirstPaint: Story = {
           );
           const element = live[live.length - 1] ?? null;
           expect(element).not.toBeNull();
+          const current = within(element!);
+          expect(current.getByText(NOTICE.title)).toBeVisible();
+          expect(
+            current.getByRole('button', { name: 'Acknowledge' }),
+          ).toBeVisible();
           return element!;
         },
         { timeout: 10_000 },
       );
       const stickyToast = within(toastElement);
-      await waitFor(() =>
-        expect(stickyToast.getByText(NOTICE.title)).toBeVisible(),
-      );
-      await waitFor(() =>
-        expect(
-          stickyToast.getByRole('button', { name: 'Acknowledge' }),
-        ).toBeVisible(),
-      );
       await expect(
         stickyToast.getByRole('link', { name: 'Read guidelines' }),
       ).toHaveAttribute('href', NOTICE.url);
