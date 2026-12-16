@@ -2,19 +2,19 @@
 
 **Status:** partial
 
-## Ask
+## Shipped
 
-- Make the "Join chat" control much smaller: an icon plus "Join". Done in `ChannelChatPanel.tsx` (accessible name stays "Join chat").
-- Show a Discord-like chat view: tabs for different channels, and a user list on the right.
+- Compact "Join" button: icon plus "Join" (accessible name stays "Join chat").
+- In-panel Chat and Fan room tabs (`role="tablist"`), replacing the old Fan room button.
+- "In chat" column on the right of the message log: `GET /api/channels/:slug/chat-members` (tahti-org, PR [#1298](https://github.com/janiluuk/tahti-org/pull/1298)) returns the handles connected right now, owner and moderators first. Fingerprints never leave the server.
+- The Chat page already had channel tabs across the top (`ChatView` `chat-room-tabs`), so channel tabs were not new.
 
 ## Left to do
 
-1. **Channel tabs.** Today each channel has one public chat room (`channel:<slug>`). The only second room is the fan room (`FanChatRoom`, `canJoinFanChat`). Decide the room model: fixed tabs (Chat, Fan room) or real multiple rooms per channel. Real rooms need a room list from `../tahti-org` (no invented DTOs).
-2. **User list on the right.** `fetchChannelPresence` returns only a count (`ChatListeningNow`). A named member list needs a sibling API contract (who is online, role, badges) in `../tahti-org`, plus privacy review (handles only, no emails).
-3. **Layout.** Rail/desktop: tabs above the message log, member list in a right column that collapses under `compact` / mobile. Storybook first (`ChannelChatPanel.stories.tsx`), then tests.
-4. **i18n.** New strings in `en_US.json` and `fi_FI.json` (`channelChatPanel*`).
+1. **Multiple rooms inside one channel.** Each channel still has one public room and one fan room. A real room list needs a sibling contract and a product call.
+2. **Mobile.** The member column is hidden below `sm`; decide whether it should move into a sheet.
 
 ## Notes
 
-- Decision needed from the owner: fixed tabs first (no backend change), or wait for multi-room support.
+- Deploy tahti-org before tahti-web so the member list has data; before that it shows "Nobody in chat yet".
 - Existing tests query `Join chat` by role name; keep the aria-label when changing the button.

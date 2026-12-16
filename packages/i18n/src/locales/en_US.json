@@ -2719,7 +2719,13 @@
       "chatMessage": "Chat message",
       "connecting": "Connecting…",
       "slowModeEvery": "Slow mode: one message every {{seconds}} s",
-      "slowModeWait": "Slow mode: you can post again in {{seconds}} s"
+      "slowModeWait": "Slow mode: you can post again in {{seconds}} s",
+      "chatTabs": "Chat rooms",
+      "membersInChat": "In chat",
+      "nobodyInChatYet": "Nobody in chat yet",
+      "roleOwner": "Owner",
+      "roleModerator": "Mod",
+      "roleSupporter": "Supporter"
     },
     "governanceMembersView": {
       "signIn": "Sign in",

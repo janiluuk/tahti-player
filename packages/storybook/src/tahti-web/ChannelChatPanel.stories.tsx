@@ -253,7 +253,7 @@ export const FanRoom: Story = {
   parameters: { mockData: mockData({ chatAccess: { canJoinFanChat: true } }) },
   play: async ({ canvasElement }) => {
     const { canvas } = await findLog(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Fan room' }));
+    await userEvent.click(canvas.getByRole('tab', { name: 'Fan room' }));
     await waitFor(() =>
       expect(
         canvas.getByRole('log', { name: 'Fan room messages' }),
