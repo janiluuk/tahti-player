@@ -343,3 +343,17 @@ html[data-skip-enter-motion]:active-view-transition-type(
 ::view-transition-group(route-page) {
   animation-duration: 0s;
 }
+
+/* The player and status bars are their own groups, painted above the page
+   groups, so a full-bleed page that runs under them never covers them. */
+::view-transition-old(player-bar),
+::view-transition-new(player-bar),
+::view-transition-old(status-bar),
+::view-transition-new(status-bar) {
+  animation: none;
+}
+
+::view-transition-group(player-bar),
+::view-transition-group(status-bar) {
+  animation-duration: 0s;
+}

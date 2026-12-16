@@ -283,7 +283,7 @@ export function ConnectedStatusBar() {
   );
 
   return (
-    <BottomBar className="px-5">
+    <BottomBar className="px-5 [view-transition-name:status-bar]">
       <div className="w-full" data-testid="connected-status-bar">
         <StatusBarContent
           soundCount={archiveItems.length}

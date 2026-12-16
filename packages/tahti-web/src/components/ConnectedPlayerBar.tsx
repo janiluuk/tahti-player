@@ -325,7 +325,7 @@ export function ConnectedPlayerBar() {
   const embedHostedInRow = Boolean(embed) && hearthisHostedInRow;
 
   const barShellClass = cn(
-    'flex w-full shrink-0 flex-col',
+    'flex w-full shrink-0 flex-col [view-transition-name:player-bar]',
     playerBarEnterClass,
   );
 
