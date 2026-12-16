@@ -12,5 +12,5 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each is a slic
 - [ ] Optional, needs a product call: a Library sidebar entry for artist groups. Groups are artist collectives a listener cannot follow or join, so Library has nothing of theirs to list; Groups live in Discover and Studio.
 - [ ] Overlays: converge `@headlessui/react` + `@floating-ui/react-dom` + lazy `@radix-ui/react-dropdown-menu` onto one stack (low urgency).
 - [ ] AI DJ: LLM event classification if the keyword filter lets non-music listings through.
-- [ ] Events: no venue or promoter has an ICS feed in `EVENTS_ICS_FEEDS` yet (the importer is in, tahti-org#1267); Turku and Tampere have no open events API.
+- [ ] Events: more ICS feeds. `EVENTS_ICS_FEEDS` on prod has SuomiJazz's GigPress feed since 2026-12-16 (jazz gigs across Finland); no Helsinki club or promoter publishes one yet (checked 2026-12-16: Tavastia, KULT only list on their sites). The Jazz-kalenteri Google calendar overlaps SuomiJazz and carries 18k past rows. Turku and Tampere have no open events API.
 - [ ] Desktop: the peaks-only waveform embed (deferred by wavesurfer decision 6).
