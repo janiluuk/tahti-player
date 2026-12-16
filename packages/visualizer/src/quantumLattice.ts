@@ -800,11 +800,19 @@ export class QuantumLatticeEngine {
     this.still = still;
     if (!still) {
       this.budget.invalidate();
+      this.wake();
+    }
+  }
+
+  private wake(): void {
+    if (!this.disposed && this.rafId === 0) {
+      this.rafId = requestAnimationFrame(this.animate);
     }
   }
 
   resize(width: number, height: number): void {
     this.budget.invalidate();
+    this.wake();
     this.width = Math.max(1, width);
     this.height = Math.max(1, height);
     this.baseCameraZ = this.width < 768 ? 11.5 : 9.5;
@@ -1248,6 +1256,12 @@ export class QuantumLatticeEngine {
     }
     this.rafId = requestAnimationFrame(this.animate);
     if (this.renderer.getContext().isContextLost?.()) {
+      return;
+    }
+
+    if (this.budget.held()) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
       return;
     }
 

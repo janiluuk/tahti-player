@@ -108,6 +108,12 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stillRef = useRef(still);
   stillRef.current = still;
+  const wakeRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!still) {
+      wakeRef.current?.();
+    }
+  }, [still]);
   const modeRef = useRef<CymaticsMode>(mode);
   modeRef.current = mode;
   const orbTiltRef = useRef<number>(orbTilt);
@@ -432,7 +438,10 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
     };
     applySize();
 
-    const ro = new ResizeObserver(() => applySize());
+    const ro = new ResizeObserver(() => {
+      applySize();
+      wake();
+    });
     ro.observe(container);
 
     // --- Animation state ---
@@ -446,6 +455,12 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
       envM = 0,
       envH = 0;
     let rafId = 0;
+    const wake = () => {
+      if (!disposed && rafId === 0) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+    wakeRef.current = wake;
     // MAKE keeps this panel mounted and hides it with display:none when another
     // workspace is open, and there are TWO of these scenes in it. Without the
     // gate both kept drawing at 60fps behind EDIT, MIX, PERFORM, DJ and VJ, on
@@ -467,6 +482,11 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
       if (gate.resumed()) {
         prevTime = performance.now();
         budget.invalidate();
+      }
+      if (budget.held()) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        return;
       }
       if (!budget.shouldDraw(performance.now())) {
         return;
@@ -660,6 +680,7 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
 
     return () => {
       disposed = true;
+      wakeRef.current = null;
       cancelAnimationFrame(envFrame);
       cancelAnimationFrame(rafId);
       gate.dispose();
