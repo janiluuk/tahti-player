@@ -90,6 +90,7 @@ export function PlayableAmbientTrackList({
   flushOnPhone,
   hideArtist = false,
   initialLimit,
+  itemNoun = 'tracks',
   className,
 }: {
   items: TahtiPlayable[];
@@ -137,6 +138,7 @@ export function PlayableAmbientTrackList({
    * Show more or types in the filter, which searches every track. Playback
    * still queues the whole list. */
   initialLimit?: number;
+  itemNoun?: 'tracks' | 'sets';
   className?: string;
 }) {
   const play = usePlayerStore((s) => s.play);
@@ -153,6 +155,9 @@ export function PlayableAmbientTrackList({
   const setStatus = usePlayerStore((s) => s.setStatus);
   const navigate = useNavigate();
   const { t } = useTranslation('web');
+  const filterLabel = t(
+    itemNoun === 'sets' ? 'library.filterSets' : 'library.filterTracks',
+  );
   const resolvedEmptyMessage = emptyMessage ?? t('library.noTracksYet');
   const [playlistTarget, setPlaylistTarget] = useState<{
     soundId: string;
@@ -196,8 +201,8 @@ export function PlayableAmbientTrackList({
       <FilterBar
         searchValue={query}
         onSearchChange={setQuery}
-        searchLabel={t('library.filterTracks')}
-        searchPlaceholder={t('library.filterTracks')}
+        searchLabel={filterLabel}
+        searchPlaceholder={filterLabel}
       />
     ) : undefined;
   const shownEmptyMessage =
@@ -509,9 +514,12 @@ export function PlayableAmbientTrackList({
             data-testid="track-list-show-more"
             onClick={() => setExpanded(true)}
           >
-            {t('library.showMoreTracks', {
-              count: sorted.length - (initialLimit ?? 0),
-            })}
+            {t(
+              itemNoun === 'sets'
+                ? 'library.showMoreSets'
+                : 'library.showMoreTracks',
+              { count: sorted.length - (initialLimit ?? 0) },
+            )}
           </Button>
         </div>
       ) : null}

@@ -81,6 +81,37 @@ function orderListenBlocks(
   return ids.map((id) => byId.get(id)!);
 }
 
+export function pairListenBlocks(
+  blocks: SortableBlock[],
+  firstId: string,
+  secondId: string,
+): SortableBlock[] {
+  const first = blocks.find((block) => block.id === firstId);
+  const second = blocks.find((block) => block.id === secondId);
+  if (!first || !second) {
+    return blocks;
+  }
+  const [lead, follow] =
+    blocks.indexOf(first) < blocks.indexOf(second)
+      ? [first, second]
+      : [second, first];
+  const paired: SortableBlock = {
+    ...lead,
+    content: (
+      <div
+        data-testid="listen-new-music-pair"
+        className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0"
+      >
+        {lead.content}
+        {follow.content}
+      </div>
+    ),
+  };
+  return blocks.flatMap((block) =>
+    block === lead ? [paired] : block === follow ? [] : [block],
+  );
+}
+
 function blockFirst(blocks: SortableBlock[], id: string): SortableBlock[] {
   const first = blocks.find((block) => block.id === id);
   return first ? [first, ...blocks.filter((block) => block !== first)] : blocks;
@@ -311,6 +342,7 @@ export function ListenView() {
               initialView="list"
               filterable
               initialLimit={NEW_TRACKS_INITIAL_ROWS}
+              itemNoun="sets"
               className="sm:border-border/40 sm:bg-background-secondary/40 sm:rounded-[var(--radius-card)] sm:border sm:p-3"
               playAll
               getTrackMeta={latestTrackMeta}
@@ -418,7 +450,11 @@ export function ListenView() {
             />
           ) : (
             <SortableBlocks
-              blocks={orderedBlocks}
+              blocks={
+                reordering
+                  ? orderedBlocks
+                  : pairListenBlocks(orderedBlocks, 'new-tracks', 'new-dj-sets')
+              }
               reordering={reordering}
               onReorder={setListenOrder}
               onRemove={(id) => {
