@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.652',
+    version: '0.0.653',
     sections: [
       {
         id: 'listen',
@@ -200,6 +200,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Signed out, Tahti follows your device’s light or dark setting, even if you picked a fixed mode while signed in, and signing back in brings your choice back.',
           'Signing up with Google or Facebook keeps the language you were using too, so the account starts in Finnish when you signed up in Finnish.',
           'Co-op meeting invitations arrive in your language, with the time written out in Helsinki time and the kind of meeting in plain words instead of a code.',
           'Signing up in Finnish keeps Tahti in Finnish: the email that confirms your address arrives in Finnish, and so do later account emails such as a suspension notice or its lifting.',
