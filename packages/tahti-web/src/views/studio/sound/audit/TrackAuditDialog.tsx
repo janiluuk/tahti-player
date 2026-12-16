@@ -2,7 +2,7 @@ import { CheckCircle2Icon } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Alert, Button, Checkbox, Dialog } from '@tahti-player/ui';
+import { Alert, Button, Checkbox, cn, Dialog } from '@tahti-player/ui';
 
 import { PageLoading } from '../../../../components/PageStates';
 import { formatNumber } from '../../../../lib/locale';
@@ -78,6 +78,16 @@ function useIssueText() {
   };
 }
 
+function percentText(percent: number): string {
+  return percent < 0.01
+    ? '< 0.01'
+    : formatNumber(Math.round(percent * 100) / 100);
+}
+
+function isSevere(issue: TrackAuditIssue): boolean {
+  return issue.kind === 'clipping' && issue.heavy;
+}
+
 /** Measures a track's loudness, peaks and edges in the browser and offers
  * the matching quick fixes as one new version. */
 export function TrackAuditDialog({
@@ -129,6 +139,10 @@ export function TrackAuditDialog({
     });
 
   const shownFixes = new Set<TrackAuditFix>();
+  const heavyClipping = issues.find(
+    (issue): issue is Extract<TrackAuditIssue, { kind: 'clipping' }> =>
+      issue.kind === 'clipping' && issue.heavy,
+  );
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-2xl">
@@ -151,27 +165,55 @@ export function TrackAuditDialog({
             {t('studio:trackAudit.clean')}
           </p>
         ) : (
-          <ul className="flex flex-col gap-3" data-testid="track-audit-issues">
-            {issues.map((issue) => {
-              const fix = fixFor(issue);
-              const first = fix !== null && !shownFixes.has(fix);
-              if (fix) {
-                shownFixes.add(fix);
-              }
-              return (
-                <li key={issue.kind} className="flex flex-col gap-1.5 text-sm">
-                  <span>{issueText(issue)}</span>
-                  {fix && first ? (
-                    <Checkbox
-                      label={t(`studio:trackAudit.fix.${fix}`)}
-                      checked={chosen.has(fix)}
-                      onChange={(on) => toggle(fix, on)}
-                    />
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
+          <>
+            {heavyClipping ? (
+              <Alert tone="error" data-testid="track-audit-heavy-clipping">
+                <p className="font-semibold">
+                  {t('studio:trackAudit.heavyClipping.title')}
+                </p>
+                <p className="mt-1">
+                  {t('studio:trackAudit.heavyClipping.body', {
+                    count: heavyClipping.clippedSamples,
+                    events: heavyClipping.clipEvents,
+                    percent: percentText(heavyClipping.percent),
+                  })}
+                </p>
+              </Alert>
+            ) : null}
+            <ul
+              className="flex flex-col gap-3"
+              data-testid="track-audit-issues"
+            >
+              {issues.map((issue) => {
+                const fix = fixFor(issue);
+                const first = fix !== null && !shownFixes.has(fix);
+                if (fix) {
+                  shownFixes.add(fix);
+                }
+                return (
+                  <li
+                    key={issue.kind}
+                    data-severity={isSevere(issue) ? 'bad' : 'warn'}
+                    className={cn(
+                      'flex flex-col gap-1.5 border-l-4 pl-3 text-sm',
+                      isSevere(issue)
+                        ? 'border-accent-red'
+                        : 'border-accent-yellow',
+                    )}
+                  >
+                    <span>{issueText(issue)}</span>
+                    {fix && first ? (
+                      <Checkbox
+                        label={t(`studio:trackAudit.fix.${fix}`)}
+                        checked={chosen.has(fix)}
+                        onChange={(on) => toggle(fix, on)}
+                      />
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
         {state.status === 'ready' ? (
           <TrackAuditComparison

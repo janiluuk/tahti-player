@@ -1,11 +1,26 @@
 import type { EditList } from '../api/studio-types';
 import { addPluginToChain } from '../plugins/audio-fx/chain';
+import {
+  clippedPercent,
+  clippingLevel,
+  MIN_SILENCE_SEC,
+  STREAMING_TARGET_LUFS,
+  STREAMING_TARGET_TP,
+} from './trackAuditGrades';
 
-export const STREAMING_TARGET_LUFS = -14;
-export const STREAMING_TARGET_TP = -1;
+export {
+  clippedPercent,
+  clippingLevel,
+  metricTone,
+  STREAMING_TARGET_LUFS,
+  STREAMING_TARGET_TP,
+  type AuditMetricKey,
+  type ClippingLevel,
+  type MetricTone,
+} from './trackAuditGrades';
+
 const SILENCE_DBFS = -60;
 const CLIP_LEVEL = 0.999;
-const MIN_SILENCE_SEC = 0.5;
 const DC_LIMIT = 0.005;
 const FADE_EDGE_DBFS = -30;
 
@@ -20,6 +35,8 @@ export type TrackAuditMetrics = {
   truePeakDbtp: number;
   samplePeakDbfs: number;
   clippedSamples: number;
+  /** Separate runs of two or more full-scale samples. */
+  clipEvents: number;
   dcOffset: number;
   leadingSilenceSec: number;
   trailingSilenceSec: number;
@@ -31,7 +48,13 @@ export type TrackAuditIssue =
   | { kind: 'too-quiet'; gainDb: number }
   | { kind: 'too-loud'; gainDb: number }
   | { kind: 'peaks-hot'; truePeakDbtp: number }
-  | { kind: 'clipping'; clippedSamples: number }
+  | {
+      kind: 'clipping';
+      clippedSamples: number;
+      clipEvents: number;
+      percent: number;
+      heavy: boolean;
+    }
   | { kind: 'dc-offset'; dcOffset: number }
   | { kind: 'leading-silence'; seconds: number }
   | { kind: 'trailing-silence'; seconds: number }
@@ -323,6 +346,7 @@ export function measureTrack(
   const length = channels[0]?.length ?? 0;
   let samplePeak = 0;
   let clipped = 0;
+  let clipEvents = 0;
   let sum = 0;
   for (const channel of channels) {
     let run = 0;
@@ -337,6 +361,7 @@ export function measureTrack(
         run++;
         if (run === 2) {
           clipped += 2;
+          clipEvents++;
         } else if (run > 2) {
           clipped++;
         }
@@ -360,6 +385,7 @@ export function measureTrack(
     truePeakDbtp: dbFromAmplitude(truePeak(channels)),
     samplePeakDbfs: dbFromAmplitude(samplePeak),
     clippedSamples: clipped,
+    clipEvents,
     dcOffset: length ? sum / (length * channels.length) : 0,
     leadingSilenceSec: leading,
     trailingSilenceSec: trailing,
@@ -382,8 +408,15 @@ export function auditIssues(metrics: TrackAuditMetrics): TrackAuditIssue[] {
       issues.push({ kind: 'too-loud', gainDb: round1(gain) });
     }
   }
-  if (metrics.clippedSamples > 0) {
-    issues.push({ kind: 'clipping', clippedSamples: metrics.clippedSamples });
+  const clipping = clippingLevel(metrics);
+  if (clipping !== 'none') {
+    issues.push({
+      kind: 'clipping',
+      clippedSamples: metrics.clippedSamples,
+      clipEvents: metrics.clipEvents,
+      percent: clippedPercent(metrics),
+      heavy: clipping === 'heavy',
+    });
   }
   if (metrics.truePeakDbtp > STREAMING_TARGET_TP) {
     issues.push({

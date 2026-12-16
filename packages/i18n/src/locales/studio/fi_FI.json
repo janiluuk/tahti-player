@@ -3922,6 +3922,16 @@
       "trailing": "Hiljaisuus lopussa",
       "range": "Voimakkuusvaihtelu",
       "mono": "Häviö monona"
+    },
+    "tone": {
+      "good": "Kohdallaan",
+      "warn": "Tarkista",
+      "bad": "Korjaa"
+    },
+    "heavyClipping": {
+      "title": "Kappale leikkautuu paljon",
+      "body_one": "{{count}} leikkautunut näyte {{events}} kohdassa ({{percent}} % äänestä). Se kuulostaa säröiseltä kaikissa kaiuttimissa, eikä limitteri poista säröä. Laske miksauksen tasoa ennen viimeistä limitteriä ja vie kappale uudelleen, tai käytä Masterointia.",
+      "body_other": "{{count}} leikkautunutta näytettä {{events}} kohdassa ({{percent}} % äänestä). Se kuulostaa säröiseltä kaikissa kaiuttimissa, eikä limitteri poista säröä. Laske miksauksen tasoa ennen viimeistä limitteriä ja vie kappale uudelleen, tai käytä Masterointia."
     }
   },
   "imageUrlForm": {

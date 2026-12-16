@@ -1,10 +1,15 @@
 import { PauseIcon, PlayIcon } from 'lucide-react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, SegmentedControl, Waveform } from '@tahti-player/ui';
+import { Button, cn, SegmentedControl, Waveform } from '@tahti-player/ui';
 
 import { formatNumber } from '../../../../lib/locale';
-import type { TrackAuditMetrics } from '../../../../lib/trackAudit';
+import {
+  metricTone,
+  type AuditMetricKey,
+  type MetricTone,
+  type TrackAuditMetrics,
+} from '../../../../lib/trackAudit';
 import { useAbPlayer } from './useAbPlayer';
 import type { TrackAuditAnalysis, TrackAuditPreview } from './useTrackAudit';
 
@@ -20,23 +25,75 @@ function fraction(at: number, duration: number): number {
   return duration > 0 ? Math.min(1, Math.max(0, at / duration)) : 0;
 }
 
+const TONE_TEXT: Record<MetricTone, string> = {
+  good: 'text-accent-green-strong',
+  warn: 'text-accent-yellow-strong',
+  bad: 'text-accent-red-strong',
+  neutral: 'text-foreground-secondary',
+};
+
+const TONE_DOT: Record<MetricTone, string> = {
+  good: 'bg-accent-green',
+  warn: 'bg-accent-yellow',
+  bad: 'bg-accent-red',
+  neutral: 'bg-border',
+};
+
+function ToneLabel({ tone }: { tone: MetricTone }) {
+  const { t } = useTranslation(['studio']);
+  if (tone === 'neutral') {
+    return <span />;
+  }
+  return (
+    <span
+      className={cn('flex items-center gap-1.5 font-medium', TONE_TEXT[tone])}
+      data-tone={tone}
+    >
+      <span
+        aria-hidden
+        className={cn('size-2 shrink-0 rounded-full', TONE_DOT[tone])}
+      />
+      {t(`studio:trackAudit.tone.${tone}`)}
+    </span>
+  );
+}
+
 function Change({
+  metric,
   label,
   unit,
   before,
   after,
+  format,
 }: {
+  metric: AuditMetricKey;
   label: string;
   unit: string;
-  before: number | null;
-  after: number | null | undefined;
+  before: TrackAuditMetrics;
+  after: TrackAuditMetrics | undefined;
+  format: (metrics: TrackAuditMetrics) => string;
 }) {
+  const beforeTone = metricTone(metric, before);
+  const afterTone = after ? metricTone(metric, after) : null;
   return (
     <>
       <dt>{label}</dt>
+      <dd data-testid={`track-audit-metric-${metric}`}>
+        <span className={cn('font-medium', TONE_TEXT[beforeTone])}>
+          {format(before)}
+        </span>
+        {after && afterTone ? (
+          <>
+            {' → '}
+            <span className={cn('font-medium', TONE_TEXT[afterTone])}>
+              {format(after)}
+            </span>
+          </>
+        ) : null}{' '}
+        {unit}
+      </dd>
       <dd>
-        {db(before)}
-        {after !== undefined ? ` → ${db(after)}` : ''} {unit}
+        <ToneLabel tone={afterTone ?? beforeTone} />
       </dd>
     </>
   );
@@ -143,50 +200,65 @@ export function TrackAuditComparison({
         </div>
       ) : null}
       <dl
-        className="text-foreground-secondary grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"
+        className="text-foreground-secondary grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 text-xs"
         data-testid="track-audit-numbers"
       >
         <Change
+          metric="loudness"
           label={t('studio:trackAudit.metric.loudness')}
           unit="LUFS"
-          before={before.integratedLufs}
-          after={after?.integratedLufs}
+          before={before}
+          after={after}
+          format={(m) => db(m.integratedLufs)}
         />
         <Change
+          metric="truePeak"
           label={t('studio:trackAudit.metric.truePeak')}
           unit="dBTP"
-          before={before.truePeakDbtp}
-          after={after?.truePeakDbtp}
+          before={before}
+          after={after}
+          format={(m) => db(m.truePeakDbtp)}
         />
         <Change
+          metric="leading"
           label={t('studio:trackAudit.metric.leading')}
           unit="s"
-          before={before.leadingSilenceSec}
-          after={after?.leadingSilenceSec}
+          before={before}
+          after={after}
+          format={(m) => db(m.leadingSilenceSec)}
         />
         <Change
+          metric="trailing"
           label={t('studio:trackAudit.metric.trailing')}
           unit="s"
-          before={before.trailingSilenceSec}
-          after={after?.trailingSilenceSec}
+          before={before}
+          after={after}
+          format={(m) => db(m.trailingSilenceSec)}
         />
         <Change
+          metric="range"
           label={t('studio:trackAudit.metric.range')}
           unit="LU"
-          before={before.loudnessRangeLu}
-          after={after?.loudnessRangeLu}
+          before={before}
+          after={after}
+          format={(m) => db(m.loudnessRangeLu)}
         />
         <Change
+          metric="mono"
           label={t('studio:trackAudit.metric.mono')}
           unit="dB"
-          before={before.monoDropDb}
-          after={after?.monoDropDb}
+          before={before}
+          after={after}
+          format={(m) => db(m.monoDropDb)}
         />
-        <dt>{t('studio:trackAudit.metric.clipped')}</dt>
-        <dd>
-          {before.clippedSamples}
-          {after ? ` → ${after.clippedSamples}` : ''}
-        </dd>
+        <Change
+          metric="clipped"
+          label={t('studio:trackAudit.metric.clipped')}
+          unit=""
+          before={before}
+          after={after}
+          format={(m) => formatNumber(m.clippedSamples)}
+        />
       </dl>
     </section>
   );

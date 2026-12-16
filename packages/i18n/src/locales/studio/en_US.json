@@ -3922,6 +3922,16 @@
       "trailing": "Silence at end",
       "range": "Loudness range",
       "mono": "Mono loss"
+    },
+    "tone": {
+      "good": "On target",
+      "warn": "Check",
+      "bad": "Fix"
+    },
+    "heavyClipping": {
+      "title": "This track clips a lot",
+      "body_one": "{{count}} clipped sample in {{events}} places ({{percent}} % of the audio). It will sound distorted on every speaker, and a limiter can only soften it. Turn the mix down before the final limiter and export again, or run it through Mastering.",
+      "body_other": "{{count}} clipped samples in {{events}} places ({{percent}} % of the audio). It will sound distorted on every speaker, and a limiter can only soften it. Turn the mix down before the final limiter and export again, or run it through Mastering."
     }
   },
   "imageUrlForm": {

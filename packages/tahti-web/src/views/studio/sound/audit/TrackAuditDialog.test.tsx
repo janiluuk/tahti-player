@@ -17,6 +17,7 @@ const metrics: TrackAuditMetrics = {
   truePeakDbtp: -6,
   samplePeakDbfs: -6,
   clippedSamples: 0,
+  clipEvents: 0,
   dcOffset: 0,
   leadingSilenceSec: 2,
   trailingSilenceSec: 0,
@@ -110,6 +111,58 @@ describe('TrackAuditDialog', () => {
     expect(screen.getByTestId('track-audit-apply')).toHaveTextContent(
       'Apply 2 fixes as a new version',
     );
+  });
+
+  it('colours each number by how it sits against the target', () => {
+    hook.state = ready();
+    render(
+      <TrackAuditDialog
+        isOpen
+        onClose={() => undefined}
+        loadSource={loadSource}
+        applying={false}
+        onApply={() => undefined}
+      />,
+    );
+    const numbers = within(screen.getByTestId('track-audit-numbers'));
+    const loudnessRow = screen.getByTestId('track-audit-metric-loudness');
+    expect(loudnessRow.nextElementSibling).toHaveTextContent('Fix');
+    expect(
+      screen.getByTestId('track-audit-metric-truePeak').nextElementSibling,
+    ).toHaveTextContent('On target');
+    expect(
+      screen.getByTestId('track-audit-metric-leading').nextElementSibling,
+    ).toHaveTextContent('Fix');
+    expect(numbers.getAllByText('On target').length).toBeGreaterThan(0);
+    expect(screen.queryByTestId('track-audit-heavy-clipping')).toBeNull();
+  });
+
+  it('warns loudly when a track clips a lot', () => {
+    hook.state = {
+      status: 'ready',
+      analysis: {
+        ...(ready() as Extract<TrackAuditState, { status: 'ready' }>).analysis,
+        metrics: { ...metrics, clippedSamples: 900, clipEvents: 240 },
+      },
+    };
+    render(
+      <TrackAuditDialog
+        isOpen
+        onClose={() => undefined}
+        loadSource={loadSource}
+        applying={false}
+        onApply={() => undefined}
+      />,
+    );
+    const warning = screen.getByTestId('track-audit-heavy-clipping');
+    expect(warning).toHaveTextContent('This track clips a lot');
+    expect(warning).toHaveTextContent('900 clipped samples in 240 places');
+    const clipRow = screen
+      .getByText(
+        '900 clipped samples: distortion a limiter can soften but not undo',
+      )
+      .closest('li');
+    expect(clipRow).toHaveAttribute('data-severity', 'bad');
   });
 
   it('says a clean track is ready and offers nothing to apply', () => {
