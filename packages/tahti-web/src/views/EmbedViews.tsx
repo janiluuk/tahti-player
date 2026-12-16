@@ -281,6 +281,27 @@ export function EmbedCollectionView({
   const playables: TahtiPlayable[] = result?.playables ?? [];
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
+  const currentId = usePlayerStore((s) => s.currentId);
+  const status = usePlayerStore((s) => s.status);
+  const setStatus = usePlayerStore((s) => s.setStatus);
+  const isCurrentCollection =
+    currentId !== null && playables.some((p) => p.id === currentId);
+  const isCollectionPlaying =
+    isCurrentCollection && (status === 'playing' || status === 'loading');
+
+  const togglePlayAll = () => {
+    if (isCollectionPlaying) {
+      setStatus('paused');
+      return;
+    }
+    if (isCurrentCollection && status === 'paused') {
+      setStatus('playing');
+      return;
+    }
+    if (playables[0]) {
+      play(playables[0], { enqueueRest: playables.slice(1) });
+    }
+  };
 
   const artistUsername = data?.artist.username ?? username;
 
@@ -313,11 +334,12 @@ export function EmbedCollectionView({
               {playables[0] && (
                 <Button
                   size="sm"
-                  onClick={() =>
-                    play(playables[0]!, { enqueueRest: playables.slice(1) })
-                  }
+                  aria-pressed={isCollectionPlaying}
+                  onClick={togglePlayAll}
                 >
-                  {webT()('embedViewsText.play')}
+                  {isCollectionPlaying
+                    ? t('actions.pause')
+                    : webT()('embedViewsText.play')}
                 </Button>
               )}
               {playables.length > 1 && (

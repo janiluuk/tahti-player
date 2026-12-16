@@ -203,3 +203,19 @@ export const Empty: Story = {
     await expect(canvas.getByRole('button', { name: 'Play' })).toBeDisabled();
   },
 };
+
+export const Playing: Story = {
+  decorators: [withMockAuth(MOCK_USERS.listener)],
+  play: async ({ canvasElement }) => {
+    const canvas = await findCollection(canvasElement);
+    const header = within(canvas.getByTestId('collection-social-header'));
+    await userEvent.click(header.getByRole('button', { name: 'Play' }));
+    const pauseBtn = await header.findByRole('button', { name: 'Pause' });
+    await expect(pauseBtn).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(pauseBtn);
+    await expect(
+      await header.findByRole('button', { name: 'Play' }),
+    ).toHaveAttribute('aria-pressed', 'false');
+    usePlayerStore.getState().clearQueue();
+  },
+};

@@ -8,6 +8,7 @@ import {
   ListPlusIcon,
   MoreHorizontalIcon,
   MusicIcon,
+  PauseIcon,
   PlayIcon,
   RadioIcon,
   RssIcon,
@@ -98,6 +99,9 @@ export function CollectionView({ slug }: { slug: string }) {
   const me = useAuthStore((s) => s.user);
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
+  const currentId = usePlayerStore((s) => s.currentId);
+  const status = usePlayerStore((s) => s.status);
+  const setStatus = usePlayerStore((s) => s.setStatus);
   const isFavorite = useLibraryStore((s) =>
     s.favoritePlaylists.some((item) => item.slug === slug),
   );
@@ -228,7 +232,20 @@ export function CollectionView({ slug }: { slug: string }) {
       : []),
   ];
 
+  const isCurrentCollection =
+    currentId !== null && playables.some((item) => item.id === currentId);
+  const isCollectionPlaying =
+    isCurrentCollection && (status === 'playing' || status === 'loading');
+
   const playAll = () => {
+    if (isCollectionPlaying) {
+      setStatus('paused');
+      return;
+    }
+    if (isCurrentCollection && status === 'paused') {
+      setStatus('playing');
+      return;
+    }
     const [head, ...rest] = playables;
     if (head) {
       play(head, { enqueueRest: rest });
@@ -399,9 +416,14 @@ export function CollectionView({ slug }: { slug: string }) {
               variant="secondary"
               onClick={playAll}
               disabled={playables.length === 0}
+              aria-pressed={isCollectionPlaying}
             >
-              <PlayIcon size={16} aria-hidden className="mr-1.5" />
-              {t('actions.play')}
+              {isCollectionPlaying ? (
+                <PauseIcon size={16} aria-hidden className="mr-1.5" />
+              ) : (
+                <PlayIcon size={16} aria-hidden className="mr-1.5" />
+              )}
+              {isCollectionPlaying ? t('actions.pause') : t('actions.play')}
             </Button>
             <Tooltip content={t('actions.addAllToQueue')} side="top">
               <Button

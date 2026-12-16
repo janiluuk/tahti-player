@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CollectionItemContribution } from '../api/collection-contribution';
 import type { CollectionItem, PublicCollection } from '../api/types';
 import { useAuthStore, type AuthUser } from '../stores/authStore';
+import { usePlayerStore } from '../stores/playerStore';
 import { CollectionView } from './CollectionView';
 
 const TEST_ROW_HEIGHT = 42;
@@ -302,5 +303,72 @@ describe('CollectionView snapshot', () => {
       ),
     ).toBeTruthy();
     expect(screen.getByText('Track 1')).toBeTruthy();
+  });
+});
+
+describe('CollectionView hero Play/Pause', () => {
+  afterEach(() => {
+    usePlayerStore.getState().clearQueue();
+  });
+
+  it('toggles between Play and Pause and resumes without restarting', async () => {
+    collection = makeCollection([item(1), item(2)]);
+    await renderView();
+
+    const header = within(screen.getByTestId('collection-social-header'));
+    const playBtn = header.getByRole('button', { name: 'Play' });
+    expect(playBtn.getAttribute('aria-pressed')).toBe('false');
+
+    await act(async () => {
+      fireEvent.click(playBtn);
+    });
+    expect(usePlayerStore.getState().currentId).toBe('sound:s1');
+
+    const pauseBtn = header.getByRole('button', { name: 'Pause' });
+    expect(pauseBtn.getAttribute('aria-pressed')).toBe('true');
+
+    await act(async () => {
+      usePlayerStore.getState().play({
+        id: 'sound:s2',
+        title: 'Track 2',
+        artist: 'Demo',
+        streamUrl: 'https://example.com/2.mp3',
+      });
+    });
+
+    await act(async () => {
+      fireEvent.click(header.getByRole('button', { name: 'Pause' }));
+    });
+    expect(usePlayerStore.getState().status).toBe('paused');
+    expect(usePlayerStore.getState().currentId).toBe('sound:s2');
+
+    const resumeBtn = header.getByRole('button', { name: 'Play' });
+    expect(resumeBtn.getAttribute('aria-pressed')).toBe('false');
+
+    await act(async () => {
+      fireEvent.click(resumeBtn);
+    });
+    expect(usePlayerStore.getState().status).toBe('playing');
+    expect(usePlayerStore.getState().currentId).toBe('sound:s2');
+  });
+
+  it('stays Play and starts this collection when another track is playing', async () => {
+    collection = makeCollection([item(1), item(2)]);
+    usePlayerStore.getState().play({
+      id: 'sound:other',
+      title: 'Other track',
+      artist: 'Other',
+      streamUrl: 'https://example.com/other.mp3',
+    });
+    await renderView();
+
+    const header = within(screen.getByTestId('collection-social-header'));
+    const playBtn = header.getByRole('button', { name: 'Play' });
+    expect(playBtn.getAttribute('aria-pressed')).toBe('false');
+
+    await act(async () => {
+      fireEvent.click(playBtn);
+    });
+    expect(usePlayerStore.getState().currentId).toBe('sound:s1');
   });
 });
