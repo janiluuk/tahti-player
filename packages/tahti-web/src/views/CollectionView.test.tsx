@@ -18,6 +18,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CollectionItemContribution } from '../api/collection-contribution';
 import type { CollectionItem, PublicCollection } from '../api/types';
 import { useAuthStore, type AuthUser } from '../stores/authStore';
+import { usePlayerStore } from '../stores/playerStore';
 import { CollectionView } from './CollectionView';
 
 const TEST_ROW_HEIGHT = 42;
@@ -138,6 +139,37 @@ afterEach(() => {
 });
 
 describe('CollectionView reporting', () => {
+  it('turns Play into Pause while this collection plays, and resumes', async () => {
+    usePlayerStore.setState({ queue: [], currentId: null, status: 'idle' });
+    collection = makeCollection([item(1), item(2)]);
+    await renderView();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play Road trip' }));
+    const started = usePlayerStore.getState().currentId;
+    expect(started).toContain('s1');
+    const pause = screen.getByRole('button', { name: 'Pause Road trip' });
+    expect(pause).toHaveTextContent('Pause');
+
+    fireEvent.click(pause);
+    expect(usePlayerStore.getState().status).toBe('paused');
+    fireEvent.click(screen.getByRole('button', { name: 'Play Road trip' }));
+    expect(usePlayerStore.getState().status).toBe('playing');
+    expect(usePlayerStore.getState().currentId).toBe(started);
+  });
+
+  it('stays Play while something else is playing', async () => {
+    usePlayerStore.setState({
+      queue: [],
+      currentId: 'sound:elsewhere',
+      status: 'playing',
+    });
+    collection = makeCollection([item(1)]);
+    await renderView();
+    expect(
+      screen.getByRole('button', { name: 'Play Road trip' }),
+    ).toHaveTextContent('Play');
+  });
+
   it('lets a visitor report a public collection', async () => {
     collection = makeCollection([item(1)]);
     await renderView();

@@ -89,7 +89,6 @@ Every `partial` todo was closed on 2026-12-14; what each still needed lives here
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [collection-hero-play-pause.md](collection-hero-play-pause.md) | Collection/playlist hero Play turns into Pause while that collection plays (requested 2026-12-16) |
 | open    | [track-audit-visual-clipping.md](track-audit-visual-clipping.md) | Track audit: colour-coded metric values and a warning when a track clips a lot (requested 2026-12-16) |
 | open    | [live-checks.md](live-checks.md) | Checks on beta/production and real devices for shipped work (Devices IP, radio shows, Selects, parties, Re-crop, Android nav bar, desktop release build, CI watching) |
 | open    | [ops-leftovers.md](ops-leftovers.md) | DKIM, mail cert renewal check, support inbox, log retention, backups and MinIO flags, OAuth/hCaptcha/Discord/Facebook secrets, AI DJ deploy, yaniho imports |

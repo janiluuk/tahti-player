@@ -8,6 +8,7 @@ import {
   ListPlusIcon,
   MoreHorizontalIcon,
   MusicIcon,
+  PauseIcon,
   PlayIcon,
   RadioIcon,
   RssIcon,
@@ -98,6 +99,9 @@ export function CollectionView({ slug }: { slug: string }) {
   const me = useAuthStore((s) => s.user);
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
+  const currentId = usePlayerStore((s) => s.currentId);
+  const playbackStatus = usePlayerStore((s) => s.status);
+  const setPlaybackStatus = usePlayerStore((s) => s.setStatus);
   const isFavorite = useLibraryStore((s) =>
     s.favoritePlaylists.some((item) => item.slug === slug),
   );
@@ -228,7 +232,20 @@ export function CollectionView({ slug }: { slug: string }) {
       : []),
   ];
 
+  const isCurrentCollection =
+    currentId !== null && playables.some((item) => item.id === currentId);
+  const canResume =
+    isCurrentCollection &&
+    (playbackStatus === 'playing' ||
+      playbackStatus === 'loading' ||
+      playbackStatus === 'paused');
+  const collectionPlaying = canResume && playbackStatus !== 'paused';
+
   const playAll = () => {
+    if (canResume) {
+      setPlaybackStatus(collectionPlaying ? 'paused' : 'playing');
+      return;
+    }
     const [head, ...rest] = playables;
     if (head) {
       play(head, { enqueueRest: rest });
@@ -399,9 +416,19 @@ export function CollectionView({ slug }: { slug: string }) {
               variant="secondary"
               onClick={playAll}
               disabled={playables.length === 0}
+              aria-label={
+                collectionPlaying
+                  ? t('actions.pauseItem', { title: collection.name })
+                  : t('actions.playItem', { title: collection.name })
+              }
+              data-testid="collection-play-toggle"
             >
-              <PlayIcon size={16} aria-hidden className="mr-1.5" />
-              {t('actions.play')}
+              {collectionPlaying ? (
+                <PauseIcon size={16} aria-hidden className="mr-1.5" />
+              ) : (
+                <PlayIcon size={16} aria-hidden className="mr-1.5" />
+              )}
+              {collectionPlaying ? t('actions.pause') : t('actions.play')}
             </Button>
             <Tooltip content={t('actions.addAllToQueue')} side="top">
               <Button
