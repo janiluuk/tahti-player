@@ -38,8 +38,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
-| open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
-| blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |
 | blocked | [visualizer-phone-frame-time.md](visualizer-phone-frame-time.md) | Measure before shipping any new preset |
 | blocked | [library-platform-validation.md](library-platform-validation.md) | Linux is the only tested platform |
 | blocked | [library-smart-playlists-real-check.md](library-smart-playlists-real-check.md) | None of the six PRs was tried in the running app |

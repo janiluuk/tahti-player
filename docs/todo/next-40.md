@@ -22,8 +22,6 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## 3D visualizers
 
-17. [ ] [Pick the new 3D presets](visualizer-new-presets-pick.md) — open, decision.
-18. [ ] [Build the first new 3D preset](visualizer-first-new-preset.md) — blocked, build.
 19. [ ] [Visualizer frame time on a mid-range phone](visualizer-phone-frame-time.md) — blocked, verify.
 
 ## Desktop library
