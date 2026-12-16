@@ -10,7 +10,6 @@ The Tauri backend lives in `packages/player/src-tauri/src/`. Modules:
 - `http_api/` - Axum REST + SSE server for Tahti Jam remote control
 - `mcp/` - MCP server exposing player functions as tools to LLM clients
 - `mpd/` - MPD-protocol TCP server for clients like ncmpcpp
-- `stream_server.rs` - local audio proxy adding CORS + Range so the browser can play blocked streams
 - `http.rs` - `http_fetch` command, a CORS-bypassing HTTP proxy for the frontend
 - `ytdlp.rs` / `ytdlp_setup.rs` - yt-dlp subprocess wrapper; auto-downloads the binary
 - `discord.rs` - Discord Rich Presence

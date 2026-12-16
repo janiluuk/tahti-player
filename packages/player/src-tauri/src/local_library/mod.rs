@@ -217,9 +217,7 @@ pub struct LibraryState {
 /// - **Migrations** are plain numbered `sqlx::migrate!` SQL files under
 ///   `./migrations/library/` (`0001_init.sql`, `0002_availability.sql`, ...),
 ///   applied forward-only, in order, exactly once each, tracked by sqlx in
-///   its own `_sqlx_migrations` table inside `library.db` itself -- the same
-///   mechanism `./migrations/history/` already uses for play history, so
-///   there's one convention across both native catalogs, not two. A new
+///   its own `_sqlx_migrations` table inside `library.db` itself. A new
 ///   column/table is always additive with a `DEFAULT` (see `0002`'s
 ///   `available`/`unavailable_since`) so older code paths and existing rows
 ///   keep working; there is no down-migration story, matching sqlx's own

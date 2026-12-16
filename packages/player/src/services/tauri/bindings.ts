@@ -408,7 +408,6 @@ export const commands = {
 	httpApiStop: () => typedError<null, string>(__TAURI_INVOKE("http_api_stop")),
 	mpdStart: () => typedError<number, string>(__TAURI_INVOKE("mpd_start")),
 	mpdStop: () => typedError<null, string>(__TAURI_INVOKE("mpd_stop")),
-	streamServerPort: () => __TAURI_INVOKE<number>("stream_server_port"),
 	ytdlpEnsureInstalled: () => typedError<boolean, string>(__TAURI_INVOKE("ytdlp_ensure_installed")),
 	discordConnect: () => typedError<null, string>(__TAURI_INVOKE("discord_connect")),
 	discordDisconnect: () => typedError<null, string>(__TAURI_INVOKE("discord_disconnect")),
@@ -416,17 +415,6 @@ export const commands = {
 	discordClearActivity: () => typedError<boolean, string>(__TAURI_INVOKE("discord_clear_activity")),
 	bridgeRespond: (response: BridgeResponse) => typedError<null, string>(__TAURI_INVOKE("bridge_respond", { response })),
 	bridgeNotify: (notification: BridgeNotification) => typedError<null, string>(__TAURI_INVOKE("bridge_notify", { notification })),
-	historyRecordEvent: (event: PlayEvent) => typedError<null, string>(__TAURI_INVOKE("history_record_event", { event })),
-	historyFetch: (page: PageRequest) => typedError<Page<HistoryEntry>, string>(__TAURI_INVOKE("history_fetch", { page })),
-	historyDeleteRange: (range: TimeRange) => typedError<null, string>(__TAURI_INVOKE("history_delete_range", { range })),
-	historyHourlyListeningTime: (range: TimeRange) => typedError<HourlyListeningTime, string>(__TAURI_INVOKE("history_hourly_listening_time", { range })),
-	historyDailyListeningTime: (range: TimeRange) => typedError<DailyListeningTime[], string>(__TAURI_INVOKE("history_daily_listening_time", { range })),
-	historyFirstPlayAt: () => typedError<{
-	at: number,
-} | null, string>(__TAURI_INVOKE("history_first_play_at")),
-	historyTopArtists: (range: TimeRange, limit: number) => typedError<TopArtist[], string>(__TAURI_INVOKE("history_top_artists", { range, limit })),
-	historyTopAlbums: (range: TimeRange, limit: number) => typedError<TopAlbum[], string>(__TAURI_INVOKE("history_top_albums", { range, limit })),
-	historyTopTracks: (range: TimeRange, limit: number) => typedError<TopTrack[], string>(__TAURI_INVOKE("history_top_tracks", { range, limit })),
 };
 
 /* Types */
@@ -527,11 +515,6 @@ export type CorrectionSnapshot = {
 	id: string,
 	bpm: number | null,
 	key: string | null,
-};
-
-export type DailyListeningTime = {
-	date: string,
-	value: number,
 };
 
 /**  DJ software whose collection can be imported like an iTunes library. */
@@ -690,31 +673,12 @@ export type FilterOptions = {
 	yearMax: number | null,
 };
 
-export type FirstPlay = {
-	at: number,
-};
-
 export type HashResult = {
 	hashed: number,
 	/**  Already hashed and unchanged since. */
 	alreadyCurrent: number,
 	failed: number,
 	cancelled: boolean,
-};
-
-export type HistoryEntry = {
-	playId: string,
-	title: string,
-	artists: string[],
-	albumTitle: string | null,
-	durationMs: number | null,
-	artworkUrl: string | null,
-	provider: string | null,
-	providerId: string | null,
-	startedAt: number,
-	msPlayed: number,
-	endReason: PlayEndReason | null,
-	endPositionMs: number | null,
 };
 
 export type HotCue = {
@@ -727,10 +691,6 @@ export type HotCue = {
 	color?: string,
 	/**  Who set it: `user`, or the importing app (`rekordbox`, `traktor`, `serato`). */
 	source?: string,
-};
-
-export type HourlyListeningTime = {
-	values: number[],
 };
 
 export type HttpApiStartResult = {
@@ -1058,35 +1018,12 @@ export type OrganizeUndo = {
 	steps: OrganizeStep[],
 };
 
-export type Page<T> = {
-	items: T[],
-	total: number,
-};
-
-export type PageRequest = {
-	limit: number,
-	offset: number,
-};
-
 /**  Unfinished imports waiting to be resumed. */
 export type PendingImport = {
 	/**  Files not yet reached. */
 	files: number,
 	jobs: number,
 };
-
-export type PlayEndReason = "finished" | "skipped" | "stopped";
-
-export type PlayEvent = {
-	playId: string,
-	kind: PlayEventKind,
-	at: number,
-	positionMs: number,
-	seekToMs: number | null,
-	snapshot: TrackSnapshot | null,
-};
-
-export type PlayEventKind = "started" | "paused" | "resumed" | "seeked" | "finished" | "skipped" | "stopped";
 
 export type PlayLogEntry = {
 	id: number,
@@ -1408,34 +1345,6 @@ export type TagCount = {
 	tracks: number,
 };
 
-export type TimeRange = {
-	from: number,
-	to: number,
-};
-
-export type TopAlbum = {
-	title: string,
-	artist: string,
-	artworkUrl: string | null,
-	msPlayed: number,
-	plays: number,
-};
-
-export type TopArtist = {
-	name: string,
-	artworkUrl: string | null,
-	msPlayed: number,
-	plays: number,
-};
-
-export type TopTrack = {
-	title: string,
-	artists: string[],
-	artworkUrl: string | null,
-	msPlayed: number,
-	plays: number,
-};
-
 /**
  *  Range and attribute filters that combine with search and a browse group.
  *  Every field is optional; an unset field never restricts anything.
@@ -1476,16 +1385,6 @@ export type TrackPresence = {
 	artworkUrl: string | null,
 	startTimestamp: number | null,
 	endTimestamp: number | null,
-};
-
-export type TrackSnapshot = {
-	title: string,
-	artists: string[],
-	albumTitle: string | null,
-	durationMs: number | null,
-	artworkUrl: string | null,
-	provider: string,
-	providerId: string,
 };
 
 export type TrackSort = {
