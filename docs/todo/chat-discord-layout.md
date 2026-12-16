@@ -12,7 +12,6 @@
 ## Left to do
 
 1. **Multiple rooms inside one channel.** Each channel still has one public room and one fan room. A real room list needs a sibling contract and a product call.
-2. **Mobile.** The member column is hidden below `sm`; decide whether it should move into a sheet.
 
 ## Notes
 

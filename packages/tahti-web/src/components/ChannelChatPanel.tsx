@@ -25,7 +25,7 @@ import { useAuthStore } from '../stores/authStore';
 import { ChatAvatar } from './ChatAvatar';
 import { ChatDailyListeners } from './ChatDailyListeners';
 import { ChatListeningNow } from './ChatListeningNow';
-import { ChatMemberList } from './ChatMemberList';
+import { ChatMemberList, ChatMemberListButton } from './ChatMemberList';
 import { ChatNotice } from './ChatNotice';
 import { ChatReactionBar } from './ChatReactionBar';
 import { ChatRoomTabs } from './ChatRoomTabs';
@@ -582,6 +582,7 @@ export function ChannelChatPanel({
             onFanRoom={() => setInFanRoom(true)}
           />
           <ChatDailyListeners slug={slug} />
+          {!compact && <ChatMemberListButton slug={slug} />}
           {channelRole && (
             <ButtonLink
               to="/moderate/$slug"
