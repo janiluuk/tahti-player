@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Playing music keeps your computer cooler: the visuals on Listen, Radio, channel and track pages skip their soft glow, which took about a third of the graphics work. The full-screen player keeps it.',
           'Switching visualizers on Listen and Radio is smoother: the old scene fades out over the new one instead of a blank moment, and the switch no longer builds a second 3D scene just for the fade.',
           'The player bar stays put when you move between the events list and event pages, instead of flickering as the page changes.',
           'On Listen, the filter boxes for New tracks and New DJ sets are shorter and sit apart from the section titles, so the top of each list feels less crowded.',
