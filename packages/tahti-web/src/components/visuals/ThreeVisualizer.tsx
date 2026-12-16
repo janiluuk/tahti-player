@@ -3,7 +3,10 @@ import * as THREE from 'three';
 
 import { readAudioLevel } from '../../lib/audioLevel';
 import { cn } from '../../lib/cn';
-import { startVisibleRenderLoop } from '../../lib/visibleRenderLoop';
+import {
+  startVisibleRenderLoop,
+  type VisibleRenderLoop,
+} from '../../lib/visibleRenderLoop';
 import { visualizerPreset } from '../../plugins/visualizers';
 import type { VisualizerScheme } from '../../plugins/visualizers/types';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -79,6 +82,12 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
   // tear down and rebuild the whole WebGL context.
   const live = useRef({ analyser, playing, audioReactive, still });
   live.current = { analyser, playing, audioReactive, still };
+  const loopRef = useRef<VisibleRenderLoop | null>(null);
+  useEffect(() => {
+    if (!still) {
+      loopRef.current?.wake();
+    }
+  }, [still]);
   const [shown, setShown] = useState({ scheme, artworkUrl });
   const fading = shown.scheme !== scheme || shown.artworkUrl !== artworkUrl;
 
@@ -142,7 +151,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
     let frequencyData = new Uint8Array(new ArrayBuffer(128));
     const timer = new THREE.Timer();
     let heldStill = false;
-    const stop = startVisibleRenderLoop(canvas, {
+    const loop = startVisibleRenderLoop(canvas, {
       minFrameMs: frameIntervalMs,
       pauseWhileScrolling: true,
       onResize: ({ width, height }) => {
@@ -154,7 +163,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       render: (now) => {
         const { analyser, playing, audioReactive, still } = live.current;
         if (still && heldStill) {
-          return;
+          return 'idle';
         }
         heldStill = still;
         if (analyser && frequencyData.length !== analyser.frequencyBinCount) {
@@ -174,8 +183,10 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       },
     });
 
+    loopRef.current = loop;
     return () => {
-      stop();
+      loopRef.current = null;
+      loop();
       disposeScene(scene);
       renderer.dispose();
     };

@@ -29,14 +29,16 @@ export type VisibleRenderLoopOptions = {
   pauseWhileScrolling?: boolean;
   /** Called before a frame whenever the element's size changed since the last one. */
   onResize: (size: RenderSize) => void;
-  render: (now: number) => void;
+  render: (now: number) => void | 'idle';
 };
+
+export type VisibleRenderLoop = (() => void) & { wake: () => void };
 
 /**
  * Runs `render` on animation frames only while `element` is on screen, the
  * page is visible and the element has a size. While any of those is false no
  * frames are requested at all. The size comes from a ResizeObserver, so
- * frames never read layout. Returns a stop function.
+ * frames never read layout. Returns a stop function that also has `wake`.
  */
 export function startVisibleRenderLoop(
   element: HTMLElement,
@@ -46,7 +48,7 @@ export function startVisibleRenderLoop(
     onResize,
     render,
   }: VisibleRenderLoopOptions,
-): () => void {
+): VisibleRenderLoop {
   if (pauseWhileScrolling) {
     listenForScroll();
   }
@@ -84,7 +86,10 @@ export function startVisibleRenderLoop(
       resized = false;
       onResize(size);
     }
-    render(now);
+    if (render(now) === 'idle' && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   };
 
   const wake = () => {
@@ -128,7 +133,7 @@ export function startVisibleRenderLoop(
   document.addEventListener('visibilitychange', wake);
   wake();
 
-  return () => {
+  const stop = () => {
     stopped = true;
     if (frame) {
       cancelAnimationFrame(frame);
@@ -138,4 +143,5 @@ export function startVisibleRenderLoop(
     intersectionObserver?.disconnect();
     document.removeEventListener('visibilitychange', wake);
   };
+  return Object.assign(stop, { wake });
 }

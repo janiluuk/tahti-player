@@ -38,12 +38,15 @@ Probe note: headless Chromium reports SwiftShader, so low-power surfaces show th
 
 `RadioVisualizerHero` keys each visualizer by mode, so on a switch the outgoing instance stays mounted and takes `tahti-radio-ghost` for 760 ms instead of a fresh `ChannelVisualizer` being built for the old mode. Probe on the mock app, one switch while playing: master created 2 WebGL contexts and its ghost had no canvas yet 400 ms in (it faded nothing); the branch created none for the fade and the old scene is drawn fading out. Two contexts still render during the 760 ms fade; a CSS snapshot would need `preserveDrawingBuffer` and was not worth it.
 
+## Shipped: audit of other surfaces (2026-12-16)
+
+Probe signed in on the mock app (renderer spoofed), 7 s per route: `/`, `/radio`, `/discover`, `/feed`, `/events`, `/library`, `/library/collections`, `/chat`, `/studio`, `/settings`, a channel, an artist profile, a track, a release and a station page. Only the artist profile, track and release pages requested frames while idle: 60 rAF/s from `startVisibleRenderLoop` behind `ThreeVisualizer`, which skipped drawing while held still but kept asking. `render` can now return `'idle'` to stop the loop, and the returned stop function has `wake`, which `ThreeVisualizer` calls when `still` turns false (a resize or coming back on screen wakes it too). After: all fifteen routes at 0 rAF/s idle; the track page animates while playing and drops back to 0 on pause. CSS: the only infinite animations left are the small live dots and below-the-fold image skeletons on a channel page (lazy images not yet loaded), none with blur.
+
 ## Left
 
 1. [ ] **Playing cost (needs a design call):** measured 2026-12-16 on the mock app, radio playing, `CymaticsVisualizer` in low power (30 fps cap, 1158×438 canvas at DPR 1), GPU-process CPU under SwiftShader: master ~1075 %, bloom blur targets at half resolution ~1114 % (no gain: the blur mips are already small; the cost is the full-resolution blend and copy), bloom off ~762 % (−30 %), but the purple glow around the orb goes away. Options: drop bloom in low power (look change, needs the owner's OK), or replace it with a cheap additive sprite halo. Re-measure on a real GPU at DPR 1.5–2 before deciding, where the blur's fill rate matters more than under SwiftShader.
 2. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
-3. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
-4. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
+3. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
 
 ## Verify
 
