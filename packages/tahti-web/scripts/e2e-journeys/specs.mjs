@@ -46,6 +46,7 @@ export const JOURNEY_SPEC_GLOBS = [
   'narrow-desktop-overflow.spec.ts',
   'top-nav-keep-playing.spec.ts',
   'cycle-listen-radio-studio.spec.ts',
+  'player-bar-event-navigation.spec.ts',
 ];
 
 /**
