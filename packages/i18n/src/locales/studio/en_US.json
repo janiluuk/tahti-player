@@ -4062,6 +4062,7 @@
     "chooseFile": "Choose file",
     "chooseAnother": "Choose another file",
     "playlistName": "Playlist name",
+    "defaultName": "Imported playlist",
     "summary": "{{matched}} of {{total}} tracks matched in your Studio library",
     "unmatchedCount": "{{count}} not found in your Studio library",
     "noTracksFound": "No tracks found in this M3U file.",

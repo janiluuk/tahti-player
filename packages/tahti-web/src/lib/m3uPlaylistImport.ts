@@ -59,8 +59,7 @@ export function parseM3uPlaylist(
   fallbackName: string,
 ): ParsedM3uPlaylist {
   const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
-  let suggestedName =
-    stripExtension(fallbackName).trim() || 'Imported playlist';
+  let suggestedName = stripExtension(fallbackName).trim();
   const entries: M3uEntry[] = [];
   let pendingExtinf: {
     title: string;

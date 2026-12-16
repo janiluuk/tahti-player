@@ -4062,6 +4062,7 @@
     "chooseFile": "Valitse tiedosto",
     "chooseAnother": "Valitse toinen tiedosto",
     "playlistName": "Soittolistan nimi",
+    "defaultName": "Tuotu soittolista",
     "summary": "{{matched}} / {{total}} raitaa löytyi Studio-kirjastostasi",
     "unmatchedCount": "{{count}} ei löytynyt Studio-kirjastostasi",
     "noTracksFound": "Tästä M3U-tiedostosta ei löytynyt raitoja.",

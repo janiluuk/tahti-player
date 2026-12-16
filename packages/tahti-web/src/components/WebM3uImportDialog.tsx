@@ -62,7 +62,7 @@ export function WebM3uImportDialog({ isOpen, onClose, onImported }: Props) {
     try {
       const text = await picked.text();
       const parsed = parseM3uPlaylist(text, picked.name);
-      setName(parsed.suggestedName);
+      setName(parsed.suggestedName || t('studio:m3uImport.defaultName'));
       if (parsed.entries.length === 0) {
         setError(t('studio:m3uImport.noTracksFound'));
         return;
