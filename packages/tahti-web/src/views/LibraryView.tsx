@@ -15,7 +15,14 @@ import {
   loadStudioNamespace,
   useTranslation,
 } from '@tahti-player/i18n';
-import { FilterChips, TabLabel, Tabs, ViewShell } from '@tahti-player/ui';
+import {
+  Alert,
+  ButtonLink,
+  FilterChips,
+  TabLabel,
+  Tabs,
+  ViewShell,
+} from '@tahti-player/ui';
 
 import { PageLoading } from '../components/PageStates';
 import {
@@ -100,18 +107,10 @@ export const LIBRARY_SECTION_TABS = [
 
 export type LibrarySectionId = (typeof LIBRARY_SECTION_TABS)[number]['id'];
 
-/** A visitor can open Favorites, and Following for channels they favorited
- * on this device. The rest need an account. */
-const PUBLIC_LIBRARY_TABS: ReadonlySet<LibrarySectionId> = new Set([
-  'favorites',
-  'following',
-]);
-
 function useLibraryTabs() {
-  const signedOut = useAuthStore((state) => !state.user);
   return LIBRARY_SECTION_TABS.map((item) => ({
     ...item,
-    disabled: signedOut && !PUBLIC_LIBRARY_TABS.has(item.id),
+    disabled: false,
   }));
 }
 
@@ -229,6 +228,7 @@ export function LibraryView({
   kind?: LibraryFileKind;
 }) {
   const { t } = useTranslation('web');
+  const signedOut = useAuthStore((state) => !state.user);
   return (
     <div className="studio-page-layout flex w-full flex-col gap-6">
       <ViewShell
@@ -236,6 +236,18 @@ export function LibraryView({
         classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
         <LibrarySectionTabs active={tab} />
+        {signedOut ? (
+          <Alert
+            tone="warning"
+            data-testid="library-browser-only-warning"
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
+            <span>{t('library.browserOnlyWarning')}</span>
+            <ButtonLink to="/login" size="xs" variant="secondary">
+              {t('library.signInToSave')}
+            </ButtonLink>
+          </Alert>
+        ) : null}
         {tab === 'favorites' ? (
           <div className="mt-2">
             <FavoritesView embedded />

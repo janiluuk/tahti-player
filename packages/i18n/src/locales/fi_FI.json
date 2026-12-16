@@ -1151,6 +1151,8 @@
     },
     "library": {
       "sections": "Kirjaston osiot",
+      "browserOnlyWarning": "Kirjastosi tallentuu vain tähän selaimeen. Kirjaudu sisään tai luo tili tallentaaksesi ja synkronoidaksesi sen.",
+      "signInToSave": "Kirjaudu sisään",
       "trackCount_one": "{{formattedCount}} kappale",
       "trackCount_other": "{{formattedCount}} kappaletta",
       "history": {
