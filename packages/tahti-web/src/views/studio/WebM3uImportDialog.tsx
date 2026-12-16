@@ -15,13 +15,13 @@ import {
   addStudioCollectionItem,
   createStudioCollection,
   fetchStudioSounds,
-} from '../api/studio';
-import type { StudioCollection } from '../api/studio-types';
+} from '../../api/studio';
+import type { StudioCollection } from '../../api/studio-types';
 import {
   matchM3uEntries,
   parseM3uPlaylist,
   type M3uMatchResult,
-} from '../lib/m3uPlaylistImport';
+} from '../../lib/m3uPlaylistImport';
 
 type Props = {
   isOpen: boolean;

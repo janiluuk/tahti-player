@@ -55,7 +55,6 @@ import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioCollectionMoreMenu } from '../../components/StudioCollectionMoreMenu';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
-import { WebM3uImportDialog } from '../../components/WebM3uImportDialog';
 import {
   collectionStyleLabel,
   normalizeCollectionStyle,
@@ -70,6 +69,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { usePlayerStore } from '../../stores/playerStore';
 import { CollectionOrderButton } from './CollectionOrderButton';
 import { COLLECTION_TAB_KEYS, collectionRowMeta } from './collectionRowMeta';
+import { WebM3uImportDialog } from './WebM3uImportDialog';
 
 /** Styles this quick-create dialog and the filter tabs offer — a subset of
  * CollectionStyleId (no SINGLE; those come from linking a release, not from
