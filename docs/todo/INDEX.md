@@ -58,6 +58,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, CSRF report → enforce watch (from 2026-12-22), world map waits for an outside listen, offsite DR, desktop checks |
 | blocked | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Only the board track-edit product call is left (embed verify done 2026-12-15). |
+| partial | [chat-discord-layout.md](chat-discord-layout.md) | Chat: compact icon "Join" button (done); Discord-style channel tabs + user list need a room/member API contract and a product call |
 | blocked | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Every feature × role cell has a journey (re-checked 2026-12-16); only the collection player journey is left, waiting on its placement decision (DECISIONS 2026-12-06) |
 
 ## Blocked on a decision, credentials or manual testing

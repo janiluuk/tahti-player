@@ -341,6 +341,16 @@ body,
   }
 }
 
+:root .tahti-content-pane.tahti-ambient-surface {
+  border-radius: 1.25rem;
+  background-color: color-mix(in oklch, var(--background) 94%, transparent);
+  overflow: hidden;
+}
+
+.tahti-content-pane .view-shell {
+  background-color: transparent;
+}
+
 .studio-page-layout,
 .admin-page-layout,
 .admin-moderation-layout {
