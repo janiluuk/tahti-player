@@ -55,7 +55,7 @@ describe('upcoming events', () => {
     expect(data.map((row) => row.id)).toEqual(['a1']);
   });
 
-  it("fills Coming up with artists' events first, then city listings", async () => {
+  it("fills Coming up with artists' events first, then city listings when asked", async () => {
     serve({
       artists: [event('a1'), event('a2')],
       listings: [
@@ -63,10 +63,22 @@ describe('upcoming events', () => {
         event('l2', 'linkedevents-espooevents'),
       ],
     });
-    const { data } = await fetchComingUpEvents(3);
+    const { data } = await fetchComingUpEvents(3, { withCity: true });
     expect(data.map((row) => row.id)).toEqual(['a1', 'a2', 'l1']);
     expect(requestJson).toHaveBeenLastCalledWith(
       '/api/v1/events/upcoming?limit=1&hosted=listings',
+    );
+  });
+
+  it("leaves the cities' calendar listings out of Coming up by default", async () => {
+    serve({
+      artists: [event('a1')],
+      listings: [event('l1', 'linkedevents-helsinki'), event('c1', 'biletti')],
+    });
+    const { data } = await fetchComingUpEvents(3);
+    expect(data.map((row) => row.id)).toEqual(['a1', 'c1']);
+    expect(requestJson).toHaveBeenLastCalledWith(
+      '/api/v1/events/upcoming?limit=2&hosted=listings&cityEvents=exclude',
     );
   });
 

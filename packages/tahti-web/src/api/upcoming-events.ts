@@ -1,4 +1,8 @@
-import { matchesHosted, type EventsHosted } from '../lib/eventSource';
+import {
+  isCityCalendarEvent,
+  matchesHosted,
+  type EventsHosted,
+} from '../lib/eventSource';
 import type { FetchMeta } from './client';
 import { fetchEventCalendar } from './event-calendar';
 import {
@@ -36,6 +40,7 @@ const MOCK_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 async function mockUpcoming(
   limit: number,
   hosted: EventsHosted,
+  withoutCity: boolean,
 ): Promise<UpcomingEvent[]> {
   const now = new Date();
   const { data } = await fetchEventCalendar({
@@ -45,7 +50,10 @@ async function mockUpcoming(
   });
   return data
     .filter(
-      (event) => event.status === 'PUBLISHED' && event.visibility === 'PUBLIC',
+      (event) =>
+        event.status === 'PUBLISHED' &&
+        event.visibility === 'PUBLIC' &&
+        !(withoutCity && isCityCalendarEvent(event)),
     )
     .slice(0, limit);
 }
@@ -55,19 +63,23 @@ async function mockUpcoming(
 export async function fetchUpcomingEvents(
   limit = 12,
   hosted: EventsHosted = 'all',
+  { withoutCity = false }: { withoutCity?: boolean } = {},
 ): Promise<{
   data: UpcomingEvent[];
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
     return {
-      data: await mockUpcoming(limit, hosted),
+      data: await mockUpcoming(limit, hosted, withoutCity),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
   const query = new URLSearchParams({ limit: String(limit) });
   if (hosted !== 'all') {
     query.set('hosted', hosted);
+  }
+  if (withoutCity) {
+    query.set('cityEvents', 'exclude');
   }
   try {
     const { data } = await requestJson<UpcomingEvent[]>(
@@ -80,7 +92,11 @@ export async function fetchUpcomingEvents(
               ...row,
               gallery: normalizeEventGallery(row.gallery),
             }))
-            .filter((row) => matchesHosted(row, hosted))
+            .filter(
+              (row) =>
+                matchesHosted(row, hosted) &&
+                !(withoutCity && isCityCalendarEvent(row)),
+            )
         : [],
       meta: { source: 'api' },
     };
@@ -95,9 +111,13 @@ export async function fetchUpcomingEvents(
   }
 }
 
-/** "Coming up": artists' own events first, then city listings to fill the
- * row, so hundreds of imported concerts never push an artist's show out. */
-export async function fetchComingUpEvents(limit = 12): Promise<{
+/** "Coming up": artists' own events first, then imported listings to fill
+ * the row, so hundreds of imported concerts never push an artist's show out.
+ * The cities' own calendar listings are left out unless `withCity`. */
+export async function fetchComingUpEvents(
+  limit = 12,
+  { withCity = false }: { withCity?: boolean } = {},
+): Promise<{
   data: UpcomingEvent[];
   meta: FetchMeta;
 }> {
@@ -108,6 +128,7 @@ export async function fetchComingUpEvents(limit = 12): Promise<{
   const listings = await fetchUpcomingEvents(
     limit - artists.data.length,
     'listings',
+    { withoutCity: !withCity },
   );
   const seen = new Set(artists.data.map((event) => event.id));
   return {

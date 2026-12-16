@@ -193,6 +193,12 @@ export function DiscoverEventsFilterBar({
               label={t('discover:discoverEventsFilters.includeAllEvents')}
               showLabel
             />
+            <Toggle
+              checked={current.cityEvents}
+              onChange={(cityEvents) => set({ cityEvents })}
+              label={t('discover:discoverEventsFilters.showCityEvents')}
+              showLabel
+            />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Select

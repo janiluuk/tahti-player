@@ -119,7 +119,8 @@
     "allSources": "All calendars",
     "includeAllEvents": "Include non-music events",
     "expandFilters": "More filters",
-    "collapseFilters": "Hide filters"
+    "collapseFilters": "Hide filters",
+    "showCityEvents": "Show city events"
   },
   "discoverParties": {
     "startParty": "Start a party",

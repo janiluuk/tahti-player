@@ -339,6 +339,12 @@ describe('DiscoverEventsPanel', () => {
     });
     serve([rooftop, listing]);
     await renderPanel();
+    await screen.findByText('Rooftop closing set');
+    expect(screen.queryByText('HKO New Year concert')).toBeNull();
+    await openMoreFilters();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('switch', { name: 'Show city events' }));
+    });
     const card = (await screen.findByText('HKO New Year concert')).closest(
       '[data-testid="discover-event-card"]',
     ) as HTMLElement;
