@@ -8,17 +8,14 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 
 - [ ] Settings → Security → Devices shows a real IP and country for a new sign-in after the Next 100k proxy-trust fix (was `192.168.2.6` for every session).
 - [ ] A beta radio show with tags/BPM picks matching tracks; a themed show switches over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick, tahti-org#1247). Coming up itself is checked (2026-12-15): `/api/v1/internet-radio/coming-up` on production returns Radio Helsinki (3 shows), Yle Radio 1, Radio Suomi and Klassinen (8 each).
-- [ ] Listen does not jump to the middle on reload, signed in on beta (reported 2026-12-14, not reproduced signed out or on the mock app).
 - [ ] Selects: live on production (checked 2026-12-16: admin endpoints answer, 10 tracks from 9 artists in rotation); left: Admin → Selects → Fill rotation → Replace for a curated set in the UI.
 - [ ] Studio → Stats → Audience listener world map on a real session.
 - [ ] Discover → Events: a listener with no channel posts an event; event gallery after the tahti-org#1122 deploy.
 - [ ] Events importer: read `clutter removed N` after a nightly run; spot-check Discover → Events for leftover non-music listings.
 - [ ] Fans Chat on the hub and artist groups end to end on beta.
 - [ ] Listening party against the real API: party page in every state, a real late join through the signed stream redirect, Studio create/reschedule/cancel errors, chat slow mode.
-- [ ] Track page: embed tracks play on Mixcloud / hearthis.at.
 - [ ] Audit for release with a real uploaded track (long-file memory; HLS-only sources show "not available").
 - [ ] Re-crop on staging: the presigned original loads (bucket CORS for `originals/`, `tahti-ops check minio-cors`), Re-crop restores the full image with the previous crop.
-- [ ] Back/forward between Listen, an artist profile and a track in a real browser against the live API keeps the page without a blank load.
 - [ ] Channel page add-on/logo block layout (Full / Half / Third packing) on beta.
 - [ ] Google Drive Picker with real `GOOGLE_DRIVE_*` keys on beta.
 - [ ] Admin overview Grafana embed once grafana.tahti.live answers (see ops-leftovers).
