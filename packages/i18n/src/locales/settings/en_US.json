@@ -1335,5 +1335,12 @@
     "notAccepted": "Not accepted",
     "approved": "Approved",
     "notSubmitted": "Not submitted"
+  },
+  "desktopDiagnosticsRow": {
+    "title": "Diagnostics",
+    "description": "Copies the app version, your system and what the app logged while it started, ready to paste into a bug report. Nothing is sent anywhere.",
+    "copy": "Copy diagnostics",
+    "copied": "Diagnostics copied",
+    "copyFailed": "Could not copy the diagnostics"
   }
 }

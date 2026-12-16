@@ -241,6 +241,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'If the desktop app misbehaves, Settings → Integrations → Copy diagnostics puts the app version, your system and the startup log on your clipboard, so a bug report has what we need without digging through files.',
           'In the desktop app, a track’s analysis waveform is now the same one used across Tahti, and clicking it plays the track from that point, with the beatgrid and hot cues still drawn on top.',
         ],
       },

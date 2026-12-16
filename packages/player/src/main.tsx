@@ -757,6 +757,10 @@ if (!rootElement) {
 
 await installDesktopMcp();
 installDesktopUpdater();
+globalThis.__TAHTI_NATIVE_DIAGNOSTICS__ = {
+  startupLogs: () => commands.getStartupLogs(),
+  isFlatpak: () => commands.isFlatpak(),
+};
 installDesktopAuthStorage();
 await mountTahtiApp(rootElement);
 void initDesktopMcp();

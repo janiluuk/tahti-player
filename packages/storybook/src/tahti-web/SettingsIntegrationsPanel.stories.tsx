@@ -39,7 +39,7 @@ export const WebApp: Story = {
 
 const off = { enabled: false, url: null, error: null };
 
-/** The desktop app: Tahti Jam, MCP, MPD and Discord are switches; the servers show their address, and Jam a pairing QR code. */
+/** The desktop app: Tahti Jam, MCP, MPD and Discord are switches; the servers show their address, and Jam a pairing QR code. Copy diagnostics puts the version, platform and startup log on the clipboard for a bug report. */
 export const DesktopApp: Story = {
   beforeEach: () => {
     globalThis.__TAHTI_NATIVE_MCP__ = {
@@ -62,6 +62,16 @@ export const DesktopApp: Story = {
       setActivity: async () => false,
       clearActivity: async () => {},
     };
+    globalThis.__TAHTI_NATIVE_DIAGNOSTICS__ = {
+      startupLogs: async () => [
+        {
+          timestamp: '2026-12-16T03:00:00Z',
+          level: 'info',
+          message: 'Library opened',
+        },
+      ],
+      isFlatpak: async () => false,
+    };
     useDesktopMcpStore.setState(off);
     useDesktopMpdStore.setState(off);
     useDesktopDiscordStore.setState(off);
@@ -71,6 +81,7 @@ export const DesktopApp: Story = {
       globalThis.__TAHTI_NATIVE_MPD__ = undefined;
       globalThis.__TAHTI_NATIVE_DISCORD__ = undefined;
       globalThis.__TAHTI_NATIVE_JAM__ = undefined;
+      globalThis.__TAHTI_NATIVE_DIAGNOSTICS__ = undefined;
     };
   },
   play: async ({ canvasElement }) => {
@@ -99,6 +110,9 @@ export const DesktopApp: Story = {
     await waitFor(() =>
       expect(canvas.getByLabelText('Tahti Jam pairing QR code')).toBeVisible(),
     );
+    await expect(
+      canvas.getByRole('button', { name: 'Copy diagnostics' }),
+    ).toBeVisible();
     await expect(canvas.queryByText('Desktop app only')).toBeNull();
   },
 };

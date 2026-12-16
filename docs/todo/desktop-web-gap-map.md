@@ -47,6 +47,7 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 Registered in `packages/player/src-tauri/src/lib.rs` and exported to `bindings.ts`, but **zero callers** in `packages/player/src` or `packages/tahti-web/src`:
 
 - [ ] **`ytdlp` & `ytdlp_setup` commands** (`ytdlp_search`, `ytdlp_get_stream`, `ytdlp_get_playlist`, `ytdlp_ensure_installed`): registered in `lib.rs`, never invoked from frontend. Remove if out of scope for Tahti, or wire behind a plugin/feature flag. Checked 2026-12-15: the plugin SDK still exposes `YtdlpAPI` (`packages/plugin-sdk/src/api/ytdlp.ts`), but tahti-web never passes it a host, so `ytdlp.available` is false for every plugin in the desktop app. Needs a product call: wire a host (YouTube playback through plugins) or drop the Rust commands and the SDK API together.
-- [ ] **`logging::get_startup_logs`, `commands::is_flatpak`**: registered in `lib.rs` with zero frontend callers. Wire `get_startup_logs` into Settings → About / Diagnostics if useful for bug reports, or drop both.
+
+Wired 2026-12-16: `get_startup_logs` and `is_flatpak` back Settings → Integrations → Copy diagnostics (`__TAHTI_NATIVE_DIAGNOSTICS__`).
 
 Removed 2026-12-16: the local SQLite `history` module (Nuclear leftover, never called from UI; the local library's own play log in `local_library/catalog/plays.rs` is the one in use) and `stream_server` (the yt-dlp stream proxy, no callers).
