@@ -2,6 +2,7 @@ import type { ParseKeys, TFunction } from '@tahti-player/i18n';
 import type { VisualizerMode } from '@tahti-player/visualizer';
 
 const VISUALIZER_MODE_LABEL_KEYS = {
+  christmas: 'visualizerModeLabelBatch36.christmas',
   oscilloscope: 'visualizerModeLabelBatch36.oscilloscope',
   spectrum: 'visualizerModeLabelBatch36.spectrum',
   radial: 'visualizerModeLabelBatch36.radial',

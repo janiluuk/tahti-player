@@ -62,7 +62,7 @@ export function VisualizerHost({
   audioNode,
   fallback,
 }: VisualizerHostProps) {
-  const [modeState, setModeState] = useState<VisualizerMode>('spectrum');
+  const [modeState, setModeState] = useState<VisualizerMode>('christmas');
   const mode = modeProp ?? modeState;
   const setMode = (m: VisualizerMode) => {
     setModeState(m);

@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
 describe('first-run theme', () => {
-  it('defaults to Gruvbox following the system when nothing is stored', async () => {
+  it('defaults to Christmas following the system when nothing is stored', async () => {
     localStorage.clear();
     const { useThemeStore } = await import('./store');
     await useThemeStore.persist.rehydrate();
     useThemeStore.getState().init();
     const state = useThemeStore.getState();
-    expect(state.themeId).toBe('custom:gruvbox');
+    expect(state.themeId).toBe('custom:christmas');
     expect(state.colorMode).toBe('system');
     expect(Object.keys(state.customThemes).sort()).toEqual(
       [
+        'custom:christmas',
         'custom:claude',
         'custom:cotton-candy',
         'custom:daydream',
@@ -47,7 +48,7 @@ describe('first-run theme', () => {
       'nuclear:default',
     );
     expect(document.getElementById('advanced-theme')?.textContent).toContain(
-      'oklch(0.96 0.055 96)',
+      'oklch(0.97 0.012 95)',
     );
     expect(document.documentElement.getAttribute('data-theme')).toBeNull();
   });

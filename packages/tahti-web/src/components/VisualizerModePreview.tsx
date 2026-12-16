@@ -25,6 +25,31 @@ export function VisualizerModePreview({ mode }: { mode: VisualizerMode }) {
         </radialGradient>
       </defs>
       <path fill="#0b1220" d="M0 0h160v90H0z" />
+      {mode === 'christmas' && (
+        <g>
+          <path fill="#0b221a" d="M0 0h160v90H0z" />
+          <path
+            d="M0 44Q40 24 80 44T160 44"
+            fill="none"
+            stroke="#f6c85f"
+            strokeWidth="2.5"
+            opacity="0.85"
+          />
+          <path
+            d="M0 54Q40 38 80 54T160 54"
+            fill="none"
+            stroke="#d2384a"
+            strokeWidth="2"
+            opacity="0.7"
+          />
+          <circle cx="34" cy="24" r="3" fill="#ffe08c" />
+          <circle cx="80" cy="18" r="4" fill="#f6c85f" />
+          <circle cx="126" cy="26" r="3" fill="#e8f6f2" />
+          <circle cx="48" cy="70" r="4" fill="#d2384a" opacity="0.85" />
+          <circle cx="80" cy="64" r="5" fill="#f6c85f" opacity="0.9" />
+          <circle cx="112" cy="70" r="4" fill="#54bc8a" opacity="0.85" />
+        </g>
+      )}
       {mode === 'spectrum' &&
         Array.from({ length: 18 }, (_, i) => (
           <rect
