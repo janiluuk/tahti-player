@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.651',
+    version: '0.0.652',
     sections: [
       {
         id: 'listen',
@@ -164,6 +164,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Mastering fits on one page: your track’s waveform and the Master button stay at the top, the reference track and the comparison sit in tabs, and Compare opens by itself when the master is ready, showing the original and the master as two waveforms so you can see how much louder and fuller it got.',
           'Track audit colours every number green, amber or red against its target, so you see at a glance what is fine and what needs work, and it warns you clearly when a track clips a lot instead of burying it in the list.',
           'Your listener map in Stats → Audience now counts people who listen in the web player, not only downloads, so it shows where your listeners really are.',
           'Artists and board members can turn on their own username@tahti.live address in Studio → Fans → Mail, then read, reply and write mail right there, with no separate mail app or password.',

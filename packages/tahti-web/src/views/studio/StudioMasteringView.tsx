@@ -10,7 +10,9 @@ import {
   FilePicker,
   InlineError,
   Loader,
+  Tabs,
   ViewShell,
+  Waveform,
 } from '@tahti-player/ui';
 
 import {
@@ -54,6 +56,13 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
   const [activating, setActivating] = useState(false);
   const [live, setLive] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [tab, setTab] = useState<'reference' | 'compare'>('reference');
+  const readyJobId = job?.status === 'READY' ? job.id : null;
+  useEffect(() => {
+    if (readyJobId) {
+      setTab('compare');
+    }
+  }, [readyJobId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -146,6 +155,8 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
     );
 
   const busy = starting || jobRunning;
+  const compareReady =
+    jobLoaded && job?.status === 'READY' && Boolean(job.previewUrl);
 
   return (
     <StudioGate requireChannel={false}>
@@ -187,34 +198,16 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
           ) : (
             <>
               <StudioPanel
-                title={t('studio:studioMastering.track')}
-                description={source.title}
+                title={source.title}
+                description={t('studio:studioMasteringServer.howItWorks')}
               >
-                <p className="text-foreground-secondary text-sm">
-                  {t('studio:studioMasteringServer.howItWorks')}
-                </p>
-              </StudioPanel>
-
-              <StudioPanel
-                title={t('studio:studioMastering.referenceTrack')}
-                description={t(
-                  'studio:studioMastering.aCommerciallyMasteredTrackOr',
-                )}
-              >
-                <FilePicker
-                  labels={{
-                    title: t('studio:studioMasteringView.referenceTrack'),
-                    description: t(
-                      'studio:studioMasteringView.dropAnAudioFileOr',
-                    ),
-                    browse: referenceFile
-                      ? t('studio:studioMasteringViewStates.chooseAnotherFile')
-                      : t('studio:studioMasteringViewStates.chooseFile'),
-                  }}
-                  accept="audio/*"
-                  selectedFiles={referenceFile ? [referenceFile] : []}
-                  disabled={busy}
-                  onFiles={(files) => setReferenceFile(files[0] ?? null)}
+                <Waveform
+                  className="w-full"
+                  peaks={peaks}
+                  durationSec={source.durationSec ?? 0}
+                  height={48}
+                  reflection={false}
+                  data-testid="mastering-waveform"
                 />
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   <Button
@@ -239,6 +232,10 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                         ? t('studio:studioMasteringServer.uploading')
                         : t('studio:studioMasteringServer.mastering')}
                     </span>
+                  ) : referenceFile ? (
+                    <span className="text-foreground-secondary truncate text-sm">
+                      {referenceFile.name}
+                    </span>
                   ) : null}
                 </div>
                 {job?.status === 'ERROR' ? (
@@ -250,88 +247,154 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                 ) : null}
               </StudioPanel>
 
-              {jobLoaded && job?.status === 'READY' && job.previewUrl ? (
-                <StudioPanel
-                  title={t('studio:studioMasteringServer.compareTitle')}
-                  description={t('studio:studioMasteringServer.compareHint')}
-                >
-                  <AbCompare
-                    a={{
-                      label: t('studio:studioMasteringServer.original'),
-                      description: t(
-                        'studio:studioMasteringServer.originalHint',
-                      ),
-                      src: source.url,
-                    }}
-                    b={{
-                      label: t('studio:studioMasteringServer.mastered'),
-                      description: job.referenceName
-                        ? t('studio:studioMasteringServer.masteredTo', {
-                            reference: job.referenceName,
-                          })
-                        : undefined,
-                      src: job.previewUrl,
-                    }}
-                    durationSec={source.durationSec ?? 0}
-                    peaks={peaks}
-                    labels={{
-                      play: t('studio:studioMasteringServer.play'),
-                      pause: t('studio:studioMasteringServer.pause'),
-                      compare: t('studio:studioMasteringServer.compareTitle'),
-                      listening: t('studio:studioMasteringServer.listening'),
-                    }}
-                  />
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    {job.versionId ? (
-                      <>
-                        <span
-                          className="text-sm font-semibold"
-                          data-testid="mastering-saved"
-                        >
-                          {t('studio:studioMasteringServer.saved')}
-                        </span>
-                        {live ? (
-                          <span className="text-foreground-secondary text-sm">
-                            {t('studio:studioMasteringServer.nowLive')}
-                          </span>
-                        ) : (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            disabled={activating}
-                            onClick={() => void makeLive()}
-                          >
-                            {t('studio:studioMasteringServer.makeLive')}
-                          </Button>
+              <Tabs
+                listClassName="border-border mb-4 flex-wrap gap-1 border-b pb-2"
+                selectedIndex={tab === 'compare' && compareReady ? 1 : 0}
+                onChange={(index) =>
+                  setTab(index === 1 ? 'compare' : 'reference')
+                }
+                items={[
+                  {
+                    id: 'reference',
+                    label: t('studio:studioMastering.referenceTrack'),
+                    content: (
+                      <StudioPanel
+                        title={t('studio:studioMastering.referenceTrack')}
+                        description={t(
+                          'studio:studioMastering.aCommerciallyMasteredTrackOr',
                         )}
-                      </>
-                    ) : (
-                      <Button
-                        onClick={() => void save()}
-                        disabled={saving}
-                        data-testid="mastering-save"
                       >
-                        <SaveIcon size={16} aria-hidden className="mr-1.5" />
-                        {t('studio:studioMasteringServer.saveVersion')}
-                      </Button>
-                    )}
-                    <ButtonAnchor
-                      href={job.previewUrl}
-                      download={`${source.title || 'mastered'}.wav`}
-                      size="sm"
-                      variant="secondary"
-                    >
-                      <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-                      {t('studio:studioMastering.downloadWav')}
-                    </ButtonAnchor>
-                  </div>
-                  {!job.versionId ? (
-                    <p className="text-foreground-secondary mt-2 text-xs">
-                      {t('studio:studioMasteringServer.notSavedYet')}
-                    </p>
-                  ) : null}
-                </StudioPanel>
-              ) : null}
+                        <FilePicker
+                          labels={{
+                            title: t(
+                              'studio:studioMasteringView.referenceTrack',
+                            ),
+                            description: t(
+                              'studio:studioMasteringView.dropAnAudioFileOr',
+                            ),
+                            browse: referenceFile
+                              ? t(
+                                  'studio:studioMasteringViewStates.chooseAnotherFile',
+                                )
+                              : t(
+                                  'studio:studioMasteringViewStates.chooseFile',
+                                ),
+                          }}
+                          accept="audio/*"
+                          selectedFiles={referenceFile ? [referenceFile] : []}
+                          disabled={busy}
+                          onFiles={(files) =>
+                            setReferenceFile(files[0] ?? null)
+                          }
+                        />
+                      </StudioPanel>
+                    ),
+                  },
+                  {
+                    id: 'compare',
+                    label: t('studio:studioMasteringServer.compareTab'),
+                    disabled: !compareReady,
+                    content:
+                      compareReady && job?.previewUrl ? (
+                        <StudioPanel
+                          title={t('studio:studioMasteringServer.compareTitle')}
+                          description={t(
+                            'studio:studioMasteringServer.compareHint',
+                          )}
+                        >
+                          <AbCompare
+                            a={{
+                              label: t('studio:studioMasteringServer.original'),
+                              description: t(
+                                'studio:studioMasteringServer.originalHint',
+                              ),
+                              src: source.url,
+                            }}
+                            b={{
+                              label: t('studio:studioMasteringServer.mastered'),
+                              description: job.referenceName
+                                ? t('studio:studioMasteringServer.masteredTo', {
+                                    reference: job.referenceName,
+                                  })
+                                : undefined,
+                              src: job.previewUrl,
+                            }}
+                            durationSec={source.durationSec ?? 0}
+                            peaks={peaks}
+                            peaksB={job.peaks}
+                            labels={{
+                              play: t('studio:studioMasteringServer.play'),
+                              pause: t('studio:studioMasteringServer.pause'),
+                              compare: t(
+                                'studio:studioMasteringServer.compareTitle',
+                              ),
+                              listening: t(
+                                'studio:studioMasteringServer.listening',
+                              ),
+                            }}
+                          />
+                          <div className="mt-4 flex flex-wrap items-center gap-3">
+                            {job.versionId ? (
+                              <>
+                                <span
+                                  className="text-sm font-semibold"
+                                  data-testid="mastering-saved"
+                                >
+                                  {t('studio:studioMasteringServer.saved')}
+                                </span>
+                                {live ? (
+                                  <span className="text-foreground-secondary text-sm">
+                                    {t('studio:studioMasteringServer.nowLive')}
+                                  </span>
+                                ) : (
+                                  <Button
+                                    variant="secondary"
+                                    size="sm"
+                                    disabled={activating}
+                                    onClick={() => void makeLive()}
+                                  >
+                                    {t('studio:studioMasteringServer.makeLive')}
+                                  </Button>
+                                )}
+                              </>
+                            ) : (
+                              <Button
+                                onClick={() => void save()}
+                                disabled={saving}
+                                data-testid="mastering-save"
+                              >
+                                <SaveIcon
+                                  size={16}
+                                  aria-hidden
+                                  className="mr-1.5"
+                                />
+                                {t('studio:studioMasteringServer.saveVersion')}
+                              </Button>
+                            )}
+                            <ButtonAnchor
+                              href={job.previewUrl}
+                              download={`${source.title || 'mastered'}.wav`}
+                              size="sm"
+                              variant="secondary"
+                            >
+                              <DownloadIcon
+                                size={14}
+                                aria-hidden
+                                className="mr-1.5"
+                              />
+                              {t('studio:studioMastering.downloadWav')}
+                            </ButtonAnchor>
+                          </div>
+                          {!job.versionId ? (
+                            <p className="text-foreground-secondary mt-2 text-xs">
+                              {t('studio:studioMasteringServer.notSavedYet')}
+                            </p>
+                          ) : null}
+                        </StudioPanel>
+                      ) : null,
+                  },
+                ]}
+              />
 
               {actionError ? <InlineError>{actionError}</InlineError> : null}
             </>
