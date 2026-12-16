@@ -1,17 +1,23 @@
 # Player bar flickers when moving between event pages
 
-**Status:** open
+**Status:** partial
 
 Reported 2026-12-16: browsing events and switching back and forth (Events list ↔ an event page, and between events) makes the bottom player bar flicker.
 
-## Known so far
+## Found
 
-- `ConnectedPlayerBar` mounts once per layout in `components/AppShell.tsx` (phone branch and desktop branch). Route changes alone shouldn't remount it.
-- `AppShell` switches `fullBleedRoute` classes and `MAIN_PANE_INSET` per route. Event pages use `EventBannerBackdrop` (render loop via `visibleRenderLoop`) and the CSS `tahti-event-backdrop-drift` animation with blur. The page cross-fade from #2418 (view transitions) also runs on every navigation.
-- Likely causes to check, in order: (1) the view-transition snapshot includes the player bar, so it fades with the page; it should get its own `view-transition-name` or be excluded; (2) the full-bleed event layout changes the bar's container or stacking, so it repaints or jumps; (3) `playerBarVisible` toggles briefly during the route change; (4) the blurred backdrop layer is promoted or demoted under the bar.
+- Route changes run in one document-wide view transition (`router.tsx`, `defaultViewTransition`). The player bar sits in the `root` group, while the outgoing page is the `route-page` group, which paints above it.
+- Reproduced on the mock app with a track playing (Playwright, slowed with `Animation.setPlaybackRate`): the outgoing event page's snapshot paints over the bar, and the play, shuffle and volume controls fade out mid-transition.
+- Rapid back-and-forth (second navigation within ~60 ms) is the worst case: the controls disappear for one or two frames and an event card shows across the bar.
+- Ruled out: the bar's `backdrop-blur-sm` (removing it changes nothing), and the bar's own cross-fade (the root group already has no animation).
 
-## Plan
+## Done
 
-1. [ ] Reproduce on the mock app (`VITE_FORCE_MOCK=1 pnpm dev:tahti`) with a track playing. Record a performance trace with screenshots while clicking list → event → back.
-2. [ ] Fix the cause found (likely `view-transition-name: player-bar` plus a no-op animation for that group).
-3. [ ] Add an e2e check: the bar's element stays the same node, and stays visible, across event navigation.
+- `ConnectedPlayerBar` gives the bar `[view-transition-name:player-bar]`, and `packages/tailwind-config/global.css` stops its snapshot animations. The bar now paints as its own group above the page snapshots, so its controls stay solid through the transition.
+- e2e `packages/tahti-web/e2e/player-bar-event-navigation.spec.ts`: the bar keeps its name, stays the same node and stays in the viewport across an event round trip. Fails without the class (checked).
+
+## Open
+
+- [ ] Residual: a faint blurred trace of the outgoing page shows through the translucent bar for about 150 ms. Decide whether that is acceptable or whether the bar should be opaque while a transition runs.
+- [ ] Check on a real device and in a performance trace (phone layout too, where the bottom nav is also in the frame).
+- [ ] Re-check the mobile branch, where the same bar component is used.

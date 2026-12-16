@@ -56,7 +56,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [events-player-bar-flicker.md](events-player-bar-flicker.md) | Bottom player bar flickers when moving between Events list and event pages; suspects: view-transition snapshot, full-bleed layout switch |
+| partial | [events-player-bar-flicker.md](events-player-bar-flicker.md) | Bottom player bar flickers when moving between Events list and event pages; suspects: view-transition snapshot, full-bleed layout switch |
 | partial | [runtime-cpu-gpu-load.md](runtime-cpu-gpu-load.md) | Visualizers hold still while idle + low-power mode shipped (idle GPU 1240 % → 1.5 %); left: stop rAF when held, cheaper bloom, rotation ghost, power setting, audit other surfaces, runtime probe guard |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |

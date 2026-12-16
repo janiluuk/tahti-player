@@ -582,7 +582,7 @@ export function ConnectedPlayerBar() {
       ) : null}
       <PlayerBar
         asFooter={false}
-        className="border-0 bg-transparent shadow-none"
+        className="border-0 bg-transparent shadow-none [view-transition-name:player-bar]"
         left={
           <div className="flex min-w-0 items-center gap-5">
             <PlayerBar.NowPlaying

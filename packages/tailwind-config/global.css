@@ -343,3 +343,12 @@ html[data-skip-enter-motion]:active-view-transition-type(
 ::view-transition-group(route-page) {
   animation-duration: 0s;
 }
+
+::view-transition-old(player-bar),
+::view-transition-new(player-bar) {
+  animation: none;
+}
+
+::view-transition-group(player-bar) {
+  animation-duration: 0s;
+}
