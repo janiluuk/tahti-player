@@ -36,7 +36,7 @@ Probe note: headless Chromium reports SwiftShader, so low-power surfaces show th
 
 ## Left
 
-1. [ ] **Playing cost:** the orb's `UnrealBloomPass` at full resolution is the bulk while playing. For low power, run bloom at half resolution or drop it.
+1. [ ] **Playing cost (needs a design call):** measured 2026-12-16 on the mock app, radio playing, `CymaticsVisualizer` in low power (30 fps cap, 1158×438 canvas at DPR 1), GPU-process CPU under SwiftShader: master ~1075 %, bloom blur targets at half resolution ~1114 % (no gain: the blur mips are already small; the cost is the full-resolution blend and copy), bloom off ~762 % (−30 %), but the purple glow around the orb goes away. Options: drop bloom in low power (look change, needs the owner's OK), or replace it with a cheap additive sprite halo. Re-measure on a real GPU at DPR 1.5–2 before deciding, where the blur's fill rate matters more than under SwiftShader.
 2. [ ] **One context during rotation:** fade with a CSS snapshot instead of a second live visualizer (`useFadeGhost` in `RadioVisualizerHero`, 760 ms per cover change).
 3. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
 4. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
