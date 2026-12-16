@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setBackdropFrameVerdict } from '../lib/backdropMotion';
 import type { VisualizerScheme } from '../plugins/visualizers/types';
+import { usePlayerStore } from '../stores/playerStore';
 import { ChannelVisualizer } from './ChannelVisualizer';
 
 const webgl = vi.hoisted(() => ({ software: false }));
@@ -15,9 +16,19 @@ vi.mock('../lib/useArtworkPalette', () => ({
     url ? { average: [0, 0, 255], colors: [[0, 0, 255]] } : null,
 }));
 vi.mock('./visuals/ThreeVisualizer', () => ({
-  ThreeVisualizer: ({ scheme }: { scheme: VisualizerScheme }) => (
+  ThreeVisualizer: ({
+    scheme,
+    still,
+    lowPower,
+  }: {
+    scheme: VisualizerScheme;
+    still?: boolean;
+    lowPower?: boolean;
+  }) => (
     <div
       data-testid="three-visualizer"
+      data-still={String(Boolean(still))}
+      data-low-power={String(Boolean(lowPower))}
       data-accent={scheme.accent}
       data-highlight={scheme.highlight}
       data-bg={scheme.bg}
@@ -44,7 +55,7 @@ describe('ChannelVisualizer', () => {
     webgl.software = false;
   });
 
-  it('keeps a software-rendered backdrop still and animates a stage', async () => {
+  it('keeps a software-rendered backdrop and inline stage still and animates a full-quality stage', async () => {
     webgl.software = true;
     const { container, unmount } = render(
       <ChannelVisualizer
@@ -57,8 +68,51 @@ describe('ChannelVisualizer', () => {
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
     unmount();
 
-    render(<ChannelVisualizer preset="AURORA" colorScheme={CHANNEL_SCHEME} />);
+    const inline = render(
+      <ChannelVisualizer preset="AURORA" colorScheme={CHANNEL_SCHEME} />,
+    );
+    expect(screen.queryByTestId('three-visualizer')).not.toBeInTheDocument();
+    inline.unmount();
+
+    render(
+      <ChannelVisualizer
+        preset="AURORA"
+        colorScheme={CHANNEL_SCHEME}
+        fullQuality
+      />,
+    );
     expect(await screen.findByTestId('three-visualizer')).toBeInTheDocument();
+  });
+
+  it('holds the stage still while nothing plays unless asked to animate when idle', async () => {
+    const first = render(
+      <ChannelVisualizer
+        preset="AURORA"
+        colorScheme={CHANNEL_SCHEME}
+        fullQuality
+      />,
+    );
+    const stage = await screen.findByTestId('three-visualizer');
+    expect(stage).toHaveAttribute('data-still', 'true');
+    expect(stage).toHaveAttribute('data-low-power', 'false');
+    act(() => usePlayerStore.setState({ status: 'playing' }));
+    expect(screen.getByTestId('three-visualizer')).toHaveAttribute(
+      'data-still',
+      'false',
+    );
+    act(() => usePlayerStore.setState({ status: 'idle' }));
+    first.unmount();
+
+    render(
+      <ChannelVisualizer
+        preset="AURORA"
+        colorScheme={CHANNEL_SCHEME}
+        animateWhenIdle
+      />,
+    );
+    const preview = await screen.findByTestId('three-visualizer');
+    expect(preview).toHaveAttribute('data-still', 'false');
+    expect(preview).toHaveAttribute('data-low-power', 'true');
   });
 
   it('drops an animated backdrop to the still gradient when frames drop', async () => {

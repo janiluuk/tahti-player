@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.648',
+    version: '0.0.649',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti is much lighter on your computer: the animated visuals on Listen, Radio and channel pages rest on a still frame while nothing is playing, use the battery-friendly graphics chip, and show a calm still picture on machines without graphics acceleration, so fans stay quiet and laptops stay cool.',
           'On a collection or playlist page, the Play button turns into Pause while that collection is playing, and pressing Play again carries on where you left off instead of starting over.',
           'Discover’s event list and Upcoming events widget now show music events from artists and clubs first: the hundreds of listings from the cities’ own event calendars (Helsinki, Espoo, Vantaa) are hidden until you turn on Show city events.',
           'The Upcoming events widget on Discover has a Today only switch, so you can see at a glance what is on tonight.',

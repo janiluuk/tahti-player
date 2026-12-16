@@ -257,6 +257,8 @@ export function JamView({ code }: { code: string }) {
     <TahtiJam data-testid="jam-view" className="relative h-full">
       <div className="pointer-events-none absolute inset-0 opacity-50">
         <ChannelVisualizer
+          fullQuality
+          animateWhenIdle
           artworkUrl={track?.coverUrl}
           followArtworkColor
           audioReactive={false}

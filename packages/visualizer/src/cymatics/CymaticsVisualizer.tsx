@@ -34,6 +34,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 import { effectiveZoom } from '../canvasScale';
+import { createFrameBudget } from '../frameBudget';
 import { createRenderGate } from '../renderGate';
 import { fs as backdropFS, vs as backdropVS } from './backdrop-shader';
 import { vs as cymaticsVS } from './cymatics-shader';
@@ -53,8 +54,12 @@ interface CymaticsVisualizerProps {
   orbTilt?: number;
   /** Horizontally mirror the whole render (so one panel mirrors the other). */
   flipX?: boolean;
+  still?: boolean;
+  lowPower?: boolean;
   className?: string;
 }
+
+const LOW_POWER_MAX_FPS = 30;
 
 // Served from frontend/public at the site root (Vite default base '/').
 const ENV_WIDTH = 64;
@@ -96,9 +101,13 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
   audioNode,
   orbTilt = 0,
   flipX = false,
+  still = false,
+  lowPower = false,
   className,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const stillRef = useRef(still);
+  stillRef.current = still;
   const modeRef = useRef<CymaticsMode>(mode);
   modeRef.current = mode;
   const orbTiltRef = useRef<number>(orbTilt);
@@ -146,7 +155,10 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
     // returns null" crash. A fresh canvas per mount avoids that entirely.
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer = new THREE.WebGLRenderer({
+        antialias: !lowPower,
+        powerPreference: lowPower ? 'low-power' : 'default',
+      });
     } catch {
       // WebGL unavailable / context exhausted — leave the panel dark rather
       // than crashing the React tree.
@@ -398,6 +410,11 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
     composer.addPass(renderPass);
     composer.addPass(bloomPass);
 
+    const budget = createFrameBudget({
+      still: () => stillRef.current,
+      maxFps: () => (lowPower ? LOW_POWER_MAX_FPS : undefined),
+    });
+
     const applySize = () => {
       const w = container.clientWidth || 1;
       const h = container.clientHeight || 1;
@@ -411,6 +428,7 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
       ).uniforms.resolution.value.set(w * dpr, h * dpr);
       renderer.setSize(w, h, false); // updateStyle=false → CSS keeps the canvas full-bleed
       composer.setSize(w, h);
+      budget.invalidate();
     };
     applySize();
 
@@ -448,6 +466,10 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
       // enormous dt would snap every smoothed envelope to its target at once.
       if (gate.resumed()) {
         prevTime = performance.now();
+        budget.invalidate();
+      }
+      if (!budget.shouldDraw(performance.now())) {
+        return;
       }
 
       const { input, output } = sourceRef.current;
@@ -630,6 +652,9 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
       }
 
       composer.render();
+      if (isEnvMapLoaded) {
+        budget.drew();
+      }
     };
     animate();
 
@@ -660,7 +685,7 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
         canvas.parentNode.removeChild(canvas);
       }
     };
-  }, []);
+  }, [lowPower]);
 
   return (
     <div

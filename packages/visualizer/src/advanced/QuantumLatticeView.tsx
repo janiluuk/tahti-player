@@ -82,7 +82,15 @@ const makeGetLevels = (): (() => QuantumLevels) => {
   };
 };
 
-export const QuantumLatticeView: React.FC = () => {
+export interface QuantumLatticeViewProps {
+  still?: boolean;
+  lowPower?: boolean;
+}
+
+export const QuantumLatticeView: React.FC<QuantumLatticeViewProps> = ({
+  still = false,
+  lowPower = false,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<QuantumLatticeEngine | null>(null);
@@ -115,6 +123,7 @@ export const QuantumLatticeView: React.FC = () => {
       width: rect.width || 320,
       height: rect.height || 240,
       interactive: true,
+      lowPower,
       getLevels: makeGetLevels(),
       onStats: (s) => setGeomName(s.geomName),
       // beat-cycle advances the geometry internally; mirror it so the shape
@@ -134,7 +143,11 @@ export const QuantumLatticeView: React.FC = () => {
       engine.dispose();
       engineRef.current = null;
     };
-  }, []);
+  }, [lowPower]);
+
+  useEffect(() => {
+    engineRef.current?.setStill(still);
+  }, [still, lowPower]);
 
   // Push live state into the engine.
   useEffect(() => {

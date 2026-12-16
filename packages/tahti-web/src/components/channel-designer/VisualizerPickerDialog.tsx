@@ -114,6 +114,7 @@ export function VisualizerPickerDialog({
         >
           {livePreview ? (
             <ChannelVisualizer
+              animateWhenIdle
               className="absolute inset-0 size-full"
               preset={selectedPreset}
               colorScheme={scheme}

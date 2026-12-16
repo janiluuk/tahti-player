@@ -96,6 +96,7 @@ export function VisualizersCategory() {
             </div>
           ) : (
             <ChannelVisualizer
+              animateWhenIdle
               preset={previewPreset}
               visualSettingsJson={JSON.stringify(settingsMap)}
               className="h-full w-full"

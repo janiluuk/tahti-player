@@ -21,6 +21,7 @@ import {
 import { radioVisualizerPreset } from '../lib/radioVisualizer';
 import { useArtworkPalette } from '../lib/useArtworkPalette';
 import { hasSoftwareWebGL, supportsWebGL } from '../lib/webgl';
+import { usePlayerStore } from '../stores/playerStore';
 import type { ThreeVisualizerProps } from './visuals/ThreeVisualizer';
 
 export type VisualColorScheme = {
@@ -59,6 +60,8 @@ type Props = {
    * finds the page dropping frames. Off where the user switched the
    * animation on themselves. */
   stillWhenFramesDrop?: boolean;
+  animateWhenIdle?: boolean;
+  fullQuality?: boolean;
 };
 
 const ThreeVisualizer = lazy(() =>
@@ -209,7 +212,14 @@ export const ChannelVisualizer = ({
   onEngineModeChange,
   backdrop = false,
   stillWhenFramesDrop = true,
+  animateWhenIdle = false,
+  fullQuality = false,
 }: Props) => {
+  const playing = usePlayerStore(
+    (state) => state.status === 'playing' || state.status === 'loading',
+  );
+  const still = !animateWhenIdle && !playing;
+  const lowPower = !fullQuality;
   const [offscreen, setOffscreen] = useState(false);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -251,7 +261,7 @@ export const ChannelVisualizer = ({
     !reducedMotion &&
     mode !== 'MINIMAL' &&
     supportsWebGL() &&
-    !(backdrop && hasSoftwareWebGL());
+    !((backdrop || lowPower) && hasSoftwareWebGL());
   const adaptive = backdrop && stillWhenFramesDrop;
   const framesSlow = useBackdropFramesSlow();
   const heldStill = adaptive && framesSlow;
@@ -304,6 +314,8 @@ export const ChannelVisualizer = ({
           showStatusBar={showModeButtons}
           onModeChange={onEngineModeChange}
           suspended={offscreen || !resolvedAudioReactive}
+          still={still}
+          lowPower={lowPower}
           className="h-full w-full"
         />
       </div>
@@ -320,6 +332,8 @@ export const ChannelVisualizer = ({
         artworkUrl={artworkUrl}
         audioReactive={resolvedAudioReactive}
         backdrop={backdrop}
+        still={still}
+        lowPower={lowPower}
       />
     </Suspense>
   );

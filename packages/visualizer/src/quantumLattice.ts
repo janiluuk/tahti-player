@@ -23,6 +23,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
+import { createFrameBudget } from './frameBudget';
+
 export interface QuantumLevels {
   bass: number;
   mid: number;
@@ -55,7 +57,10 @@ export interface QuantumOptions {
   onStats?: (s: QuantumStats) => void;
   /** Fired the instant a hard hit auto-advances the geometry (beat-cycle on). */
   onShape?: (shapeIndex: number) => void;
+  lowPower?: boolean;
 }
+
+const LOW_POWER_MAX_FPS = 30;
 
 export const QUANTUM_GEOMETRY_NAMES = [
   'Grand Torus',
@@ -558,6 +563,11 @@ export class QuantumLatticeEngine {
   private prevTime = 0;
   private rafId = 0;
   private disposed = false;
+  private still = false;
+  private budget = createFrameBudget({
+    still: () => this.still,
+    maxFps: () => (this.opts.lowPower ? LOW_POWER_MAX_FPS : undefined),
+  });
   private lastTime = 0;
   private frameCount = 0;
   private fps = 0;
@@ -570,12 +580,13 @@ export class QuantumLatticeEngine {
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: opts.canvas,
-      antialias: true,
+      antialias: !opts.lowPower,
       alpha: false,
-      powerPreference: 'high-performance',
+      powerPreference: opts.lowPower ? 'low-power' : 'high-performance',
     });
     this.renderer.setPixelRatio(
-      opts.pixelRatio ?? Math.min(window.devicePixelRatio, 2),
+      opts.pixelRatio ??
+        Math.min(window.devicePixelRatio, opts.lowPower ? 1.5 : 2),
     );
     this.renderer.setSize(this.width, this.height, false);
     this.renderer.setClearColor('#020005', 1.0);
@@ -785,7 +796,15 @@ export class QuantumLatticeEngine {
       index === null || index < 0 ? null : Math.min(3, Math.round(index));
   }
 
+  setStill(still: boolean): void {
+    this.still = still;
+    if (!still) {
+      this.budget.invalidate();
+    }
+  }
+
   resize(width: number, height: number): void {
+    this.budget.invalidate();
     this.width = Math.max(1, width);
     this.height = Math.max(1, height);
     this.baseCameraZ = this.width < 768 ? 11.5 : 9.5;
@@ -1232,6 +1251,10 @@ export class QuantumLatticeEngine {
       return;
     }
 
+    if (!this.budget.shouldDraw(performance.now())) {
+      return;
+    }
+
     this.timer.update();
     const time = this.timer.getElapsed();
     const dt = Math.min(0.1, Math.max(0.001, time - this.prevTime));
@@ -1321,6 +1344,7 @@ export class QuantumLatticeEngine {
 
     this.controls?.update();
     this.composer.render();
+    this.budget.drew();
 
     const now = performance.now();
     this.frameCount++;

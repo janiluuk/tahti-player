@@ -454,6 +454,7 @@ export function ThemesPanel() {
         <div className="mt-4 flex flex-col gap-4">
           <div className="border-border h-40 overflow-hidden rounded-lg border">
             <ChannelVisualizer
+              animateWhenIdle
               className="h-full w-full"
               preset={ambientPreset}
               colorScheme={AMBIENT_SCHEME}
