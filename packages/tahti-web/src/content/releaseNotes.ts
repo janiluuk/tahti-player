@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.647',
+    version: '0.0.648',
     sections: [
       {
         id: 'listen',
@@ -161,6 +161,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Track audit colours every number green, amber or red against its target, so you see at a glance what is fine and what needs work, and it warns you clearly when a track clips a lot instead of burying it in the list.',
           'Your listener map in Stats → Audience now counts people who listen in the web player, not only downloads, so it shows where your listeners really are.',
           'Artists and board members can turn on their own username@tahti.live address in Studio → Fans → Mail, then read, reply and write mail right there, with no separate mail app or password.',
           'Help has two new guides, in English and Finnish: Mastering and release audit, and Import your music from other services. Broadcast setup and Multistream walk through the new OBS and Traktor steps.',

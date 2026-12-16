@@ -4,10 +4,12 @@ import { createDefaultEditList } from '../api/studio-types';
 import {
   applyAuditFixes,
   auditIssues,
+  clippingLevel,
   fixFor,
   integratedLoudness,
   loudnessStats,
   measureTrack,
+  metricTone,
   peaksOf,
   previewAuditFixes,
   truePeak,
@@ -89,6 +91,69 @@ describe('measureTrack and auditIssues', () => {
     expect(kinds).toContain('peaks-hot');
   });
 
+  it('counts separate clipped runs as clip events', () => {
+    const track = new Float32Array(RATE).fill(0.1);
+    track.set([1, 1, 1], 100);
+    track.set([-1, -1], 5000);
+    track[9000] = 1;
+    const metrics = measureTrack([track], RATE);
+    expect(metrics.clipEvents).toBe(2);
+    expect(metrics.clippedSamples).toBe(5);
+  });
+
+  it('grades a few overs as minor and steady clipping as heavy', () => {
+    const minute = {
+      durationSec: 180,
+      sampleRate: 44100,
+      channels: 2,
+    };
+    expect(clippingLevel({ ...minute, clippedSamples: 0, clipEvents: 0 })).toBe(
+      'none',
+    );
+    expect(
+      clippingLevel({ ...minute, clippedSamples: 12, clipEvents: 4 }),
+    ).toBe('minor');
+    expect(
+      clippingLevel({ ...minute, clippedSamples: 400, clipEvents: 120 }),
+    ).toBe('heavy');
+    expect(
+      clippingLevel({ ...minute, clippedSamples: 5000, clipEvents: 3 }),
+    ).toBe('heavy');
+    const squared = sine(4, 1.5).map((v) => Math.max(-1, Math.min(1, v)));
+    const issue = auditIssues(measureTrack([squared], RATE)).find(
+      (i) => i.kind === 'clipping',
+    );
+    expect(issue).toMatchObject({ kind: 'clipping', heavy: true });
+  });
+
+  it('grades each metric against its target', () => {
+    const clean = measureTrack([sine(40, 0.25)], RATE);
+    const at = (patch: Partial<typeof clean>) => ({ ...clean, ...patch });
+    expect(metricTone('loudness', at({ integratedLufs: -14 }))).toBe('good');
+    expect(metricTone('loudness', at({ integratedLufs: -17 }))).toBe('warn');
+    expect(metricTone('loudness', at({ integratedLufs: -24 }))).toBe('bad');
+    expect(metricTone('loudness', at({ integratedLufs: null }))).toBe(
+      'neutral',
+    );
+    expect(metricTone('truePeak', at({ truePeakDbtp: -1.5 }))).toBe('good');
+    expect(metricTone('truePeak', at({ truePeakDbtp: -0.5 }))).toBe('warn');
+    expect(metricTone('truePeak', at({ truePeakDbtp: 0.8 }))).toBe('bad');
+    expect(metricTone('leading', at({ leadingSilenceSec: 0.2 }))).toBe('good');
+    expect(metricTone('leading', at({ leadingSilenceSec: 1 }))).toBe('warn');
+    expect(metricTone('leading', at({ leadingSilenceSec: 4 }))).toBe('bad');
+    expect(metricTone('range', at({ loudnessRangeLu: 8 }))).toBe('good');
+    expect(metricTone('range', at({ loudnessRangeLu: 2.5 }))).toBe('warn');
+    expect(metricTone('range', at({ loudnessRangeLu: 1 }))).toBe('bad');
+    expect(
+      metricTone('range', at({ loudnessRangeLu: 1, durationSec: 10 })),
+    ).toBe('neutral');
+    expect(metricTone('mono', at({ monoDropDb: 1 }))).toBe('good');
+    expect(metricTone('mono', at({ monoDropDb: 8 }))).toBe('bad');
+    expect(
+      metricTone('clipped', at({ clippedSamples: 0, clipEvents: 0 })),
+    ).toBe('good');
+  });
+
   it('flags DC offset and abrupt edges', () => {
     const tone = sine(4, 0.3).map((v) => v + 0.05);
     const kinds = auditIssues(measureTrack([tone], RATE)).map((i) => i.kind);
@@ -109,7 +174,15 @@ describe('measureTrack and auditIssues', () => {
 
   it('names the fix for each issue', () => {
     expect(fixFor({ kind: 'too-quiet', gainDb: 4 })).toBe('normalize');
-    expect(fixFor({ kind: 'clipping', clippedSamples: 3 })).toBe('limiter');
+    expect(
+      fixFor({
+        kind: 'clipping',
+        clippedSamples: 3,
+        clipEvents: 1,
+        percent: 0,
+        heavy: false,
+      }),
+    ).toBe('limiter');
     expect(fixFor({ kind: 'leading-silence', seconds: 1 })).toBe('trim');
     expect(fixFor({ kind: 'abrupt-end', levelDbfs: -3 })).toBe('fade-out');
     expect(fixFor({ kind: 'low-sample-rate', sampleRate: 22050 })).toBeNull();

@@ -20,6 +20,21 @@ function quietTrackWithSilence(): string {
   return URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
 }
 
+function clippingTrack(): string {
+  const length = 6 * RATE;
+  const left = new Float64Array(length);
+  for (let i = 0; i < length; i++) {
+    const t = i / RATE;
+    const fade = Math.min(1, i / RATE, (length - i) / RATE);
+    left[i] = Math.max(
+      -1,
+      Math.min(1, 1.6 * fade * Math.sin(2 * Math.PI * 110 * t)),
+    );
+  }
+  const wav = encodeWavPcm16({ left, right: left.slice() }, RATE);
+  return URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+}
+
 const meta: Meta<typeof TrackAuditDialog> = {
   title: 'Tahti/Studio/TrackAuditDialog',
   component: TrackAuditDialog,
@@ -65,6 +80,23 @@ export const QuietTrackWithSilence: Story = {
     await expect([...(fixes as Set<string>)]).toEqual(
       expect.arrayContaining(['normalize', 'trim']),
     );
+  },
+};
+
+export const HeavyClipping: Story = {
+  name: 'Warn about a track that clips a lot',
+  args: { loadSource: () => Promise.resolve(clippingTrack()) },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const warning = await body.findByTestId(
+      'track-audit-heavy-clipping',
+      {},
+      { timeout: 15000 },
+    );
+    await expect(warning).toHaveTextContent('This track clips a lot');
+    await expect(
+      body.getByTestId('track-audit-metric-clipped').nextElementSibling,
+    ).toHaveTextContent('Fix');
   },
 };
 

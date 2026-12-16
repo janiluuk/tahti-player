@@ -89,7 +89,6 @@ Every `partial` todo was closed on 2026-12-14; what each still needed lives here
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [track-audit-visual-clipping.md](track-audit-visual-clipping.md) | Track audit: colour-coded metric values and a warning when a track clips a lot (requested 2026-12-16) |
 | open    | [live-checks.md](live-checks.md) | Checks on beta/production and real devices for shipped work (Devices IP, radio shows, Selects, parties, Re-crop, Android nav bar, desktop release build, CI watching) |
 | open    | [ops-leftovers.md](ops-leftovers.md) | DKIM, mail cert renewal check, support inbox, log retention, backups and MinIO flags, OAuth/hCaptcha/Discord/Facebook secrets, AI DJ deploy, yaniho imports |
 | blocked | [decisions-needed.md](decisions-needed.md) | Association registration and bylaws, accountant and lawyer reviews (incl. the new legal text), copyright provider and licences, Spotify ownership proof, product calls |
