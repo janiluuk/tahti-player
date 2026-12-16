@@ -356,6 +356,7 @@ export function LatestNewsWidget({
           article={open}
           feedLabel={open?.source.label ?? 'News'}
           fallbackImageUrl={open?.source.thumbnailUrl}
+          sourceThumbnailUrl={open?.source.thumbnailUrl}
           onClose={() => setOpen(null)}
         />
       )}

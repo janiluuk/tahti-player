@@ -30,6 +30,8 @@ export type FeedStory = {
   publishedAt?: string;
   /** Where it came from when no person is behind it, e.g. a feed name. */
   source?: string;
+  /** Optional thumbnail/icon for the news source, shown beside `source`. */
+  sourceThumbnailUrl?: string | null;
   author?: {
     name: string;
     avatarUrl?: string | null;
@@ -110,6 +112,7 @@ export function FeedStoryArticle({
   );
   const [lead, ...rest] = paragraphs;
   const [imageFailed, setImageFailed] = useState(false);
+  const [sourceThumbFailed, setSourceThumbFailed] = useState(false);
   const imageSrc =
     imageFailed && story.fallbackImageUrl
       ? story.fallbackImageUrl
@@ -161,7 +164,21 @@ export function FeedStoryArticle({
           <Badge variant="pill" color="secondary">
             {story.kind}
           </Badge>
-          {story.source ? <span>{story.source}</span> : null}
+          {story.source ? (
+            <span className="inline-flex items-center gap-1.5">
+              {story.sourceThumbnailUrl && !sourceThumbFailed ? (
+                <img
+                  src={story.sourceThumbnailUrl}
+                  alt=""
+                  aria-hidden
+                  data-testid="news-source-thumbnail"
+                  className="size-5 shrink-0 rounded-sm object-cover"
+                  onError={() => setSourceThumbFailed(true)}
+                />
+              ) : null}
+              <span>{story.source}</span>
+            </span>
+          ) : null}
           {story.source && story.publishedAt ? (
             <span aria-hidden>·</span>
           ) : null}
