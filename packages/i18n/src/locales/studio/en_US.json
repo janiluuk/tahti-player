@@ -4052,5 +4052,24 @@
     "send": "Send",
     "sending": "Sending…",
     "messageSent": "Message sent."
+  },
+  "m3uImport": {
+    "action": "Import M3U",
+    "title": "Import M3U playlist",
+    "description": "Pick an .m3u or .m3u8 file to create a Tahti playlist from tracks already in your Studio library.",
+    "pickerTitle": "M3U playlist file",
+    "pickerDescription": "Drop an .m3u or .m3u8 file, or browse for one.",
+    "chooseFile": "Choose file",
+    "chooseAnother": "Choose another file",
+    "playlistName": "Playlist name",
+    "summary": "{{matched}} of {{total}} tracks matched in your Studio library",
+    "unmatchedCount": "{{count}} not found in your Studio library",
+    "noTracksFound": "No tracks found in this M3U file.",
+    "noneMatched": "None of the tracks in this file matched your Studio library.",
+    "matchedBadge": "Matched",
+    "unmatchedBadge": "Not found",
+    "importButton": "Import playlist",
+    "importing": "Importing…",
+    "importedToast": "Imported “{{name}}” ({{count}} tracks)"
   }
 }
