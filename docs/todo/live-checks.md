@@ -9,7 +9,7 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 - [ ] Settings → Security → Devices shows a real IP and country for a new sign-in after the Next 100k proxy-trust fix (was `192.168.2.6` for every session).
 - [ ] A beta radio show with tags/BPM picks matching tracks; a themed show switches over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick, tahti-org#1247). Coming up itself is checked (2026-12-15): `/api/v1/internet-radio/coming-up` on production returns Radio Helsinki (3 shows), Yle Radio 1, Radio Suomi and Klassinen (8 each).
 - [ ] Listen does not jump to the middle on reload, signed in on beta (reported 2026-12-14, not reproduced signed out or on the mock app).
-- [ ] Selects: #1160/#1166 live on production; Admin → Selects → Fill rotation → Replace for a curated set.
+- [ ] Selects: live on production (checked 2026-12-16: admin endpoints answer, 10 tracks from 9 artists in rotation); left: Admin → Selects → Fill rotation → Replace for a curated set in the UI.
 - [ ] Studio → Stats → Audience listener world map on a real session.
 - [ ] Discover → Events: a listener with no channel posts an event; event gallery after the tahti-org#1122 deploy.
 - [ ] Events importer: read `clutter removed N` after a nightly run; spot-check Discover → Events for leftover non-music listings.
@@ -23,7 +23,6 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 - [ ] Google Drive Picker with real `GOOGLE_DRIVE_*` keys on beta.
 - [ ] Admin overview Grafana embed once grafana.tahti.live answers (see ops-leftovers).
 - [ ] Beta content: no release or sound titled "asdada"/"test"/"asd" is left on production (checked 2026-12-15). Left: the owner's empty public collections `Trance Music` and `249276-9675121` (`media."Collection"`, 0 items each); delete them only with the owner's go-ahead.
-- [ ] Listings news: update the opening post `cmsxjutlj000lb07o8troo4ll` (headline "Tahti is open. Come find your next favourite.", keep date and author) once an admin is signed in.
 
 ## On a real device
 
