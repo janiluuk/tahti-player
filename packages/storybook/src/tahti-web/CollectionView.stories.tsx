@@ -97,14 +97,31 @@ export const CollaborativeVisitor: Story = {
       );
     });
 
-    await step('Play starts the first track', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Play' }));
-      await waitFor(() =>
-        expect(usePlayerStore.getState().currentId).toBe(
+    await step(
+      'Play starts the first track, then turns into Pause',
+      async () => {
+        await userEvent.click(canvas.getByTestId('collection-play-toggle'));
+        await waitFor(() =>
+          expect(usePlayerStore.getState().currentId).toBe(
+            'sound:northern-lights-archive-1',
+          ),
+        );
+        const toggle = canvas.getByTestId('collection-play-toggle');
+        await waitFor(() => expect(toggle).toHaveTextContent('Pause'));
+        await userEvent.click(toggle);
+        await waitFor(() =>
+          expect(usePlayerStore.getState().status).toBe('paused'),
+        );
+        await expect(toggle).toHaveTextContent('Play');
+        await userEvent.click(toggle);
+        await waitFor(() =>
+          expect(usePlayerStore.getState().status).not.toBe('paused'),
+        );
+        await expect(usePlayerStore.getState().currentId).toBe(
           'sound:northern-lights-archive-1',
-        ),
-      );
-    });
+        );
+      },
+    );
 
     await step('embed-only rows, linked releases and add panel', async () => {
       await expect(
@@ -200,6 +217,6 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await findCollection(canvasElement);
     await expect(canvas.getByText('No tracks in this playlist')).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Play' })).toBeDisabled();
+    await expect(canvas.getByTestId('collection-play-toggle')).toBeDisabled();
   },
 };
