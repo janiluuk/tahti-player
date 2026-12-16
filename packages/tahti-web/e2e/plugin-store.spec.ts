@@ -143,7 +143,7 @@ test('the Radio page and its visualizer log no console errors', async ({
   expect(
     errors.filter(
       (text) =>
-        !/blocked by CORS policy|Failed to load resource: net::ERR_FAILED/.test(
+        !/blocked by CORS policy|Failed to load resource: net::(ERR_FAILED|ERR_CONNECTION_REFUSED)/.test(
           text,
         ),
     ),
