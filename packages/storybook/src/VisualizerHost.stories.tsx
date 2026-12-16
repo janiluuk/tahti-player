@@ -26,6 +26,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Christmas: Story = { args: { mode: 'christmas' } };
 export const Spectrum: Story = { args: { mode: 'spectrum' } };
 export const Oscilloscope: Story = { args: { mode: 'oscilloscope' } };
 export const Radial: Story = { args: { mode: 'radial' } };
