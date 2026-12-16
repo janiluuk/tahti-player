@@ -4062,5 +4062,25 @@
     "send": "Lähetä",
     "sending": "Lähetetään…",
     "messageSent": "Viesti lähetetty."
+  },
+  "m3uImport": {
+    "action": "Tuo M3U",
+    "title": "Tuo M3U-soittolista",
+    "description": "Valitse .m3u- tai .m3u8-tiedosto luodaksesi Tahti-soittolistan Studio-kirjastossasi jo olevista raidoista.",
+    "pickerTitle": "M3U-soittolistatiedosto",
+    "pickerDescription": "Pudota .m3u- tai .m3u8-tiedosto tai selaa.",
+    "chooseFile": "Valitse tiedosto",
+    "chooseAnother": "Valitse toinen tiedosto",
+    "playlistName": "Soittolistan nimi",
+    "defaultName": "Tuotu soittolista",
+    "summary": "{{matched}} / {{total}} raitaa löytyi Studio-kirjastostasi",
+    "unmatchedCount": "{{count}} ei löytynyt Studio-kirjastostasi",
+    "noTracksFound": "Tästä M3U-tiedostosta ei löytynyt raitoja.",
+    "noneMatched": "Yksikään tiedoston raidoista ei vastannut Studio-kirjastoasi.",
+    "matchedBadge": "Löytyi",
+    "unmatchedBadge": "Ei löytynyt",
+    "importButton": "Tuo soittolista",
+    "importing": "Tuodaan…",
+    "importedToast": "Tuotiin ”{{name}}” ({{count}} raitaa)"
   }
 }

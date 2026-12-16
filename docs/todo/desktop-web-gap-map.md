@@ -26,7 +26,7 @@ Core Listen, Discover, Channel, Library (cloud), Studio, Governance, and Admin v
 
 ### Bridgeable on Web (product/UX parity gaps)
 - [ ] **Web DJ / catalog tools for cloud & Studio tracks**: BPM/key/loudness analysis, hot cues, memory cues, beatgrid/first-beat editor, mixable-tracks matcher, and smart playlists (`HotCuePads`, `MemoryCueList`, `FirstBeatEditor`, `MixableTracksSection`, `SmartPlaylists`) currently gate on `getNativeLibrary()?.analysis` and only work on desktop local files. Decide which ones should also work on cloud/Studio tracks in the browser.
-- [ ] **Playlist import/export on Web**: M3U export/import and iTunes/Rekordbox/Traktor/Serato/Engine XML/DB imports are desktop-only. A browser-side M3U / XML file-upload importer could populate Tahti cloud playlists on web.
+- [x] **Playlist import/export on Web**: browser-side `.m3u`/`.m3u8` importer in Studio → Collections (`WebM3uImportDialog` + `m3uPlaylistImport.ts`) matches entries against Studio sounds and creates a Tahti cloud playlist. (iTunes/Rekordbox/Traktor/Serato/Engine XML/DB imports stay desktop-only.)
 - [ ] **Web offline listening**: the web app installs (192/512/maskable icons) and shows an offline page when a load fails (2026-12-15); it does not cache the app or music for offline use.
 - [ ] **Clearer web discoverability of desktop-only features**: On web, `/library/local` silently redirects to `/library/favorites` and desktop integrations disappear from Settings without explaining what the desktop app adds. Decide if a subtle "Get the desktop app" note belongs in Library → Files / Settings → Integrations. Blocked on a download page: tahti-web has no desktop download route and there is no public desktop release yet (2026-12-15).
 

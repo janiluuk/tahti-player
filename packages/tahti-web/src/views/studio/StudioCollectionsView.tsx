@@ -15,6 +15,7 @@ import {
   PlayIcon,
   PlusIcon,
   RadioTowerIcon,
+  UploadIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -68,6 +69,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { usePlayerStore } from '../../stores/playerStore';
 import { CollectionOrderButton } from './CollectionOrderButton';
 import { COLLECTION_TAB_KEYS, collectionRowMeta } from './collectionRowMeta';
+import { WebM3uImportDialog } from './WebM3uImportDialog';
 
 /** Styles this quick-create dialog and the filter tabs offer — a subset of
  * CollectionStyleId (no SINGLE; those come from linking a release, not from
@@ -186,6 +188,7 @@ export function StudioCollectionsView() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const [name, setName] = useState('');
   const [style, setStyle] = useState<CreateStyle>('ALBUM');
@@ -377,6 +380,12 @@ export function StudioCollectionsView() {
                       label: t('studio:library.collectionOrderAria'),
                       icon: <ListOrderedIcon size={14} aria-hidden />,
                       onSelect: () => setOrderOpen(true),
+                    },
+                    {
+                      id: 'import-m3u',
+                      label: t('studio:m3uImport.action'),
+                      icon: <UploadIcon size={14} aria-hidden />,
+                      onSelect: () => setImportOpen(true),
                     },
                   ]}
                 />
@@ -746,6 +755,11 @@ export function StudioCollectionsView() {
             )}
           </StudioPanel>
           <SubscribedCollections />
+          <WebM3uImportDialog
+            isOpen={importOpen}
+            onClose={() => setImportOpen(false)}
+            onImported={(created) => setRows((prev) => [created, ...prev])}
+          />
         </ViewShell>
       </div>
     </StudioGate>
