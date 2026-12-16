@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'City calendar listings stay out of the Feed calendar and the previous and next events on an event page too, so every events view starts with music unless you turn on Show city events.',
           'On a wide screen, Listen shows New tracks and New DJ sets side by side, so you see the newest music of both kinds at once, and the DJ sets list now says Show more sets.',
           'Tahti is much lighter on your computer: the animated visuals on Listen, Radio and channel pages rest on a still frame while nothing is playing, use the battery-friendly graphics chip, and show a calm still picture on machines without graphics acceleration, so fans stay quiet and laptops stay cool.',
           'On a collection or playlist page, the Play button turns into Pause while that collection is playing, and pressing Play again carries on where you left off instead of starting over.',
