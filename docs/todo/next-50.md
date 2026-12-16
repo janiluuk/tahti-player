@@ -10,4 +10,3 @@ Each slice has its own file. This list is only the map. Fold a slice file when t
 13. [ ] [HearThis collection live run](hearthis-collection-live-run.md) (`hearthis-collections-cli.md`).
 42. [ ] [Board track-edit product call](board-track-edit-product-call.md) (`ui-requests-2026-11-03.md`).
 45. [ ] [Embed downloads product call](embed-downloads-product-call.md) (`listen-artist-channel-cleanup.md`).
-49. [ ] [Fans Chat live verify](fans-chat-live-verify.md) (`studio-fans-chat.md`).
