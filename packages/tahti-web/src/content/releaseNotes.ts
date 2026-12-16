@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.656',
+    version: '0.0.657',
     sections: [
       {
         id: 'listen',
@@ -203,6 +203,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Settings → Themes has Animated visuals: keep the moving visuals to while music plays (the default, and they also rest on a laptop low on battery), let them move all the time, or turn them off for a still picture. The full-screen player is not affected.',
           'Signed out, Tahti follows your device’s light or dark setting, even if you picked a fixed mode while signed in, and signing back in brings your choice back.',
           'Signing up with Google or Facebook keeps the language you were using too, so the account starts in Finnish when you signed up in Finnish.',
           'Co-op meeting invitations arrive in your language, with the time written out in Helsinki time and the kind of meeting in plain words instead of a code.',

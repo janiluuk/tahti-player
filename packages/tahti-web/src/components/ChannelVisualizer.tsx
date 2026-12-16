@@ -8,6 +8,7 @@ import {
   type VisualizerMode,
 } from '@tahti-player/visualizer';
 
+import { useVisualsStill } from '../lib/animatedVisuals';
 import { artworkVisualizerScheme } from '../lib/artworkVisualizerScheme';
 import {
   useBackdropFrameMonitor,
@@ -218,7 +219,7 @@ export const ChannelVisualizer = ({
   const playing = usePlayerStore(
     (state) => state.status === 'playing' || state.status === 'loading',
   );
-  const still = !animateWhenIdle && !playing;
+  const still = useVisualsStill({ playing, animateWhenIdle, fullQuality });
   const lowPower = !fullQuality;
   const [offscreen, setOffscreen] = useState(false);
   const hostRef = useRef<HTMLDivElement | null>(null);

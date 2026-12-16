@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setBackdropFrameVerdict } from '../lib/backdropMotion';
 import type { VisualizerScheme } from '../plugins/visualizers/types';
+import { usePlaybackPrefsStore } from '../stores/playbackPrefsStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { ChannelVisualizer } from './ChannelVisualizer';
 
@@ -113,6 +114,41 @@ describe('ChannelVisualizer', () => {
     const preview = await screen.findByTestId('three-visualizer');
     expect(preview).toHaveAttribute('data-still', 'false');
     expect(preview).toHaveAttribute('data-low-power', 'true');
+  });
+
+  it('follows the Animated visuals setting on ambient stages only', async () => {
+    usePlaybackPrefsStore.setState({ animatedVisuals: 'off' });
+    act(() => usePlayerStore.setState({ status: 'playing' }));
+    const off = render(
+      <ChannelVisualizer preset="AURORA" colorScheme={CHANNEL_SCHEME} />,
+    );
+    expect(await screen.findByTestId('three-visualizer')).toHaveAttribute(
+      'data-still',
+      'true',
+    );
+    off.unmount();
+
+    const full = render(
+      <ChannelVisualizer
+        preset="AURORA"
+        colorScheme={CHANNEL_SCHEME}
+        fullQuality
+      />,
+    );
+    expect(await screen.findByTestId('three-visualizer')).toHaveAttribute(
+      'data-still',
+      'false',
+    );
+    full.unmount();
+
+    usePlaybackPrefsStore.setState({ animatedVisuals: 'always' });
+    act(() => usePlayerStore.setState({ status: 'idle' }));
+    render(<ChannelVisualizer preset="AURORA" colorScheme={CHANNEL_SCHEME} />);
+    expect(await screen.findByTestId('three-visualizer')).toHaveAttribute(
+      'data-still',
+      'false',
+    );
+    usePlaybackPrefsStore.setState({ animatedVisuals: 'playing' });
   });
 
   it('drops an animated backdrop to the still gradient when frames drop', async () => {

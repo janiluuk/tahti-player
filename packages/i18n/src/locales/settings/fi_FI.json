@@ -1342,5 +1342,13 @@
     "copy": "Kopioi vianmääritystiedot",
     "copied": "Vianmääritystiedot kopioitu",
     "copyFailed": "Vianmääritystietoja ei voitu kopioida"
+  },
+  "animatedVisuals": {
+    "label": "Animoidut visuaalit",
+    "helpLabel": "Tietoa animoiduista visuaaleista",
+    "description": "Liikkuvat visuaalit Kuuntele-, Radio-, kanava-, artisti- ja kappalesivuilla. Kun musiikki soi -vaihtoehto kuormittaa tietokonetta vähiten, ja kannettavan akun ollessa vähissä ne pysyvät paikallaan. Koko näytön soittimessa ne liikkuvat aina.",
+    "playing": "Kun musiikki soi",
+    "always": "Aina",
+    "off": "Pois: pysäytetty kuva"
   }
 }

@@ -46,10 +46,13 @@ Probe signed in on the mock app (renderer spoofed), 7 s per route: `/`, `/radio`
 
 `e2e/use-cases-idle-frames.spec.ts` runs in the mock e2e job (the `use-cases-*` glob). With WebGL spoofed to a hardware GPU it fails when Listen, Radio, Discover or Events (signed out), or an artist, track or release page (signed in), requests more than 2 animation frames a second while nothing plays, and names the loop that asked. Checked both ways: passes on this branch, fails on the code before the idle fixes (`/u/tahti {"lib/visibleRenderLoop.ts":60}`).
 
+## Shipped: Animated visuals setting (2026-12-16)
+
+Settings → Themes → Animated visuals (`playbackPrefsStore.animatedVisuals`): While music plays (default), Always, Off (still picture). `ChannelVisualizer` reads it through `useVisualsStill` for every non-full-quality stage; the full-screen player and Jam keep their own rule. Under the default, a battery that is not charging and at 20 % or less (`navigator.getBattery`, Chromium only) also holds the visuals still. Mock app: Off with the radio playing, Listen requests 0 frames.
+
 ## Left
 
 1. [ ] **Playing cost (needs a design call):** measured 2026-12-16 on the mock app, radio playing, `CymaticsVisualizer` in low power (30 fps cap, 1158×438 canvas at DPR 1), GPU-process CPU under SwiftShader: master ~1075 %, bloom blur targets at half resolution ~1114 % (no gain: the blur mips are already small; the cost is the full-resolution blend and copy), bloom off ~762 % (−30 %), but the purple glow around the orb goes away. Options: drop bloom in low power (look change, needs the owner's OK), or replace it with a cheap additive sprite halo. Re-measure on a real GPU at DPR 1.5–2 before deciding, where the blur's fill rate matters more than under SwiftShader.
-2. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
 
 ## Verify
 
