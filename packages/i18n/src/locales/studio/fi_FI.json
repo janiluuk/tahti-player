@@ -267,7 +267,6 @@
     "matchToReference": "Sovita referenssiin",
     "downloadWav": "Lataa WAV",
     "referenceMastering": "Referenssimasterointi",
-    "track": "Kappale",
     "referenceTrack": "Referenssikappale",
     "aCommerciallyMasteredTrackOr": "Kaupallisesti masteroitu kappale (tai mikä tahansa referenssi), jolta haluat tämän kappaleen kuulostavan."
   },
@@ -3990,6 +3989,7 @@
     "failed": "Masterointi ei onnistunut: {{reason}}",
     "somethingWentWrong": "Jokin meni pieleen. Yritä uudelleen.",
     "compareTitle": "Vertaa alkuperäistä ja masteria",
+    "compareTab": "Vertaa",
     "compareHint": "Vaihda A:n ja B:n välillä soiton aikana (tai paina A ja B), niin kuulet eron samasta kohdasta.",
     "original": "Alkuperäinen",
     "originalHint": "Nykyinen versio",

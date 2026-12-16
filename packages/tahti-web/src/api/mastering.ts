@@ -13,10 +13,19 @@ export type MasteringJob = {
   referenceName: string | null;
   errorMessage: string | null;
   previewUrl: string | null;
+  peaks?: number[] | null;
   versionId: string | null;
   expiresAt: string | null;
   createdAt: string;
 };
+
+const MOCK_PEAK_COUNT = 600;
+
+function mockMasteredPeaks(): number[] {
+  return Array.from({ length: MOCK_PEAK_COUNT }, (_, i) =>
+    Math.min(255, Math.round(178 + 70 * Math.abs(Math.sin(i / 9)))),
+  );
+}
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -41,6 +50,7 @@ export async function fetchMastering(
     if (job.status === 'PROCESSING' && Date.now() >= job.readyAt) {
       job.status = 'READY';
       job.previewUrl = DEMO_MP3;
+      job.peaks = mockMasteredPeaks();
       job.expiresAt = new Date(Date.now() + 7 * 86_400_000).toISOString();
     }
     return {
@@ -51,6 +61,7 @@ export async function fetchMastering(
         referenceName: job.referenceName,
         errorMessage: job.errorMessage,
         previewUrl: job.previewUrl,
+        peaks: job.peaks ?? null,
         versionId: job.versionId,
         expiresAt: job.expiresAt,
         createdAt: job.createdAt,

@@ -42,6 +42,11 @@ test('Reference mastering: reached from the audio editor, masters to a reference
   await page.getByRole('button', { name: 'Match to reference' }).click();
 
   await expect(page.getByTestId('ab-compare')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('tab', { name: 'Compare' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByTestId('ab-compare-wave-b')).toBeVisible();
   await page.getByTestId('ab-compare-b').click();
   await expect(page.getByTestId('ab-compare-b')).toHaveAttribute(
     'aria-checked',

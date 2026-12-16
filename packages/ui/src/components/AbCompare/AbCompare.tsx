@@ -20,6 +20,7 @@ export type AbCompareProps = {
   durationSec: number;
   /** Peaks for the shared seek bar (the original's shape fits both). */
   peaks?: number[] | null;
+  peaksB?: number[] | null;
   labels: {
     play: string;
     pause: string;
@@ -42,6 +43,7 @@ export function AbCompare({
   b,
   durationSec,
   peaks,
+  peaksB,
   labels,
   defaultSide = 'a',
   onSideChange,
@@ -56,6 +58,7 @@ export function AbCompare({
   const [progress, setProgress] = useState(0);
   const sideRef = useRef(side);
   sideRef.current = side;
+  const sharedScale = Math.max(1, ...(peaks ?? []), ...(peaksB ?? []));
 
   const audible = () => refs[sideRef.current].current;
   const silent = () => refs[sideRef.current === 'a' ? 'b' : 'a'].current;
@@ -219,15 +222,48 @@ export function AbCompare({
             <PlayIcon size={18} aria-hidden />
           )}
         </Button>
-        <Waveform
-          className="min-w-0 flex-1"
-          peaks={peaks}
-          durationSec={durationSec}
-          progress={progress}
-          onSeek={seek}
-          height={56}
-          reflection={false}
-        />
+        {peaksB?.length ? (
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            {(['a', 'b'] as const).map((id) => (
+              <div
+                key={id}
+                data-testid={`ab-compare-wave-${id}`}
+                data-active={side === id || undefined}
+                className={cn(
+                  'flex items-center gap-2 transition-opacity',
+                  side !== id && 'opacity-45',
+                )}
+              >
+                <span
+                  aria-hidden
+                  className="w-3 shrink-0 text-xs font-bold uppercase"
+                >
+                  {id}
+                </span>
+                <Waveform
+                  className="min-w-0 flex-1"
+                  peaks={id === 'a' ? peaks : peaksB}
+                  peakScale={sharedScale}
+                  durationSec={durationSec}
+                  progress={progress}
+                  onSeek={seek}
+                  height={40}
+                  reflection={false}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Waveform
+            className="min-w-0 flex-1"
+            peaks={peaks}
+            durationSec={durationSec}
+            progress={progress}
+            onSeek={seek}
+            height={56}
+            reflection={false}
+          />
+        )}
       </div>
       <audio
         ref={refs.a}

@@ -94,6 +94,7 @@ describe('StudioMasteringView', () => {
     );
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(screen.queryByTestId('ab-compare')).toBeNull();
+    expect(screen.getByRole('tab', { name: 'Compare' })).toBeDisabled();
   });
 
   it('compares original and master side by side before saving a version', async () => {
@@ -111,6 +112,11 @@ describe('StudioMasteringView', () => {
     await renderWithRouter(<StudioMasteringView soundId="s1" />);
 
     expect(await screen.findByTestId('ab-compare')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Compare' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.getByTestId('mastering-waveform')).toBeTruthy();
     expect(
       (screen.getByTestId('ab-compare-audio-a') as HTMLAudioElement).src,
     ).toBe('https://cdn.example/original.mp3');

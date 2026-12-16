@@ -113,7 +113,9 @@ export function useEventBrowse(eventId: string): {
       return;
     }
     let cancelled = false;
-    void fetchUpcomingEvents(FALLBACK_BROWSE_LIMIT).then((result) => {
+    void fetchUpcomingEvents(FALLBACK_BROWSE_LIMIT, 'all', {
+      withoutCity: true,
+    }).then((result) => {
       if (cancelled) {
         return;
       }

@@ -183,6 +183,7 @@ describe('StudioCollectionEditView add-track keeps unsaved details edits', () =>
     await act(async () =>
       fireEvent.click(screen.getByRole('button', { name: 'Done' })),
     );
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     // The Details tab still shows the unsaved edit — a full reload() would
     // have overwritten it with the (changed) server value.
     await switchTab('Details');

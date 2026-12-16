@@ -1,11 +1,13 @@
 import { useTranslation } from '@tahti-player/i18n';
 import { SectionShell } from '@tahti-player/ui';
 
+import { DesktopDiagnosticsRow } from '../../../components/DesktopDiagnosticsRow';
 import { DesktopUpdatesRow } from '../../../components/DesktopUpdatesRow';
 import { DiscordIntegrationRow } from '../../../components/DiscordIntegrationRow';
 import { JamIntegrationRow } from '../../../components/JamIntegrationRow';
 import { McpIntegrationRow } from '../../../components/McpIntegrationRow';
 import { MpdIntegrationRow } from '../../../components/MpdIntegrationRow';
+import { getNativeDiagnostics } from '../../../lib/diagnostics/desktopDiagnostics';
 import { getNativeDiscord } from '../../../lib/discord/presence';
 import { getNativeJam } from '../../../lib/jam/desktop';
 import { getNativeMcp } from '../../../lib/mcp/desktop';
@@ -21,8 +23,14 @@ export function IntegrationsPanel() {
   const nativeDiscord = getNativeDiscord() !== null;
   const nativeJam = getNativeJam() !== null;
   const nativeUpdater = getNativeUpdater() !== null;
+  const nativeDiagnostics = getNativeDiagnostics() !== null;
   const hasDesktopIntegrations =
-    nativeUpdater || nativeJam || nativeMcp || nativeMpd || nativeDiscord;
+    nativeUpdater ||
+    nativeJam ||
+    nativeMcp ||
+    nativeMpd ||
+    nativeDiscord ||
+    nativeDiagnostics;
   return (
     <div
       className="flex w-full max-w-xl flex-col"
@@ -46,6 +54,7 @@ export function IntegrationsPanel() {
             {nativeMcp ? <McpIntegrationRow /> : null}
             {nativeMpd ? <MpdIntegrationRow /> : null}
             {nativeDiscord ? <DiscordIntegrationRow /> : null}
+            {nativeDiagnostics ? <DesktopDiagnosticsRow /> : null}
           </div>
         </SectionShell>
       ) : null}

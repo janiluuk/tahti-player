@@ -16,7 +16,7 @@ import {
   fetchEventCalendar,
   type CalendarEvent,
 } from '../../api/event-calendar';
-import { eventHostLabel } from '../../lib/eventSource';
+import { eventHostLabel, isCityCalendarEvent } from '../../lib/eventSource';
 import { currentLocale } from '../../lib/locale';
 import {
   toEventBrowseItems,
@@ -38,8 +38,8 @@ function dayKey(date: Date) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 
-/** Month grid of every public event (agenda list on phones). With `events`
- * it shows those instead of fetching each month. */
+/** Month grid of every public event except city calendar listings (agenda
+ * list on phones). With `events` it shows those instead of fetching each month. */
 export function EventCalendar({
   initialMonth,
   events: providedEvents,
@@ -70,7 +70,7 @@ export function EventCalendar({
     const to = new Date(month.getFullYear(), month.getMonth() + 1, 1);
     void fetchEventCalendar({ from: month, to }).then((result) => {
       if (!cancelled) {
-        setEvents(result.data);
+        setEvents(result.data.filter((event) => !isCityCalendarEvent(event)));
       }
     });
     return () => {

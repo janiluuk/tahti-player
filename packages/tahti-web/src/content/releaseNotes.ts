@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.651',
+    version: '0.0.652',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'City calendar listings stay out of the Feed calendar and the previous and next events on an event page too, so every events view starts with music unless you turn on Show city events.',
           'On a wide screen, Listen shows New tracks and New DJ sets side by side, so you see the newest music of both kinds at once, and the DJ sets list now says Show more sets.',
           'Tahti is much lighter on your computer: the animated visuals on Listen, Radio and channel pages rest on a still frame while nothing is playing, use the battery-friendly graphics chip, and show a calm still picture on machines without graphics acceleration, so fans stay quiet and laptops stay cool.',
           'On a collection or playlist page, the Play button turns into Pause while that collection is playing, and pressing Play again carries on where you left off instead of starting over.',
@@ -164,6 +165,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Mastering fits on one page: your track’s waveform and the Master button stay at the top, the reference track and the comparison sit in tabs, and Compare opens by itself when the master is ready, showing the original and the master as two waveforms so you can see how much louder and fuller it got.',
           'Track audit colours every number green, amber or red against its target, so you see at a glance what is fine and what needs work, and it warns you clearly when a track clips a lot instead of burying it in the list.',
           'Your listener map in Stats → Audience now counts people who listen in the web player, not only downloads, so it shows where your listeners really are.',
           'Artists and board members can turn on their own username@tahti.live address in Studio → Fans → Mail, then read, reply and write mail right there, with no separate mail app or password.',
@@ -240,6 +242,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'If the desktop app misbehaves, Settings → Integrations → Copy diagnostics puts the app version, your system and the startup log on your clipboard, so a bug report has what we need without digging through files.',
           'In the desktop app, a track’s analysis waveform is now the same one used across Tahti, and clicking it plays the track from that point, with the beatgrid and hot cues still drawn on top.',
         ],
       },
