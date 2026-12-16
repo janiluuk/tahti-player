@@ -21,6 +21,7 @@ import type { AuthUser } from '../api/types';
 import { markInteractiveSignIn } from '../lib/firstRunLanding';
 import { moveTrackFavoritesToLikesWithToast } from '../lib/moveTrackFavoritesToLikes';
 import { clearSnapshots } from '../lib/useSnapshotFetch';
+import { useThemeStore } from '../plugins/themes/store';
 import { useLanguageStore } from './languageStore';
 import { rehydrateLibraryForUser, useLibraryStore } from './libraryStore';
 import { useSoundLikesStore } from './soundLikesStore';
@@ -133,6 +134,9 @@ function stopProfileRetry() {
 }
 
 async function afterUserChange(user: AuthUser | null) {
+  useThemeStore
+    .getState()
+    .colorModeForSession(user ? 'signed-in' : 'anonymous');
   clearSnapshots();
   await rehydrateLibraryForUser(user?.id ?? null);
   if (useSoundLikesStore.getState().loadedFor !== (user?.id ?? null)) {

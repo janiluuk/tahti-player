@@ -80,6 +80,8 @@ const DEFAULT_THEME_ID = GRUVBOX_THEME_ID;
 
 export type ColorMode = 'system' | 'light' | 'dark';
 
+export type ThemeSession = 'anonymous' | 'signed-in';
+
 export function systemPrefersDark(): boolean {
   try {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -245,12 +247,19 @@ type ThemeState = {
   /** User's chosen appearance preference. 'system' follows the operating
    * system's color scheme and its changes. */
   colorMode: ColorMode;
+  /** Whose light/dark choice is active: anonymous browsing starts on
+   * `system`, and a choice made while signed in stays with signed-in use. */
+  session: ThemeSession | null;
+  savedColorModes: Partial<Record<ThemeSession, ColorMode>>;
   hydrated: boolean;
   init: () => void;
   tickSystemMode: () => void;
   setTheme: (id: string) => void;
   setDark: (dark: boolean) => void;
   setColorMode: (mode: ColorMode) => void;
+  /** Swaps in the light/dark choice kept for `session` when signing in or
+   * out; anonymous browsing follows the system until it picks a mode. */
+  colorModeForSession: (session: ThemeSession) => void;
   /** Parses and applies a theme JSON matching @tahti-player/themes'
    * AdvancedThemeSchema, persisting it under a generated id. */
   importCustomTheme: (
@@ -303,6 +312,8 @@ export const useThemeStore = create<ThemeState>()(
       themeId: DEFAULT_THEME_ID,
       dark: false,
       colorMode: 'system',
+      session: null,
+      savedColorModes: {},
       hydrated: false,
 
       init: () => {
@@ -336,6 +347,28 @@ export const useThemeStore = create<ThemeState>()(
         applyThemeToDocument(themeId, dark, customThemes);
         set({ colorMode: mode, dark });
         syncSystemModeListener(mode, get().tickSystemMode);
+      },
+
+      colorModeForSession: (session) => {
+        const state = get();
+        if (state.session === session) {
+          return;
+        }
+        const savedColorModes =
+          state.session === null
+            ? session === 'anonymous'
+              ? { 'signed-in': state.colorMode }
+              : {}
+            : { ...state.savedColorModes, [state.session]: state.colorMode };
+        const next =
+          state.session === null && session === 'signed-in'
+            ? state.colorMode
+            : (savedColorModes[session] ??
+              (session === 'anonymous' ? 'system' : state.colorMode));
+        set({ session, savedColorModes });
+        if (next !== state.colorMode) {
+          state.setColorMode(next);
+        }
       },
 
       setDark: (dark) => {
@@ -418,6 +451,8 @@ export const useThemeStore = create<ThemeState>()(
         themeId: s.themeId,
         dark: s.dark,
         colorMode: s.colorMode,
+        session: s.session,
+        savedColorModes: s.savedColorModes,
         customThemes: persistableCustomThemes(s.customThemes),
       }),
       onRehydrateStorage: () => (state) => {
@@ -464,6 +499,8 @@ export const useThemeStore = create<ThemeState>()(
           customThemes,
           themeId: resolveThemeId(themeId, customThemes),
           colorMode,
+          session: p.session ?? null,
+          savedColorModes: p.savedColorModes ?? {},
           dark: resolveDarkForMode(colorMode),
         };
       },

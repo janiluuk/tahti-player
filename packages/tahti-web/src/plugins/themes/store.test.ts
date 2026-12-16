@@ -196,3 +196,67 @@ describe('system color mode', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('light and dark per session', () => {
+  async function freshStore() {
+    const { useThemeStore } = await import('./store');
+    useThemeStore.setState({
+      colorMode: 'system',
+      session: null,
+      savedColorModes: {},
+    });
+    return useThemeStore;
+  }
+
+  it('signing out goes back to the system setting and signing in restores the choice', async () => {
+    const store = await freshStore();
+    store.getState().colorModeForSession('signed-in');
+    store.getState().setColorMode('light');
+    store.getState().colorModeForSession('anonymous');
+    expect(store.getState().colorMode).toBe('system');
+    store.getState().colorModeForSession('signed-in');
+    expect(store.getState().colorMode).toBe('light');
+  });
+
+  it('keeps a choice made while signed out for the next anonymous visit', async () => {
+    const store = await freshStore();
+    store.getState().colorModeForSession('anonymous');
+    store.getState().setColorMode('dark');
+    store.getState().colorModeForSession('signed-in');
+    store.getState().setColorMode('light');
+    store.getState().colorModeForSession('anonymous');
+    expect(store.getState().colorMode).toBe('dark');
+  });
+
+  it('moves an older fixed mode to signed-in use and starts anonymous on the system', async () => {
+    const store = await freshStore();
+    store.setState({ colorMode: 'light' });
+    store.getState().colorModeForSession('anonymous');
+    expect(store.getState().colorMode).toBe('system');
+    store.getState().colorModeForSession('signed-in');
+    expect(store.getState().colorMode).toBe('light');
+  });
+
+  it('keeps a signed-in session on its current mode the first time', async () => {
+    const store = await freshStore();
+    store.setState({ colorMode: 'dark' });
+    store.getState().colorModeForSession('signed-in');
+    store.getState().colorModeForSession('signed-in');
+    expect(store.getState().colorMode).toBe('dark');
+  });
+
+  it('remembers both choices across a reload', async () => {
+    const store = await freshStore();
+    store.getState().colorModeForSession('signed-in');
+    store.getState().setColorMode('dark');
+    store.getState().colorModeForSession('anonymous');
+    const saved = JSON.parse(localStorage.getItem('tahti-web-theme') ?? '{}');
+    expect(saved.state.session).toBe('anonymous');
+    expect(saved.state.colorMode).toBe('system');
+    expect(saved.state.savedColorModes).toEqual({ 'signed-in': 'dark' });
+    await store.persist.rehydrate();
+    expect(store.getState().session).toBe('anonymous');
+    store.getState().colorModeForSession('signed-in');
+    expect(store.getState().colorMode).toBe('dark');
+  });
+});
