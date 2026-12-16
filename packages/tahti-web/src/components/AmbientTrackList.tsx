@@ -189,12 +189,14 @@ export function AmbientTrackList({
             </h2>
           ) : null}
           {/* Under a heading the search wraps to its own row on phones and
-            sits between the heading and sort/size from `sm` up. */}
+            sits, short and set apart, between the heading and sort/size
+            from `sm` up. */}
           {toolbarStart ? (
             <div
               className={cn(
                 'min-w-0 flex-1',
-                heading && 'order-last basis-full sm:order-none sm:basis-0',
+                heading &&
+                  'order-last basis-full sm:order-none sm:ms-6 sm:max-w-60 sm:basis-0',
               )}
             >
               {toolbarStart}
