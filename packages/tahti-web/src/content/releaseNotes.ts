@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.656',
+    version: '0.0.657',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Playing music keeps your computer cooler: the visuals on Listen, Radio, channel and track pages skip their soft glow, which took about a third of the graphics work. The full-screen player keeps it.',
           'Switching visualizers on Listen and Radio is smoother: the old scene fades out over the new one instead of a blank moment, and the switch no longer builds a second 3D scene just for the fade.',
           'The player bar stays put when you move between the events list and event pages, instead of flickering as the page changes.',
           'On Listen, the filter boxes for New tracks and New DJ sets are shorter and sit apart from the section titles, so the top of each list feels less crowded.',
@@ -203,6 +204,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Settings → Themes has Animated visuals: keep the moving visuals to while music plays (the default, and they also rest on a laptop low on battery), let them move all the time, or turn them off for a still picture. The full-screen player is not affected.',
           'Signed out, Tahti follows your device’s light or dark setting, even if you picked a fixed mode while signed in, and signing back in brings your choice back.',
           'Signing up with Google or Facebook keeps the language you were using too, so the account starts in Finnish when you signed up in Finnish.',
           'Co-op meeting invitations arrive in your language, with the time written out in Helsinki time and the kind of meeting in plain words instead of a code.',

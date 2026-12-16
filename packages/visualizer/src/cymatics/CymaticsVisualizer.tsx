@@ -415,6 +415,7 @@ const CymaticsVisualizerImpl: React.FC<CymaticsVisualizerProps> = ({
     const composer = new EffectComposer(renderer);
     composer.addPass(renderPass);
     composer.addPass(bloomPass);
+    bloomPass.enabled = !lowPower;
 
     const budget = createFrameBudget({
       still: () => stillRef.current,

@@ -1342,5 +1342,13 @@
     "copy": "Copy diagnostics",
     "copied": "Diagnostics copied",
     "copyFailed": "Could not copy the diagnostics"
+  },
+  "animatedVisuals": {
+    "label": "Animated visuals",
+    "helpLabel": "About animated visuals",
+    "description": "The moving visuals on Listen, Radio, channel, artist and track pages. While music plays is lightest on your computer, and on a laptop running low on battery they also stay still. The full-screen player always moves.",
+    "playing": "While music plays",
+    "always": "Always",
+    "off": "Off: a still picture"
   }
 }

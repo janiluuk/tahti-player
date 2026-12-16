@@ -49,6 +49,14 @@ export function toFullPlayerTitleTransition(
   );
 }
 
+export const ANIMATED_VISUALS = ['playing', 'always', 'off'] as const;
+
+export type AnimatedVisuals = (typeof ANIMATED_VISUALS)[number];
+
+export function toAnimatedVisuals(value: unknown): AnimatedVisuals {
+  return ANIMATED_VISUALS.find((item) => item === value) ?? 'playing';
+}
+
 type PlaybackPrefsState = {
   /** Seconds moved by seek forward/backward (Shift+Arrow, OS media keys). */
   skipSeconds: number;
@@ -70,6 +78,8 @@ type PlaybackPrefsState = {
    * crossfading off. Skips blend for at most 1.5 s. */
   crossfadeSeconds: number;
   setCrossfadeSeconds: (value: number) => void;
+  animatedVisuals: AnimatedVisuals;
+  setAnimatedVisuals: (value: AnimatedVisuals) => void;
 };
 
 export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
@@ -89,6 +99,9 @@ export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
       crossfadeSeconds: DEFAULT_CROSSFADE_SECONDS,
       setCrossfadeSeconds: (value) =>
         set({ crossfadeSeconds: clampCrossfadeSeconds(value) }),
+      animatedVisuals: 'playing',
+      setAnimatedVisuals: (value) =>
+        set({ animatedVisuals: toAnimatedVisuals(value) }),
     }),
     {
       name: 'tahti-playback-prefs',
@@ -103,6 +116,7 @@ export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
           crossfadeSeconds: clampCrossfadeSeconds(
             saved.crossfadeSeconds ?? DEFAULT_CROSSFADE_SECONDS,
           ),
+          animatedVisuals: toAnimatedVisuals(saved.animatedVisuals),
         };
       },
     },

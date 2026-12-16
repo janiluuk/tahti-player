@@ -55,7 +55,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [runtime-cpu-gpu-load.md](runtime-cpu-gpu-load.md) | Visualizers hold still while idle + low-power mode shipped (idle GPU 1240 % → 1.5 %); idle loops request no frames on every audited route (2026-12-16); left: bloom design call, power setting (idle-frames e2e guard in CI) |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |

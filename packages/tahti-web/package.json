@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/tahti-web",
-  "version": "0.0.656",
+  "version": "0.0.657",
   "private": true,
   "type": "module",
   "description": "Tahti listening, artist, and governance web client",
