@@ -212,7 +212,7 @@ export function WidgetCard({
           </ButtonLink>
         </div>
       ) : events.length > 0 ? (
-        <UpcomingEventsStrip events={events.slice(0, MAX_ROWS)} />
+        <UpcomingEventsStrip events={events} maxEvents={MAX_ROWS} />
       ) : releases.length > 0 ? (
         <div className={STRIPED_LIST} data-testid="latest-releases">
           {releases.slice(0, MAX_ROWS).map((release) => (

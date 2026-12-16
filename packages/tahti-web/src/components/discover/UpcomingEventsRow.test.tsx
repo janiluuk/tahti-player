@@ -77,6 +77,53 @@ describe('UpcomingEventsStrip', () => {
     expect(router.state.location.pathname).toBe('/events/evt-1');
   });
 
+  it('switches to only the events on today', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2030, 4, 4, 12, 0));
+    try {
+      const tonight = event('evt-t', 'Tonight show', {
+        startAt: new Date(2030, 4, 4, 21, 0).toISOString(),
+      });
+      const nextWeek = event('evt-w', 'Next week show', {
+        startAt: new Date(2030, 4, 11, 21, 0).toISOString(),
+      });
+      await renderWithRouter(
+        withDefaultArtwork(
+          <UpcomingEventsStrip events={[nextWeek, tonight]} maxEvents={1} />,
+        ),
+        { paths: ['/events/$eventId', '/discover'] },
+      );
+
+      const carousel = () => screen.getByTestId('upcoming-events');
+      expect(within(carousel()).getByText('Next week show')).toBeVisible();
+
+      fireEvent.click(screen.getByRole('switch', { name: 'Today only' }));
+      expect(within(carousel()).getByText('Tonight show')).toBeVisible();
+      expect(screen.queryByText('Next week show')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('says so when nothing is on today', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2030, 4, 1, 12, 0));
+    try {
+      await renderWithRouter(
+        withDefaultArtwork(<UpcomingEventsStrip events={[withBanner]} />),
+        { paths: ['/events/$eventId', '/discover'] },
+      );
+      fireEvent.click(screen.getByRole('switch', { name: 'Today only' }));
+      expect(screen.getByText('Nothing on today.')).toBeVisible();
+      expect(screen.queryByTestId('upcoming-events')).toBeNull();
+      expect(
+        screen.getByRole('link', { name: 'See all events' }),
+      ).toBeVisible();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('is the body of the upcoming-events Discover widget', async () => {
     await renderWithRouter(
       withDefaultArtwork(

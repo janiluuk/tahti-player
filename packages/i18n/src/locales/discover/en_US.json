@@ -81,7 +81,9 @@
     "loadFailed": "Could not load events",
     "emptyTitle": "No upcoming events",
     "emptyDescription": "Nothing is on the calendar yet. Post the first one.",
-    "seeAll": "See all events"
+    "seeAll": "See all events",
+    "todayOnly": "Today only",
+    "nothingToday": "Nothing on today."
   },
   "discoverEventsFilters": {
     "range": "Date range",
