@@ -13,7 +13,6 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 
 - [ ] `MINIO_PUBLIC_COLLECTION_COVERS=1` + `migrate:public-collection-covers --apply` (also makes DJ-set covers stop expiring in cached pages, OG images and RSS).
 - [ ] `EVENT_RETENTION_APPLY=1` after a dry run shows sane counts.
-- [ ] vimage7 transcode worker runs month-old code (image built 2026-11-19, not a git checkout): it takes media-lane jobs despite `--queues=transcode` and never registers in Admin → Workers, so `tahti-temp-transcode` on vimage is still the only registered transcode worker. Redeploy with `REMOTE_HOST=vimage7 scripts/deploy_worker_remote.sh` from a clean tahti-org main (needs the owner's go-ahead; it rsyncs with --delete and rebuilds the images), check that `vimage7-transcode` shows online, then remove `tahti-temp-transcode` on vimage.
 
 ## Secrets and sign-in
 
