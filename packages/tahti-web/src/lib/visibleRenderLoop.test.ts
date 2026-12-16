@@ -130,6 +130,42 @@ describe('startVisibleRenderLoop', () => {
     expect(render.mock.calls.map(([now]) => now)).toEqual([0, 40, 80, 120]);
   });
 
+  it('stops requesting frames once render reports idle until woken', () => {
+    let idle = true;
+    const render = vi.fn(() => (idle ? ('idle' as const) : undefined));
+    const loop = startVisibleRenderLoop(element(), {
+      onResize: vi.fn(),
+      render,
+    });
+    runFrame(0);
+    expect(frames.size).toBe(0);
+    runFrame(20);
+    expect(render).toHaveBeenCalledTimes(1);
+
+    idle = false;
+    loop.wake();
+    runFrame(40);
+    runFrame(60);
+    expect(render.mock.calls.map(([now]) => now)).toEqual([0, 40, 60]);
+    expect(frames.size).toBe(1);
+    loop();
+  });
+
+  it('wakes from idle when the element is resized', () => {
+    const render = vi.fn(() => 'idle' as const);
+    const loop = startVisibleRenderLoop(element(), {
+      onResize: vi.fn(),
+      render,
+    });
+    runFrame(0);
+    expect(frames.size).toBe(0);
+    resizeTo(640, 360);
+    runFrame(20);
+    expect(render).toHaveBeenCalledTimes(2);
+    expect(frames.size).toBe(0);
+    loop();
+  });
+
   it('does not start for an element without a size', () => {
     startVisibleRenderLoop(element(0, 0), {
       onResize: vi.fn(),
