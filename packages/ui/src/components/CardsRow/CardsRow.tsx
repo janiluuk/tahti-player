@@ -262,6 +262,19 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
               {badge}
             </Badge>
           )}
+          {allowListToggle && !wrap ? (
+            <div
+              className="hidden shrink-0 items-center sm:flex"
+              data-testid="cards-row-zoom"
+            >
+              <CardsRowSizeControl
+                size={size}
+                onSizeChange={setSize}
+                label={uiLabels.itemSize}
+                stepLabels={uiLabels.itemSizeSteps}
+              />
+            </div>
+          ) : null}
         </div>
         <div
           data-testid="cards-row-controls"
@@ -334,19 +347,6 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
                   <ChevronRight size={16} />
                 </Button>
               </Tooltip>
-            </div>
-          ) : null}
-          {allowListToggle && !wrap ? (
-            <div
-              className="hidden shrink-0 items-center sm:flex"
-              data-testid="cards-row-zoom"
-            >
-              <CardsRowSizeControl
-                size={size}
-                onSizeChange={setSize}
-                label={uiLabels.itemSize}
-                stepLabels={uiLabels.itemSizeSteps}
-              />
             </div>
           ) : null}
         </div>
