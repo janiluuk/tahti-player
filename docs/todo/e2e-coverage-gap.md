@@ -1,6 +1,6 @@
 # E2E coverage gap: features × roles
 
-**Status:** open
+**Status:** blocked
 
 Mapped 2026-11-02 from the 26 specs in `packages/tahti-web/e2e/` against the
 user manual (`packages/docs/user-manual/`) and the Studio / Admin / Library
@@ -27,7 +27,7 @@ renders (route health) · ❌ nothing.
 
 ## Matrix
 
-Re-checked 2026-12-02 against the specs.
+Re-checked 2026-12-02 against the specs; Queue (anonymous, `use-cases-anonymous-queue-journey`) and Co-op governance (admin, `use-cases-coverage-gap-2`, `use-cases-admin-coop`, `use-cases-admin-3`) re-checked 2026-12-16.
 
 | Feature | Anonymous | Listener | Artist | Admin |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Re-checked 2026-12-02 against the specs.
 | Discover, search, tags | ✅ (search opens a track; next events and Upcoming events open an event) | ✅ (Artists genre filter opens the artist, Venues on a phone) | ✅ (widget order sticks) | — |
 | Channel and artist pages, follow | ✅ (artist subdomain chrome) | ✅ (follow, channel comment) | ✅ (designer parity) | — |
 | Player: play, pause, seek, fullscreen | ✅ (play, pause) | ✅ (seek, full screen skip / pause / minimize) | ✅ (minimize, queue) | — |
-| Queue | ❌ | ✅ | ✅ | — |
+| Queue | ✅ (queues without playing, opens Show queue) | ✅ | ✅ | — |
 | Favorites | — | ✅ | ✅ (like a listed track) | — |
 | Playlists (own, collaborative add / undo) | — | ✅ (create from a track, collaborative add / undo; Library → Playlists tab at 1440/390) | ✅ (rename, remove a track, save) | — |
 | Library History / Following | — | ✅ | ✅ (played track in Listening history, filter, Clear all; follow, Following list, unfollow) | — |
@@ -52,7 +52,7 @@ Re-checked 2026-12-02 against the specs.
 | Notifications, account menu dots | — | ✅ (unread announced, named quick view) | ✅ (filter, mark read) | ✅ (mark read) |
 | Settings (account, playback, appearance) | — | ✅ (playback switch, theme) | ✅ (Artist role and city, language to Finnish and back) | — |
 | Add-ons (Listen widgets, themes, visualizers) | — | ✅ (Radio Browser on / off, Spotify artist widget) | ✅ (Radio Browser on / off, Pro Editor plugin chain) | — |
-| Membership and Co-op governance | ✅ (prompted to log in, history) | ✅ (correction request to the board) | ✅ (vote, discuss, draft motion) | ◐ |
+| Membership and Co-op governance | ✅ (prompted to log in, history) | ✅ (correction request to the board) | ✅ (vote, discuss, draft motion) | ✅ (governance hub cards, AGM, board term, grants) |
 | Studio Home, stream manager | — | gate ✅ | ✅ | — |
 | Uploads, tracks, track editor, mastering | — | gate ✅ | ✅ (refuses a PDF named .mp3) | — |
 | Releases, distribution, smart links | — | — | ✅ (create, publish draft, smart link) | — |
