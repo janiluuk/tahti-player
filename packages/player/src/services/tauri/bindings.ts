@@ -417,6 +417,9 @@ export const commands = {
 	discordClearActivity: () => typedError<boolean, string>(__TAURI_INVOKE("discord_clear_activity")),
 	bridgeRespond: (response: BridgeResponse) => typedError<null, string>(__TAURI_INVOKE("bridge_respond", { response })),
 	bridgeNotify: (notification: BridgeNotification) => typedError<null, string>(__TAURI_INVOKE("bridge_notify", { notification })),
+	traySetState: (update: TrayStateUpdate) => typedError<null, string>(__TAURI_INVOKE("tray_set_state", { update })),
+	traySetCloseToTray: (enabled: boolean) => __TAURI_INVOKE<void>("tray_set_close_to_tray", { enabled }),
+	trayAvailable: () => __TAURI_INVOKE<boolean>("tray_available"),
 };
 
 /* Types */
@@ -1403,6 +1406,22 @@ export type TrackPresence = {
 export type TrackSort = {
 	column: SortColumn,
 	descending: boolean,
+};
+
+export type TrayLabels = {
+	show: string,
+	play: string,
+	pause: string,
+	previous: string,
+	next: string,
+	quit: string,
+};
+
+export type TrayStateUpdate = {
+	playing: boolean,
+	hasTrack: boolean,
+	tooltip: string | null,
+	labels: TrayLabels,
 };
 
 export type UnresolvedEntry = {

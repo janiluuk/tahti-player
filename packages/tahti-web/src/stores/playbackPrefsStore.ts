@@ -80,6 +80,8 @@ type PlaybackPrefsState = {
   setCrossfadeSeconds: (value: number) => void;
   animatedVisuals: AnimatedVisuals;
   setAnimatedVisuals: (value: AnimatedVisuals) => void;
+  closeToTray: boolean;
+  setCloseToTray: (value: boolean) => void;
 };
 
 export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
@@ -99,6 +101,8 @@ export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
       crossfadeSeconds: DEFAULT_CROSSFADE_SECONDS,
       setCrossfadeSeconds: (value) =>
         set({ crossfadeSeconds: clampCrossfadeSeconds(value) }),
+      closeToTray: true,
+      setCloseToTray: (closeToTray) => set({ closeToTray }),
       animatedVisuals: 'playing',
       setAnimatedVisuals: (value) =>
         set({ animatedVisuals: toAnimatedVisuals(value) }),

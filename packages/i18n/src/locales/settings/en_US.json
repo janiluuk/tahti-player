@@ -1350,5 +1350,17 @@
     "playing": "While music plays",
     "always": "Always",
     "off": "Off: a still picture"
+  },
+  "tray": {
+    "show": "Show Tahti",
+    "play": "Play",
+    "pause": "Pause",
+    "previous": "Previous",
+    "next": "Next",
+    "quit": "Quit Tahti"
+  },
+  "trayRow": {
+    "label": "Keep playing in the tray",
+    "description": "Closing the window hides Tahti in the system tray and the music keeps playing. Play, pause and skip from the tray icon's menu, and quit from there too."
   }
 }

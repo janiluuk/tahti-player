@@ -2,6 +2,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { SectionShell } from '@tahti-player/ui';
 
 import { DesktopDiagnosticsRow } from '../../../components/DesktopDiagnosticsRow';
+import { DesktopTrayRow } from '../../../components/DesktopTrayRow';
 import { DesktopUpdatesRow } from '../../../components/DesktopUpdatesRow';
 import { DiscordIntegrationRow } from '../../../components/DiscordIntegrationRow';
 import { JamIntegrationRow } from '../../../components/JamIntegrationRow';
@@ -12,6 +13,7 @@ import { getNativeDiscord } from '../../../lib/discord/presence';
 import { getNativeJam } from '../../../lib/jam/desktop';
 import { getNativeMcp } from '../../../lib/mcp/desktop';
 import { getNativeMpd } from '../../../lib/mpd/desktop';
+import { getNativeTray } from '../../../lib/tray/desktop';
 import { getNativeUpdater } from '../../../lib/updates/desktopUpdates';
 import { LastFmIntegrationRow } from '../../../plugins/scrobble/LastFmIntegrationRow';
 import { ListenBrainzIntegrationRow } from '../../../plugins/scrobble/ListenBrainzIntegrationRow';
@@ -24,8 +26,10 @@ export function IntegrationsPanel() {
   const nativeJam = getNativeJam() !== null;
   const nativeUpdater = getNativeUpdater() !== null;
   const nativeDiagnostics = getNativeDiagnostics() !== null;
+  const nativeTray = getNativeTray() !== null;
   const hasDesktopIntegrations =
     nativeUpdater ||
+    nativeTray ||
     nativeJam ||
     nativeMcp ||
     nativeMpd ||
@@ -50,6 +54,7 @@ export function IntegrationsPanel() {
         >
           <div className="flex flex-col gap-6">
             {nativeUpdater ? <DesktopUpdatesRow /> : null}
+            {nativeTray ? <DesktopTrayRow /> : null}
             {nativeJam ? <JamIntegrationRow /> : null}
             {nativeMcp ? <McpIntegrationRow /> : null}
             {nativeMpd ? <MpdIntegrationRow /> : null}

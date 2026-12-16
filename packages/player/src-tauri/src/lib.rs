@@ -15,6 +15,7 @@ mod setup;
 pub mod soulseek;
 pub mod soulseek_protocol;
 pub mod soulseek_session;
+pub mod tray;
 pub mod ytdlp;
 pub mod ytdlp_setup;
 
@@ -185,7 +186,10 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         discord::discord_set_activity,
         discord::discord_clear_activity,
         bridge::bridge_respond,
-        bridge::bridge_notify
+        bridge::bridge_notify,
+        tray::tray_set_state,
+        tray::tray_set_close_to_tray,
+        tray::tray_available
     ])
 }
 
@@ -237,6 +241,7 @@ pub fn run() {
 
     builder
         .invoke_handler(specta_builder.invoke_handler())
+        .on_window_event(tray::on_window_event)
         .setup(|app| {
             logging::mark_startup_complete();
             bridge::init_bridge(app.handle().clone());
@@ -244,6 +249,8 @@ pub fn run() {
             mpd::init_mpd(app.handle().clone());
             http_api::init_http_api(app.handle().clone());
             discord::init_discord(app.handle().clone());
+            #[cfg(desktop)]
+            tray::init_tray(app.handle());
             let library_app = app.handle().clone();
             tauri::async_runtime::spawn(async move {
                 local_library::watcher::restart(&library_app).await;
@@ -254,6 +261,14 @@ pub fn run() {
 
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application")
+        .run(|app, event| {
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = event {
+                tray::show_main_window(app);
+            }
+            #[cfg(not(target_os = "macos"))]
+            let _ = (app, event);
+        });
 }
