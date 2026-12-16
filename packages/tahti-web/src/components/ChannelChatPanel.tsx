@@ -25,8 +25,10 @@ import { useAuthStore } from '../stores/authStore';
 import { ChatAvatar } from './ChatAvatar';
 import { ChatDailyListeners } from './ChatDailyListeners';
 import { ChatListeningNow } from './ChatListeningNow';
+import { ChatMemberList } from './ChatMemberList';
 import { ChatNotice } from './ChatNotice';
 import { ChatReactionBar } from './ChatReactionBar';
+import { ChatRoomTabs } from './ChatRoomTabs';
 import { FanChatRoom } from './FanChatRoom';
 import { PageEmpty } from './PageStates';
 
@@ -573,9 +575,12 @@ export function ChannelChatPanel({
     >
       <div className="border-border flex items-center justify-between gap-2 border-b px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <div className="font-display text-sm font-bold">
-            {t('channelChatPanel.chat')}
-          </div>
+          <ChatRoomTabs
+            inFanRoom={inFanRoom}
+            canJoinFanChat={canJoinFanChat}
+            onPublicRoom={() => setInFanRoom(false)}
+            onFanRoom={() => setInFanRoom(true)}
+          />
           <ChatDailyListeners slug={slug} />
           {channelRole && (
             <ButtonLink
@@ -586,15 +591,6 @@ export function ChannelChatPanel({
             >
               {t('channelChatPanel.moderate')}
             </ButtonLink>
-          )}
-          {canJoinFanChat && (
-            <Button
-              size="xs"
-              variant="ghost"
-              onClick={() => setInFanRoom(true)}
-            >
-              {t('channelChatPanel.fanRoom')}
-            </Button>
           )}
         </div>
         {liveDisplay && (
@@ -626,40 +622,43 @@ export function ChannelChatPanel({
         )
       )}
 
-      <div
-        ref={scrollRef}
-        role="log"
-        tabIndex={0}
-        aria-live="polite"
-        aria-relevant="additions"
-        aria-label={t('channelChatPanel.chatMessages')}
-        className={`space-y-2 overflow-y-auto px-3 py-2 text-sm ${rail ? 'min-h-0 flex-1' : 'flex-1'}`}
-      >
-        {messages.length === 0 && (
-          <PageEmpty
-            title={t('empties.chatStillQuiet')}
-            description={t('empties.sayHiToStartTheChat')}
-          />
-        )}
-        {messages.map((m) => (
-          <div key={m.id} className="flex items-start gap-1.5 leading-snug">
-            <ChatAvatar handle={m.handle} />
-            <p className="min-w-0">
-              <span
-                className={
-                  m.channelRole === 'owner'
-                    ? 'text-primary-strong font-semibold'
-                    : m.supporter
-                      ? 'text-foreground font-semibold'
-                      : 'text-foreground-secondary font-medium'
-                }
-              >
-                {m.handle}
-              </span>
-              <span className="text-foreground"> {m.text}</span>
-            </p>
-          </div>
-        ))}
+      <div className="flex min-h-0 flex-1">
+        <div
+          ref={scrollRef}
+          role="log"
+          tabIndex={0}
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label={t('channelChatPanel.chatMessages')}
+          className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 py-2 text-sm"
+        >
+          {messages.length === 0 && (
+            <PageEmpty
+              title={t('empties.chatStillQuiet')}
+              description={t('empties.sayHiToStartTheChat')}
+            />
+          )}
+          {messages.map((m) => (
+            <div key={m.id} className="flex items-start gap-1.5 leading-snug">
+              <ChatAvatar handle={m.handle} />
+              <p className="min-w-0">
+                <span
+                  className={
+                    m.channelRole === 'owner'
+                      ? 'text-primary-strong font-semibold'
+                      : m.supporter
+                        ? 'text-foreground font-semibold'
+                        : 'text-foreground-secondary font-medium'
+                  }
+                >
+                  {m.handle}
+                </span>
+                <span className="text-foreground"> {m.text}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+        {!compact && <ChatMemberList slug={slug} />}
       </div>
 
       {!chatOff && (

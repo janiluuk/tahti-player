@@ -145,8 +145,10 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Channel/ChatAvatar` | `tahti-web/ChatAvatar.stories.tsx` |
 | `Tahti/Channel/ChatDailyListeners` | `tahti-web/ChatDailyListeners.stories.tsx` |
 | `Tahti/Channel/ChatListeningNow` | `tahti-web/ChatListeningNow.stories.tsx` |
+| `Tahti/Channel/ChatMemberList` | `tahti-web/ChatMemberList.stories.tsx` |
 | `Tahti/Channel/ChatNotice` | `tahti-web/ChatNotice.stories.tsx` |
 | `Tahti/Channel/ChatReactionBar` | `tahti-web/ChatReactionBar.stories.tsx` |
+| `Tahti/Channel/ChatRoomTabs` | `tahti-web/ChatRoomTabs.stories.tsx` |
 | `Tahti/Channel/ChatView` | `tahti-web/ChatView.stories.tsx` |
 | `Tahti/Widgets/ClientCapabilityNotice` | `tahti-web/ClientCapabilityNotice.stories.tsx` |
 | `Tahti/Studio/ClipEditorDialog` | `tahti-web/ClipEditorDialog.stories.tsx` |

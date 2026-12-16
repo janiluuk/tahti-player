@@ -48,6 +48,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         highlights: [
           'Tahti opens in a seasonal Christmas look in both light and dark modes with a subtle abstract winter background and a matching audio-reactive Christmas visualizer by default.',
           'Playing music keeps your computer cooler: the visuals on Listen, Radio, channel and track pages skip their soft glow, which took about a third of the graphics work. The full-screen player keeps it.',
+          'Channel chat shows who is in the room right now, with the artist and moderators listed first, so you can see who you are talking to.',
+          'Channel chat switches between the public room and the fan room from tabs at the top, and the Join button is a small icon, so the message area gets more room.',
+          'Desktop pages sit in softly rounded panels with a little space around them, so the ambient background shows through the page.',
           'Switching visualizers on Listen and Radio is smoother: the old scene fades out over the new one instead of a blank moment, and the switch no longer builds a second 3D scene just for the fade.',
           'The player bar stays put when you move between the events list and event pages, instead of flickering as the page changes.',
           'On Listen, the filter boxes for New tracks and New DJ sets are shorter and sit apart from the section titles, so the top of each list feels less crowded.',
