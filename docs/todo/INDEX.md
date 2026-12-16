@@ -84,6 +84,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | open    | [desktop-web-gap-map.md](desktop-web-gap-map.md) | Full desktop vs web gap map: web DJ/playlist/PWA parity, desktop deep-links/tray/shortcuts/signing/offline fallback, and unwired Rust backend modules (`history`, `ytdlp`, `stream_server`) |
+| partial | [track-format-conversion.md](track-format-conversion.md) | Convert tracks to a lower format: desktop (native) and web (browser encode); WAV to FLAC, MP3 320 or AAC |
 
 ## Collected leftovers (Next 100t)
 

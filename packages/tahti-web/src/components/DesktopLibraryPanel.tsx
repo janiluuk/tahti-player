@@ -29,6 +29,7 @@ import {
 import { libraryT } from '../lib/webT';
 import { DesktopLibraryContent } from './desktop-library/DesktopLibraryContent';
 import { DesktopLibraryDialogs } from './desktop-library/DesktopLibraryDialogs';
+import { DesktopTrackConvertDialog } from './desktop-library/DesktopTrackConvertDialog';
 import { ItunesImportDialog } from './desktop-library/ItunesImportDialog';
 import { ProviderSetImportDialog } from './desktop-library/ProviderSetImportDialog';
 import { SET_IMPORT_SOURCES } from './desktop-library/setImportSources';
@@ -89,6 +90,9 @@ export function DesktopLibraryPanel() {
   const [filterOptions, setFilterOptions] =
     useState<NativeFilterOptions | null>(null);
   const [inspected, setInspected] = useState<NativeLibraryTrack | null>(null);
+  const [convertTrack, setConvertTrack] = useState<NativeLibraryTrack | null>(
+    null,
+  );
   // Rows to preload and the scroll offset to return to, used once on mount.
   const restoreRef = useRef(rowsToRestore(initialView));
   const {
@@ -461,11 +465,19 @@ export function DesktopLibraryPanel() {
         onPlay={(track) => void playNative(track)}
         onQueue={(track) => void queueNative([track])}
         onReveal={(track) => void revealNative(track)}
+        onConvert={setConvertTrack}
         onRelink={(track) => void relinkNative(track)}
         onInspect={setInspected}
         onBatchDialog={(kind, ids) => setBatchDialog({ kind, ids })}
         onRemove={(ids, title) => setPendingRemoval({ ids, title })}
       />
+      {convertTrack ? (
+        <DesktopTrackConvertDialog
+          track={convertTrack}
+          onClose={() => setConvertTrack(null)}
+          onConverted={() => void refreshNative()}
+        />
+      ) : null}
       <DesktopLibraryDialogs
         library={nativeLibrary}
         selection={selection}

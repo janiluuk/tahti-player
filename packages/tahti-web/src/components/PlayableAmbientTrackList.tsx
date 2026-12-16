@@ -1,6 +1,19 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { DownloadIcon, PencilIcon, PlusIcon, TrashIcon } from 'lucide-react';
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
+import {
+  ArrowRightLeftIcon,
+  DownloadIcon,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+} from 'lucide-react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
@@ -43,6 +56,10 @@ import {
   PlayableTrackResolverContext,
 } from './PlayableTrackContextMenu';
 import { TrackSortButton } from './TrackSortButton';
+import {
+  WebTrackConvertDialog,
+  type WebConvertTarget,
+} from './WebTrackConvertDialog';
 
 // The table pulls @tanstack/table-core into whichever chunk imports it; lazy
 // here keeps it out of the app shell that Listen (the index route) lives in.
@@ -163,6 +180,10 @@ export function PlayableAmbientTrackList({
     soundId: string;
     title: string;
   } | null>(null);
+  const [convertTarget, setConvertTarget] = useState<WebConvertTarget | null>(
+    null,
+  );
+  const closeConvert = useCallback(() => setConvertTarget(null), []);
   const [contextMenu, setContextMenu] = useState<{
     item: TahtiPlayable;
     x: number;
@@ -368,6 +389,26 @@ export function PlayableAmbientTrackList({
                     : [],
                 )
                 .concat(
+                  meta?.downloadable && soundId && item.channelSlug
+                    ? [
+                        {
+                          id: 'convert',
+                          label: t('trackConvert.rowAction', {
+                            title: item.title,
+                          }),
+                          title: t('trackConvert.menu'),
+                          icon: <ArrowRightLeftIcon size={16} />,
+                          onClick: () =>
+                            setConvertTarget({
+                              channelSlug: item.channelSlug!,
+                              soundId,
+                              title: item.title,
+                            }),
+                        },
+                      ]
+                    : [],
+                )
+                .concat(
                   onEdit
                     ? [
                         {
@@ -522,6 +563,9 @@ export function PlayableAmbientTrackList({
             )}
           </Button>
         </div>
+      ) : null}
+      {convertTarget ? (
+        <WebTrackConvertDialog target={convertTarget} onClose={closeConvert} />
       ) : null}
       {playlistTarget ? (
         <AddToPlaylistPanel

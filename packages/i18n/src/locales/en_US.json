@@ -5420,6 +5420,32 @@
       "title": "Recently reposted",
       "byArtist": "by {{artist}}",
       "repostedBy": "Reposted by {{name}}"
+    },
+    "trackConvert": {
+      "menu": "Convert…",
+      "rowAction": "Convert {{title}}",
+      "title": "Convert {{title}}",
+      "sourceFormat": "Source: {{format}}",
+      "unknownFormat": "The file format could not be determined.",
+      "loading": "Preparing the source…",
+      "nothingLower": "This is already a lossy format, so there is nothing lower to convert to.",
+      "targets": {
+        "flac": "FLAC (lossless)",
+        "mp3": "MP3 320 kbps",
+        "aac": "AAC 256 kbps"
+      },
+      "converting": "Converting…",
+      "note": "The converted copy is saved as a new file. The original stays as it is.",
+      "saved": "Saved {{name}}",
+      "close": "Close",
+      "aacNeedsFfmpeg": "AAC needs ffmpeg installed on this computer.",
+      "errors": {
+        "channels": "This track has too many channels to convert.",
+        "aacUnavailable": "This browser cannot encode AAC. Try FLAC or MP3 instead.",
+        "decode": "This browser could not read the audio file.",
+        "download": "The source file could not be downloaded.",
+        "encoder": "The conversion failed."
+      }
     }
   },
   "studioEditor": {

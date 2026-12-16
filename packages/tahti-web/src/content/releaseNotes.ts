@@ -423,6 +423,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Lossless tracks can be converted to a smaller format in one step: WAV to FLAC, MP3 320 or AAC, and FLAC to MP3 320 or AAC. The desktop app saves the copy next to the original, and in the browser the conversion happens on your own device.',
           'Library waveforms no longer show a white line at the start of a track: the playhead appears only while you are into the song, in a colour opposite the cover, and the bars themselves are a bit more vivid.',
           'Smart playlists speak Finnish: rule fields, conditions and the one-line summary, and track counts in library tools use your language’s number format.',
           'Clicking a playlist’s cover in Library → Playlists opens the playlist, the same as clicking its name.',

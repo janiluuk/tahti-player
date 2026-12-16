@@ -5420,6 +5420,32 @@
       "title": "Uudelleenjulkaistut",
       "byArtist": "tekijä {{artist}}",
       "repostedBy": "Uudelleenjulkaisija {{name}}"
+    },
+    "trackConvert": {
+      "menu": "Muunna…",
+      "rowAction": "Muunna {{title}}",
+      "title": "Muunna {{title}}",
+      "sourceFormat": "Lähde: {{format}}",
+      "unknownFormat": "Tiedoston muotoa ei saatu selville.",
+      "loading": "Valmistellaan lähdettä…",
+      "nothingLower": "Tämä on jo häviöllinen muoto, joten sitä ei voi muuntaa alemmaksi.",
+      "targets": {
+        "flac": "FLAC (häviötön)",
+        "mp3": "MP3 320 kbps",
+        "aac": "AAC 256 kbps"
+      },
+      "converting": "Muunnetaan…",
+      "note": "Muunnettu kopio tallennetaan uutena tiedostona. Alkuperäinen pysyy ennallaan.",
+      "saved": "Tallennettu {{name}}",
+      "close": "Sulje",
+      "aacNeedsFfmpeg": "AAC vaatii ffmpegin asennettuna tälle tietokoneelle.",
+      "errors": {
+        "channels": "Raidalla on liian monta kanavaa muunnettavaksi.",
+        "aacUnavailable": "Tämä selain ei osaa koodata AAC-muotoa. Kokeile FLAC- tai MP3-muotoa.",
+        "decode": "Selain ei osannut lukea äänitiedostoa.",
+        "download": "Lähdetiedostoa ei voitu ladata.",
+        "encoder": "Muunnos epäonnistui."
+      }
     }
   },
   "studioEditor": {

@@ -12,6 +12,7 @@ pub mod artwork_backfill;
 pub mod backup;
 pub mod catalog;
 pub mod changes;
+pub mod convert;
 pub mod dj_cues;
 pub mod dj_import;
 mod dj_xml;
@@ -59,6 +60,9 @@ mod backup_tests;
 mod catalog_tests;
 #[cfg(test)]
 mod changes_tests;
+
+#[cfg(test)]
+mod convert_tests;
 #[cfg(test)]
 mod dj_import_tests;
 #[cfg(test)]

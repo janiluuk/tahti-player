@@ -82,6 +82,7 @@ type Props = {
   onPlay: (track: NativeLibraryTrack) => void;
   onQueue: (track: NativeLibraryTrack) => void;
   onReveal: (track: NativeLibraryTrack) => void;
+  onConvert: (track: NativeLibraryTrack) => void;
   onRelink: (track: NativeLibraryTrack) => void;
   onInspect: (track: NativeLibraryTrack) => void;
   onBatchDialog: (kind: TrackBatchDialog['kind'], ids: string[]) => void;
@@ -136,6 +137,7 @@ export function DesktopLibraryContent({
   onPlay,
   onQueue,
   onReveal,
+  onConvert,
   onRelink,
   onInspect,
   onBatchDialog,
@@ -365,6 +367,7 @@ export function DesktopLibraryContent({
               onPlay={onPlay}
               onQueue={onQueue}
               onReveal={onReveal}
+              onConvert={onConvert}
               onRelink={onRelink}
               onInspect={onInspect}
               onBatchDialog={onBatchDialog}

@@ -506,6 +506,12 @@ const baseNativeLibrary: TahtiNativeLibrary = {
   async reveal(id) {
     unwrapResult(await commands.libraryReveal(id));
   },
+  async convertCapabilities() {
+    return await commands.libraryConvertCapabilities();
+  },
+  async convertTrack(id, target) {
+    return unwrapResult(await commands.libraryConvertTrack(id, target));
+  },
   async listUnavailable() {
     return unwrapResult(await commands.libraryListUnavailable());
   },
