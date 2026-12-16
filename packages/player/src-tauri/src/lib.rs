@@ -3,7 +3,6 @@ pub mod bridge;
 pub mod commands;
 pub mod db;
 pub mod discord;
-pub mod history;
 pub mod http;
 pub mod http_api;
 pub mod local_library;
@@ -16,7 +15,6 @@ mod setup;
 pub mod soulseek;
 pub mod soulseek_protocol;
 pub mod soulseek_session;
-pub mod stream_server;
 pub mod ytdlp;
 pub mod ytdlp_setup;
 
@@ -179,23 +177,13 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         http_api::http_api_stop,
         mpd::mpd_start,
         mpd::mpd_stop,
-        stream_server::stream_server_port,
         ytdlp_setup::ytdlp_ensure_installed,
         discord::discord_connect,
         discord::discord_disconnect,
         discord::discord_set_activity,
         discord::discord_clear_activity,
         bridge::bridge_respond,
-        bridge::bridge_notify,
-        history::commands::history_record_event,
-        history::commands::history_fetch,
-        history::commands::history_delete_range,
-        history::commands::history_hourly_listening_time,
-        history::commands::history_daily_listening_time,
-        history::commands::history_first_play_at,
-        history::commands::history_top_artists,
-        history::commands::history_top_albums,
-        history::commands::history_top_tracks
+        bridge::bridge_notify
     ])
 }
 
@@ -253,9 +241,7 @@ pub fn run() {
             mcp::init_mcp(app.handle().clone());
             mpd::init_mpd(app.handle().clone());
             http_api::init_http_api(app.handle().clone());
-            stream_server::init_stream_server(app.handle().clone());
             discord::init_discord(app.handle().clone());
-            history::init_history(app.handle().clone());
             let library_app = app.handle().clone();
             tauri::async_runtime::spawn(async move {
                 local_library::watcher::restart(&library_app).await;
