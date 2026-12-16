@@ -81,7 +81,9 @@
     "loadFailed": "Tapahtumia ei voitu ladata",
     "emptyTitle": "Ei tulevia tapahtumia",
     "emptyDescription": "Kalenterissa ei ole vielä mitään. Lisää ensimmäinen.",
-    "seeAll": "Näytä kaikki tapahtumat"
+    "seeAll": "Näytä kaikki tapahtumat",
+    "todayOnly": "Vain tänään",
+    "nothingToday": "Tänään ei ole tapahtumia."
   },
   "discoverEventsFilters": {
     "range": "Aikaväli",
