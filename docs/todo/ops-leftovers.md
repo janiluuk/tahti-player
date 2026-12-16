@@ -25,7 +25,7 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each needs ser
 
 - [ ] Discord events: bot + `DISCORD_BOT_TOKEN` / `DISCORD_EVENT_GUILDS` / `DISCORD_EVENT_CHANNELS` / `DISCORD_SOURCE_TOKENS` in `stack.env`, then a live import.
 - [ ] Facebook events: `FACEBOOK_EVENT_PAGES` + `FACEBOOK_GRAPH_TOKEN` (a Page token from someone who manages the pages).
-- [ ] AI DJ: tahti-org#1235 and the request queue (tahti-org#1266) are on main. vimage cannot reach `192.168.2.101:8181` (checked 2026-12-15, TCP connect fails), so set `AI_DJ_LOCALAI_HOSTS` to a reachable LocalAI host or run `worker-transcode` with the AI DJ env on a LAN host that reaches it; then turn it on for tahti-radio with review and listen to the first approved clips.
+- [ ] AI DJ: tahti-org#1235 and the request queue (tahti-org#1266) are on main. No LocalAI answers anywhere on the LAN (checked 2026-12-16: `192.168.2.101` is offline, no ping; no `/v1/models` on 8080/8181/11434 on the server hosts; `.7:8181` is an unrelated CherryPy app). Power on the LocalAI host or start LocalAI on vimage7 (GPU), then set `AI_DJ_LOCALAI_HOSTS`; then turn it on for tahti-radio with review and listen to the first approved clips.
 
 ## Yaniho / hearthis.at (needs the owner's go-ahead)
 
