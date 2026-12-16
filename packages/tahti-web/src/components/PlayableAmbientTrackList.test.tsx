@@ -128,6 +128,19 @@ describe('PlayableAmbientTrackList initialLimit', () => {
     expect(screen.queryByTestId('track-list-show-more')).toBeNull();
   });
 
+  it('counts DJ sets as sets on the Show more button', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList
+        items={items}
+        initialLimit={8}
+        itemNoun="sets"
+      />,
+    );
+    expect(
+      screen.getByRole('button', { name: 'Show 12 more sets' }),
+    ).toBeInTheDocument();
+  });
+
   it('shows no control when the list already fits', async () => {
     await renderWithRouter(
       <PlayableAmbientTrackList items={items} initialLimit={ROWS} />,
