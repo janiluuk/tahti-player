@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.654',
+    version: '0.0.655',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'The player bar stays put when you move between the events list and event pages, instead of flickering as the page changes.',
           'On Listen, the filter boxes for New tracks and New DJ sets are shorter and sit apart from the section titles, so the top of each list feels less crowded.',
           'City calendar listings stay out of the Feed calendar and the previous and next events on an event page too, so every events view starts with music unless you turn on Show city events.',
           'On a wide screen, Listen shows New tracks and New DJ sets side by side, so you see the newest music of both kinds at once, and the DJ sets list now says Show more sets.',
