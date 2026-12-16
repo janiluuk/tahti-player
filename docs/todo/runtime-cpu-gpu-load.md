@@ -42,11 +42,14 @@ Probe note: headless Chromium reports SwiftShader, so low-power surfaces show th
 
 Probe signed in on the mock app (renderer spoofed), 7 s per route: `/`, `/radio`, `/discover`, `/feed`, `/events`, `/library`, `/library/collections`, `/chat`, `/studio`, `/settings`, a channel, an artist profile, a track, a release and a station page. Only the artist profile, track and release pages requested frames while idle: 60 rAF/s from `startVisibleRenderLoop` behind `ThreeVisualizer`, which skipped drawing while held still but kept asking. `render` can now return `'idle'` to stop the loop, and the returned stop function has `wake`, which `ThreeVisualizer` calls when `still` turns false (a resize or coming back on screen wakes it too). After: all fifteen routes at 0 rAF/s idle; the track page animates while playing and drops back to 0 on pause. CSS: the only infinite animations left are the small live dots and below-the-fold image skeletons on a channel page (lazy images not yet loaded), none with blur.
 
+## Shipped: idle-frames guard (2026-12-16)
+
+`e2e/use-cases-idle-frames.spec.ts` runs in the mock e2e job (the `use-cases-*` glob). With WebGL spoofed to a hardware GPU it fails when Listen, Radio, Discover or Events (signed out), or an artist, track or release page (signed in), requests more than 2 animation frames a second while nothing plays, and names the loop that asked. Checked both ways: passes on this branch, fails on the code before the idle fixes (`/u/tahti {"lib/visibleRenderLoop.ts":60}`).
+
 ## Left
 
 1. [ ] **Playing cost (needs a design call):** measured 2026-12-16 on the mock app, radio playing, `CymaticsVisualizer` in low power (30 fps cap, 1158×438 canvas at DPR 1), GPU-process CPU under SwiftShader: master ~1075 %, bloom blur targets at half resolution ~1114 % (no gain: the blur mips are already small; the cost is the full-resolution blend and copy), bloom off ~762 % (−30 %), but the purple glow around the orb goes away. Options: drop bloom in low power (look change, needs the owner's OK), or replace it with a cheap additive sprite halo. Re-measure on a real GPU at DPR 1.5–2 before deciding, where the blur's fill rate matters more than under SwiftShader.
 2. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
-3. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
 
 ## Verify
 
