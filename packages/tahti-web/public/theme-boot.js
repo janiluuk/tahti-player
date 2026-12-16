@@ -48,7 +48,7 @@
     var root = document.documentElement;
     var style = document.getElementById('advanced-theme-boot');
     if (!themeId) {
-      themeId = 'custom:gruvbox';
+      themeId = 'custom:christmas';
     }
     if (themeId.indexOf('custom:') === 0) {
       var css = localStorage.getItem('tahti-theme-css');

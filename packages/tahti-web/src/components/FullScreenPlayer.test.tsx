@@ -215,7 +215,7 @@ describe('FullScreenPlayer visualizer menu', () => {
   it('keeps the visualizer a plain backdrop with no controls of its own', async () => {
     await open('playing');
     const backdrop = screen.getByTestId('channel-visualizer');
-    expect(backdrop.textContent).toBe('spectrum');
+    expect(backdrop.textContent).toBe('christmas');
     expect(backdrop.getAttribute('data-mode-buttons')).toBe('false');
   });
 
@@ -227,12 +227,13 @@ describe('FullScreenPlayer visualizer menu', () => {
 
     const menu = await screen.findByTestId('visualizer-mode-menu');
     expect(within(menu).getAllByTestId('visualizer-mode-preview')).toHaveLength(
-      12,
+      13,
     );
     const items = within(menu).getAllByRole('menuitemradio');
     expect(items.map((item) => item.textContent)).toEqual([
       'Off (cover glow)',
       'Water landscape',
+      'Christmas',
       'Oscilloscope',
       'Spectrum',
       'Radial',
@@ -248,7 +249,7 @@ describe('FullScreenPlayer visualizer menu', () => {
     ]);
     expect(
       within(menu)
-        .getByRole('menuitemradio', { name: 'Spectrum' })
+        .getByRole('menuitemradio', { name: 'Christmas' })
         .getAttribute('aria-checked'),
     ).toBe('true');
   });

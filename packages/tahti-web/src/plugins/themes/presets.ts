@@ -223,5 +223,85 @@ export const SPOTIFY_DARK_THEME: AdvancedTheme = {
   },
 };
 
+export const CHRISTMAS_THEME_ID = 'custom:christmas';
+
+const CHRISTMAS_VARS: Record<string, string> = {
+  background: 'oklch(0.97 0.012 95)',
+  'background-secondary': 'oklch(0.93 0.016 145)',
+  'background-input': 'oklch(0.97 0.012 95)',
+  foreground: 'oklch(0.24 0.028 155)',
+  'foreground-secondary': 'oklch(0.42 0.025 155)',
+  'foreground-input': 'oklch(0.24 0.028 155)',
+  primary: 'oklch(0.46 0.175 24)',
+  'primary-foreground': 'oklch(0.98 0.008 95)',
+  secondary: 'oklch(0.89 0.024 148)',
+  'secondary-foreground': 'oklch(0.24 0.032 155)',
+  border: 'oklch(0.42 0.045 155)',
+  'border-input': 'oklch(0.46 0.04 155)',
+  ring: 'oklch(0.46 0.175 24)',
+  'accent-green': 'oklch(0.5 0.125 150)',
+  'accent-yellow': 'oklch(0.62 0.145 80)',
+  'accent-purple': 'oklch(0.52 0.12 330)',
+  'accent-blue': 'oklch(0.5 0.095 235)',
+  'accent-orange': 'oklch(0.56 0.155 48)',
+  'accent-cyan': 'oklch(0.52 0.095 188)',
+  'accent-red': 'oklch(0.52 0.19 24)',
+  'discover-glow-primary': 'oklch(0.52 0.18 24)',
+  'discover-glow-secondary': 'oklch(0.5 0.125 150)',
+  'shadow-color': 'oklch(0.35 0.04 155)',
+  'shadow-x': '2px',
+  'shadow-y': '2px',
+  'shadow-blur': '0px',
+  'radius-sm': '2px',
+  'radius-md': '4px',
+  'radius-lg': '6px',
+  'border-width': '2px',
+};
+
+const CHRISTMAS_DARK: Record<string, string> = {
+  background: 'oklch(0.18 0.024 160)',
+  'background-secondary': 'oklch(0.24 0.028 158)',
+  'background-input': 'oklch(0.15 0.02 160)',
+  foreground: 'oklch(0.94 0.016 88)',
+  'foreground-secondary': 'oklch(0.76 0.024 145)',
+  'foreground-input': 'oklch(0.94 0.016 88)',
+  primary: 'oklch(0.8 0.145 80)',
+  'primary-foreground': 'oklch(0.16 0.025 160)',
+  secondary: 'oklch(0.31 0.045 156)',
+  'secondary-foreground': 'oklch(0.94 0.016 88)',
+  border: 'oklch(0.42 0.04 156)',
+  'border-input': 'oklch(0.48 0.042 156)',
+  ring: 'oklch(0.8 0.145 80)',
+  'accent-green': 'oklch(0.74 0.125 152)',
+  'accent-yellow': 'oklch(0.82 0.145 82)',
+  'accent-purple': 'oklch(0.75 0.115 335)',
+  'accent-blue': 'oklch(0.74 0.09 235)',
+  'accent-orange': 'oklch(0.78 0.15 58)',
+  'accent-cyan': 'oklch(0.76 0.095 190)',
+  'accent-red': 'oklch(0.72 0.165 24)',
+  'discover-glow-primary': 'oklch(0.8 0.145 80)',
+  'discover-glow-secondary': 'oklch(0.68 0.165 24)',
+  'shadow-x': '0px',
+  'shadow-y': '0px',
+  'shadow-color': 'oklch(0.1 0.015 160)',
+};
+
+export const CHRISTMAS_THEME: AdvancedTheme = {
+  version: 1,
+  name: 'Christmas',
+  author: 'Tahti',
+  description:
+    'Warm winter light and deep evergreen dark themes with holly crimson, candlelight gold, and a subtle abstract winter background.',
+  tags: ['seasonal', 'warm', 'christmas'],
+  palette: [
+    'oklch(0.97 0.012 95)',
+    'oklch(0.18 0.024 160)',
+    'oklch(0.46 0.175 24)',
+    'oklch(0.8 0.145 80)',
+  ] as [string, string, string, string],
+  vars: CHRISTMAS_VARS,
+  dark: CHRISTMAS_DARK,
+};
+
 export * from './presets-community-claude-to-neon';
 export * from './presets-community-nord-to-yorha';

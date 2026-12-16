@@ -15,9 +15,9 @@ import {
 } from './src/lib/buildPolicy';
 import { sandboxDocumentHtml } from './src/lib/disco-widget-sandbox';
 import {
-  GRUVBOX_THEME,
-  GRUVBOX_THEME_ID,
-} from './src/plugins/themes/presets-community-claude-to-neon';
+  CHRISTMAS_THEME,
+  CHRISTMAS_THEME_ID,
+} from './src/plugins/themes/presets';
 import { inlineThemeBoot } from './vite/themeBootInline';
 
 function defaultThemeBootStylePlugin(): Plugin {
@@ -28,9 +28,9 @@ function defaultThemeBootStylePlugin(): Plugin {
         tag: 'style',
         attrs: {
           id: 'advanced-theme-boot',
-          'data-theme-for': GRUVBOX_THEME_ID,
+          'data-theme-for': CHRISTMAS_THEME_ID,
         },
-        children: generateAdvancedThemeCSS(GRUVBOX_THEME),
+        children: generateAdvancedThemeCSS(CHRISTMAS_THEME),
         injectTo: 'head-prepend',
       },
     ],

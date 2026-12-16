@@ -89,7 +89,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
       wakeRef.current?.();
     }
   }, [still]);
-  const [modeState, setModeState] = useState<AdvancedMode>('spectrum');
+  const [modeState, setModeState] = useState<AdvancedMode>('christmas');
   const mode = modeProp ?? modeState;
   const setMode = (m: AdvancedMode) => {
     setModeState(m);
@@ -396,6 +396,138 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
           ctx2d.stroke();
         }
         ctx2d.lineCap = 'butt';
+      } else if (mode === 'christmas') {
+        readFreq(nowMs);
+        readTime(nowMs);
+        const t = nowMs / 1000;
+        const usableBins = Math.max(1, Math.floor(freqBuf.length * 0.6));
+        let bassSum = 0;
+        const bassBins = Math.max(1, Math.floor(usableBins * 0.14));
+        for (let i = 0; i < bassBins; i += 1) {
+          bassSum += freqBuf[i];
+        }
+        const bass = bassSum / (bassBins * 255);
+        let highSum = 0;
+        const highStart = Math.floor(usableBins * 0.55);
+        for (let i = highStart; i < usableBins; i += 1) {
+          highSum += freqBuf[i];
+        }
+        const highs = highSum / (Math.max(1, usableBins - highStart) * 255);
+
+        const bg = ctx2d.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#071712');
+        bg.addColorStop(0.55, '#0d261d');
+        bg.addColorStop(1, '#1c0c13');
+        ctx2d.fillStyle = bg;
+        ctx2d.fillRect(0, 0, w, h);
+
+        const glow = ctx2d.createRadialGradient(
+          w * 0.5,
+          h * 0.36,
+          Math.min(w, h) * 0.04,
+          w * 0.5,
+          h * 0.36,
+          Math.max(w, h) * (0.45 + bass * 0.22),
+        );
+        glow.addColorStop(0, `rgba(246, 200, 95, ${0.14 + bass * 0.18})`);
+        glow.addColorStop(0.45, `rgba(186, 42, 62, ${0.08 + bass * 0.1})`);
+        glow.addColorStop(1, 'rgba(7, 23, 18, 0)');
+        ctx2d.fillStyle = glow;
+        ctx2d.fillRect(0, 0, w, h);
+
+        const ribbons = [
+          {
+            color: 'rgba(246, 204, 108, 0.58)',
+            offset: 0.42,
+            amp: 0.11,
+            phase: 0,
+          },
+          {
+            color: 'rgba(210, 56, 74, 0.45)',
+            offset: 0.52,
+            amp: 0.09,
+            phase: 1.7,
+          },
+          {
+            color: 'rgba(84, 188, 138, 0.42)',
+            offset: 0.6,
+            amp: 0.08,
+            phase: 3.1,
+          },
+        ];
+        const waveStep = Math.max(1, Math.floor(timeBuf.length / 96));
+        for (const ribbon of ribbons) {
+          ctx2d.beginPath();
+          ctx2d.strokeStyle = ribbon.color;
+          ctx2d.lineWidth = Math.max(1.5, Math.min(w, h) * 0.0055);
+          for (let i = 0; i <= 96; i += 1) {
+            const idx = Math.min(timeBuf.length - 1, i * waveStep);
+            const sample = (timeBuf[idx] - 128) / 128;
+            const x = (i / 96) * w;
+            const drift =
+              Math.sin(t * 0.8 + i * 0.09 + ribbon.phase) * h * 0.045;
+            const y =
+              h * ribbon.offset +
+              drift +
+              sample * h * ribbon.amp * (0.7 + bass * 0.9);
+            if (i === 0) {
+              ctx2d.moveTo(x, y);
+            } else {
+              ctx2d.lineTo(x, y);
+            }
+          }
+          ctx2d.stroke();
+        }
+
+        const orbCount = 24;
+        for (let i = 0; i < orbCount; i += 1) {
+          const ratio = (i + 0.5) / orbCount;
+          const binIdx = Math.floor(Math.pow(ratio, 1.35) * (usableBins - 1));
+          const mag = freqBuf[binIdx] / 255;
+          const x = ratio * w;
+          const arcY =
+            h * 0.82 - Math.sin(ratio * Math.PI) * h * 0.09 - mag * h * 0.24;
+          const r = Math.max(2.5, Math.min(w, h) * (0.009 + mag * 0.022));
+          const palette =
+            i % 3 === 0
+              ? `rgba(246, 206, 108, ${0.35 + mag * 0.6})`
+              : i % 3 === 1
+                ? `rgba(218, 62, 78, ${0.32 + mag * 0.62})`
+                : `rgba(116, 214, 166, ${0.28 + mag * 0.58})`;
+          ctx2d.fillStyle = palette;
+          ctx2d.beginPath();
+          ctx2d.arc(x, arcY, r, 0, Math.PI * 2);
+          ctx2d.fill();
+        }
+
+        const starCount = 28;
+        ctx2d.lineCap = 'round';
+        for (let i = 0; i < starCount; i += 1) {
+          const seed = i * 1.6180339;
+          const sx =
+            (((seed * 73.1) % 1) * w + Math.sin(t * 0.35 + i) * 18 + w) % w;
+          const speed = 10 + (i % 5) * 6;
+          const sy = ((((seed * 41.7) % 1) * h + t * speed) % (h + 24)) - 12;
+          const pulse = 0.65 + 0.35 * Math.sin(t * 2.1 + i * 1.3);
+          const arm = (3.5 + (i % 4) * 2.2) * (0.85 + bass * 0.55);
+          const rot = t * (i % 2 === 0 ? 0.25 : -0.2) + i;
+          const alpha = Math.min(0.95, 0.28 + pulse * 0.38 + highs * 0.32);
+          ctx2d.strokeStyle =
+            i % 4 === 0
+              ? `rgba(255, 224, 140, ${alpha})`
+              : `rgba(232, 246, 242, ${alpha})`;
+          ctx2d.lineWidth = i % 4 === 0 ? 1.4 : 1;
+          ctx2d.beginPath();
+          for (let spoke = 0; spoke < 3; spoke += 1) {
+            const ang = rot + (spoke * Math.PI) / 3;
+            const dx = Math.cos(ang) * arm;
+            const dy = Math.sin(ang) * arm;
+            ctx2d.moveTo(sx - dx, sy - dy);
+            ctx2d.lineTo(sx + dx, sy + dy);
+          }
+          ctx2d.stroke();
+        }
+        ctx2d.lineCap = 'butt';
       }
 
       hudCounter += 1;
@@ -422,6 +554,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
   }, [mode]);
 
   const modeLabels: Record<AdvancedMode, string> = {
+    christmas: 'X',
     oscilloscope: 'O',
     spectrum: 'S',
     radial: 'R',
@@ -432,6 +565,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     sunburst: 'B',
   };
   const modeTitles: Record<AdvancedMode, string> = {
+    christmas: 'Christmas',
     oscilloscope: 'Oscilloscope',
     spectrum: 'Spectrum',
     radial: 'Radial',

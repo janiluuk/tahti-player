@@ -45,7 +45,7 @@ export const PickAMode: Story = {
     const menu = await body.findByTestId('visualizer-mode-menu');
     await expect(
       within(menu).getAllByTestId('visualizer-mode-preview'),
-    ).toHaveLength(12);
+    ).toHaveLength(13);
     const preview = within(menu).getAllByTestId('visualizer-mode-preview')[0]!;
     const reduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -93,7 +93,7 @@ export const ArrowKeyGrid: Story = {
     await expect(ambientGlow).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
     await expect(
-      within(menu).getByRole('menuitemradio', { name: 'Oscilloscope' }),
+      within(menu).getByRole('menuitemradio', { name: 'Christmas' }),
     ).toHaveFocus();
   },
 };

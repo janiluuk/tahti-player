@@ -1,4 +1,5 @@
 export type AdvancedMode =
+  | 'christmas'
   | 'oscilloscope'
   | 'spectrum'
   | 'radial'
@@ -13,6 +14,7 @@ export type CymaticsMode =
 export type VisualizerMode = AdvancedMode | CymaticsMode;
 
 export const ADVANCED_MODES: readonly AdvancedMode[] = [
+  'christmas',
   'oscilloscope',
   'spectrum',
   'radial',
@@ -36,6 +38,7 @@ export const ALL_VISUALIZER_MODES: readonly VisualizerMode[] = [
 ] as const;
 
 export const VISUALIZER_MODE_LABELS: Record<VisualizerMode, string> = {
+  christmas: 'Christmas',
   oscilloscope: 'Oscilloscope',
   spectrum: 'Spectrum',
   radial: 'Radial',

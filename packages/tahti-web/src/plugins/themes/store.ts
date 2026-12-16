@@ -14,6 +14,8 @@ import {
 
 import { webT } from '../../lib/webT';
 import {
+  CHRISTMAS_THEME,
+  CHRISTMAS_THEME_ID,
   CLAUDE_THEME,
   CLAUDE_THEME_ID,
   COTTON_CANDY_THEME,
@@ -76,7 +78,7 @@ const CUSTOM_THEME_ATTR = 'data-custom-theme-id';
 const BASE_THEME_ID = 'nuclear:default';
 /** New visitors get Gruvbox, light or dark following the operating system
  * (the default `colorMode` is `system`). */
-const DEFAULT_THEME_ID = GRUVBOX_THEME_ID;
+const DEFAULT_THEME_ID = CHRISTMAS_THEME_ID;
 
 export type ColorMode = 'system' | 'light' | 'dark';
 
@@ -112,6 +114,7 @@ function knownBasicThemeIds(): Set<string> {
 }
 
 const PRESET_CUSTOM_THEMES: Record<string, AdvancedTheme> = {
+  [CHRISTMAS_THEME_ID]: CHRISTMAS_THEME,
   [TAHTI_BLUE_THEME_ID]: TAHTI_BLUE_THEME,
   [NUCLEAR_GREEN_THEME_ID]: NUCLEAR_GREEN_THEME,
   [SPOTIFY_DARK_THEME_ID]: SPOTIFY_DARK_THEME,

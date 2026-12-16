@@ -14,7 +14,7 @@ function runBoot() {
 function bakeDefaultStyle() {
   const style = document.createElement('style');
   style.id = 'advanced-theme-boot';
-  style.setAttribute('data-theme-for', 'custom:gruvbox');
+  style.setAttribute('data-theme-for', 'custom:christmas');
   style.textContent = 'html:root{--background: baked;}';
   document.head.appendChild(style);
 }
@@ -43,7 +43,7 @@ describe('theme-boot.js', () => {
     runBoot();
     expect(bootStyle()?.textContent).toBe('html:root{--background: baked;}');
     expect(root.getAttribute('data-theme-id')).toBe('nuclear:default');
-    expect(root.getAttribute('data-custom-theme-id')).toBe('custom:gruvbox');
+    expect(root.getAttribute('data-custom-theme-id')).toBe('custom:christmas');
     expect(root.getAttribute('data-theme')).toBeNull();
   });
 

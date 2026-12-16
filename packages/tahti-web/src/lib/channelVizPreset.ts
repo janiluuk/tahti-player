@@ -26,7 +26,7 @@ export function channelVizStorageKey(channelKey: string): string {
 
 export function loadChannelVizMode(
   channelKey: string | null | undefined,
-  fallback: PlayerScene = 'spectrum',
+  fallback: PlayerScene = 'christmas',
 ): PlayerScene {
   if (!channelKey || typeof localStorage === 'undefined') {
     return fallback;
