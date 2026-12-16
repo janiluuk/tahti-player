@@ -1335,5 +1335,12 @@
     "notAccepted": "Ei hyväksytty",
     "approved": "Hyväksytty",
     "notSubmitted": "Ei lähetetty"
+  },
+  "desktopDiagnosticsRow": {
+    "title": "Vianmääritys",
+    "description": "Kopioi sovelluksen version, järjestelmäsi tiedot ja sovelluksen käynnistyslokin, valmiina liitettäväksi vikailmoitukseen. Mitään ei lähetetä minnekään.",
+    "copy": "Kopioi vianmääritystiedot",
+    "copied": "Vianmääritystiedot kopioitu",
+    "copyFailed": "Vianmääritystietoja ei voitu kopioida"
   }
 }

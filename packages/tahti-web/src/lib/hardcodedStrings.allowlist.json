@@ -671,6 +671,10 @@
     "Production deploys cannot enable diagnostics"
   ],
   "lib/deviceLabel.ts": ["Samsung Internet"],
+  "lib/diagnostics/desktopDiagnostics.ts": [
+    "Startup log (${logs.length} lines):",
+    "Tahti Player ${version}"
+  ],
   "lib/dspServices.ts": ["Amazon Music", "Apple Music", "YouTube Music"],
   "lib/jam/bridge.ts": [
     "No queue item has the id ${String(id)}.",
