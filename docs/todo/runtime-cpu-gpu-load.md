@@ -28,14 +28,19 @@ Software GL inflates the GPU figure. On real hardware, the same work shows up as
 
 Steps 1–3: `ChannelVisualizer` passes `still` (nothing playing) and `lowPower` (everything except the full-screen player and Jam) to `ThreeVisualizer` and `VisualizerHost`. `@tahti-player/visualizer` has `createFrameBudget` (hold one frame while still, fps cap) in cymatics, the 2D advanced modes (now also behind `createRenderGate`) and quantum lattice. Low power means low-power GPU preference, no MSAA, DPR ≤ 1.5, 24–30 fps. Low-power surfaces on software GL show the still gradient. Picker/store/Themes previews pass `animateWhenIdle`. Probe after: idle `/`, `/listen`, `/radio` GPU process 1240 % → 1.5 %.
 
+## Shipped: no frames while held still (2026-12-16)
+
+`createFrameBudget` has `held()`. Cymatics, the advanced 2D modes and quantum lattice cancel their next frame once the still frame is drawn, and restart on `still` turning false or a resize (the advanced modes' canvas resize clears it, so it wakes too). The idle frames on Listen and Radio came from `CymaticsVisualizer`, not the Three.js orb. Probe on the mock app: idle `/` and `/radio` 60 → 0 rAF/s; radio playing 18–19 rAF/s, same as master; paused again 0.
+
+Probe note: headless Chromium reports SwiftShader, so low-power surfaces show the still gradient and request nothing. Spoof the renderer in an init script (`getParameter` for `RENDERER` 0x1F01 and `UNMASKED_RENDERER_WEBGL` 0x9246 → a hardware GPU name) to measure the real loops; group `requestAnimationFrame` callers by stack to see which loop asks for frames.
+
 ## Left
 
-1. [ ] **Stop rAF while held still:** loops still tick at 60/s doing a boolean check (main thread ~0.7 %). Cancel the frame and restart it on `still` change / resize, so idle pages request no frames.
-2. [ ] **Playing cost:** the orb's `UnrealBloomPass` at full resolution is the bulk while playing. For low power, run bloom at half resolution or drop it.
-3. [ ] **One context during rotation:** fade with a CSS snapshot instead of a second live visualizer (`useFadeGhost` in `RadioVisualizerHero`, 760 ms per cover change).
-4. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
-5. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
-6. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
+1. [ ] **Playing cost:** the orb's `UnrealBloomPass` at full resolution is the bulk while playing. For low power, run bloom at half resolution or drop it.
+2. [ ] **One context during rotation:** fade with a CSS snapshot instead of a second live visualizer (`useFadeGhost` in `RadioVisualizerHero`, 760 ms per cover change).
+3. [ ] **Power hints:** Settings → Appearance "Animated visuals: on / only while playing / off", plus low battery → still where `navigator.getBattery()` exists.
+4. [ ] **Audit other always-on surfaces** with the same probe on signed-in routes: `AmbientBackground`, `CoverAmbience`, channel pages, artist header, `EntitySocialHeader`, `DiscoverGatewayBackground`, the full-screen player. Also the CSS infinite animations with blur in `styles.css`.
+5. [ ] **Guard:** add the probe as `tahti-ops perf runtime` (or an e2e spec) that fails if any public route idles with the GPU busy or above ~2 rAF/s with nothing playing.
 
 ## Verify
 

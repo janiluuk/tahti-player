@@ -2,6 +2,9 @@ export interface FrameBudget {
   shouldDraw(now: number): boolean;
   drew(): void;
   invalidate(): void;
+  /** The still frame is drawn and nothing will change until `invalidate`,
+   * or until `still` turns false: a loop can stop requesting frames. */
+  held(): boolean;
 }
 
 export interface FrameBudgetOptions {
@@ -38,6 +41,9 @@ export function createFrameBudget({
     },
     invalidate() {
       held = false;
+    },
+    held() {
+      return held && still();
     },
   };
 }

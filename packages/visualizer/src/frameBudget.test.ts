@@ -52,4 +52,22 @@ describe('createFrameBudget', () => {
     budget.invalidate();
     expect(budget.shouldDraw(50)).toBe(true);
   });
+
+  it('reports held only while the still frame stands', () => {
+    let still = true;
+    const budget = createFrameBudget({
+      still: () => still,
+      maxFps: () => undefined,
+    });
+    expect(budget.held()).toBe(false);
+    budget.shouldDraw(0);
+    budget.drew();
+    expect(budget.held()).toBe(true);
+    budget.invalidate();
+    expect(budget.held()).toBe(false);
+    budget.shouldDraw(10);
+    budget.drew();
+    still = false;
+    expect(budget.held()).toBe(false);
+  });
 });

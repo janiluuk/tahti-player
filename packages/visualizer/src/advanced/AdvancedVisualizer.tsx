@@ -83,6 +83,12 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
   liveRef.current = { suspended, still, lowPower };
   const wrapperRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
+  const wakeRef = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!still) {
+      wakeRef.current?.();
+    }
+  }, [still]);
   const [modeState, setModeState] = useState<AdvancedMode>('spectrum');
   const mode = modeProp ?? modeState;
   const setMode = (m: AdvancedMode) => {
@@ -121,6 +127,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     }
     const resize = () => {
       fitCanvas(canvas, wrap, { maxDpr: 2 });
+      wakeRef.current?.();
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -181,6 +188,11 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         drawnWidth = canvas.width;
         drawnHeight = canvas.height;
         budget.invalidate();
+      }
+      if (budget.held()) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = 0;
+        return;
       }
       if (!budget.shouldDraw(performance.now())) {
         return;
@@ -396,8 +408,15 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     };
 
     rafRef.current = requestAnimationFrame(render);
+    wakeRef.current = () => {
+      if (rafRef.current === 0) {
+        rafRef.current = requestAnimationFrame(render);
+      }
+    };
     return () => {
+      wakeRef.current = null;
       cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
       gate.dispose();
     };
   }, [mode]);
