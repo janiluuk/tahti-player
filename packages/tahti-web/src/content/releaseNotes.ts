@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.657',
+    version: '0.0.658',
     sections: [
       {
         id: 'listen',
@@ -248,6 +248,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'Closing the desktop app’s window keeps the music playing: Tahti waits in the system tray, where you can play, pause, skip, bring the window back or quit. Prefer the old way? Turn off Keep playing in the tray in Settings → Integrations.',
           'If the desktop app misbehaves, Settings → Integrations → Copy diagnostics puts the app version, your system and the startup log on your clipboard, so a bug report has what we need without digging through files.',
           'In the desktop app, a track’s analysis waveform is now the same one used across Tahti, and clicking it plays the track from that point, with the beatgrid and hot cues still drawn on top.',
         ],

@@ -2,6 +2,7 @@ import type { RepeatMode } from '@tahti-player/model';
 
 import { usePlayerStore } from '../../stores/playerStore';
 import { albumTitle } from '../playableToTrack';
+import { pause, play } from '../playbackControls';
 
 type Params = Record<string, unknown>;
 
@@ -32,21 +33,6 @@ function goToIndex(index: unknown) {
     throw new Error(`No queue item at position ${String(index)}.`);
   }
   state().playQueueIndex(item.id);
-}
-
-function play() {
-  const { queue, currentId, setStatus } = state();
-  if (currentId) {
-    setStatus('playing');
-  } else if (queue[0]) {
-    state().playQueueIndex(queue[0].id);
-  }
-}
-
-function pause() {
-  if (state().currentId) {
-    state().setStatus('paused');
-  }
 }
 
 const METHODS: Record<string, (params: Params) => unknown> = {

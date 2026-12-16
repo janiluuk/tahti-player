@@ -1350,5 +1350,17 @@
     "playing": "Kun musiikki soi",
     "always": "Aina",
     "off": "Pois: pysäytetty kuva"
+  },
+  "tray": {
+    "show": "Näytä Tahti",
+    "play": "Toista",
+    "pause": "Tauko",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "quit": "Lopeta Tahti"
+  },
+  "trayRow": {
+    "label": "Jatka soittoa ilmaisinalueella",
+    "description": "Ikkunan sulkeminen piilottaa Tahdin järjestelmän ilmaisinalueelle ja musiikki jatkuu. Toista, keskeytä ja ohita kuvakkeen valikosta, ja lopeta sovellus sieltä."
   }
 }

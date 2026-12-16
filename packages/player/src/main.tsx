@@ -20,6 +20,10 @@ import {
   type NativeRootScanResult,
   type TahtiNativeLibrary,
 } from '../../tahti-web/src/lib/nativeLibrary';
+import {
+  initDesktopTray,
+  type TrayAction,
+} from '../../tahti-web/src/lib/tray/desktop';
 import { mountTahtiApp } from '../../tahti-web/src/TahtiApp';
 import { installDesktopAuthStorage } from './desktopAuthStorage';
 import {
@@ -763,6 +767,15 @@ if (!rootElement) {
 
 await installDesktopMcp();
 installDesktopUpdater();
+globalThis.__TAHTI_NATIVE_TRAY__ = {
+  available: () => commands.trayAvailable(),
+  setState: async (update) => {
+    unwrapResult(await commands.traySetState(update));
+  },
+  setCloseToTray: (enabled) => commands.traySetCloseToTray(enabled),
+  onAction: (handler) =>
+    listen<TrayAction>('tray:action', (event) => handler(event.payload)),
+};
 globalThis.__TAHTI_NATIVE_DIAGNOSTICS__ = {
   startupLogs: () => commands.getStartupLogs(),
   isFlatpak: () => commands.isFlatpak(),
@@ -773,4 +786,5 @@ void initDesktopMcp();
 void initDesktopMpd();
 void initDesktopDiscord();
 void initDesktopJam();
+void initDesktopTray();
 initDesktopUpdates();
