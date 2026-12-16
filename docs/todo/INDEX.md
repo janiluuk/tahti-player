@@ -30,7 +30,6 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [hearthis-collection-live-run.md](hearthis-collection-live-run.md) | One live tahti hearthis collection run |
 | blocked | [board-track-edit-product-call.md](board-track-edit-product-call.md) | Decide how board members edit a track |
 | blocked | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
-| open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 
 ## Next 40 slices
 
