@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from './client';
-import { onMockOverridesReset } from './mock-overrides';
+import { onMockOverridesReset } from './lazy-mock/mock-overrides';
 import { apiErrorMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
 

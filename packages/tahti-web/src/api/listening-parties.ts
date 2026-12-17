@@ -18,8 +18,8 @@ import {
   mockListeningPartyStreamUrl,
   setMockListeningPartyChatSlowMode,
   updateMockListeningParty,
-} from './listening-parties-mock';
-import { mockFixture } from './mock-overrides';
+} from './lazy-mock/listening-parties-mock';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { apiErrorMeta, isForceMock } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
 

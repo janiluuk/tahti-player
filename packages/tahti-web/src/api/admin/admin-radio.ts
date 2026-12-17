@@ -8,7 +8,7 @@ import {
   deleteMockInternetRadioPreset,
   listMockInternetRadioPresets,
   patchMockInternetRadioPreset,
-} from '../internetRadioPresetsMockStore';
+} from '../lazy-mock/internetRadioPresetsMockStore';
 import {
   allowMockFallback,
   apiErrorMeta,

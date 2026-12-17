@@ -1,7 +1,5 @@
 import type { AdvancedTheme } from '@tahti-player/themes';
 
-export const CLAUDE_THEME_ID = 'custom:claude';
-
 const CLAUDE_VARS: Record<string, string> = {
   background: 'oklch(0.97 0.009 100)',
   'background-secondary': 'oklch(1.00 0 0)',
@@ -70,8 +68,6 @@ export const CLAUDE_THEME: AdvancedTheme = {
   dark: CLAUDE_DARK,
 };
 
-export const COTTON_CANDY_THEME_ID = 'custom:cotton-candy';
-
 const COTTON_CANDY_VARS: Record<string, string> = {
   background: 'oklch(0.975 0.012 350)',
   'background-secondary': 'oklch(0.990 0.008 350)',
@@ -137,8 +133,6 @@ export const COTTON_CANDY_THEME: AdvancedTheme = {
   vars: COTTON_CANDY_VARS,
   dark: COTTON_CANDY_DARK,
 };
-
-export const DAYDREAM_THEME_ID = 'custom:daydream';
 
 const DAYDREAM_VARS: Record<string, string> = {
   background: 'oklch(88% 0.01 0)',
@@ -232,8 +226,6 @@ export const DAYDREAM_THEME: AdvancedTheme = {
   dark: DAYDREAM_DARK,
 };
 
-export const DEEP_BLACK_THEME_ID = 'custom:deep-black';
-
 const DEEP_BLACK_VARS: Record<string, string> = {
   background: 'oklch(6% 0 0)',
   'background-secondary': 'oklch(12% 0 0)',
@@ -315,8 +307,6 @@ export const DEEP_BLACK_THEME: AdvancedTheme = {
   dark: DEEP_BLACK_DARK,
 };
 
-export const DRACULA_THEME_ID = 'custom:dracula';
-
 const DRACULA_VARS: Record<string, string> = {
   background: 'oklch(0.987 0.021 95.3)',
   'background-secondary': 'oklch(0.943 0.023 101.4)',
@@ -382,8 +372,6 @@ export const DRACULA_THEME: AdvancedTheme = {
   vars: DRACULA_VARS,
   dark: DRACULA_DARK,
 };
-
-export const EVERFOREST_THEME_ID = 'custom:everforest';
 
 const EVERFOREST_VARS: Record<string, string> = {
   background: 'oklch(0.974 0.026 90.1)',
@@ -451,8 +439,6 @@ export const EVERFOREST_THEME: AdvancedTheme = {
   dark: EVERFOREST_DARK,
 };
 
-export const GREEN_MACHINE_THEME_ID = 'custom:green-machine';
-
 const GREEN_MACHINE_VARS: Record<string, string> = {
   background: 'oklch(0.955 0.000 0.0)',
   'background-secondary': 'oklch(1.000 0.000 0.0)',
@@ -518,8 +504,6 @@ export const GREEN_MACHINE_THEME: AdvancedTheme = {
   vars: GREEN_MACHINE_VARS,
   dark: GREEN_MACHINE_DARK,
 };
-
-export const GRUVBOX_THEME_ID = 'custom:gruvbox';
 
 const GRUVBOX_VARS: Record<string, string> = {
   background: 'oklch(0.96 0.055 96)',
@@ -592,8 +576,6 @@ export const GRUVBOX_THEME: AdvancedTheme = {
   vars: GRUVBOX_VARS,
   dark: GRUVBOX_DARK,
 };
-
-export const NEON_VIOLET_PINK_DUO_THEME_ID = 'custom:neon-violet-pink-duo';
 
 const NEON_VIOLET_PINK_DUO_VARS: Record<string, string> = {
   background: 'oklch(95% 0.02 320)',

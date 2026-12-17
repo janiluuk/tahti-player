@@ -1,5 +1,5 @@
 import { getJson } from './http';
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 
 export type PublicChannelScheduleShow = {

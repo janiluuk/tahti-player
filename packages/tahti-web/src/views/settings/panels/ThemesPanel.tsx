@@ -37,13 +37,20 @@ import {
   isThemeVisualizationEnabled,
   ThemeVisualizationSettings,
 } from '../../../components/ThemeVisualizationSettings';
-import { isPresetCustomThemeId, useThemeStore } from '../../../plugins/themes';
+import {
+  isPresetCustomThemeId,
+  loadCommunityThemes,
+  useThemeStore,
+} from '../../../plugins/themes';
 import { useAmbientStore } from '../../../stores/ambientStore';
 import { useAuthStore } from '../../../stores/authStore';
 import { useSettingsModalStore } from '../../../stores/settingsModalStore';
 
 export function ThemesPanel() {
   const { t } = useTranslation(['web', 'settings']);
+  useEffect(() => {
+    void loadCommunityThemes();
+  }, []);
   const {
     themes,
     customThemes,

@@ -1,8 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { mockMembers } from './artist-settings/mock';
 import type { ChannelMember } from './artist-settings/moderation';
+import { mockMembers } from './lazy-mock/artist-settings__mock';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';

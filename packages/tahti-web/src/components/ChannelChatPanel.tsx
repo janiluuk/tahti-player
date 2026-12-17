@@ -10,7 +10,7 @@ import {
   requestChatToken,
   requestChatViewerToken,
 } from '../api/client';
-import { appendMockChatMessage } from '../api/mock-chat-store';
+import { appendMockChatMessage } from '../api/lazy-mock/mock-chat-store';
 import type { AuthUser, ChatMessage } from '../api/types';
 import { centrifugoWsUrl } from '../lib/centrifugoWsUrl';
 import {

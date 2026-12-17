@@ -13,53 +13,16 @@ import {
 } from '@tahti-player/themes';
 
 import { webT } from '../../lib/webT';
+import { COMMUNITY_THEME_IDS } from './community-theme-ids';
 import {
   CHRISTMAS_THEME,
   CHRISTMAS_THEME_ID,
-  CLAUDE_THEME,
-  CLAUDE_THEME_ID,
-  COTTON_CANDY_THEME,
-  COTTON_CANDY_THEME_ID,
-  DAYDREAM_THEME,
-  DAYDREAM_THEME_ID,
-  DEEP_BLACK_THEME,
-  DEEP_BLACK_THEME_ID,
-  DRACULA_THEME,
-  DRACULA_THEME_ID,
-  EVERFOREST_THEME,
-  EVERFOREST_THEME_ID,
-  GREEN_MACHINE_THEME,
-  GREEN_MACHINE_THEME_ID,
-  GRUVBOX_THEME,
-  GRUVBOX_THEME_ID,
-  NEON_VIOLET_PINK_DUO_THEME,
-  NEON_VIOLET_PINK_DUO_THEME_ID,
-  NORD_THEME,
-  NORD_THEME_ID,
   NUCLEAR_GREEN_THEME,
   NUCLEAR_GREEN_THEME_ID,
-  OCEAN_GLOW_THEME,
-  OCEAN_GLOW_THEME_ID,
-  ONE_DARK_BLUE_THEME,
-  ONE_DARK_BLUE_THEME_ID,
-  ONE_DARK_THEME,
-  ONE_DARK_THEME_ID,
-  PIXEL_THEME,
-  PIXEL_THEME_ID,
-  PURPLE_VOID_THEME,
-  PURPLE_VOID_THEME_ID,
-  ROS_PINE_THEME,
-  ROS_PINE_THEME_ID,
-  RUBY_GLOW_THEME,
-  RUBY_GLOW_THEME_ID,
-  SOLARIZED_THEME,
-  SOLARIZED_THEME_ID,
   SPOTIFY_DARK_THEME,
   SPOTIFY_DARK_THEME_ID,
   TAHTI_BLUE_THEME,
   TAHTI_BLUE_THEME_ID,
-  YORHA_THEME,
-  YORHA_THEME_ID,
 } from './presets';
 
 const CUSTOM_THEME_PREFIX = 'custom:';
@@ -113,40 +76,38 @@ function knownBasicThemeIds(): Set<string> {
   return new Set(listBasicThemes().map((t) => t.id));
 }
 
-const PRESET_CUSTOM_THEMES: Record<string, AdvancedTheme> = {
+/** Built-in presets, always in the main bundle. */
+const CORE_PRESET_THEMES: Record<string, AdvancedTheme> = {
   [CHRISTMAS_THEME_ID]: CHRISTMAS_THEME,
   [TAHTI_BLUE_THEME_ID]: TAHTI_BLUE_THEME,
   [NUCLEAR_GREEN_THEME_ID]: NUCLEAR_GREEN_THEME,
   [SPOTIFY_DARK_THEME_ID]: SPOTIFY_DARK_THEME,
-  [CLAUDE_THEME_ID]: CLAUDE_THEME,
-  [COTTON_CANDY_THEME_ID]: COTTON_CANDY_THEME,
-  [DAYDREAM_THEME_ID]: DAYDREAM_THEME,
-  [DEEP_BLACK_THEME_ID]: DEEP_BLACK_THEME,
-  [DRACULA_THEME_ID]: DRACULA_THEME,
-  [EVERFOREST_THEME_ID]: EVERFOREST_THEME,
-  [GREEN_MACHINE_THEME_ID]: GREEN_MACHINE_THEME,
-  [GRUVBOX_THEME_ID]: GRUVBOX_THEME,
-  [NEON_VIOLET_PINK_DUO_THEME_ID]: NEON_VIOLET_PINK_DUO_THEME,
-  [NORD_THEME_ID]: NORD_THEME,
-  [OCEAN_GLOW_THEME_ID]: OCEAN_GLOW_THEME,
-  [ONE_DARK_THEME_ID]: ONE_DARK_THEME,
-  [ONE_DARK_BLUE_THEME_ID]: ONE_DARK_BLUE_THEME,
-  [PIXEL_THEME_ID]: PIXEL_THEME,
-  [PURPLE_VOID_THEME_ID]: PURPLE_VOID_THEME,
-  [ROS_PINE_THEME_ID]: ROS_PINE_THEME,
-  [RUBY_GLOW_THEME_ID]: RUBY_GLOW_THEME,
-  [SOLARIZED_THEME_ID]: SOLARIZED_THEME,
-  [YORHA_THEME_ID]: YORHA_THEME,
+};
+
+const COMMUNITY_THEME_ID_SET = new Set<string>(COMMUNITY_THEME_IDS);
+
+/** Core presets, plus community presets once `loadCommunityThemes` has run. */
+const loadedPresetThemes: Record<string, AdvancedTheme> = {
+  ...CORE_PRESET_THEMES,
 };
 
 export function isPresetCustomThemeId(id: string): boolean {
-  return id in PRESET_CUSTOM_THEMES;
+  return id in CORE_PRESET_THEMES || COMMUNITY_THEME_ID_SET.has(id);
+}
+
+function presetTheme(id: string): AdvancedTheme | undefined {
+  return loadedPresetThemes[id];
+}
+
+/** A built-in or loaded community preset by id, when it is available. */
+export function getPresetTheme(id: string): AdvancedTheme | undefined {
+  return presetTheme(id);
 }
 
 function withPresetCustomThemes(
   customThemes: Record<string, AdvancedTheme>,
 ): Record<string, AdvancedTheme> {
-  const missing = Object.entries(PRESET_CUSTOM_THEMES).filter(
+  const missing = Object.entries(loadedPresetThemes).filter(
     ([id]) => !(id in customThemes),
   );
   if (missing.length === 0) {
@@ -160,7 +121,7 @@ function refreshPresetCustomThemes(
 ): Record<string, AdvancedTheme> {
   const refreshed: Record<string, AdvancedTheme> = {};
   for (const [id, theme] of Object.entries(customThemes)) {
-    const preset = PRESET_CUSTOM_THEMES[id];
+    const preset = presetTheme(id);
     refreshed[id] =
       !preset || preset === theme
         ? theme
@@ -176,10 +137,34 @@ function persistableCustomThemes(
 ): Record<string, AdvancedTheme> {
   return Object.fromEntries(
     Object.entries(customThemes).filter(([id, theme]) => {
-      const preset = PRESET_CUSTOM_THEMES[id];
+      const preset = presetTheme(id);
       return !preset || preset.name !== theme.name;
     }),
   );
+}
+
+let communityThemesLoad: Promise<void> | null = null;
+
+/**
+ * Loads the community theme presets (once) and makes them available to the
+ * store. A community theme that was waiting for them is applied as soon as
+ * they arrive. Never rejects: a failed load is retried on the next call.
+ */
+export function loadCommunityThemes(): Promise<void> {
+  communityThemesLoad ??= import('./presets-community')
+    .then(({ COMMUNITY_THEMES }) => {
+      Object.assign(loadedPresetThemes, COMMUNITY_THEMES);
+      const { customThemes, themeId, dark } = useThemeStore.getState();
+      const refreshed = refreshPresetCustomThemes(customThemes);
+      useThemeStore.setState({ customThemes: refreshed });
+      if (COMMUNITY_THEME_ID_SET.has(themeId)) {
+        applyThemeToDocument(themeId, dark, refreshed);
+      }
+    })
+    .catch(() => {
+      communityThemesLoad = null;
+    });
+  return communityThemesLoad;
 }
 
 function writeIfChanged(key: string, value: string | null) {
@@ -203,11 +188,20 @@ function resolveThemeId(
   if (
     id &&
     id.startsWith(CUSTOM_THEME_PREFIX) &&
-    (customThemes[id] || PRESET_CUSTOM_THEMES[id])
+    (customThemes[id] || isPresetCustomThemeId(id))
   ) {
     return id;
   }
   return DEFAULT_THEME_ID;
+}
+
+function setDarkAttribute(dark: boolean) {
+  const root = document.documentElement;
+  if (dark && root.getAttribute('data-theme') !== 'dark') {
+    root.setAttribute('data-theme', 'dark');
+  } else if (!dark && root.hasAttribute('data-theme')) {
+    root.removeAttribute('data-theme');
+  }
 }
 
 function applyThemeToDocument(
@@ -215,7 +209,14 @@ function applyThemeToDocument(
   dark: boolean,
   customThemes: Record<string, AdvancedTheme>,
 ) {
-  const custom = customThemes[themeId] ?? PRESET_CUSTOM_THEMES[themeId];
+  const custom = customThemes[themeId] ?? presetTheme(themeId);
+  if (!custom && COMMUNITY_THEME_ID_SET.has(themeId)) {
+    // Not loaded yet: keep the look already on screen (the boot CSS cache
+    // holds the saved theme) and apply it once the presets arrive.
+    void loadCommunityThemes();
+    setDarkAttribute(dark);
+    return;
+  }
   if (custom) {
     setBasicTheme(BASE_THEME_ID);
     applyAdvancedTheme(custom);
@@ -230,11 +231,7 @@ function applyThemeToDocument(
   } else if (!custom && root.hasAttribute(CUSTOM_THEME_ATTR)) {
     root.removeAttribute(CUSTOM_THEME_ATTR);
   }
-  if (dark && root.getAttribute('data-theme') !== 'dark') {
-    root.setAttribute('data-theme', 'dark');
-  } else if (!dark && root.hasAttribute('data-theme')) {
-    root.removeAttribute('data-theme');
-  }
+  setDarkAttribute(dark);
   try {
     writeIfChanged(BOOT_CSS_KEY, custom ? advancedThemeCSS(custom) : null);
   } catch {
@@ -513,5 +510,5 @@ export const useThemeStore = create<ThemeState>()(
 
 export function activeThemeRecord(): AdvancedTheme | null {
   const { themeId, customThemes } = useThemeStore.getState();
-  return customThemes[themeId] ?? PRESET_CUSTOM_THEMES[themeId] ?? null;
+  return customThemes[themeId] ?? presetTheme(themeId) ?? null;
 }

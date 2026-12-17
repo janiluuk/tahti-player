@@ -1,7 +1,10 @@
 import type { FetchMeta } from '../client';
 import { getJson, mutate } from '../http';
+import {
+  mockGrantHistory,
+  mockGrantHistoryDetail,
+} from '../lazy-mock/admin__admin-grants.mock';
 import { apiErrorMeta, failMeta, isForceMock } from '../mode';
-import { mockGrantHistory, mockGrantHistoryDetail } from './admin-grants.mock';
 
 export type AdminGrantYearSummary = {
   year: number;

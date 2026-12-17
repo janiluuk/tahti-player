@@ -1,6 +1,6 @@
 import type { FetchMeta } from './client';
 import { apiBase, getJson } from './http';
-import { listMockCommerceAudit } from './mock-commerce-ledger';
+import { listMockCommerceAudit } from './lazy-mock/mock-commerce-ledger';
 import { failMeta, isForceMock } from './mode';
 
 export * from './admin/admin-adoption-stats';

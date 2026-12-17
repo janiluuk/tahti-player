@@ -13,7 +13,11 @@ import {
 } from '@tahti-player/ui';
 
 import { settingsT } from '../lib/webT';
-import { activeThemeRecord, useThemeStore } from '../plugins/themes';
+import {
+  activeThemeRecord,
+  loadCommunityThemes,
+  useThemeStore,
+} from '../plugins/themes';
 
 type VarField = { key: string; label: string };
 
@@ -368,7 +372,25 @@ function ColorTokenRow({
 /** Compact custom-theme editor. Token swatches stay collapsed; click one to
  * reveal Storybook Slider HSL controls. Light/dark variant follows the
  * Settings → Themes appearance row (`ThemeController`), not a local toggle. */
+/** Waits for the community presets before the editor opens, so a community
+ * theme that is already active is what the editor starts from. */
 export function ThemeEditor() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void loadCommunityThemes().then(() => {
+      if (alive) {
+        setReady(true);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return ready ? <ThemeEditorBody /> : null;
+}
+
+function ThemeEditorBody() {
   const { t } = useTranslation(['web', 'settings']);
   const dark = useThemeStore((state) => state.dark);
   const importCustomTheme = useThemeStore((state) => state.importCustomTheme);

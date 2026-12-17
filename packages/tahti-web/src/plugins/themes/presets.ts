@@ -303,5 +303,4 @@ export const CHRISTMAS_THEME: AdvancedTheme = {
   dark: CHRISTMAS_DARK,
 };
 
-export * from './presets-community-claude-to-neon';
-export * from './presets-community-nord-to-yorha';
+export * from './community-theme-ids';

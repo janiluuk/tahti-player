@@ -5,7 +5,7 @@ import {
   applyMockPreflightPatch,
   endMockLiveEpisode,
   startMockLiveEpisode,
-} from './mock-broadcast-preflight';
+} from './lazy-mock/mock-broadcast-preflight';
 import {
   getMockIngest,
   getMockSignalConnected,
@@ -15,8 +15,8 @@ import {
   setMockLiveSlug,
   setMockReconnecting,
   mockSimulateSignal as writeMockSimulateSignal,
-} from './mock-live-session';
-import { mockFixture } from './mock-overrides';
+} from './lazy-mock/mock-live-session';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,

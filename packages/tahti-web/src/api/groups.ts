@@ -16,7 +16,7 @@ import {
   mockRejectSubmission,
   mockResolveJoinRequest,
   mockSubmitGroupSound,
-} from './groups-mock';
+} from './lazy-mock/groups-mock';
 import {
   allowMockFallback,
   apiErrorMeta,

@@ -1,6 +1,5 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -8,6 +7,7 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
+import { mockFixture } from '../lazy-mock/mock-overrides';
 import { type ChannelVisualPatch } from './visual-api';
 
 /** A named, owner-saved snapshot of the whole Look — see the backend's

@@ -2,7 +2,11 @@ import { i18n } from '@tahti-player/i18n';
 
 import { isExcludedFromTahtiSelects } from '../lib/tahtiSelectsTracks';
 import { fetchDirectory, fetchProfile } from './client';
-import { mockLatestTracks, mockNewToYou, mockTopTracks } from './mock';
+import {
+  mockLatestTracks,
+  mockNewToYou,
+  mockTopTracks,
+} from './lazy-mock/mock';
 import {
   allowMockFallback,
   apiErrorMeta,

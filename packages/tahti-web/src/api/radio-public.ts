@@ -1,7 +1,7 @@
 import { fetchChannel } from './client';
 import { requestJson } from './client-request';
-import { listEnabledMockInternetRadioPresets } from './internetRadioPresetsMockStore';
-import { mockRadio, mockRadioRecentlyPlayed } from './mock';
+import { listEnabledMockInternetRadioPresets } from './lazy-mock/internetRadioPresetsMockStore';
+import { mockRadio, mockRadioRecentlyPlayed } from './lazy-mock/mock';
 import {
   allowMockFallback,
   apiErrorMeta,

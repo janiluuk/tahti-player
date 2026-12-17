@@ -5,14 +5,14 @@ import { getJson } from '../api/client-request';
 import {
   confirmMockVerification,
   mockVerificationPath,
-} from '../api/mock-mailbox';
+} from '../api/lazy-mock/mock-mailbox';
 import {
   getMockSessionUser,
   setMockEmptyListenPlaylists,
   setMockOauthConnected,
   setMockSessionUser,
   type MockOauthId,
-} from '../api/mock-session';
+} from '../api/lazy-mock/mock-session';
 import { fetchPublicSoundDownload } from '../api/public-sound-download';
 import { createPurchaseTier, setSoundAccess } from '../api/purchase-tiers';
 import { fetchMeProfile } from '../api/studio-extras';

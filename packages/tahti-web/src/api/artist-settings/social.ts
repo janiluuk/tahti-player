@@ -8,7 +8,7 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockSocial, setMockSocial } from './mock';
+import { mockSocial, setMockSocial } from '../lazy-mock/artist-settings__mock';
 
 export type SocialConnections = {
   website: string;

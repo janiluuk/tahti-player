@@ -1,7 +1,7 @@
 import { webT } from '../../lib/webT';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockVisual, setMockVisual } from './mock';
+import { mockVisual, setMockVisual } from '../lazy-mock/channel-design__mock';
 import { normalizeChannelVisual, type ChannelVisual } from './visual';
 import { toChannelVisualApiPatch, type ChannelVisualPatch } from './visual-api';
 

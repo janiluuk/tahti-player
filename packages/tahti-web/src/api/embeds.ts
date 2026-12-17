@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { requestJson } from './client-request';
-import { mockChannel, mockCollection } from './mock';
+import { mockChannel, mockCollection } from './lazy-mock/mock';
 import {
   allowMockFallback,
   failMeta,

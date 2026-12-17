@@ -7,7 +7,7 @@ import {
   mockRemoveGroupMember,
   mockSetGroupMemberRole,
   mockTransferGroup,
-} from './groups-mock';
+} from './lazy-mock/groups-mock';
 import { apiErrorMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
 

@@ -3,12 +3,12 @@ import { i18n } from '@tahti-player/i18n';
 import { sniffAudioFile } from '../../lib/audioMagic';
 import { titleFromFilename } from '../../lib/uploadTitle';
 import type { FetchMeta } from '../client';
-import { getMockSessionUser } from '../mock-session';
-import { registerMockUploadedSound } from '../mock-uploads';
+import { getMockSessionUser } from '../lazy-mock/mock-session';
+import { registerMockUploadedSound } from '../lazy-mock/mock-uploads';
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import { isForceMock } from '../mode';
 import { RequestJsonError } from '../request-json';
 import { storageErrorMessage } from '../storage-upload';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
 export type UploadSoundResult =

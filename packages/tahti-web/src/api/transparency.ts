@@ -6,7 +6,7 @@ import {
   mockTransparencyLedger,
   mockTransparencyResolutions,
   mockTransparencyYtd,
-} from './mock';
+} from './lazy-mock/mock';
 import {
   allowMockFallback,
   isForceMock,

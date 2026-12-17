@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 describe('first-run theme', () => {
   it('defaults to Christmas following the system when nothing is stored', async () => {
     localStorage.clear();
-    const { useThemeStore } = await import('./store');
+    const { useThemeStore, loadCommunityThemes } = await import('./store');
     await useThemeStore.persist.rehydrate();
+    await loadCommunityThemes();
     useThemeStore.getState().init();
     const state = useThemeStore.getState();
     expect(state.themeId).toBe('custom:christmas');
@@ -74,8 +75,11 @@ describe('theme persistence', () => {
     const boot = document.createElement('style');
     boot.id = 'advanced-theme-boot';
     document.head.appendChild(boot);
-    const { useThemeStore } = await import('./store');
+    const { useThemeStore, loadCommunityThemes } = await import('./store');
     useThemeStore.getState().setTheme('custom:gruvbox');
+    // A community theme waits for its preset data; the boot style goes once
+    // it is applied (immediately, if an earlier test already loaded them).
+    await loadCommunityThemes();
     expect(document.getElementById('advanced-theme-boot')).toBeNull();
   });
 
@@ -96,8 +100,9 @@ describe('theme persistence', () => {
         version: 0,
       }),
     );
-    const { useThemeStore } = await import('./store');
+    const { useThemeStore, loadCommunityThemes } = await import('./store');
     await useThemeStore.persist.rehydrate();
+    await loadCommunityThemes();
     const { colorMode, customThemes } = useThemeStore.getState();
     expect(colorMode).toBe('dark');
     expect(customThemes['custom:nord'].name).toBe('My Nord');

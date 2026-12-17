@@ -8,7 +8,10 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockNotifications, setMockNotifications } from './mock';
+import {
+  mockNotifications,
+  setMockNotifications,
+} from '../lazy-mock/artist-settings__mock';
 
 export type NotificationPrefs = {
   notifyMoneyMovesEmail: boolean;

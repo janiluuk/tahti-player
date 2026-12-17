@@ -1,4 +1,4 @@
-import { isMockEmptyListenPlaylists } from '../mock-session';
+import { isMockEmptyListenPlaylists } from '../lazy-mock/mock-session';
 import { isForceMock } from '../mode';
 import { requestJson } from '../request-json';
 import { oauthStartUrl } from './catalog';

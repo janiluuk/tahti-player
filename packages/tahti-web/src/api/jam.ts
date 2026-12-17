@@ -5,7 +5,7 @@ import {
   mockJamActive,
   mockJoinJam,
   mockUpdateJam,
-} from './jam.mock';
+} from './lazy-mock/jam.mock';
 import type { JamEvent, JamSession, JamTrack } from './types';
 
 export async function createJam(collectionSlug: string): Promise<JamSession> {

@@ -74,7 +74,7 @@ export function StudioGate({
         description={t('studio:studioGate.signInToManageYour')}
         action={
           <div className="flex flex-wrap justify-center gap-2">
-            <Button onClick={enterPreview}>
+            <Button onClick={() => void enterPreview()}>
               {t('studio:studioGate.exploreStudio')}
             </Button>
             <Button variant="secondary" onClick={() => openAuth('login')}>

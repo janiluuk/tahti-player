@@ -1,7 +1,6 @@
 import type { ArtistLookBlockId } from '../../lib/channelLookElements';
 import type { ChannelPageItem } from '../../lib/channelPageLayout';
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -9,8 +8,9 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
+import { mockVisual } from '../lazy-mock/channel-design__mock';
+import { mockFixture } from '../lazy-mock/mock-overrides';
 import { DEFAULT_COLOR_SCHEME, type ColorScheme } from './colors';
-import { mockVisual } from './mock';
 import { type VisualSettingsMap } from './presets';
 import {
   normalizeChannelVisual,

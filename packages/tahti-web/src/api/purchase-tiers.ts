@@ -10,9 +10,13 @@ import {
   listMockCommerceTrackOrders,
   mockUserOwnsPurchaseTier,
   recordMockTrackPurchase,
-} from './mock-commerce-ledger';
-import { getMockSessionUser, mockRecordPurchase } from './mock-session';
-import { patchMockUploadedSound } from './mock-uploads';
+} from './lazy-mock/mock-commerce-ledger';
+import {
+  getMockSessionUser,
+  mockRecordPurchase,
+} from './lazy-mock/mock-session';
+import { patchMockUploadedSound } from './lazy-mock/mock-uploads';
+import { mockSoundStore } from './lazy-mock/studio__studio-mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -24,7 +28,6 @@ import {
   applySavedMockSoundAccess,
   setMockSoundPurchaseAccess,
 } from './studio';
-import { mockSoundStore } from './studio/studio-mock';
 
 export type PurchaseTierRow = {
   id: string;

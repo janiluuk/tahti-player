@@ -6,7 +6,7 @@ import {
   mockGovernanceMeetings,
   mockGovernanceMembers,
   mockGovernanceQuarterlyReports,
-} from './governanceMocks';
+} from './lazy-mock/governanceMocks';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 import type {
   GovernanceDocument,

@@ -1,7 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -9,7 +8,13 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
-import { seedEpisodes, seedSeries, SERIES_KEY, writeJson } from './mock';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import {
+  seedEpisodes,
+  seedSeries,
+  SERIES_KEY,
+  writeJson,
+} from '../lazy-mock/shows__mock';
 import {
   type ScheduledShow,
   type ShowMode,

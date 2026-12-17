@@ -15,7 +15,7 @@ import {
   type LoginErrorCode,
   type RegisterFieldErrors,
 } from '../api/client';
-import { setMockSessionUser } from '../api/mock-session';
+import { setMockSessionUser } from '../api/lazy-mock/mock-session';
 import { fetchMeProfile } from '../api/studio-extras/profile';
 import type { AuthUser } from '../api/types';
 import { markInteractiveSignIn } from '../lib/firstRunLanding';

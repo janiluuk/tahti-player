@@ -1,8 +1,11 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { setMockOauthConnected, type MockOauthId } from '.././mock-session';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import {
+  setMockOauthConnected,
+  type MockOauthId,
+} from '../lazy-mock/mock-session';
 
 /** Mock-only: flip an OAuth integration to connected without leaving the app. */
 export async function connectIntegrationMock(

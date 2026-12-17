@@ -1,7 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '../client';
-import { mockFixture } from '../mock-overrides';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -10,7 +11,6 @@ import {
 } from '../mode';
 import { RequestJsonError } from '../request-json';
 import type { StudioSound } from '../studio-types';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 import { applySavedMockSoundAccess } from './studio-sounds';
 

@@ -1,4 +1,4 @@
-import { type MockOauthId } from '.././mock-session';
+import { type MockOauthId } from '../lazy-mock/mock-session';
 
 export const HEARTHIS_IMPORT_BATCH_SIZE = 5;
 export const SOUNDCLOUD_IMPORT_BATCH_SIZE = 20;

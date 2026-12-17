@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { mockChatBans } from './artist-settings/mock';
+import { mockChatBans } from './lazy-mock/artist-settings__mock';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 

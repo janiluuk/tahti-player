@@ -1,6 +1,6 @@
 import type { FetchMeta } from './client';
 import { getJson } from './http';
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { failMeta, isForceMock } from './mode';
 
 /** Someone you follow or who follows you, for starting a DM. */

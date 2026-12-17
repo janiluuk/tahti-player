@@ -1,8 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { errorOr, getJson, requestJson } from './client-request';
-import { mockChatAccess, mockChatHistory } from './mock';
-import { mockFixture } from './mock-overrides';
+import { mockChatAccess, mockChatHistory } from './lazy-mock/mock';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
   isForceMock,

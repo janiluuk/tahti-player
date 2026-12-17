@@ -12,6 +12,7 @@ import '@tahti-player/tailwind-config';
 import '@tahti-player/themes';
 import './dark-docs.css';
 
+import { loadMockFixtures } from '@tahti-web/api/lazy-mock';
 import {
   resetMockOverrides,
   setMockOverrides,
@@ -37,6 +38,9 @@ import {
   forgetStoryRouter,
   storyRouterSettled,
 } from '../src/tahti-web/_lib/decorators';
+
+// Storybook runs with the mock fixtures on (see main.ts); bind them before any story renders.
+await loadMockFixtures();
 
 // Under the Vitest play runner, CSS transitions and animations (fade-ins,
 // dialog and popover enter/leave) made assertions race them on busy CI

@@ -14,8 +14,11 @@ import {
   mockSoundItems,
   mockTrackComments,
   mockTrackDetail,
-} from './mock';
-import { ensureMockUploadedSound, getMockUploadedSound } from './mock-uploads';
+} from './lazy-mock/mock';
+import {
+  ensureMockUploadedSound,
+  getMockUploadedSound,
+} from './lazy-mock/mock-uploads';
 import {
   allowMockFallback,
   apiErrorMeta,

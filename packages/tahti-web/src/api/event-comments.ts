@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from './client';
 import { getJson } from './http';
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { failMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
 import type { TrackComment } from './types';

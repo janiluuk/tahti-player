@@ -1,12 +1,12 @@
 import { i18n } from '@tahti-player/i18n';
 
+import type { FetchMeta } from './client';
+import { getJson, mutate, sendJson } from './http';
 import {
   AI_DJ_MOCK_LIBRARY,
   AI_DJ_MOCK_TEMPLATE,
   aiDjMock,
-} from './ai-dj.mock';
-import type { FetchMeta } from './client';
-import { getJson, mutate, sendJson } from './http';
+} from './lazy-mock/ai-dj.mock';
 import { failMeta, isForceMock } from './mode';
 
 export type AiDjSegmentKind =
