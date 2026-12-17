@@ -61,7 +61,7 @@ function NewsThumbnail({
 }
 
 /** The latest Tahti news posts on Discover, linking to /news. */
-export function HomeNews({ limit = 3 }: { limit?: number }) {
+export function HomeNews({ limit = 12 }: { limit?: number }) {
   const { t } = useTranslation(['web', 'listen']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [posts, setPosts] = useState<Announcement[]>([]);

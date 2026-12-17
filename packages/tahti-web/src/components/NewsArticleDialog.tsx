@@ -11,12 +11,14 @@ export function NewsArticleDialog({
   article,
   feedLabel,
   fallbackImageUrl,
+  sourceThumbnailUrl,
   onClose,
   footer,
 }: {
   article: RssArticle | null;
   feedLabel: string;
   fallbackImageUrl?: string;
+  sourceThumbnailUrl?: string;
   onClose: () => void;
   footer?: ReactNode;
 }) {
@@ -31,6 +33,7 @@ export function NewsArticleDialog({
               title: article.title,
               publishedAt: article.publishedAt,
               source: feedLabel,
+              sourceThumbnailUrl: sourceThumbnailUrl ?? fallbackImageUrl,
               imageUrl: article.imageUrl ?? fallbackImageUrl,
               fallbackImageUrl,
               paragraphs:

@@ -66,6 +66,7 @@ export function PlatformNewsDialog({
       }}
       feedLabel={post.authorName}
       fallbackImageUrl={NEWS_OPENING_IMAGE}
+      sourceThumbnailUrl={NEWS_OPENING_IMAGE}
       onClose={onClose}
       footer={
         canEdit ? (
