@@ -281,7 +281,15 @@ body,
       -60deg,
       oklch(0.45 0.05 155 / 0.028) 0 1px,
       transparent 1px 44px
-    );
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%232c5e44' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.06'%3E%3Cpath d='M52 38 L38 64 L46 64 L34 86 L70 86 L58 64 L66 64 Z M52 86 L52 96'/%3E%3Cpath d='M196 146 L184 168 L191 168 L180 188 L212 188 L201 168 L208 168 Z M196 188 L196 196'/%3E%3Ccircle cx='178' cy='76' r='13'/%3E%3Ccircle cx='178' cy='56' r='9'/%3E%3Cpath d='M170 48 L186 48 M173 48 L173 41 L183 41 L183 48'/%3E%3Cpath d='M166 72 L156 66 M190 72 L200 66'/%3E%3Ccircle cx='78' cy='198' r='12'/%3E%3Ccircle cx='78' cy='179' r='8'/%3E%3Cpath d='M71 172 L85 172 M74 172 L74 166 L82 166 L82 172'/%3E%3Ccircle cx='124' cy='128' r='2' fill='%232c5e44'/%3E%3Ccircle cx='24' cy='144' r='1.5' fill='%232c5e44'/%3E%3Ccircle cx='236' cy='46' r='1.5' fill='%232c5e44'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    260px 260px;
 }
 
 :root[data-custom-theme-id='custom:christmas'][data-theme='dark']
@@ -312,7 +320,15 @@ body,
       -60deg,
       oklch(0.86 0.05 85 / 0.035) 0 1px,
       transparent 1px 48px
-    );
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23e8e2c8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.05'%3E%3Cpath d='M52 38 L38 64 L46 64 L34 86 L70 86 L58 64 L66 64 Z M52 86 L52 96'/%3E%3Cpath d='M196 146 L184 168 L191 168 L180 188 L212 188 L201 168 L208 168 Z M196 188 L196 196'/%3E%3Ccircle cx='178' cy='76' r='13'/%3E%3Ccircle cx='178' cy='56' r='9'/%3E%3Cpath d='M170 48 L186 48 M173 48 L173 41 L183 41 L183 48'/%3E%3Cpath d='M166 72 L156 66 M190 72 L200 66'/%3E%3Ccircle cx='78' cy='198' r='12'/%3E%3Ccircle cx='78' cy='179' r='8'/%3E%3Cpath d='M71 172 L85 172 M74 172 L74 166 L82 166 L82 172'/%3E%3Ccircle cx='124' cy='128' r='2' fill='%23e8e2c8'/%3E%3Ccircle cx='24' cy='144' r='1.5' fill='%23e8e2c8'/%3E%3Ccircle cx='236' cy='46' r='1.5' fill='%23e8e2c8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    260px 260px;
 }
 
 :root[data-theme-id='nuclear:tahti-dark']
