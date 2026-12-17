@@ -14,6 +14,12 @@ The seek bar sits under the controls, with the time played on its left and the t
 
 **Space** plays and pauses from anywhere (not while typing or while a button has focus). **Shift + ←/→** skips backward or forward. See [Keyboard shortcuts](../reference/keyboard-shortcuts.md).
 
+Right-click any track row or card to open its track menu at the pointer.
+
+## Crossfade
+
+Tracks blend into each other: the next one starts a few seconds before the current one ends, and the two overlap. Skipping fades over for a moment instead of cutting, and pausing fades out gently. Your track resumes where you left off after a refresh. Set how long the blend lasts, or turn it off, in **Settings → Playback → Queue**.
+
 ## Full-screen player
 
 Press the artwork or the track title in the player bar, or **V**, to open the full-screen player with a larger cover, the visualizer and the queue. On a phone, expand the compact player above the bottom navigation.

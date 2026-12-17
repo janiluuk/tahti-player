@@ -8,7 +8,7 @@ Tahti is a nonprofit broadcasting platform for independent artists, run by its m
 
 ## Listener or artist?
 
-- **Listener:** no account needed to listen. A free account lets you follow artists, save favorites, make playlists, comment, chat and send messages.
+- **Listener:** no account needed to listen, or to open **Library**. A free account lets you follow artists, save favorites to your account, make playlists, comment, chat and send messages. Until you sign in, what you keep in Library stays in this browser.
 - **Artist:** you get a channel to broadcast live, upload and release music, and earn from fans. Start free, or become a Tahti ry member for unlimited live time. See [Studio: getting started](studio/getting-started.md).
 
 **Join free** is on the front page; **Log in** is at the top right.
@@ -22,7 +22,7 @@ Tahti is a nonprofit broadcasting platform for independent artists, run by its m
 - **Right panel:** the queue.
 - **Player bar:** appears at the bottom once something is playing.
 
-On a phone the main sections are in a bar at the bottom and the rest is under **More**.
+On a phone the main sections are in a bar at the bottom and the rest is under **More**. Your browser can also add tahti.live to the home screen, so it opens like an app.
 
 Press **H** on any page for a short guided tour of it.
 

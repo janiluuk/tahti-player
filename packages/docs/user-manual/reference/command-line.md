@@ -56,6 +56,8 @@ Every command has `--help`. Most have `--json`, which prints the API's answer un
 | Tracks you loved | `tahti likes` |
 | What you bought | `tahti purchases` |
 | Your private stash | `tahti stash list` |
+| Member discussions | `tahti discussions list`, `tahti discussions reply <id> <text…>` |
+| Signed-in devices | `tahti sessions list`, `tahti sessions revoke <id>` (or `--all --yes` to sign out every device) |
 | Blocked accounts | `tahti blocks list`, `tahti blocks add <user>`, `tahti blocks remove <user>` |
 | Search public tracks | `tahti search <words>` (no token needed) |
 | Download a hearthis.at set | `tahti hearthis sets`, `tahti hearthis download-set <set>` |

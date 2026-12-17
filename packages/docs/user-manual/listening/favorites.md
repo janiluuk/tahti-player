@@ -13,7 +13,7 @@ Press the heart on a track to like it, or choose **Like** in a track's **⋯** m
 
 Favorited channels and stations are kept for your account in this browser (or the desktop app). Tracks you saved on a device before likes replaced track favourites move to your likes the next time you sign in there. Following an artist is separate: press **Follow** on their channel (see [Channels and artists](channels-and-artists.md)), and their new releases and posts reach **Discover → Feed**.
 
-Signed out, the heart asks you to sign in, and **Liked tracks** shows a sign-in prompt.
+**Library** opens without an account. Signed out, its tabs stay open and a banner says that everything you keep there lives in this browser until you sign in or create an account. The heart asks you to sign in, and **Liked tracks** shows a sign-in prompt.
 
 ## Who you follow
 

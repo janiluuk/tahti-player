@@ -26,6 +26,7 @@ After you publish, the release page offers to **register it on MusicBrainz**, th
 - On its page, **+** (**Add content**) adds tracks from your library. Tracks still being processed are shown but can't be added until they're ready.
 - Set its visibility (Public, Unlisted or Private), design its cover and text layer, and delete it from the **⋮** menu.
 - The sort icon orders its track list (default order, title, artist, newest release, shortest or longest first); the choice is remembered.
+- **Import M3U** creates a playlist from an `.m3u` or `.m3u8` file, using tracks already in your Studio library: pick the file, review which tracks match, and create the playlist.
 
 Public playlists can be subscribed to, embedded and played together in a [Jam](../listening/jam.md).
 

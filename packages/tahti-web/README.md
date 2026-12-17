@@ -171,7 +171,7 @@ More in this area: see the [full view guide](./docs/VIEW-GUIDE.md).
 
 ### Appearance
 
-- **Themes** — the app's color palette. Built-in: Default, Aurora, Ember, Lagoon, Moss and Tahti, plus your own imported theme JSON.
+- **Themes** — the app's color palette. Built-in: Christmas (the default for new visitors), Gruvbox Light, Default, Aurora, Ember, Lagoon, Moss and Tahti, plus your own imported theme JSON.
 - **Visualizers** — the live animated backdrop behind a channel while it's on air: Aurora, Backdrop Box, Cloudscape, IES Spotlight, Lens Flares, Line Tangle, Minimal, Particle Field, Reactive Grid, Water Ripple, Waveform Bars.
 
 ### Listen page
