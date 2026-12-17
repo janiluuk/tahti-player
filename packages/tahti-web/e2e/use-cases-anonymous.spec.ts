@@ -58,9 +58,7 @@ test('anonymous: Studio offers a sample-data preview or sign-in', async ({
 }) => {
   await page.goto('/studio');
   await expect(
-    page.getByText(
-      'Sign in to manage your catalog, uploads, and audio editor.',
-    ),
+    page.getByText('Explore Studio with sample data or sign in'),
   ).toBeVisible();
   await page
     .getByRole('main')
