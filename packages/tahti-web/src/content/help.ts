@@ -42,7 +42,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Listen is the starting point for finding music, channels, radio, and public pages. It is available without an account.',
           'Radio and Discover sit next to Listen in the sidebar. Library → Favorites holds saved radio and tracks; channels you follow or favorite are in Library → Following.',
-          'Library (signed in) has Favorites, Playlists, History, Following, and Files. Your own uploads, releases and collections live in Studio → Music.',
+          'Library has Favorites, Playlists, History, Following, and Files. You can open it without an account; signed out, what you keep there stays in this browser until you sign in. Your own uploads, releases and collections live in Studio → Music.',
           'Studio is for artists. Its top row is Home, Music, Broadcast, Channel, Fans, Stats, and Profile.',
           'Help center and Settings live at the bottom of the sidebar. Settings covers account, security, notifications, playback, appearance, and add-ons.',
           'The right rail is the queue (Show queue in the player). Notifications and messages open from your avatar, top right. Local audio from disk is desktop-only (Library → Files → Local files in the Tahti Player app). The player appears only after a track is loaded.',
@@ -60,7 +60,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Signing in',
         body: [
-          'You can browse and listen anonymously. Sign in before saving favorites, creating playlists, subscribing to artists, chatting, uploading, or using Studio.',
+          'You can browse, listen and open Library anonymously. Sign in before saving favorites to your account, creating playlists, subscribing to artists, chatting, uploading, or using Studio.',
+          'Studio’s sign-in page has an Explore studio button. It opens Studio with sample data from a made-up channel so you can look around; a banner says you are exploring, with Log in and Exit preview. Nothing there is your channel.',
           'If a private area is opened while signed out, Tahti takes you to Settings → Account so you can sign in and continue.',
         ],
       },
@@ -95,6 +96,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'Chat',
         body: [
           'Chat has its own tab in the sidebar (/chat). Anyone can read the public rooms, starting with Tahti - Yleinen; signed in, My chats lists the rooms you have opened and how many new messages each has. Each channel’s own chat is also on its channel page (and at /chat/$slug).',
+          'A channel’s chat has room tabs at the top: Chat for the public room, and Fan room for fan subscribers when you can join it. Press Join (a small icon in the chat header) to join the room.',
+          'In chat lists who is in the room right now, with the owner and moderators first and supporters marked. On a wide screen it is a column on the right; on a phone, the people button in the chat header opens the same list.',
           'Messages (/messages) are private direct messages between accounts, not channel chat.',
           'Anonymous joining on a live channel may require hCaptcha. Moderators can mute or remove disruptive messages.',
         ],
@@ -120,6 +123,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Select a track or choose Play on a channel, release, playlist, or radio station. The current item appears in the player at the bottom of the app.',
           'When nothing is loaded, the player stays hidden so it does not take space from the page. Load a track to show the controls.',
           'On a phone, the player sits above the bottom navigation. Minimize player shrinks it to a slim strip that still plays and pauses; tap the strip to bring the full bar back. Tahti remembers your choice.',
+          'Tracks blend into each other: the next one starts a few seconds before the current one ends. Set how long the blend lasts, or turn it off, in Settings → Playback → Queue. Right-click any track row or card to open its track menu.',
         ],
       },
       {
@@ -169,6 +173,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Use the heart on a track to like it: liked tracks are saved to your account and listed under Library → Favorites → Liked tracks on every device. Use Favorite on a playlist, channel, artist or radio station to keep it in Favorites.',
           'Favorites are ordered from newest to oldest.',
+          'Library opens without an account. Signed out, its tabs stay open and a banner says that everything you keep there lives in this browser until you sign in or create an account. Liked tracks show a sign-in prompt.',
         ],
       },
       {
@@ -340,6 +345,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'Upload audio',
         body: [
           'Open Studio → Upload (also available from Library → Upload), choose an audio file, and complete the metadata. New uploads without artwork receive an abstract thumbnail automatically.',
+          'On Studio → Music → Tracks, the Sort icon in the header sets the order your public tracks show on your artist page (Track order on your profile). Pinned tracks still show first.',
           'Use the archive item page to add artwork, a backdrop, a tracklist, visibility, comments, downloads, and release information.',
         ],
       },
@@ -952,7 +958,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Discover (/discover) has seven tabs: Discover, Feed, Events, Parties, Artists, Groups, and Venues.',
           'The Discover tab is a page of widgets you choose, such as Latest releases, Artist of the week, or Upcoming events. Add widget to Discover adds one; each widget can be moved, configured, or removed. Filter by Genres and Types (Track includes remixes; Podcast covers radio shows and episodes).',
-          'Feed shows posts from artists you follow, as Stories or as a Calendar.',
+          'Feed shows posts from artists you follow, as Stories or as a Calendar. Reposts from people you follow show there too, and a Recently reposted row lists the tracks and sets people are passing on right now.',
+          'The Upcoming events widget has a Today only switch, so you can see what is on tonight.',
           'Artists is the directory with search and filters. Groups are artist collectives with a shared playlist. Venues lists verified venues; Register a venue and My venues are there too.',
           'Latest tracks is just tracks; the Latest DJ sets widget shows the newest mixes and DJ sets. On Listen, New DJ sets sits apart from New tracks, and artist pages, channel pages and Library → Liked list DJ sets in their own section.',
           'Anyone can browse Groups and open a group page; sign in when you press Join or Listen together.',
@@ -972,7 +979,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Open Discover → Events. Pick a date range, search, or filter by city or venue, and switch between List and Calendar. Past events shows earlier ones.',
           'Post event adds your own event. Artists also manage their events from Studio → Broadcast → Events.',
           'Map shows where things are on: each show sits at its own venue. Point at a pin to see what is on there, day by day; on a wide screen, clicking a spot lists its events beside the map. Show venues brings up the list of venue buttons.',
-          'Today in the date filter shows just what is on today. Listings include club nights from Konekellari, Klubitus.org and Biletti.fi and gigs from the city calendars (shows for listeners 15 and up), each linked to its source. Include non-music events, region and calendar narrow the list; the clear button next to Filters puts everything back.',
+          'Today in the date filter shows just what is on today. Listings include club nights from Konekellari, Klubitus.org and Biletti.fi. Gigs from the city calendars (shows for listeners 15 and up) are hidden until you turn on Show city events, and each listing links to its source. Include non-music events, region and calendar narrow the list; the clear button next to Filters puts everything back.',
         ],
       },
       {
@@ -1087,7 +1094,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'Playback and appearance',
         body: [
           'Playback has tabs: Output (volume, mute, normalization), Queue (shuffle, repeat, skip duration), Player (Full-screen title change, keep the screen on) and Radio (channel autoplay and your radio stations). Its Integrations tab has scrobbling to ListenBrainz and Last.fm.',
-          'General: language. Themes has the appearance themes.',
+          'General: language. Themes has the appearance themes. New visitors start with the Christmas theme, light or dark following the device.',
+          'Signed out, Tahti follows your device’s light or dark setting, even if you picked a fixed mode while signed in. Signing back in brings your choice back.',
           'Add-ons lists ready add-ons. About shows what changed in each release.',
         ],
       },

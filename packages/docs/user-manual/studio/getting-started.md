@@ -18,6 +18,10 @@ Membership supports the association that runs Tahti; it isn't a consumer plan. S
 
 To create your channel, open **Studio** and follow the channel setup: pick your slug (the `/channel/…` address) and name.
 
+## Explore Studio first
+
+Not signed in? **Studio** shows an **Explore studio** button next to **Log in**. It opens Studio with sample data from a made-up channel, **Northern Lights**, so you can look at every tab and tool before you sign up. A banner says you are exploring, with **Log in** and **Exit preview**. Nothing there is your channel, and your own catalogue, uploads and broadcasts appear only after you sign in.
+
 ## Find your way around
 
 **Studio** in the sidebar has these sections (tabs at the top):

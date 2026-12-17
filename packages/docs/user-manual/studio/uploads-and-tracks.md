@@ -85,6 +85,7 @@ Open **Library → Sounds** to browse everything you've uploaded or imported.
 
 - A short summary under the header shows how many sounds match the current filters, total duration, and how many are public, private, processing or failed.
 - Search by title, filter by **source** (Tahti audio, hearthis.at, Mixcloud, and so on), **content type**, **Genre**, **Tag** and upload date range. The **Genre** and **Tag** lists show how many of your sounds have each one. The sort icon and **Track size** change order and row density. Switch between card layouts and a **list view** (table with checkboxes).
+- The **Sort** icon in the header of **Studio → Music → Tracks** opens **Track order on your profile**: the order your public tracks show on your artist page's Tracks tab. Pinned tracks still show first, and new uploads start at the top.
 - The list pages from the server as you scroll or press **Load more** — filters apply to the whole library, not only the rows already on screen.
 
 ### Select and bulk actions

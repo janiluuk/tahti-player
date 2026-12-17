@@ -8,7 +8,7 @@ Tahti works the same on every screen:
 
 | Where | How |
 | --- | --- |
-| **Browser** | [tahti.live](https://tahti.live), no install needed |
+| **Browser** | [tahti.live](https://tahti.live), no install needed (it can also be installed to your home screen) |
 | **Phones** | Apps for Android and iOS |
 | **Windows** | Desktop app |
 | **macOS** | Desktop app |
@@ -20,7 +20,7 @@ Play to your speakers with Chromecast and AirPlay.
 
 ## For listeners
 
-Free to use, no account needed to listen.
+Free to use, no account needed to listen or to open your Library (until you sign in, what you keep there stays in this browser).
 
 - **Live channels and archives.** Watch artists broadcast live, or replay past shows and tracks.
 - **Tahti Radio.** A 24/7 stream at the top of Listen with a weekly schedule of live shows, plus Finnish internet radio stations showing the song that is on. Add your own stations by URL. Tahti's own stations can have a clearly labelled **AI DJ** that talks only about what Tahti knows, and takes **song requests** with a shoutout.
@@ -28,11 +28,11 @@ Free to use, no account needed to listen.
 - **A Listen page you arrange.** Reorder sections, add widgets such as Latest news or a Spotify artist, and hide what you don't use.
 - **Player.** Queue, waveform seek bar, a full-screen player with 3D visualizers that take every colour of the cover art. Tracks **crossfade** into each other, pausing fades out gently, and your track resumes where you left off after a refresh. Shift-click a release to queue all of it, **Play all** new releases, and press Esc to go back to the list you came from.
 - **Listen together.** Start a **Jam** to share one queue with friends, or join an artist's **listening party** (see [Groups, listening parties and events](#groups-listening-parties-and-events)).
-- **Chat and comments.** A Chat tab with public rooms anyone can read and **My chats** for signed-in listeners; talk during a broadcast, react with emoji, comment at a moment in a track, and tick **Question for the artist** to get their answer under your comment.
+- **Chat and comments.** A Chat tab with public rooms anyone can read and **My chats** for signed-in listeners. Each channel's chat has **Chat** and **Fan room** tabs and an **In chat** list of who is in the room now. Talk during a broadcast, react with emoji, comment at a moment in a track, and tick **Question for the artist** to get their answer under your comment.
 - **Your library.** Favorites, playlists (including collaborative ones), listening history and stats, and the channels you follow.
 - **Events.** Find gigs, club nights and broadcasts near you on a list, calendar or map, or post your own.
 - **Support artists directly.** Subscribe to an artist, buy tracks, and unlock fan-only downloads and chat rooms.
-- **Your look.** Light and dark modes, community themes and add-ons, in English or Finnish.
+- **Your look.** A Christmas theme is the default for new visitors, with light and dark modes, community themes and add-ons, in English or Finnish. Signed out, Tahti follows your device's light or dark setting.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/channel--light.png" /><img src="./docs/screenshots/readme/channel.png" alt="Artist channel page with followers, tracks and waveforms" /></picture>
 
@@ -80,7 +80,7 @@ Free to use, no account needed to listen.
 
 ## For artists
 
-Your channel, your music, your income. Everything lives in **Studio**.
+Your channel, your music, your income. Everything lives in **Studio**. Not signed in yet? Press **Explore studio** to look around with sample data first.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/studio-home--light.png" /><img src="./docs/screenshots/readme/studio-home.png" alt="Studio home with recent activity, broadcasts and section tiles" /></picture>
 

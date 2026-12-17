@@ -26,7 +26,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Kuuntele on aloituspaikka musiikin, kanavien, radion ja julkisten sivujen löytämiseen. Se toimii ilman tiliä.',
           'Radio ja Löydä ovat sivupalkissa Kuuntelen vieressä. Kirjasto → Suosikit sisältää tallennetut radiot ja kappaleet; seuraamasi ja suosikkeihin lisäämäsi kanavat ovat kohdassa Kirjasto → Seuratut.',
-          'Kirjastossa (kirjautuneena) ovat Suosikit, Soittolistat, Historia, Seuratut ja Tiedostot. Omat latauksesi, julkaisusi ja kokoelmasi ovat kohdassa Studio → Musiikki.',
+          'Kirjastossa ovat Suosikit, Soittolistat, Historia, Seuratut ja Tiedostot. Kirjasto aukeaa myös ilman tiliä; kirjautumattomana tallennettu pysyy tässä selaimessa, kunnes kirjaudut sisään. Omat latauksesi, julkaisusi ja kokoelmasi ovat kohdassa Studio → Musiikki.',
           'Studio on artisteille. Sen ylärivillä ovat Koti, Musiikki, Lähetys, Kanava, Fanit, Tilastot ja Profiili.',
           'Ohjekeskus ja Asetukset ovat sivupalkin alaosassa. Asetuksissa ovat tili, turvallisuus, ilmoitukset, toisto, ulkoasu ja lisäosat.',
           'Oikea reunapalkki on jono (Näytä jono soittimessa). Ilmoitukset ja viestit aukeavat avatarista oikeasta yläkulmasta. Omalta koneelta soitettavat tiedostot toimivat vain työpöytäsovelluksessa (Kirjasto → Tiedostot → Paikalliset tiedostot). Soitin näkyy vasta, kun jokin kappale on ladattu.',
@@ -44,7 +44,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Kirjautuminen',
         body: [
-          'Voit selata ja kuunnella kirjautumatta. Kirjaudu, kun haluat tallentaa suosikkeja, tehdä soittolistoja, tilata artisteja, chattailla, ladata musiikkia tai käyttää Studiota.',
+          'Voit selata, kuunnella ja avata Kirjaston kirjautumatta. Kirjaudu, kun haluat tallentaa suosikkeja tilillesi, tehdä soittolistoja, tilata artisteja, chattailla, ladata musiikkia tai käyttää Studiota.',
+          'Studion kirjautumissivulla on painike Tutustu Studioon. Se avaa Studion esimerkkiaineistolla kuvitteellisesta kanavasta, jotta voit tutustua työkaluihin. Banneri kertoo, että tutustut Studioon, ja siinä ovat painikkeet Kirjaudu sisään ja Poistu esikatselusta. Mikään siellä ei ole sinun kanavaasi.',
           'Jos avaat yksityisen alueen kirjautumatta, Tahti vie sinut kohtaan Asetukset → Tili, jossa voit kirjautua ja jatkaa.',
         ],
       },
@@ -77,6 +78,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Chat',
         body: [
           'Chatilla on oma välilehti sivupalkissa (/chat). Julkisia huoneita voi lukea kuka tahansa, ensimmäisenä Tahti - Yleinen; kirjautuneena Omat chatit listaa avaamasi huoneet ja niiden uudet viestit. Kanavan oma chat on myös kanavan sivulla (ja osoitteessa /chat/$slug).',
+          'Kanavan chatissa on välilehdet ylhäällä: Chat on julkinen huone, ja Fanihuone on fanitilaajille, kun voit liittyä siihen. Paina Liity (pieni kuvake chatin otsikossa) liittyäksesi huoneeseen.',
+          'Chatissa-luettelo näyttää, kuka on huoneessa juuri nyt. Omistaja ja moderaattorit ovat ensin, ja tukijat on merkitty. Leveällä näytöllä luettelo on oikealla sarakkeena; puhelimella chatin otsikon henkilöpainike avaa saman luettelon.',
           'Viestit (/messages) ovat yksityisviestejä tilien välillä, eivät kanavan chat.',
           'Kirjautumaton liittyminen livekanavalle voi vaatia hCaptcha-tarkistuksen. Moderaattorit voivat hiljentää tai poistaa häiritseviä viestejä.',
         ],
@@ -149,6 +152,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Paina sydäntä tai Suosikki kappaleella, soittolistalla, kanavalla tai artistilla. Avaa Suosikit sivupalkista soittaaksesi, jonottaaksesi tai poistaaksesi tallennettuja.',
           'Suosikit ovat järjestyksessä uusimmasta vanhimpaan.',
+          'Kirjasto aukeaa ilman tiliä. Kirjautumattomana välilehdet ovat auki, ja banneri kertoo, että kaikki siellä tallennettu pysyy tässä selaimessa, kunnes kirjaudut sisään tai luot tilin. Tykätyt kappaleet näyttävät kirjautumiskehotuksen.',
         ],
       },
       {
@@ -312,6 +316,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Lataa ääntä',
         body: [
           'Avaa Studio → Lataa (myös Kirjasto → Lataa), valitse äänitiedosto ja täytä tiedot. Uusi lataus ilman kansikuvaa saa automaattisesti abstraktin pikkukuvan.',
+          'Studio → Musiikki → Kappaleet -sivun yläreunan Järjestä-kuvake määrää, missä järjestyksessä julkiset kappaleet näkyvät artistisivusi Kappaleet-välilehdellä (Kappalejärjestys profiilissasi). Kiinnitetyt kappaleet näkyvät silti ensin.',
           'Arkistokohteen sivulla voit lisätä kansikuvan, taustan, kappalelistan, näkyvyyden, kommentit, lataukset ja julkaisutiedot.',
         ],
       },
@@ -901,7 +906,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Avaa Löydä → Tapahtumat. Valitse aikaväli, hae tai suodata kaupungin tai paikan mukaan, ja vaihda Listan ja Kalenterin välillä. Menneet tapahtumat näyttää aiemmat.',
           'Lisää tapahtuma lisää oman tapahtumasi. Artistit hallitsevat tapahtumiaan myös kohdassa Studio → Striimaus → Tapahtumat.',
           'Kartta näyttää, missä tapahtuu: jokainen keikka on omalla paikallaan. Osoita nastaa, niin näet sen tapahtumat päivä päivältä; leveällä näytöllä paikan klikkaus listaa tapahtumat kartan viereen. Näytä tapahtumapaikat tuo esiin paikkapainikkeet.',
-          'Päivämääräsuodattimen Tänään näyttää vain tämän päivän tapahtumat. Listalla ovat Konekellarin, Klubitus.orgin ja Biletti.fin klubi-illat sekä kaupunkien kalentereiden keikat (15 vuotta täyttäneille), kukin linkitettynä lähteeseensä. Myös muut kuin musiikkitapahtumat, alue ja kalenteri rajaavat listaa; Suodattimet-painikkeen vieressä oleva tyhjennys palauttaa kaiken.',
+          'Päivämääräsuodattimen Tänään näyttää vain tämän päivän tapahtumat. Listalla ovat Konekellarin, Klubitus.orgin ja Biletti.fin klubi-illat. Kaupunkien kalentereiden keikat (15 vuotta täyttäneille) ovat piilossa, kunnes käännät Näytä kaupunkien tapahtumat -kytkimen päälle, ja kukin lista linkittää lähteeseensä. Myös muut kuin musiikkitapahtumat, alue ja kalenteri rajaavat listaa; Suodattimet-painikkeen vieressä oleva tyhjennys palauttaa kaiken.',
         ],
       },
       {

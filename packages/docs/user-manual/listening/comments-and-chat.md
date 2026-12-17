@@ -17,6 +17,10 @@ You need to be signed in. Artists can turn comments off per track. A channel has
 
 Each channel has a live chat, on the **Chat** tab of the channel page and at `/chat/<slug>`. Open **Chat** in the sidebar footer (on a phone: **More**) to pick a channel from the **Channel** list. Below it, **Activity in the last 24 hours** lists the rooms people have been talking in, busiest first, with how many messages each had.
 
+The chat has room tabs at the top: **Chat** is the public room, and **Fan room** is for fan subscribers when you can join it. Press **Join** (a small icon in the chat header) to join the room.
+
+**In chat** lists who is in the room right now, with the owner and moderators first and supporters marked. On a wide screen it's a column on the right; on a phone, the people button in the chat header opens the same list. It refreshes every 30 seconds.
+
 - Signed-out visitors may be asked to pass a captcha before joining a live chat.
 - Some channels limit chat to fan subscribers.
 - Moderators can remove messages and ban people from a channel's chat. Artists manage chat under **Studio → Fans**; see [Posts, newsletter and moderation](../studio/posts-and-moderation.md).
