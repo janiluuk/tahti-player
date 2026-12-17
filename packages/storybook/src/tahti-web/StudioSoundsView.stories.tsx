@@ -53,8 +53,8 @@ export const Sounds: Story = {
   },
 };
 
-/** One header: Upload is the primary action beside Import, and cover
- * backfill and track order wait in the ⋯ menu. */
+/** One header: Upload is the primary action beside Import, the Sort icon
+ * opens the track order dialog, and cover backfill waits in the ⋯ menu. */
 export const HeaderActions: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -68,13 +68,11 @@ export const HeaderActions: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'Fill missing covers' }),
     ).toBeNull();
-    await userEvent.click(
-      within(actions).getByRole('button', { name: 'More track actions' }),
-    );
+    await userEvent.click(canvas.getByTestId('studio-sounds-sort-button'));
     const body = withinBody(canvasElement);
     await waitFor(() =>
       expect(
-        body.getByRole('button', { name: 'Order on your profile' }),
+        body.getByText(/Public tracks appear in this order/),
       ).toBeVisible(),
     );
   },

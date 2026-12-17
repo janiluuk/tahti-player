@@ -3,7 +3,13 @@ import { ImageIcon, LinkIcon, ListOrderedIcon, Music2Icon } from 'lucide-react';
 import { useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, OverflowMenu, Tabs, ViewShell } from '@tahti-player/ui';
+import {
+  Button,
+  OverflowMenu,
+  Tabs,
+  Tooltip,
+  ViewShell,
+} from '@tahti-player/ui';
 
 import { AddToMusicActions } from '../../components/AddToMusicActions';
 import {
@@ -161,18 +167,24 @@ export function StudioSoundsView() {
                       void state.backfillCovers();
                     },
                   },
-                  ...(canOrderTracks
-                    ? [
-                        {
-                          id: 'order',
-                          label: t('studio:library.trackOrderButton'),
-                          icon: <ListOrderedIcon size={14} aria-hidden />,
-                          onSelect: () => setTrackOrderOpen(true),
-                        },
-                      ]
-                    : []),
                 ]}
               />
+              {canOrderTracks ? (
+                <Tooltip
+                  content={t('studio:library.trackOrderButton')}
+                  side="top"
+                >
+                  <Button
+                    size="icon-sm"
+                    variant="text"
+                    aria-label={t('studio:library.trackOrderButton')}
+                    data-testid="studio-sounds-sort-button"
+                    onClick={() => setTrackOrderOpen(true)}
+                  >
+                    <ListOrderedIcon size={16} aria-hidden />
+                  </Button>
+                </Tooltip>
+              ) : null}
             </div>
           }
         >
