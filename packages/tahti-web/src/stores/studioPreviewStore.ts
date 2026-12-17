@@ -12,9 +12,8 @@ export const STUDIO_PREVIEW_USER: AuthUser = {
   isBoard: false,
   isMember: true,
   channel: {
-    id: 'ch-preview',
     slug: 'northern-lights',
-    displayName: 'Northern Lights',
+    state: 'OFFLINE',
   },
 };
 
