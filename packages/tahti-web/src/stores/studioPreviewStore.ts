@@ -1,7 +1,11 @@
-import { create } from 'zustand';
-
 import type { AuthUser } from '../api/types';
 import { useAuthStore } from './authStore';
+import { useStudioPreviewStore } from './studioPreviewFlag';
+
+export {
+  isStudioPreviewActive,
+  useStudioPreviewStore,
+} from './studioPreviewFlag';
 
 export const STUDIO_PREVIEW_USER: AuthUser = {
   id: 'studio-preview-artist',
@@ -16,22 +20,6 @@ export const STUDIO_PREVIEW_USER: AuthUser = {
     state: 'OFFLINE',
   },
 };
-
-type StudioPreviewState = {
-  active: boolean;
-  enter: () => void;
-  exit: () => void;
-};
-
-export const useStudioPreviewStore = create<StudioPreviewState>((set) => ({
-  active: false,
-  enter: () => set({ active: true }),
-  exit: () => set({ active: false }),
-}));
-
-export function isStudioPreviewActive(): boolean {
-  return useStudioPreviewStore.getState().active;
-}
 
 /** Returns the signed-in user, or the demo artist while exploring Studio anonymously. */
 export function useStudioUser(): AuthUser | null {

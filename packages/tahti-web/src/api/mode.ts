@@ -14,7 +14,7 @@
  * production build drop the `api/mock*` fixtures behind `if (isForceMock())`.
  */
 
-import { isStudioPreviewActive } from '../stores/studioPreviewStore';
+import { isStudioPreviewActive } from '../stores/studioPreviewFlag';
 
 export type FetchMeta = {
   source: 'api' | 'mock';
