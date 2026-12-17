@@ -30,6 +30,10 @@ describe('isAnonymousRouteAllowed', () => {
     '/groups/trance-mixes',
     '/library',
     '/library/favorites',
+    '/library/playlists',
+    '/library/history',
+    '/library/following',
+    '/library/files',
     '/favorites',
   ])('lets a visitor open %s without a sign-in dialog', (path) => {
     expect(isAnonymousRouteAllowed(path)).toBe(true);

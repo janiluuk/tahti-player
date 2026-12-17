@@ -25,10 +25,11 @@ export const SignedOut: Story = {
     await expect(
       canvas.getByRole('tab', { name: 'Favorites' }),
     ).toHaveAttribute('aria-selected', 'true');
-    await expect(
-      canvas.getByRole('tab', { name: 'History, needs an account' }),
-    ).toBeDisabled();
+    await expect(canvas.getByRole('tab', { name: 'History' })).toBeEnabled();
     await expect(canvas.getByRole('tab', { name: 'Following' })).toBeEnabled();
+    await expect(
+      canvas.getByTestId('library-browser-only-warning'),
+    ).toBeVisible();
     await expect(
       canvas.queryByRole('heading', { name: 'Channels' }),
     ).toBeNull();

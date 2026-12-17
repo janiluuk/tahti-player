@@ -1151,6 +1151,8 @@
     },
     "library": {
       "sections": "Library sections",
+      "browserOnlyWarning": "Your library is stored only in this browser. Sign in or create an account to save and sync it.",
+      "signInToSave": "Sign in",
       "trackCount_one": "{{formattedCount}} track",
       "trackCount_other": "{{formattedCount}} tracks",
       "history": {
