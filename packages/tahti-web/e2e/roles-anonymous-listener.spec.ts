@@ -7,16 +7,15 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
 });
 
-test('anonymous: Library keeps account tabs visible but disabled', async ({
+test('anonymous: Library tabs are open with a browser-only warning', async ({
   page,
 }) => {
   const errors = collectPageErrors(page);
   await page.goto('/library');
   await expect(page.getByRole('tab', { name: 'Favorites' })).toBeEnabled();
   await expect(page.getByRole('tab', { name: 'Following' })).toBeEnabled();
-  await expect(
-    page.getByRole('tab', { name: 'History, needs an account' }),
-  ).toBeDisabled();
+  await expect(page.getByRole('tab', { name: 'History' })).toBeEnabled();
+  await expect(page.getByTestId('library-browser-only-warning')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
