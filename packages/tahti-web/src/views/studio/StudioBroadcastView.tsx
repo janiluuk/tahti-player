@@ -38,7 +38,7 @@ import {
 } from '../../lib/broadcastAgenda';
 import { isHumanLive } from '../../lib/channelLive';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
-import { useAuthStore } from '../../stores/authStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 
 export function studioBroadcastItems(
   t: TFunction<['web', 'studio']>,
@@ -162,7 +162,7 @@ function AgendaRow({ item }: { item: AgendaItem }) {
 
 export function StudioBroadcastView() {
   const { t } = useTranslation(['web', 'studio']);
-  const channel = useAuthStore((state) => state.user?.channel);
+  const channel = useStudioUser()?.channel;
   const live = isHumanLive(channel);
   const { isPlaying: listeningInPlayer, toggle: toggleListenInPlayer } =
     usePlayChannelInPlayer(channel?.slug);

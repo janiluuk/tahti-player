@@ -36,7 +36,7 @@ import { dateLocaleTag } from '../../lib/locale';
 import { newsletterDeliverySummary } from '../../lib/newsletterDelivery';
 import { postCategoryLabel } from '../../lib/postLabels';
 import { storyDate } from '../../lib/storyDate';
-import { useAuthStore } from '../../stores/authStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 import { NewDraftDialog } from './updates/NewDraftDialog';
 import { NewsletterSubscriberStats } from './updates/NewsletterSubscriberStats';
 import { PostDialog } from './updates/PostDialog';
@@ -72,7 +72,7 @@ export function StudioUpdatesView({
     useState<NewsletterDraft | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
 
   const isEmpty = posts.length === 0 && drafts.length === 0;
   const storyAuthor = {

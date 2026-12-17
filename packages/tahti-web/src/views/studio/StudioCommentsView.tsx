@@ -24,7 +24,7 @@ import { ListingDate } from '../../components/ListingDate';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
-import { useAuthStore } from '../../stores/authStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 
 const FILTERS: CommentInboxFilter[] = ['all', 'questions', 'unanswered'];
 const MAX_REPLY = 2000;
@@ -37,7 +37,7 @@ function InboxRow({
   onReplied: (item: CommentInboxItem) => void;
 }) {
   const { t } = useTranslation('studio');
-  const user = useAuthStore((state) => state.user);
+  const user = useStudioUser();
   const replyId = useId();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');

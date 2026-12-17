@@ -5,7 +5,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { fetchProfile } from '../../../api/client';
 import { reorderPublicTracks } from '../../../api/profile-order';
 import { ProfileOrderDialog } from '../../../components/ProfileOrderDialog';
-import { useAuthStore } from '../../../stores/authStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 
 export function TrackOrderDialog({
   isOpen,
@@ -15,7 +15,7 @@ export function TrackOrderDialog({
   onClose: () => void;
 }) {
   const { t } = useTranslation(['web', 'studio']);
-  const username = useAuthStore((s) => s.user?.username);
+  const username = useStudioUser()?.username;
 
   const load = useCallback(async () => {
     if (!username) {

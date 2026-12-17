@@ -65,8 +65,8 @@ import { toEmbedPlaybackProvider } from '../../lib/embedSrc';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { toastWithUndo } from '../../lib/undoToast';
 import { webT } from '../../lib/webT';
-import { useAuthStore } from '../../stores/authStore';
 import { usePlayerStore } from '../../stores/playerStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 import { CollectionOrderButton } from './CollectionOrderButton';
 import { COLLECTION_TAB_KEYS, collectionRowMeta } from './collectionRowMeta';
 import { WebM3uImportDialog } from './WebM3uImportDialog';
@@ -178,7 +178,7 @@ function collectionItemPlayable(
 
 export function StudioCollectionsView() {
   const { t } = useTranslation(['web', 'studio']);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
   const play = usePlayerStore((s) => s.play);
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
   const canCreate = hasStudioAccess(user);

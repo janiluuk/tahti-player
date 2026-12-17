@@ -25,8 +25,8 @@ import {
   type ChannelRadioTab,
 } from '../../lib/channelSections';
 import type { StudioChannelSection } from '../../lib/studioProfileSections';
-import { useAuthStore } from '../../stores/authStore';
 import { useChannelSetupModalStore } from '../../stores/channelSetupModalStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 import { BroadcastPanel } from '../settings/panels/BroadcastPanel';
 import { ChannelPanel } from '../settings/panels/ChannelPanel';
 import { StudioSectionPage } from './StudioSectionPage';
@@ -48,7 +48,7 @@ function radioSettingTabs(t: TFunction<['web', 'studio']>) {
 
 function ChannelSetupPanel() {
   const { t } = useTranslation(['web', 'studio']);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
   const host = `${user?.username ?? 'your-name'}.tahti.live`;
   return (
@@ -66,7 +66,7 @@ function ChannelSetupPanel() {
 
 function ChannelHomeLinks() {
   const { t } = useTranslation(['web', 'studio']);
-  const username = useAuthStore((s) => s.user?.username);
+  const username = useStudioUser()?.username;
   return (
     <StudioPanel
       title={t('studio:studioChannelView.programmeInChannelSettings')}
@@ -133,7 +133,7 @@ function RadioSection() {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const tab = isChannelRadioTab(search.tab) ? search.tab : 'stream';
-  const channel = useAuthStore((s) => s.user?.channel);
+  const channel = useStudioUser()?.channel;
   const tabs = radioSettingTabs(t);
 
   const panel = (id: ChannelRadioTab) => {
@@ -190,7 +190,7 @@ function RadioSection() {
 }
 
 function ChannelSectionBody({ section }: { section: StudioChannelSection }) {
-  const hasChannel = useAuthStore((s) => Boolean(s.user?.channel));
+  const hasChannel = Boolean(useStudioUser()?.channel);
   if (section === 'radio') {
     return <RadioSection />;
   }
