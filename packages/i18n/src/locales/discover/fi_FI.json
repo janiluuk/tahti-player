@@ -223,7 +223,9 @@
     "done": "Valmis",
     "chooseGenres": "Valitse tyylilajit",
     "anotherRandomTrack": "Uusi satunnainen kappale",
-    "genres": "Tyylilajit"
+    "genres": "Tyylilajit",
+    "reverseGenres": "Jotain aivan muuta",
+    "reverseGenresHint": "Arpoo kaikista muista tyylilajeista kuin valitsemistasi."
   },
   "groupsDirectoryView": {
     "groups": "Ryhmät",

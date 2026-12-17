@@ -30,48 +30,110 @@ function childByLocalName(parent: Element, localName: string): Element | null {
   );
 }
 
-function attrByLocalName(
-  parent: Element,
-  localName: string,
-  attr: string,
-): string | undefined {
-  const node = childByLocalName(parent, localName);
-  const value = node?.getAttribute(attr)?.trim();
-  return value || undefined;
+function childrenByLocalName(parent: Element, localName: string): Element[] {
+  return Array.from(parent.children).filter(
+    (child) => child.localName.toLowerCase() === localName.toLowerCase(),
+  );
 }
 
-function firstImageUrl(item: Element): string | undefined {
-  const thumbnail = attrByLocalName(item, 'thumbnail', 'url');
-  if (thumbnail) {
-    return thumbnail;
+const IMAGE_EXTENSION = /\.(avif|gif|jpe?g|png|webp)(\?|#|$)/i;
+
+/** Every element under `item` with this local name (feeds often nest media
+ * tags inside media:group or other wrappers). */
+function descendantsByLocalName(item: Element, localName: string): Element[] {
+  return Array.from(item.getElementsByTagName('*')).filter(
+    (node) => node.localName.toLowerCase() === localName.toLowerCase(),
+  );
+}
+
+/** Resolves a feed's image address against the article link, so relative
+ * paths (`/wp-content/...`) still load. Only http(s) addresses are kept. */
+function absoluteImageUrl(value: string | undefined | null, base?: string) {
+  const trimmed = value?.trim();
+  if (!trimmed) {
+    return undefined;
   }
-  const itunesImage = attrByLocalName(item, 'image', 'href');
-  if (itunesImage) {
-    return itunesImage;
+  try {
+    const url = new URL(trimmed, base);
+    return url.protocol === 'http:' || url.protocol === 'https:'
+      ? url.href
+      : undefined;
+  } catch {
+    return undefined;
   }
-  const enclosure = childByLocalName(item, 'enclosure');
-  const enclosureType = enclosure?.getAttribute('type') ?? '';
-  const enclosureUrl = enclosure?.getAttribute('url')?.trim();
-  if (enclosureUrl && enclosureType.startsWith('image/')) {
+}
+
+function isImageEntry(type: string | null, url: string | undefined): boolean {
+  if (type?.toLowerCase().startsWith('image/')) {
+    return true;
+  }
+  return !type && Boolean(url && IMAGE_EXTENSION.test(url));
+}
+
+/** The article's own cover image, from the first source that has one:
+ * media:thumbnail, itunes:image, an image enclosure (RSS or Atom), media:content
+ * with an image, then the first <img> in the content or description. Returns
+ * undefined rather than a feed-level logo, so a card never shows the
+ * publication's logo as the article cover. */
+function firstImageUrl(item: Element, base?: string): string | undefined {
+  for (const node of descendantsByLocalName(item, 'thumbnail')) {
+    const url = absoluteImageUrl(node.getAttribute('url'), base);
+    if (url) {
+      return url;
+    }
+  }
+  const itunesImage = childByLocalName(item, 'image');
+  const itunesUrl = absoluteImageUrl(
+    itunesImage?.getAttribute('href') ?? undefined,
+    base,
+  );
+  if (itunesUrl) {
+    return itunesUrl;
+  }
+  const enclosure = [
+    ...childrenByLocalName(item, 'enclosure'),
+    ...childrenByLocalName(item, 'link').filter(
+      (link) => link.getAttribute('rel') === 'enclosure',
+    ),
+  ].find((node) =>
+    isImageEntry(
+      node.getAttribute('type'),
+      node.getAttribute('url') ?? node.getAttribute('href') ?? undefined,
+    ),
+  );
+  const enclosureUrl = absoluteImageUrl(
+    enclosure?.getAttribute('url') ?? enclosure?.getAttribute('href') ?? null,
+    base,
+  );
+  if (enclosureUrl) {
     return enclosureUrl;
   }
-  const mediaContent = Array.from(item.children).find((child) => {
-    if (child.localName.toLowerCase() !== 'content') {
-      return false;
+  for (const node of descendantsByLocalName(item, 'content')) {
+    const medium = node.getAttribute('medium') ?? '';
+    const type = node.getAttribute('type');
+    const url = node.getAttribute('url');
+    if (medium !== 'image' && !isImageEntry(type, url ?? undefined)) {
+      continue;
     }
-    const medium = child.getAttribute('medium') ?? '';
-    const type = child.getAttribute('type') ?? '';
-    return medium === 'image' || type.startsWith('image/');
-  });
-  const mediaUrl = mediaContent?.getAttribute('url')?.trim();
-  if (mediaUrl) {
-    return mediaUrl;
+    const resolved = absoluteImageUrl(url, base);
+    if (resolved) {
+      return resolved;
+    }
   }
-  const html =
-    childByLocalName(item, 'description') ?? childByLocalName(item, 'summary');
-  const htmlText = html?.textContent ?? '';
-  const img = /<img[^>]+src=["']([^"']+)["']/i.exec(htmlText);
-  return img?.[1];
+  for (const source of [
+    childByLocalName(item, 'encoded'),
+    childByLocalName(item, 'content'),
+    childByLocalName(item, 'description'),
+    childByLocalName(item, 'summary'),
+  ]) {
+    const html = source?.textContent ?? '';
+    const img = /<img[^>]+src=["']([^"']+)["']/i.exec(html);
+    const resolved = absoluteImageUrl(img?.[1], base);
+    if (resolved) {
+      return resolved;
+    }
+  }
+  return undefined;
 }
 
 function itemLink(item: Element): string | undefined {
@@ -180,7 +242,7 @@ function parseItems(elements: Element[]): RssArticle[] {
         id: guid,
         title,
         teaser: teaserFrom(item),
-        imageUrl: firstImageUrl(item),
+        imageUrl: firstImageUrl(item, link),
         link,
         publishedAt: publishedAtFrom(item),
         paragraphs: paragraphsFrom(item),

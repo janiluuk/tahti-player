@@ -248,7 +248,7 @@ export function LatestNewsWidget({
                   key={article.key}
                   index={index}
                   data-testid="news-story"
-                  imageSrc={article.imageUrl ?? article.source.thumbnailUrl}
+                  imageSrc={article.imageUrl ?? null}
                   artworkSeed={article.key}
                   kind={article.source.label}
                   date={
@@ -355,7 +355,6 @@ export function LatestNewsWidget({
         <NewsArticleDialog
           article={open}
           feedLabel={open?.source.label ?? 'News'}
-          fallbackImageUrl={open?.source.thumbnailUrl}
           sourceThumbnailUrl={open?.source.thumbnailUrl}
           onClose={() => setOpen(null)}
         />

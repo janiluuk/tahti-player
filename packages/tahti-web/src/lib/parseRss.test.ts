@@ -57,6 +57,55 @@ describe('parseRssXml', () => {
     ]);
   });
 
+  it('takes the article cover from its content, not the feed logo', () => {
+    const xml = `<?xml version="1.0"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Cover test</title>
+    <image><url>https://site.example/logo.png</url></image>
+    <item>
+      <title>Content image</title>
+      <link>https://site.example/news/content-image</link>
+      <description>Excerpt without a picture</description>
+      <content:encoded><![CDATA[<p>Body</p><img src="/wp-content/uploads/cover.jpg">]]></content:encoded>
+    </item>
+    <item>
+      <title>Nested media group</title>
+      <link>https://site.example/news/group</link>
+      <media:group>
+        <media:thumbnail url="https://cdn.example/group.jpg" />
+      </media:group>
+    </item>
+    <item>
+      <title>No picture at all</title>
+      <link>https://site.example/news/none</link>
+      <description>Just words</description>
+    </item>
+  </channel>
+</rss>`;
+    const { items } = parseRssXml(xml);
+    expect(items.map((item) => item.imageUrl)).toEqual([
+      'https://site.example/wp-content/uploads/cover.jpg',
+      'https://cdn.example/group.jpg',
+      undefined,
+    ]);
+  });
+
+  it('reads an Atom image enclosure as the cover', () => {
+    const xml = `<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom cover</title>
+  <entry>
+    <title>With enclosure</title>
+    <id>tag:example,2026:1</id>
+    <link rel="alternate" href="https://atom.example/1" />
+    <link rel="enclosure" type="image/jpeg" href="https://atom.example/cover.jpg" />
+  </entry>
+</feed>`;
+    const { items } = parseRssXml(xml);
+    expect(items[0]?.imageUrl).toBe('https://atom.example/cover.jpg');
+  });
+
   it('reads Atom entries', () => {
     const feed = parseRssXml(ATOM);
     expect(feed.title).toBe('Atom Desk');

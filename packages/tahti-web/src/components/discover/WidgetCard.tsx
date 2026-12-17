@@ -21,6 +21,7 @@ import type { DiscoverArtistOfWeek } from '../../api/discover';
 import type { LatestRelease } from '../../api/latest-releases';
 import type { DiscoverCollection, DiscoverTrackItem } from '../../api/types';
 import type { UpcomingEvent } from '../../api/upcoming-events';
+import { capItemsPerArtist } from '../../lib/artistCap';
 import { cn } from '../../lib/cn';
 import { releaseTypeLabel } from '../../lib/releaseLabels';
 import type { DiscoverWidgetId } from '../../stores/discoverStore';
@@ -302,7 +303,11 @@ export function WidgetCard({
         <PageEmpty title={emptyMessage} />
       ) : (
         <div className={STRIPED_LIST} data-testid="widget-track-list">
-          {items.slice(0, MAX_ROWS).map((item, index) => (
+          {capItemsPerArtist(
+            items,
+            (item) => item.artistUsername ?? item.artist,
+            { limit: MAX_ROWS },
+          ).map((item, index) => (
             <WidgetTrackRow
               key={item.id}
               item={item}

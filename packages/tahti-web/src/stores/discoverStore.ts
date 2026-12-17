@@ -62,6 +62,9 @@ type DiscoverState = {
   randomArtistRotationDays: number;
   /** Genres the random-track widget draws from; empty means all. */
   randomTrackGenres: string[];
+  /** Draws from every genre except `randomTrackGenres`, to show something
+   * different. Has no effect while no genre is picked. */
+  randomTrackReverse: boolean;
   addWidget: (id: DiscoverWidgetId) => void;
   removeWidget: (id: DiscoverWidgetId) => void;
   moveWidget: (id: DiscoverWidgetId, direction: 'up' | 'down') => void;
@@ -69,6 +72,7 @@ type DiscoverState = {
   setContentTypeFilter: (types: string[]) => void;
   setRandomArtistRotationDays: (days: number) => void;
   setRandomTrackGenres: (genres: string[]) => void;
+  setRandomTrackReverse: (reverse: boolean) => void;
 };
 
 export const useDiscoverStore = create<DiscoverState>()(
@@ -79,6 +83,7 @@ export const useDiscoverStore = create<DiscoverState>()(
       contentTypeFilter: [],
       randomArtistRotationDays: 1,
       randomTrackGenres: [],
+      randomTrackReverse: false,
 
       addWidget: (id) =>
         set((s) =>
@@ -112,6 +117,7 @@ export const useDiscoverStore = create<DiscoverState>()(
       setRandomArtistRotationDays: (days) =>
         set({ randomArtistRotationDays: days }),
       setRandomTrackGenres: (genres) => set({ randomTrackGenres: genres }),
+      setRandomTrackReverse: (reverse) => set({ randomTrackReverse: reverse }),
     }),
     {
       name: 'tahti-web:discover',

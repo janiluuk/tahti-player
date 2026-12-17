@@ -50,7 +50,7 @@ export function aggregateNews(
       seen.add(dedupeKey);
       merged.push({
         ...article,
-        imageUrl: article.imageUrl ?? source.thumbnailUrl,
+        imageUrl: article.imageUrl,
         key: `${source.id}:${article.id}`,
         source,
         sourceColor: newsSourceColor(index),
