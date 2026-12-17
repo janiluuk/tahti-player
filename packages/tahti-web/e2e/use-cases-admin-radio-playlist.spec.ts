@@ -8,10 +8,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 function rotationRows(page: Page): Locator {
-  return page
-    .getByRole('main')
-    .getByRole('tabpanel', { name: 'Playlist' })
-    .getByTestId('track-row');
+  return page.getByTestId('admin-radio-page').getByTestId('track-row');
 }
 
 async function expectOrder(rows: Locator, titles: string[]): Promise<void> {

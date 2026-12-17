@@ -122,6 +122,9 @@ Co-op · Platform**.
 - People: Users.
 - Content hub (`/admin/hubs/content`): News, Announcements, Selects, Top
   lists, Radio, Venues, Artwork presets, Catalog.
+  Radio (`/admin/radio`) lists its own pages in a sub-tab row under the
+  section tabs: Feature, Playlist (`?tab=playlist`), Shows, Stations,
+  Opt-outs, History, AI DJ.
 - Co-op hub (`/admin/hubs/coop`): Governance, Financial, Grants.
 - Platform hub (`/admin/hubs/platform`): Add-ons, Languages, Vendors, Storage,
   Streams, Diagnostics. Diagnostics hub (`/admin/diagnostics`): Logs, Orphan

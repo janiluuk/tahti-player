@@ -7447,3 +7447,17 @@ Add widget lists Spotify/SoundCloud playlists after connect; one tap adds the ro
 - `MediaArtwork` reads a new `MediaArtworkLoadingProvider` (`eager` | `lazy`, default `lazy`). `CardsRow` card rails and grids and the Listen sections set it to `eager`, so every cover on Listen starts loading on first paint instead of waiting for scroll; vertical list rows elsewhere stay lazy. Lazy images below the fold or past a horizontal rail's edge never fetched until scrolled, which left half the page blank after a reload.
 - `CardsRowItemMotion` no longer uses `layout` animation, so items stop flying around when the list fills in.
 - Radio row on Listen: skeleton cards and the filter placeholder are still (`Skeleton pulse={false}`), and the row waits for the curated presets and the Tahti station request before rendering, so the Tahti card is not inserted after the rest.
+
+## 2026-12-17 — Admin Radio: playlist reachable, thumbnails and preview
+
+- Radio's pages (Feature, Playlist, Shows, Stations, Opt-outs, History, AI DJ) were an in-page tab strip with no link in the admin chrome, so the playlist editor was only reachable from a button on the Feature tab. They now sit in the sub-tab row under the section tabs, the same `SectionTabs` row the other admin pages use. Each page is a real link (`/admin/radio`, `?tab=playlist`, …), and the row replaces the hub back link on that page.
+- The playlist rows show a cover thumbnail (`artworkUrl` on rotation and Selects items, placeholder when absent) and a play control on the thumbnail. Preview is disabled for a track with no playable file.
+- Audit, not done here:
+  - Content, Co-op and Platform child pages show only a back link, so their sibling pages are reachable only through the hub cards. Consider the same sub-tab row there.
+  - Page header repeats itself: the title, subtitle, panel description, "On air" line and the "N tracks" count all say the same thing. Keep one.
+  - The play control only appears on hover, so it is missing on touch screens. Show it always on touch, or add a play column.
+  - The Add tracks picker hand-rolls its rows (striped background, its own checkboxes) while the playlist uses `TrackTable`; the picker could use `TrackTable` with `features.selectable`. It has a left nav with a single "Tracks" item that can go.
+  - Opt-outs, History, Feature history and Eligible channels each repeat the same `divide-y` list; one shared list component would replace four.
+  - The tab id `presets` is labelled "Stations"; rename the id or the label so they match.
+  - Radio admin tab changes remount the playlist panel (its track rows detach after the tab switch); check whether the admin radio snapshot refetches on every tab change.
+  - The rotation endpoint needs to return `artworkUrl`; until it does, rows show the placeholder.

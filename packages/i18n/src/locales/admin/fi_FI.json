@@ -1021,7 +1021,8 @@
     "optedOut": "Jätetty pois",
     "featureHistory": "Nostohistoria",
     "lastFeatured": "viimeksi nostettu",
-    "neverFeatured": "ei koskaan nostettu"
+    "neverFeatured": "ei koskaan nostettu",
+    "radioPages": "Radion sivut"
   },
   "selectsTab": {
     "alwaysOnCuratedRotationLoops": "Aina päällä oleva kuratoitu rotaatio, joka toistuu loputtomasti. Vain julkisia arkiston kohteita voi lisätä.",

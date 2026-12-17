@@ -39,7 +39,15 @@ import {
   SectionTabs,
   TAB_STRIP_FADE,
   useSelectedTabInView,
+  type SectionTabsItem,
 } from './SectionTabs';
+
+/** A page's own sibling pages (for example Radio's Feature, Playlist and
+ * Shows), shown in the sub-tab row instead of a section's page list. */
+export type AdminSubPages = {
+  label: string;
+  items: SectionTabsItem[];
+};
 
 /**
  * Admin chrome (`PRIMARY` below) is not exhaustive. These paths are still
@@ -546,6 +554,7 @@ function useAdminNavParts(
   current: string | undefined,
   moderationPendingCount: number | undefined,
   parent?: AdminParentPageId,
+  subPages?: AdminSubPages,
 ) {
   const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
@@ -617,12 +626,14 @@ function useAdminNavParts(
   const parentPage = parent ? ADMIN_PARENT_PAGES[parent] : null;
   const back = parentPage
     ? { ...parentPage, label: t(parentPage.labelKey) }
-    : section?.hub && onHubChild
+    : section?.hub && onHubChild && !subPages
       ? { to: section.hub, search: undefined, label: sectionLabel(section) }
       : null;
   const menu = (
     <div className={SUBMENU_SLOT_CLASS} data-admin-section-menu>
-      {back ? (
+      {subPages ? (
+        <SectionTabs aria-label={subPages.label} items={subPages.items} />
+      ) : back ? (
         <ButtonLink
           to={back.to}
           search={back.search}
@@ -687,17 +698,20 @@ export function AdminPageLayout({
   current,
   moderationPendingCount,
   parent,
+  subPages,
   children,
 }: {
   current?: string;
   moderationPendingCount?: number;
   parent?: AdminParentPageId;
+  subPages?: AdminSubPages;
   children: ReactNode;
 }) {
   const { tabs, menu } = useAdminNavParts(
     current,
     moderationPendingCount,
     parent,
+    subPages,
   );
 
   return (

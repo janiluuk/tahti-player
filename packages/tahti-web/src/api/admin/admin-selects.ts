@@ -16,6 +16,8 @@ export type AdminSelectsItem = {
   channelSlug: string;
   addedBy: string;
   audioUrl?: string | null;
+  /** Cover art for the row thumbnail; absent when the source has none. */
+  artworkUrl?: string | null;
 };
 
 export type AdminSelectsBrowseItem = {

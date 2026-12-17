@@ -1021,7 +1021,8 @@
     "optedOut": "Opted out",
     "featureHistory": "Feature history",
     "lastFeatured": "last featured",
-    "neverFeatured": "never featured"
+    "neverFeatured": "never featured",
+    "radioPages": "Radio pages"
   },
   "selectsTab": {
     "alwaysOnCuratedRotationLoops": "Always-on curated rotation — loops endlessly. Only public archive items can be added.",
