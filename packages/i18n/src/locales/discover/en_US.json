@@ -225,7 +225,7 @@
     "anotherRandomTrack": "Another random track",
     "genres": "Genres",
     "reverseGenres": "Something different",
-    "reverseGenresHint": "Draws from every genre except the ones you picked."
+    "reverseGenresHint": "Draws from every tagged genre except the ones you picked."
   },
   "groupsDirectoryView": {
     "groups": "Groups",

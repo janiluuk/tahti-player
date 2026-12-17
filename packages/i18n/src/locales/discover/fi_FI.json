@@ -225,7 +225,7 @@
     "anotherRandomTrack": "Uusi satunnainen kappale",
     "genres": "Tyylilajit",
     "reverseGenres": "Jotain aivan muuta",
-    "reverseGenresHint": "Arpoo kaikista muista tyylilajeista kuin valitsemistasi."
+    "reverseGenresHint": "Arpoo kaikista merkityistä tyylilajeista muut kuin valitsemasi."
   },
   "groupsDirectoryView": {
     "groups": "Ryhmät",
