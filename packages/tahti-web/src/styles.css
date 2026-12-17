@@ -258,31 +258,31 @@ body,
   background-color: var(--background);
   background-image:
     radial-gradient(
-      ellipse 60% 42% at 12% 8%,
-      oklch(0.68 0.11 150 / 0.08),
-      transparent 65%
+      ellipse 62% 45% at 14% 10%,
+      oklch(0.62 0.13 152 / 0.15),
+      transparent 66%
     ),
     radial-gradient(
-      ellipse 52% 38% at 88% 12%,
-      oklch(0.76 0.13 80 / 0.09),
+      ellipse 50% 38% at 86% 14%,
+      oklch(0.76 0.14 80 / 0.16),
       transparent 62%
     ),
     radial-gradient(
-      ellipse 48% 36% at 82% 88%,
-      oklch(0.54 0.16 24 / 0.06),
-      transparent 64%
+      ellipse 48% 40% at 78% 86%,
+      oklch(0.54 0.16 24 / 0.11),
+      transparent 65%
     ),
     repeating-linear-gradient(
       60deg,
-      oklch(0.45 0.05 155 / 0.028) 0 1px,
-      transparent 1px 44px
+      oklch(0.42 0.06 155 / 0.055) 0 1px,
+      transparent 1px 48px
     ),
     repeating-linear-gradient(
       -60deg,
-      oklch(0.45 0.05 155 / 0.028) 0 1px,
-      transparent 1px 44px
+      oklch(0.42 0.06 155 / 0.055) 0 1px,
+      transparent 1px 48px
     ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%232c5e44' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.06'%3E%3Cpath d='M52 38 L38 64 L46 64 L34 86 L70 86 L58 64 L66 64 Z M52 86 L52 96'/%3E%3Cpath d='M196 146 L184 168 L191 168 L180 188 L212 188 L201 168 L208 168 Z M196 188 L196 196'/%3E%3Ccircle cx='178' cy='76' r='13'/%3E%3Ccircle cx='178' cy='56' r='9'/%3E%3Cpath d='M170 48 L186 48 M173 48 L173 41 L183 41 L183 48'/%3E%3Cpath d='M166 72 L156 66 M190 72 L200 66'/%3E%3Ccircle cx='78' cy='198' r='12'/%3E%3Ccircle cx='78' cy='179' r='8'/%3E%3Cpath d='M71 172 L85 172 M74 172 L74 166 L82 166 L82 172'/%3E%3Ccircle cx='124' cy='128' r='2' fill='%232c5e44'/%3E%3Ccircle cx='24' cy='144' r='1.5' fill='%232c5e44'/%3E%3Ccircle cx='236' cy='46' r='1.5' fill='%232c5e44'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%2323533a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.11'%3E%3Cpath d='M52 38 L38 64 L46 64 L34 86 L70 86 L58 64 L66 64 Z M52 86 L52 96'/%3E%3Cpath d='M196 146 L184 168 L191 168 L180 188 L212 188 L201 168 L208 168 Z M196 188 L196 196'/%3E%3Ccircle cx='178' cy='76' r='13'/%3E%3Ccircle cx='178' cy='56' r='9'/%3E%3Cpath d='M170 48 L186 48 M173 48 L173 41 L183 41 L183 48'/%3E%3Cpath d='M166 72 L156 66 M190 72 L200 66'/%3E%3Ccircle cx='78' cy='198' r='12'/%3E%3Ccircle cx='78' cy='179' r='8'/%3E%3Cpath d='M71 172 L85 172 M74 172 L74 166 L82 166 L82 172'/%3E%3Ccircle cx='124' cy='128' r='2' fill='%2323533a'/%3E%3Ccircle cx='24' cy='144' r='1.5' fill='%2323533a'/%3E%3Ccircle cx='236' cy='46' r='1.5' fill='%2323533a'/%3E%3C/g%3E%3C/svg%3E");
   background-size:
     auto,
     auto,
