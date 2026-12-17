@@ -3950,11 +3950,14 @@
   },
   "studioGate": {
     "logIn": "Kirjaudu sisään",
+    "exploreStudio": "Tutustu Studioon",
+    "exitPreview": "Poistu esikatselusta",
+    "previewBanner": "Tutustut Studioon esimerkkiaineistolla. Kirjaudu sisään hallitaksesi omaa kanavaasi ja musiikkiasi.",
     "createYourChannel": "Luo kanavasi",
     "switchAccount": "Vaihda tiliä",
     "createChannel": "Luo kanava",
     "studio": "Studio",
-    "signInToManageYour": "Kirjaudu sisään hallitaksesi luetteloasi, latauksiasi ja äänieditoria.",
+    "signInToManageYour": "Et ole vielä kirjautunut sisään. Tutustu Studioon esimerkkiaineistolla tai kirjaudu sisään hallitaksesi omaa luetteloasi, latauksiasi ja lähetyksiäsi.",
     "studioIsForArtists": "Studio on artisteille",
     "artistChannelRequired": "Artistikanava vaaditaan"
   },

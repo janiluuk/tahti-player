@@ -3950,11 +3950,14 @@
   },
   "studioGate": {
     "logIn": "Log in",
+    "exploreStudio": "Explore studio",
+    "exitPreview": "Exit preview",
+    "previewBanner": "You are exploring Studio with sample data. Sign in to manage your own channel and music.",
     "createYourChannel": "Create your channel",
     "switchAccount": "Switch account",
     "createChannel": "Create channel",
     "studio": "Studio",
-    "signInToManageYour": "Sign in to manage your catalog, uploads, and audio editor.",
+    "signInToManageYour": "You are not signed in yet. Explore Studio with sample data or sign in to manage your own catalog, uploads, and broadcasts.",
     "studioIsForArtists": "Studio is for artists",
     "artistChannelRequired": "Artist channel required"
   },

@@ -2,12 +2,13 @@ import { LayoutDashboard, Lock } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Alert, Button } from '@tahti-player/ui';
 
 import { hasStudioAccess } from '../lib/accountRoles';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { useChannelSetupModalStore } from '../stores/channelSetupModalStore';
+import { useStudioPreviewStore } from '../stores/studioPreviewStore';
 import { PageGate, PageLoading } from './PageStates';
 
 type Props = {
@@ -29,9 +30,39 @@ export function StudioGate({
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
   const openAuth = useAuthModalStore((s) => s.open);
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
+  const previewActive = useStudioPreviewStore((s) => s.active);
+  const enterPreview = useStudioPreviewStore((s) => s.enter);
+  const exitPreview = useStudioPreviewStore((s) => s.exit);
 
   if (!hydrated) {
     return <PageLoading label={t('loading.loadingSession')} />;
+  }
+
+  if (!user && previewActive) {
+    return (
+      <div className="flex min-w-0 flex-col gap-4">
+        <Alert
+          tone="info"
+          data-testid="studio-preview-banner"
+          className="flex flex-wrap items-center justify-between gap-3"
+        >
+          <span>{t('studio:studioGate.previewBanner')}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="xs"
+              variant="secondary"
+              onClick={() => openAuth('login')}
+            >
+              {t('studio:studioGate.logIn')}
+            </Button>
+            <Button size="xs" variant="text" onClick={exitPreview}>
+              {t('studio:studioGate.exitPreview')}
+            </Button>
+          </div>
+        </Alert>
+        {children}
+      </div>
+    );
   }
 
   if (!user) {
@@ -42,9 +73,14 @@ export function StudioGate({
         title={t('studio:studioGate.studio')}
         description={t('studio:studioGate.signInToManageYour')}
         action={
-          <Button onClick={() => openAuth('login')}>
-            {t('studio:studioGate.logIn')}
-          </Button>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button onClick={enterPreview}>
+              {t('studio:studioGate.exploreStudio')}
+            </Button>
+            <Button variant="secondary" onClick={() => openAuth('login')}>
+              {t('studio:studioGate.logIn')}
+            </Button>
+          </div>
         }
       />
     );

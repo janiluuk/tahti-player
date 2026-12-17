@@ -53,14 +53,20 @@ test('anonymous: searches and opens a track result', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('anonymous: Studio explains it needs an account', async ({ page }) => {
+test('anonymous: Studio offers a sample-data preview or sign-in', async ({
+  page,
+}) => {
   await page.goto('/studio');
   await expect(
-    page.getByText(
-      'Sign in to manage your catalog, uploads, and audio editor.',
-    ),
+    page.getByText('Explore Studio with sample data or sign in'),
   ).toBeVisible();
-  await page.getByRole('main').getByRole('button', { name: 'Log in' }).click();
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: 'Explore studio' })
+    .click();
+  const banner = page.getByTestId('studio-preview-banner');
+  await expect(banner).toBeVisible();
+  await banner.getByRole('button', { name: 'Log in' }).click();
   await expect(page.getByLabel('Password')).toBeVisible();
 });
 
