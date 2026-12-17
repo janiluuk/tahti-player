@@ -6,6 +6,7 @@ import {
   BackButton,
   Button,
   CenteredLoader,
+  cn,
   Dialog,
   Tooltip,
 } from '@tahti-player/ui';
@@ -37,7 +38,7 @@ const StreamManagerPanel = lazy(() =>
  * Production-parity top bar (StudioTopNav / ChannelHeader chrome):
  * logo left, icon actions right, labels only inside the user dropdown.
  */
-export function AppTopNav() {
+export function AppTopNav({ collapsed = false }: { collapsed?: boolean }) {
   const { t } = useTranslation('web');
   const nav = useTopNavState();
   // A browser has its own back and forward; only the desktop app needs them.
@@ -63,7 +64,15 @@ export function AppTopNav() {
   return (
     <header
       data-testid="app-top-nav"
-      className="tahti-theme-chrome border-border bg-background-secondary sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-2 sm:px-3 md:px-6"
+      data-collapsed={collapsed || undefined}
+      aria-hidden={collapsed || undefined}
+      {...(collapsed ? { inert: '' } : {})}
+      className={cn(
+        'tahti-theme-chrome border-border bg-background-secondary sticky top-0 z-30 flex shrink-0 items-center justify-between gap-2 px-2 transition-[height,opacity,border-width] duration-200 ease-out motion-reduce:transition-none sm:px-3 md:px-6',
+        collapsed
+          ? 'h-0 overflow-hidden border-b-0 opacity-0'
+          : 'h-14 border-b',
+      )}
     >
       <div className="flex min-w-0 items-center gap-2">
         <TahtiLogoLink markOnly />

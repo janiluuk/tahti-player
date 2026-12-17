@@ -1109,7 +1109,9 @@
       "buffering": "Buffering…",
       "closePlayer": "Close player",
       "minimizePlayer": "Minimize player",
-      "restorePlayer": "Show full player"
+      "restorePlayer": "Show full player",
+      "hideWaveform": "Hide waveform",
+      "showWaveform": "Show waveform"
     },
     "listen": {
       "recentlyPlayed": "Recently played",
