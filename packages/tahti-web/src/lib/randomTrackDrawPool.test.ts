@@ -27,9 +27,15 @@ describe('randomTrackDrawPool', () => {
     expect(randomTrackDrawPool(pool, [], true)).toBe(pool);
   });
 
-  it('drops the picked genres and keeps tracks of other or unknown genres', () => {
+  it('drops the picked genres and keeps only tracks of other known genres', () => {
     expect(
       randomTrackDrawPool(pool, ['Techno'], true).map((item) => item.id),
-    ).toEqual(['ambient-1', 'unknown-1']);
+    ).toEqual(['ambient-1']);
+  });
+
+  it('drops tracks with an unknown genre in reverse mode', () => {
+    expect(
+      randomTrackDrawPool([track('unknown-1', null)], ['Techno'], true),
+    ).toEqual([]);
   });
 });
