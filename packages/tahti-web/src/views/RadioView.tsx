@@ -698,7 +698,6 @@ export function RadioView() {
                 playableId={radioPlayableId}
                 streamUrl={station?.hlsUrl}
                 onPlay={playStation}
-                className="mx-4 my-3"
               />
             }
             selectedTabIndex={RADIO_TABS.indexOf(activeTab)}
