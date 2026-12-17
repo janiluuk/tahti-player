@@ -8,7 +8,7 @@ import {
 } from '../../api/collection-contribution';
 import type { StudioCollectionItem } from '../../api/studio-types';
 import { CollectionContribution } from '../../components/CollectionContribution';
-import { useAuthStore } from '../../stores/authStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 
 type StudioContributions = {
   rowHeight?: number;
@@ -20,7 +20,7 @@ type StudioContributions = {
 export function useStudioContributions(
   items: StudioCollectionItem[],
 ): StudioContributions {
-  const ownerUsername = useAuthStore((s) => s.user?.username);
+  const ownerUsername = useStudioUser()?.username;
 
   return useMemo(() => {
     // Without the owner's username their own adds would be credited too.

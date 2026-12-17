@@ -22,6 +22,7 @@ import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { hasStudioAccess } from '../../lib/accountRoles';
 import { useAuthStore } from '../../stores/authStore';
+import { useStudioUser } from '../../stores/studioPreviewStore';
 import { LibraryEmbedsView } from '../LibraryEmbedsView';
 import { SoundActiveFilterChips } from './sounds/SoundActiveFilterChips';
 import { SoundFilters } from './sounds/SoundFilters';
@@ -46,7 +47,8 @@ export function StudioSoundsView() {
     search.tab === 'embeds' ? 'embeds' : 'sounds';
   const state = useStudioSoundsState();
   const [trackOrderOpen, setTrackOrderOpen] = useState(false);
-  const canOrderTracks = useAuthStore((auth) => Boolean(auth.user?.username));
+  const studioUser = useStudioUser();
+  const canOrderTracks = Boolean(studioUser?.username);
   const listener = useAuthStore(
     (auth) =>
       Boolean(auth.user) && auth.profileLoaded && !hasStudioAccess(auth.user),
