@@ -82,7 +82,7 @@ describe('ConnectedPlayerBar minimize on a phone', () => {
   it('collapses to a mini strip that still plays and pauses', async () => {
     await renderBar();
     expect(bar()).not.toHaveAttribute('data-minimized');
-    expect(screen.getByText('seek bar')).toBeInTheDocument();
+    expect(screen.getByTestId('player-waveform')).toBeInTheDocument();
 
     fireEvent.click(minimizeButton()!);
     expect(bar()).toHaveAttribute('data-minimized');

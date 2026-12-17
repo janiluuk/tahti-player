@@ -1109,7 +1109,9 @@
       "buffering": "Puskuroidaan…",
       "closePlayer": "Sulje soitin",
       "minimizePlayer": "Pienennä soitin",
-      "restorePlayer": "Näytä koko soitin"
+      "restorePlayer": "Näytä koko soitin",
+      "hideWaveform": "Piilota aaltomuoto",
+      "showWaveform": "Näytä aaltomuoto"
     },
     "listen": {
       "recentlyPlayed": "Viimeksi kuunnellut",

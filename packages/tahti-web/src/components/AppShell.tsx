@@ -15,6 +15,7 @@ import {
 } from '@tahti-player/ui';
 
 import { startAuthSession } from '../api/auth-session-client';
+import { useAutoHideTopBar } from '../hooks/useAutoHideTopBar';
 import { useFirstRunLanding } from '../hooks/useFirstRunLanding';
 import { useIsCompactDesktop, useIsMobile } from '../hooks/useIsMobile';
 import { useOpenedOnce } from '../hooks/useOpenedOnce';
@@ -205,6 +206,8 @@ function RouteContent({ children }: { children: React.ReactNode }) {
 export function AppShell() {
   const { t } = useTranslation('web');
   const isMobile = useIsMobile();
+  // On phones the content area scrolls, so the top bar follows its scroll.
+  const topBarHidden = useAutoHideTopBar(MAIN_CONTENT_ID, isMobile);
   const isCompactDesktop = useIsCompactDesktop();
   // Scoped selectors, not the whole store: layoutStore also carries chat
   // context and (during a sidebar resize drag) leftWidth/rightWidth update
@@ -547,7 +550,9 @@ export function AppShell() {
             colorScheme={artistChannel?.colorScheme}
           />
         )}
-        {!fullScreenPlayerOpen && !artistSite && <AppTopNav />}
+        {!fullScreenPlayerOpen && !artistSite && (
+          <AppTopNav collapsed={topBarHidden} />
+        )}
         {!fullScreenPlayerOpen && !artistSite && <DesktopOfflineBanner />}
         <AmbientBackground />
         <NotificationToasts />

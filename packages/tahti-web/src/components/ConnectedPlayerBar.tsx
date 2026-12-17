@@ -33,16 +33,19 @@ import { usePhonePlayerMinimized } from '../hooks/usePhonePlayerMinimized';
 import { usePlaybackErrorToast } from '../hooks/usePlaybackErrorToast';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { useSwipeDownToDismiss } from '../hooks/useSwipeDownToDismiss';
+import { formatDuration } from '../lib/playableToTrack';
 import { soundIdFromPlayableId } from '../lib/soundId';
 import { streamFailureLabel } from '../lib/streamFailure';
 import { useAuthStore } from '../stores/authStore';
 import { useLayoutStore } from '../stores/layoutStore';
 import { playableFromQueueItem, usePlayerStore } from '../stores/playerStore';
+import { usePlayerWaveformStore } from '../stores/playerWaveformStore';
 import { AddToPlaylistButton } from './AddToPlaylistButton';
 import { useHearthisEmbedClaimed } from './HearthisEmbedHost';
 import { ConnectedSeekBar, PlayerLiveBadge } from './PlayerSeekBar';
 import { EmbedSlot } from './PlayingEmbedDock';
 import { SidebarQueuePanel } from './SidebarQueuePanel';
+import { WaveformSeekbar } from './tahti/WaveformSeekbar';
 
 export function ConnectedPlayerBar() {
   const { t } = useTranslation('web');
@@ -79,6 +82,12 @@ export function ConnectedPlayerBar() {
     (s) => s.setFullScreenPlayerOpen,
   );
   const fullScreenPlayerOpen = useLayoutStore((s) => s.fullScreenPlayerOpen);
+  const waveformOpen = usePlayerWaveformStore((s) => s.open);
+  const setWaveformOpen = usePlayerWaveformStore((s) => s.setOpen);
+  const currentTime = usePlayerStore((s) => s.currentTime);
+  const duration = usePlayerStore((s) => s.duration);
+  const currentPeaks = usePlayerStore((s) => s.currentPeaks);
+  const seekTo = usePlayerStore((s) => s.seekTo);
 
   const [signedOutPopoverOpen, setSignedOutPopoverOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -320,7 +329,73 @@ export function ConnectedPlayerBar() {
 
   // Embed-only tracks have no seekable stream: the provider widget is the
   // transport.
-  const seekBar = isLive || embed ? null : <ConnectedSeekBar />;
+  // The waveform is the default view; the plain seek bar is the minimized one.
+  // Live streams and embeds have nothing to scrub, so they get neither.
+  const seekBar =
+    isLive || embed || !playable ? null : waveformOpen ? (
+      <div
+        className="flex min-w-0 items-center gap-2"
+        data-testid="player-waveform"
+      >
+        <span
+          className="text-foreground-secondary min-w-10 shrink-0 text-right text-xs tabular-nums"
+          data-testid="player-seek-elapsed"
+        >
+          {formatDuration(currentTime)}
+        </span>
+        <WaveformSeekbar
+          trackId={playable.id}
+          progress={duration > 0 ? currentTime / duration : 0}
+          peaks={currentPeaks?.length ? currentPeaks : (playable.peaks ?? null)}
+          durationSec={duration}
+          label={title}
+          onSeek={(fraction) => {
+            if (duration > 0) {
+              seekTo(fraction * duration);
+            }
+          }}
+          className="h-10 min-w-0 flex-1"
+        />
+        <span
+          className="text-foreground-secondary min-w-10 shrink-0 text-xs tabular-nums"
+          data-testid="player-seek-remaining"
+        >
+          {duration > 0 ? `-${formatDuration(duration - currentTime)}` : ''}
+        </span>
+        <Tooltip content={t('player.hideWaveform')} side="top">
+          <Button
+            size="icon-sm"
+            variant="text"
+            className="text-foreground-secondary shrink-0"
+            onClick={() => setWaveformOpen(false)}
+            aria-label={t('player.hideWaveform')}
+            aria-expanded
+            data-testid="player-waveform-hide"
+          >
+            <ChevronDownIcon size={16} aria-hidden />
+          </Button>
+        </Tooltip>
+      </div>
+    ) : (
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <ConnectedSeekBar />
+        </div>
+        <Tooltip content={t('player.showWaveform')} side="top">
+          <Button
+            size="icon-sm"
+            variant="text"
+            className="text-foreground-secondary shrink-0"
+            onClick={() => setWaveformOpen(true)}
+            aria-label={t('player.showWaveform')}
+            aria-expanded={false}
+            data-testid="player-waveform-show"
+          >
+            <ChevronUpIcon size={16} aria-hidden />
+          </Button>
+        </Tooltip>
+      </div>
+    );
 
   const embedHostedInRow = Boolean(embed) && hearthisHostedInRow;
 
