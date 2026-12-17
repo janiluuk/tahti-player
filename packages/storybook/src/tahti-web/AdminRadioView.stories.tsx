@@ -41,7 +41,10 @@ export const Default: Story = {
       canvas.getAllByRole('button', { name: 'Opt out' }),
     ).toHaveLength(2);
     await selectTab(canvas, 'Playlist');
-    await expect(await canvas.findByText('Night Transit')).toBeVisible();
+    // The playlist loads after the tab opens; wait for the row to settle.
+    await waitFor(() =>
+      expect(canvas.getByText('Night Transit')).toBeVisible(),
+    );
     await selectTab(canvas, 'Stations');
   },
 };

@@ -105,6 +105,41 @@ describe('TahtiRotationPlaylistEditor', () => {
     expect(onReorder).toHaveBeenCalledWith([ITEMS[2], ITEMS[0], ITEMS[1]]);
   });
 
+  it('plays a row from its thumbnail, and disables play when it has no audio file', async () => {
+    const onPreview = vi.fn();
+    renderEditor({
+      items: [
+        { ...item('r1', 'Night Transit'), audioUrl: 'https://cdn.test/a.mp3' },
+        { ...item('r2', 'Aurora Drift'), audioUrl: null },
+      ],
+      onPreview,
+    });
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Play Night Transit' }),
+    );
+    expect(onPreview).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'r1' }),
+    );
+    expect(
+      screen.getByRole('button', { name: 'Play Aurora Drift' }),
+    ).toBeDisabled();
+  });
+
+  it('shows the cover art from the rotation item as the row thumbnail', () => {
+    renderEditor({
+      items: [
+        {
+          ...item('r1', 'Night Transit'),
+          artworkUrl: 'https://cdn.test/cover.png',
+        },
+      ],
+    });
+    const thumbnail = within(rowFor('Night Transit')).getByRole('img', {
+      name: 'Night Transit',
+    });
+    expect(thumbnail).toHaveAttribute('src', 'https://cdn.test/cover.png');
+  });
+
   it('has no row menu while read-only', () => {
     renderEditor({ readOnly: true });
     expect(screen.queryByTestId('track-context-menu-button')).toBeNull();

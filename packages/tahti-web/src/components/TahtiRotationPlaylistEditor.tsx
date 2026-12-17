@@ -33,6 +33,7 @@ const toTrack = (item: AdminSelectsItem, index: number): Track => ({
   artists: [{ name: item.artistName, roles: ['performer'] }],
   durationMs: item.durationSec == null ? undefined : item.durationSec * 1000,
   trackNumber: index + 1,
+  artwork: item.artworkUrl ? { items: [{ url: item.artworkUrl }] } : undefined,
   source: { provider: 'tahti', id: item.id },
 });
 
@@ -197,9 +198,16 @@ export const TahtiRotationPlaylistEditor: FC<
             displayDuration: true,
             displayDeleteButton: interactive,
             displayQueueControls: interactive,
-            displayThumbnail: false,
+            displayThumbnail: true,
+            thumbnailSize: 'sm',
           }}
           meta={{
+            // Preview needs a playable file; rows without one show no play button.
+            canPlayTrack: (track) =>
+              Boolean(
+                items.find((candidate) => candidate.id === track.source.id)
+                  ?.audioUrl,
+              ),
             isCurrentTrack: (track) => {
               const item = items.find(
                 (candidate) => candidate.id === track.source.id,

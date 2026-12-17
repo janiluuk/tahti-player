@@ -28,6 +28,7 @@ const items: AdminSelectsItem[] = [
     artistName: 'Northern Lights',
     channelSlug: 'northern-lights',
     addedBy: 'board-jani',
+    audioUrl: 'https://cdn.test/aurora.mp3',
   },
   {
     id: 'selects-2',
@@ -38,6 +39,7 @@ const items: AdminSelectsItem[] = [
     artistName: 'Northern Lights',
     channelSlug: 'northern-lights',
     addedBy: 'board-jani',
+    audioUrl: 'https://cdn.test/frost-line.mp3',
   },
   {
     id: 'selects-3',
@@ -48,8 +50,16 @@ const items: AdminSelectsItem[] = [
     artistName: 'Northern Lights',
     channelSlug: 'northern-lights',
     addedBy: 'listener-liina',
+    audioUrl: 'https://cdn.test/midnight.mp3',
   },
 ];
+
+/** A small inline cover, so thumbnail stories need no network. */
+const COVER =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#3b4b7a"/><circle cx="32" cy="32" r="14" fill="#9fb4ff"/></svg>',
+  );
 
 export const Default: Story = {
   args: { items },
@@ -75,6 +85,40 @@ export const LongList: Story = {
       channelSlug: 'northern-lights',
       addedBy: 'board-jani',
     })),
+  },
+};
+
+export const WithArtwork: Story = {
+  name: 'Thumbnails and preview',
+  args: {
+    items: items.map((item, index) =>
+      index === 0 ? { ...item, artworkUrl: COVER } : item,
+    ),
+  },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: /Play Aurora/ }));
+    await expect(args.onPreview).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Aurora' }),
+    );
+  },
+};
+
+export const PreviewUnavailable: Story = {
+  name: 'Track without a playable file',
+  args: {
+    items: items.map((item, index) =>
+      index === 1 ? { ...item, audioUrl: null } : item,
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('button', { name: /Play Frost Line/ }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole('button', { name: /Play Aurora/ }),
+    ).toBeEnabled();
   },
 };
 
