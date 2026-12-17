@@ -97,7 +97,13 @@ export function RadioPlayerWidget({
             {offlineContent}
           </div>
         )}
-        {notice}
+        {notice ? (
+          // Overlaid on the top of the hero, not in the flow, so an
+          // unavailable-station banner never pushes the layout around.
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 p-2 sm:p-3">
+            <div className="pointer-events-auto">{notice}</div>
+          </div>
+        ) : null}
         <AnimatePresence initial={false}>
           {expanded ? (
             <motion.div
@@ -113,7 +119,7 @@ export function RadioPlayerWidget({
             >
               <Tabs
                 listClassName="border-border border-b px-2.5 pt-1.5 sm:px-3"
-                panelClassName="max-h-[min(22rem,36dvh)] overflow-y-auto p-2 sm:p-3"
+                panelClassName="h-[min(22rem,36dvh)] overflow-y-auto p-2 sm:p-3"
                 selectedIndex={selectedTabIndex}
                 onChange={onTabChange}
                 items={tabs}

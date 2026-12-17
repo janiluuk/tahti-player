@@ -39,6 +39,32 @@ describe('RadioNowPlayingOverlay', () => {
     vi.restoreAllMocks();
   });
 
+  it('keeps the next line slot the same height when there is no next item', () => {
+    const { rerender } = render(
+      <RadioNowPlayingOverlay
+        label="Now playing"
+        current={{ title: 'Aurora', subtitle: 'Night Transit' }}
+        next={null}
+      />,
+    );
+    expect(screen.getByTestId('radio-now-playing-next-slot')).toHaveClass(
+      'h-4',
+    );
+    expect(screen.queryByTestId('radio-now-playing-next')).toBeNull();
+
+    rerender(
+      <RadioNowPlayingOverlay
+        label="Now playing"
+        current={{ title: 'Aurora', subtitle: 'Night Transit' }}
+        next={{ title: 'Frost Line', subtitle: 'Night Transit' }}
+      />,
+    );
+    expect(screen.getByTestId('radio-now-playing-next-slot')).toHaveClass(
+      'h-4',
+    );
+    expect(screen.getByTestId('radio-now-playing-next')).toBeInTheDocument();
+  });
+
   it('shows the full title and scrolls when it overflows', () => {
     mockWidths(480, 200);
     const long =

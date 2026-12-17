@@ -40,7 +40,7 @@ export function RadioNowPlayingOverlay({
     >
       <div className="flex min-w-0 items-center gap-3">
         <div className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-white/90 uppercase">
+          <span className="flex h-5 items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-white/90 uppercase">
             <span
               aria-hidden
               className="bg-accent-green size-2 shrink-0 rounded-full shadow-[0_0_6px_currentColor]"
@@ -74,7 +74,7 @@ export function RadioNowPlayingOverlay({
             ) : null}
             <div
               key={`${current?.title ?? ''}\u0000${current?.subtitle ?? ''}`}
-              className="tahti-radio-now-playing-change min-w-0"
+              className="tahti-radio-now-playing-change flex h-12 min-w-0 flex-col sm:h-[3.25rem]"
               data-testid="radio-now-playing-current"
             >
               {current && onCurrentInfo ? (
@@ -108,7 +108,9 @@ export function RadioNowPlayingOverlay({
           </div>
         </div>
       </div>
-      <div className="relative empty:hidden">
+      {/* Always one line tall, so the overlay does not change height when a
+       * next track or show appears, disappears or changes between stations. */}
+      <div className="relative h-4" data-testid="radio-now-playing-next-slot">
         {ghostNext ? (
           <p
             aria-hidden
