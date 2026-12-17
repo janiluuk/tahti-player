@@ -76,7 +76,7 @@ const CUSTOM_THEME_ATTR = 'data-custom-theme-id';
  * rules the injected custom-theme CSS can override; other basic themes use
  * `[data-theme-id=...]` selectors that outrank it. */
 const BASE_THEME_ID = 'nuclear:default';
-/** New visitors get Gruvbox, light or dark following the operating system
+/** New visitors get Christmas, light or dark following the operating system
  * (the default `colorMode` is `system`). */
 const DEFAULT_THEME_ID = CHRISTMAS_THEME_ID;
 
