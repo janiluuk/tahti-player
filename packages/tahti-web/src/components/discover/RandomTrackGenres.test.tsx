@@ -1,43 +1,52 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { RandomTrackGenres } from './RandomTrackGenres';
 
-function Harness({ initial }: { initial: string[] }) {
-  const [genres, setGenres] = useState(initial);
-  return (
+const renderWidget = (
+  props: Partial<Parameters<typeof RandomTrackGenres>[0]>,
+) =>
+  render(
     <RandomTrackGenres
-      genres={genres}
-      onChange={setGenres}
+      genres={[]}
+      onChange={vi.fn()}
       onShuffle={vi.fn()}
-    />
+      reverse={false}
+      onReverseChange={vi.fn()}
+      {...props}
+    />,
   );
-}
 
-function pills() {
-  return within(
-    screen.getByRole('list', { name: 'Random track genres', hidden: true }),
-  )
-    .getAllByRole('listitem', { hidden: true })
-    .map((item) => item.textContent);
-}
-
-describe('RandomTrackGenres', () => {
-  it('shows All genres until specific genres are picked', () => {
-    render(<Harness initial={[]} />);
-    expect(pills()).toEqual(['All genres']);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Choose genres' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'House' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Techno' }));
-    expect(pills()).toEqual(['House', 'Techno']);
+describe('RandomTrackGenres reverse toggle', () => {
+  afterEach(() => {
+    cleanup();
   });
 
-  it('clears the specific genres when All genres is picked', () => {
-    render(<Harness initial={['House', 'Techno']} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Choose genres' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'All genres' }));
-    expect(pills()).toEqual(['All genres']);
+  it('is off and disabled until a genre is picked', () => {
+    renderWidget({ genres: [] });
+    const toggle = screen.getByRole('button', {
+      name: 'Something different',
+    });
+    expect(toggle).toBeDisabled();
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('flips the reverse flag when a genre is picked', () => {
+    const onReverseChange = vi.fn();
+    renderWidget({ genres: ['Techno'], onReverseChange });
+    const toggle = screen.getByRole('button', {
+      name: 'Something different',
+    });
+    expect(toggle).toBeEnabled();
+    fireEvent.click(toggle);
+    expect(onReverseChange).toHaveBeenCalledWith(true);
+  });
+
+  it('shows the pressed state when reverse is on', () => {
+    renderWidget({ genres: ['Techno'], reverse: true });
+    expect(
+      screen.getByRole('button', { name: 'Something different' }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 });

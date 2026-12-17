@@ -1,4 +1,8 @@
-import { ShuffleIcon, SlidersHorizontalIcon } from 'lucide-react';
+import {
+  ArrowLeftRightIcon,
+  ShuffleIcon,
+  SlidersHorizontalIcon,
+} from 'lucide-react';
 import { useState } from 'react';
 
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
@@ -17,20 +21,27 @@ function genreItems(t: TFunction<['web', 'listen']>) {
   ];
 }
 
-/** The random-track widget's genre pills, genre dialog and re-roll. */
+/** The random-track widget's genre pills, genre dialog, reverse toggle and
+ * re-roll. */
 export function RandomTrackGenres({
   genres,
   onChange,
+  reverse = false,
+  onReverseChange,
   onShuffle,
   shuffleDisabled = false,
 }: {
   genres: string[];
   onChange: (genres: string[]) => void;
+  reverse?: boolean;
+  onReverseChange?: (reverse: boolean) => void;
   onShuffle: () => void;
   shuffleDisabled?: boolean;
 }) {
   const { t } = useTranslation(['web', 'listen', 'discover']);
   const [open, setOpen] = useState(false);
+  // Reverse needs a picked genre to leave out; with none it is not offered.
+  const reverseAvailable = genres.length > 0 && Boolean(onReverseChange);
   return (
     <div className="flex items-start justify-between gap-2">
       <ul
@@ -56,6 +67,22 @@ export function RandomTrackGenres({
         >
           <SlidersHorizontalIcon size={14} aria-hidden />
         </Button>
+        {onReverseChange ? (
+          <Button
+            size="icon-sm"
+            variant="text"
+            aria-label={t('discover:randomGenres.reverseGenres')}
+            aria-pressed={reverse && reverseAvailable}
+            title={t('discover:randomGenres.reverseGenresHint')}
+            disabled={!reverseAvailable}
+            className={
+              reverse && reverseAvailable ? 'text-accent-red-strong' : undefined
+            }
+            onClick={() => onReverseChange(!reverse)}
+          >
+            <ArrowLeftRightIcon size={14} aria-hidden />
+          </Button>
+        ) : null}
         <Button
           size="icon-sm"
           variant="text"

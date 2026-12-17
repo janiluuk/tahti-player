@@ -223,7 +223,9 @@
     "done": "Done",
     "chooseGenres": "Choose genres",
     "anotherRandomTrack": "Another random track",
-    "genres": "Genres"
+    "genres": "Genres",
+    "reverseGenres": "Something different",
+    "reverseGenresHint": "Draws from every genre except the ones you picked."
   },
   "groupsDirectoryView": {
     "groups": "Groups",

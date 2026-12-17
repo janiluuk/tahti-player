@@ -98,6 +98,7 @@ import {
   type DiscoverSearch,
 } from '../lib/discoverTabs';
 import { PRESET_GENRES } from '../lib/genres';
+import { randomTrackDrawPool } from '../lib/randomTrackDrawPool';
 import {
   apiResult,
   peekSnapshot,
@@ -163,6 +164,10 @@ export function DiscoverView() {
   );
   const randomTrackGenres = useDiscoverStore((s) => s.randomTrackGenres);
   const setRandomTrackGenres = useDiscoverStore((s) => s.setRandomTrackGenres);
+  const randomTrackReverse = useDiscoverStore((s) => s.randomTrackReverse);
+  const setRandomTrackReverse = useDiscoverStore(
+    (s) => s.setRandomTrackReverse,
+  );
   const randomTrackPool = useRef<DiscoverTrackItem[]>([]);
   const play = usePlayerStore((state) => state.play);
   const user = useAuthStore((state) => state.user);
@@ -338,8 +343,10 @@ export function DiscoverView() {
             };
           }
           case 'random-track': {
+            // Reverse draws from every genre, then drops the picked ones.
+            const reverse = randomTrackReverse && randomTrackGenres.length > 0;
             const trackFilters = {
-              genres: randomTrackGenres,
+              genres: reverse ? [] : randomTrackGenres,
               contentTypes: [],
             };
             const [latest, top] = await Promise.all([
@@ -351,11 +358,12 @@ export function DiscoverView() {
                 [...latest.data, ...top.data].map((item) => [item.id, item]),
               ).values(),
             ];
-            randomTrackPool.current = pool;
+            const shown = randomTrackDrawPool(pool, randomTrackGenres, reverse);
+            randomTrackPool.current = shown;
             return {
               loading: false,
               error: apiReason(latest.meta) ?? apiReason(top.meta),
-              items: pickRandomTrack(pool, null),
+              items: pickRandomTrack(shown, null),
             };
           }
           case 'tahti-selects': {
@@ -397,6 +405,7 @@ export function DiscoverView() {
     filters,
     randomArtistRotationDays,
     randomTrackGenres,
+    randomTrackReverse,
     reloadKey,
     viewerId,
   ]);
@@ -713,6 +722,8 @@ export function DiscoverView() {
                         <RandomTrackGenres
                           genres={randomTrackGenres}
                           onChange={setRandomTrackGenres}
+                          reverse={randomTrackReverse}
+                          onReverseChange={setRandomTrackReverse}
                           onShuffle={shuffleRandomTrack}
                           shuffleDisabled={
                             (widgetData?.loading ?? true) ||

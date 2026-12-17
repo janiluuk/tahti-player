@@ -35,7 +35,8 @@ describe('aggregateNews', () => {
     ]);
     expect(merged[1].source.label).toBe('CDM');
     expect(merged[1].sourceColor).toBe(newsSourceColor(1));
-    expect(merged[1].imageUrl).toBe('https://cdm.example/logo.png');
+    // The cover is the article's own image; the feed logo is not used as one.
+    expect(merged[1].imageUrl).toBeUndefined();
   });
 
   it('shows a story two feeds share once and keeps to the limit', () => {

@@ -97,7 +97,7 @@ export function NewsFeedWidget({
                 key={article.id}
                 index={index}
                 data-testid="article-card"
-                imageSrc={article.imageUrl ?? instance.thumbnailUrl}
+                imageSrc={article.imageUrl ?? null}
                 artworkSeed={article.id}
                 kind={instance.label}
                 date={
@@ -122,7 +122,7 @@ export function NewsFeedWidget({
       <NewsArticleDialog
         article={openArticle}
         feedLabel={instance.label}
-        fallbackImageUrl={instance.thumbnailUrl}
+        sourceThumbnailUrl={instance.thumbnailUrl}
         onClose={() => setOpenArticle(null)}
       />
     </div>
