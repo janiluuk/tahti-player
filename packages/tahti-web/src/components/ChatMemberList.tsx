@@ -1,6 +1,8 @@
+import { UsersIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
+import { Button, Dialog } from '@tahti-player/ui';
 
 import {
   fetchChannelChatMembers,
@@ -25,8 +27,7 @@ function memberRole(member: ChatMember): MemberRole | null {
   return null;
 }
 
-export function ChatMemberList({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+function useChatMembers(slug: string) {
   const [members, setMembers] = useState<ChatMember[] | null>(null);
   const [count, setCount] = useState(0);
 
@@ -48,6 +49,55 @@ export function ChatMemberList({ slug }: { slug: string }) {
     };
   }, [slug]);
 
+  return { members, count };
+}
+
+function ChatMemberItems({ members }: { members: ChatMember[] | null }) {
+  const { t } = useTranslation('web');
+  return (
+    <ul
+      data-testid="chat-member-list"
+      className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 pb-3 text-sm"
+    >
+      {members !== null && members.length === 0 && (
+        <li className="text-foreground-secondary text-xs">
+          {t('channelChatPanel.nobodyInChatYet')}
+        </li>
+      )}
+      {(members ?? []).map((member) => {
+        const role = memberRole(member);
+        return (
+          <li key={member.handle} className="flex items-center gap-1.5">
+            <ChatAvatar handle={member.handle} />
+            <span
+              className={
+                member.channelRole === 'owner'
+                  ? 'text-primary-strong min-w-0 truncate font-semibold'
+                  : member.supporter
+                    ? 'text-foreground min-w-0 truncate font-semibold'
+                    : 'text-foreground-secondary min-w-0 truncate font-medium'
+              }
+            >
+              {member.handle}
+            </span>
+            {role && (
+              <span className="text-foreground-secondary ms-auto shrink-0 font-mono text-[10px] uppercase">
+                {role === 'owner' && t('channelChatPanel.roleOwner')}
+                {role === 'moderator' && t('channelChatPanel.roleModerator')}
+                {role === 'supporter' && t('channelChatPanel.roleSupporter')}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ChatMemberList({ slug }: { slug: string }) {
+  const { t } = useTranslation('web');
+  const { members, count } = useChatMembers(slug);
+
   return (
     <aside
       aria-label={t('channelChatPanel.membersInChat')}
@@ -57,42 +107,43 @@ export function ChatMemberList({ slug }: { slug: string }) {
         {t('channelChatPanel.membersInChat')}
         {count > 0 ? ` · ${count}` : ''}
       </div>
-      <ul
-        data-testid="chat-member-list"
-        className="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 pb-3 text-sm"
-      >
-        {members !== null && members.length === 0 && (
-          <li className="text-foreground-secondary text-xs">
-            {t('channelChatPanel.nobodyInChatYet')}
-          </li>
-        )}
-        {(members ?? []).map((member) => {
-          const role = memberRole(member);
-          return (
-            <li key={member.handle} className="flex items-center gap-1.5">
-              <ChatAvatar handle={member.handle} />
-              <span
-                className={
-                  member.channelRole === 'owner'
-                    ? 'text-primary-strong min-w-0 truncate font-semibold'
-                    : member.supporter
-                      ? 'text-foreground min-w-0 truncate font-semibold'
-                      : 'text-foreground-secondary min-w-0 truncate font-medium'
-                }
-              >
-                {member.handle}
-              </span>
-              {role && (
-                <span className="text-foreground-secondary ms-auto shrink-0 font-mono text-[10px] uppercase">
-                  {role === 'owner' && t('channelChatPanel.roleOwner')}
-                  {role === 'moderator' && t('channelChatPanel.roleModerator')}
-                  {role === 'supporter' && t('channelChatPanel.roleSupporter')}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <ChatMemberItems members={members} />
     </aside>
+  );
+}
+
+export function ChatMemberListButton({ slug }: { slug: string }) {
+  const { t } = useTranslation('web');
+  const { members, count } = useChatMembers(slug);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button
+        size="xs"
+        variant="ghost"
+        className="gap-1 sm:hidden"
+        aria-label={t('channelChatPanel.membersInChat')}
+        data-testid="chat-members-mobile-button"
+        onClick={() => setOpen(true)}
+      >
+        <UsersIcon size={12} aria-hidden />
+        {count > 0 ? count : null}
+      </Button>
+      <Dialog
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        title={
+          count > 0
+            ? `${t('channelChatPanel.membersInChat')} · ${count}`
+            : t('channelChatPanel.membersInChat')
+        }
+        actions={<Dialog.Close>{t('actions.close')}</Dialog.Close>}
+      >
+        <div className="max-h-[60vh] overflow-y-auto pt-1">
+          <ChatMemberItems members={members} />
+        </div>
+      </Dialog>
+    </>
   );
 }
