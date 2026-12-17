@@ -5,12 +5,12 @@ import { apiBase } from './http';
 import {
   listMockCommerceFanSubs,
   listMockCommerceTrackOrders,
-} from './mock-commerce-ledger';
+} from './lazy-mock/mock-commerce-ledger';
 import {
   getMockConnectStatus,
   getMockSessionUser,
   mockCompleteConnectOnboard,
-} from './mock-session';
+} from './lazy-mock/mock-session';
 import {
   allowMockFallback,
   apiErrorMeta,

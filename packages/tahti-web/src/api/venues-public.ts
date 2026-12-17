@@ -2,8 +2,8 @@ import { i18n } from '@tahti-player/i18n';
 
 import { getJson, requestJson } from './client-request';
 import { apiBase } from './http';
-import { mockVenueProfile, mockVenues } from './mock';
-import { getMockSessionUser } from './mock-session';
+import { mockVenueProfile, mockVenues } from './lazy-mock/mock';
+import { getMockSessionUser } from './lazy-mock/mock-session';
 import {
   allowMockFallback,
   isForceMock,

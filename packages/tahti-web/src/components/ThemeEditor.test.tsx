@@ -16,7 +16,10 @@ describe('ThemeEditor', () => {
     const before = document.getElementById('advanced-theme')?.textContent;
     const { unmount } = render(<ThemeEditor />);
 
-    expect(screen.getByLabelText('Name')).toHaveProperty('value', 'Christmas');
+    // The editor opens once the community presets have loaded.
+    expect(
+      await screen.findByLabelText('Name', undefined, { timeout: 3000 }),
+    ).toHaveProperty('value', 'Christmas');
     expect(screen.getByTestId('theme-editor-token-background')).toBeTruthy();
     expect(
       screen.getByRole('heading', { name: 'Import a theme' }),

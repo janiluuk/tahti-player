@@ -14,7 +14,7 @@ import {
   seedSeries,
   SERIES_KEY,
   writeJson,
-} from './mock';
+} from '../lazy-mock/shows__mock';
 import { fetchEpisodesForShow, fetchShowSeries } from './series';
 import { type EpisodeSource, type StudioEpisode } from './types';
 import { episodeFromWire, type WireLiveShowEpisode } from './wire';

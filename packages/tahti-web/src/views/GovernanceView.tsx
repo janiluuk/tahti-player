@@ -35,7 +35,7 @@ import {
   fetchMotionCommentsBulk,
   type MotionComment,
 } from '../api/client';
-import { parseMeetingAgenda } from '../api/governanceMocks';
+import { parseMeetingAgenda } from '../api/lazy-mock/governanceMocks';
 import type {
   FeatureRequest,
   GovernanceDocument,

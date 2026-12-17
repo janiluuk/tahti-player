@@ -13,14 +13,14 @@ import {
   confirmMockVerification,
   issueMockVerification,
   mockAccountNeedsVerification,
-} from './mock-mailbox';
-import { mockFixture, type PasswordLinkInfo } from './mock-overrides';
+} from './lazy-mock/mock-mailbox';
+import { mockFixture, type PasswordLinkInfo } from './lazy-mock/mock-overrides';
 import {
   buildMockLoginUser,
   clearMockSessionUser,
   getMockSessionUser,
   setMockSessionUser,
-} from './mock-session';
+} from './lazy-mock/mock-session';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 import { RequestJsonError } from './request-json';
 import type { AuthUser } from './types';

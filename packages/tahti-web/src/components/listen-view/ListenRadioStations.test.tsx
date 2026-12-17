@@ -80,10 +80,14 @@ describe('ListenRadioStations', () => {
     fireEvent.click(
       within(actions).getByRole('button', { name: 'Add station' }),
     );
+    // The dialog is lazy-loaded and each test starts a fresh module graph, so
+    // its first open can take longer than findBy's default one second.
     expect(
-      await screen.findByRole('dialog', {
-        name: /Configure Radio Browser directory/,
-      }),
+      await screen.findByRole(
+        'dialog',
+        { name: /Configure Radio Browser directory/ },
+        { timeout: 5000 },
+      ),
     ).toBeTruthy();
     expect(useSettingsModalStore.getState().isOpen).toBe(false);
   });

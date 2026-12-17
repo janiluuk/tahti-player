@@ -9,7 +9,7 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockPress, setMockPress } from './mock';
+import { mockPress, setMockPress } from '../lazy-mock/artist-settings__mock';
 import { syncMockPressKitMeta } from './press-kit-images';
 
 export type PressKitMeta = {

@@ -3,13 +3,13 @@ import { requestJson } from './client-request';
 import {
   issueMockVerification,
   mockAccountNeedsVerification,
-} from './mock-mailbox';
-import { mockFixture } from './mock-overrides';
+} from './lazy-mock/mock-mailbox';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   listMockPurchases,
   listMockSubscriptions,
   mockCancelSubscription,
-} from './mock-session';
+} from './lazy-mock/mock-session';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 import type {
   FanSubscriptionRow,

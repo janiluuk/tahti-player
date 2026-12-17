@@ -1,5 +1,5 @@
 import type { FetchMeta } from './client';
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,

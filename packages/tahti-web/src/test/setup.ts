@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import { Blob as NodeBlob } from 'node:buffer';
 import { cleanup } from '@testing-library/react';
 import { MotionGlobalConfig } from 'motion/react';
-import { afterAll, afterEach, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, vi } from 'vitest';
 
 import {
   DEFAULT_LOCALE,
@@ -23,8 +23,17 @@ import {
 } from '@tahti-player/i18n';
 import { setupDomMocks } from '@tahti-player/ui/test';
 
+import { loadMockFixtures } from '../api/lazy-mock';
 import { clearSnapshots } from '../lib/useSnapshotFetch';
 import { installAnimationFrames } from './animationFrames';
+
+// Unit tests run with mock fallback on, like dev, so bind the mock layer once.
+// Load it per test, not at module top: a test file's vi.mock() must already be
+// registered when the mock modules evaluate, or they cache the real modules.
+// Each test also starts a fresh module graph (see afterEach), so rebind then.
+beforeEach(async () => {
+  await loadMockFixtures();
+});
 
 // jsdom's Blob polyfill has no arrayBuffer()/text()/stream() — use Node's.
 globalThis.Blob = NodeBlob as unknown as typeof Blob;

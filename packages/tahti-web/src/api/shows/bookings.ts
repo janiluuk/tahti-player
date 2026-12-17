@@ -1,6 +1,5 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -8,7 +7,8 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockBookings, setMockBookings } from './mock';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import { mockBookings, setMockBookings } from '../lazy-mock/shows__mock';
 import { type ShowType, type StudioShowBooking } from './types';
 
 export async function fetchShowBookings(

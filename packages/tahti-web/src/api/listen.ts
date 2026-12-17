@@ -7,8 +7,8 @@ import {
   mockRecentReposts,
   mockReplayingChannels,
   mockSearch,
-} from './mock';
-import { mockFixture } from './mock-overrides';
+} from './lazy-mock/mock';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,

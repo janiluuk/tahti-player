@@ -3,6 +3,20 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '../client';
 import { getJson, sendJson } from '../http';
 import {
+  mockCreateGovernanceDocument,
+  mockGovernanceAttendance,
+  mockUpsertGovernanceAttendance,
+} from '../lazy-mock/admin__admin-governance-records.mock';
+import {
+  MOCK_BOARD_RESOLUTIONS,
+  MOCK_GOVERNANCE_DOCUMENTS,
+  MOCK_GOVERNANCE_MEETINGS,
+  mockCreateGovernanceMeeting,
+  mockCreateResolution,
+  mockPatchGovernanceMeeting,
+  mockPatchResolution,
+} from '../lazy-mock/admin__admin-governance.mock';
+import {
   allowMockFallback,
   apiErrorMeta,
   failMeta,
@@ -17,20 +31,6 @@ import type {
   GovernanceMeeting,
   UpsertGovernanceAttendance,
 } from '../types';
-import {
-  mockCreateGovernanceDocument,
-  mockGovernanceAttendance,
-  mockUpsertGovernanceAttendance,
-} from './admin-governance-records.mock';
-import {
-  MOCK_BOARD_RESOLUTIONS,
-  MOCK_GOVERNANCE_DOCUMENTS,
-  MOCK_GOVERNANCE_MEETINGS,
-  mockCreateGovernanceMeeting,
-  mockCreateResolution,
-  mockPatchGovernanceMeeting,
-  mockPatchResolution,
-} from './admin-governance.mock';
 
 // ── Governance ──────────────────────────────────────────────────────────────
 

@@ -1,6 +1,9 @@
 import { webT } from '../lib/webT';
 import { clearGetCache } from './getCache';
-import { getMockSessionUser, setMockSessionUser } from './mock-session';
+import {
+  getMockSessionUser,
+  setMockSessionUser,
+} from './lazy-mock/mock-session';
 import { isForceMock } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
 

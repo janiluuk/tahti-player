@@ -6,7 +6,7 @@ import {
   mockFollow,
   mockFollowListFails,
   mockUnfollow,
-} from './mock-session';
+} from './lazy-mock/mock-session';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 import type { FollowListUser } from './types';
 

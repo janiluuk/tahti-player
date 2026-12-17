@@ -18,7 +18,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { RegisterField } from '../api/client';
-import { mockVerificationPath } from '../api/mock-mailbox';
+import { mockVerificationPath } from '../api/lazy-mock/mock-mailbox';
 import { OAUTH_ERROR_KEYS } from '../lib/oauthReturn';
 import { passwordProblem, passwordRulesHint } from '../lib/passwordRules';
 import {

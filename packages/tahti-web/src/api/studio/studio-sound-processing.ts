@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import { isForceMock } from '../mode';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
 /** Queues processing again for a sound whose upload failed (status ERROR). */

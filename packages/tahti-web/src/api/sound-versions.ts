@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { rightsErrorMessage } from '../lib/rightsErrors';
 import type { FetchMeta } from './client';
-import { getMockUploadedSound } from './mock-uploads';
+import { getMockUploadedSound } from './lazy-mock/mock-uploads';
 import { failMeta, isForceMock } from './mode';
 import { DEMO_MP3 } from './playables';
 import { requestJson } from './request-json';

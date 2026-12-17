@@ -1,7 +1,8 @@
 /** Mock-mode dismissals that survive reload within this browser (not just
  * one tab). Without this, forceMock dismissNotification is a no-op and the
  * other mock fixtures reappear on every reload. */
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
+import { buildMockNotifications } from './lazy-mock/notifications.mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -9,7 +10,6 @@ import {
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
-import { buildMockNotifications } from './notifications.mock';
 import { requestJson } from './request-json';
 
 const MOCK_DISMISSED_KEY = 'tahti-web-mock-notifications-dismissed';

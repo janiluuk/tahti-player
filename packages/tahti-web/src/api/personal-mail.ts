@@ -1,12 +1,12 @@
 import { getJson, sendJson } from './http';
-import { isForceMock } from './mode';
 import {
   mock,
   mockMessage,
   mockSent,
   mockStatus,
   rows,
-} from './personal-mail.mock';
+} from './lazy-mock/personal-mail.mock';
+import { isForceMock } from './mode';
 
 export type PersonalMailBlock =
   'not-eligible' | 'reserved-name' | 'unavailable';

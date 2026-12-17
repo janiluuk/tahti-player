@@ -68,7 +68,7 @@ export {
   getMockChannelLinks,
   getMockTextOverlay,
   getMockPlayerOverlay,
-} from './channel-design/mock';
+} from './lazy-mock/channel-design__mock';
 export type {
   ChannelVisualPatch,
   ChannelVisualApiPatch,

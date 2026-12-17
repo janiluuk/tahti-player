@@ -1,13 +1,13 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { apiBase } from '../http';
-import { getMockSessionUser } from '../mock-session';
+import { mockPress, setMockPress } from '../lazy-mock/artist-settings__mock';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import { getMockSessionUser } from '../lazy-mock/mock-session';
 import { putToStorage } from '../storage-upload';
-import { mockPress, setMockPress } from './mock';
 import { notifyPressKitGalleryReload } from './press-kit-gallery-sync';
 
 export function syncMockPressKitMeta(): void {

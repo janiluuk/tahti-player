@@ -3,8 +3,12 @@ import { i18n } from '@tahti-player/i18n';
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { fetchApi } from '../fetch-api';
-import { mockFixture } from '../mock-overrides';
-import { getMockUploadedSound, patchMockUploadedSound } from '../mock-uploads';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import {
+  getMockUploadedSound,
+  patchMockUploadedSound,
+} from '../lazy-mock/mock-uploads';
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -19,7 +23,6 @@ import type {
   StudioSound,
   StudioSoundPatch,
 } from '../studio-types';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
 export type SoundProcessingStatus = {

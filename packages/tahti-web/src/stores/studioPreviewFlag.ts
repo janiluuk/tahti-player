@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 
+import { loadMockFixtures } from '../api/lazy-mock';
+
 type StudioPreviewState = {
   active: boolean;
-  enter: () => void;
+  enter: () => Promise<void>;
   exit: () => void;
 };
 
@@ -13,7 +15,12 @@ type StudioPreviewState = {
  */
 export const useStudioPreviewStore = create<StudioPreviewState>((set) => ({
   active: false,
-  enter: () => set({ active: true }),
+  enter: async () => {
+    // The sample data lives in the mock fixtures, so load them before the
+    // preview can fall back to them.
+    await loadMockFixtures();
+    set({ active: true });
+  },
   exit: () => set({ active: false }),
 }));
 

@@ -1,11 +1,11 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { isMockEmptyListenPlaylists } from '.././mock-session';
 import { isForceMock } from '.././mode';
 import { DEMO_MP3 } from '.././playables';
 import { requestJson, RequestJsonError } from '.././request-json';
 import type { TahtiPlayable } from '.././types';
+import { isMockEmptyListenPlaylists } from '../lazy-mock/mock-session';
 import { failMeta, SOUNDCLOUD_IMPORT_BATCH_SIZE } from './shared';
 
 export type SoundcloudTrack = {

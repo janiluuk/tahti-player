@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { listenerFingerprint } from '../lib/listenerFingerprint';
 import { fetchApi } from './fetch-api';
-import { ensureMockUploadedSound } from './mock-uploads';
+import { ensureMockUploadedSound } from './lazy-mock/mock-uploads';
 import { isForceMock } from './mode';
 import { DEMO_MP3 } from './playables';
 import { withShareKey } from './share-key';

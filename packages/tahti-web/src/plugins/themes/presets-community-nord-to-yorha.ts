@@ -1,7 +1,5 @@
 import type { AdvancedTheme } from '@tahti-player/themes';
 
-export const NORD_THEME_ID = 'custom:nord';
-
 const NORD_VARS: Record<string, string> = {
   background: 'oklch(0.8993 0.0164 262.75)',
   'background-secondary': 'oklch(0.933 0.0104 261.79)',
@@ -66,8 +64,6 @@ export const NORD_THEME: AdvancedTheme = {
   vars: NORD_VARS,
   dark: NORD_DARK,
 };
-
-export const OCEAN_GLOW_THEME_ID = 'custom:ocean-glow';
 
 const OCEAN_GLOW_VARS: Record<string, string> = {
   background: 'oklch(91% 0.04 210)',
@@ -153,8 +149,6 @@ export const OCEAN_GLOW_THEME: AdvancedTheme = {
   dark: OCEAN_GLOW_DARK,
 };
 
-export const ONE_DARK_THEME_ID = 'custom:one-dark';
-
 const ONE_DARK_VARS: Record<string, string> = {
   background: 'oklch(0.985 0.000 277)',
   'background-secondary': 'oklch(0.960 0.004 277)',
@@ -221,8 +215,6 @@ export const ONE_DARK_THEME: AdvancedTheme = {
   dark: ONE_DARK_DARK,
 };
 
-export const ONE_DARK_BLUE_THEME_ID = 'custom:one-dark-blue';
-
 const ONE_DARK_BLUE_VARS: Record<string, string> = {
   background: 'oklch(0.22 0.02 260)',
   'background-secondary': 'oklch(0.26 0.02 260)',
@@ -266,8 +258,6 @@ export const ONE_DARK_BLUE_THEME: AdvancedTheme = {
   vars: ONE_DARK_BLUE_VARS,
   dark: ONE_DARK_BLUE_VARS,
 };
-
-export const PIXEL_THEME_ID = 'custom:pixel';
 
 const PIXEL_VARS: Record<string, string> = {
   background: 'oklch(1 0 0)',
@@ -341,8 +331,6 @@ export const PIXEL_THEME: AdvancedTheme = {
   dark: PIXEL_DARK,
 };
 
-export const PURPLE_VOID_THEME_ID = 'custom:purple-void';
-
 const PURPLE_VOID_VARS: Record<string, string> = {
   background: 'oklch(3% 0.02 290)',
   'background-secondary': 'oklch(7% 0.04 295)',
@@ -400,8 +388,6 @@ export const PURPLE_VOID_THEME: AdvancedTheme = {
   vars: PURPLE_VOID_VARS,
   dark: PURPLE_VOID_VARS,
 };
-
-export const ROS_PINE_THEME_ID = 'custom:ros-pine';
 
 const ROS_PINE_VARS: Record<string, string> = {
   background: 'oklch(0.970 0.011 71.9)',
@@ -469,8 +455,6 @@ export const ROS_PINE_THEME: AdvancedTheme = {
   vars: ROS_PINE_VARS,
   dark: ROS_PINE_DARK,
 };
-
-export const RUBY_GLOW_THEME_ID = 'custom:ruby-glow';
 
 const RUBY_GLOW_VARS: Record<string, string> = {
   background: 'oklch(96% 0.03 20)',
@@ -557,8 +541,6 @@ export const RUBY_GLOW_THEME: AdvancedTheme = {
   dark: RUBY_GLOW_DARK,
 };
 
-export const SOLARIZED_THEME_ID = 'custom:solarized';
-
 const SOLARIZED_VARS: Record<string, string> = {
   background: '#fdf6e3',
   'background-secondary': '#eee8d5',
@@ -630,8 +612,6 @@ export const SOLARIZED_THEME: AdvancedTheme = {
   vars: SOLARIZED_VARS,
   dark: SOLARIZED_DARK,
 };
-
-export const YORHA_THEME_ID = 'custom:yorha';
 
 const YORHA_VARS: Record<string, string> = {
   background: 'oklch(0.9112 0.0325 95.42)',

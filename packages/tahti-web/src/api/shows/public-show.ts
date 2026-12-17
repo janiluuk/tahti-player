@@ -1,10 +1,10 @@
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import { apiErrorMeta, isForceMock } from '.././mode';
 import { TAHTI_RADIO_SLUG } from '.././playables';
 import { requestJson } from '.././request-json';
 import type { RadioShowOnAir } from '.././types';
-import { mockBookings, seedEpisodes } from './mock';
+import { mockFixture } from '../lazy-mock/mock-overrides';
+import { mockBookings, seedEpisodes } from '../lazy-mock/shows__mock';
 import {
   type PublicRadioShow,
   type PublicRadioShowEpisode,

@@ -1,6 +1,9 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { getMockSessionUser, setMockSessionUser } from './mock-session';
+import {
+  getMockSessionUser,
+  setMockSessionUser,
+} from './lazy-mock/mock-session';
 import { isForceMock } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
 import type { AuthUser } from './types';

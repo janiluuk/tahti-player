@@ -4,8 +4,8 @@ import {
   applyMockClipPreview,
   mockClipPreview,
   mockClipSource,
-} from './clip-editor-mock';
-import { mockFixture } from './mock-overrides';
+} from './lazy-mock/clip-editor-mock';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 

@@ -2,14 +2,14 @@ import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
-import { mockFixture, onMockOverridesReset } from '../mock-overrides';
+import { mockFixture, onMockOverridesReset } from '../lazy-mock/mock-overrides';
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import { apiErrorMeta, isForceMock } from '../mode';
 import { putToStorage } from '../storage-upload';
 import type {
   CollectionTrackSortMode,
   StudioCollection,
 } from '../studio-types';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
 // ── Collections ─────────────────────────────────────────────────────────────

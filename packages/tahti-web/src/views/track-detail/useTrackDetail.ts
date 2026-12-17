@@ -9,8 +9,8 @@ import {
   fetchTrackComments,
   fetchTrackDetail,
 } from '../../api/client';
-import { listMockCommerceFanSubs } from '../../api/mock-commerce-ledger';
-import { listMockSubscriptions } from '../../api/mock-session';
+import { listMockCommerceFanSubs } from '../../api/lazy-mock/mock-commerce-ledger';
+import { listMockSubscriptions } from '../../api/lazy-mock/mock-session';
 import { isForceMock } from '../../api/mode';
 import { mockOwnsPurchaseTier } from '../../api/purchase-tiers';
 import type { DownloadGateStatus } from '../../api/sound-download-gates';

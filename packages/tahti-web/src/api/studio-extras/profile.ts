@@ -1,8 +1,6 @@
 import type { AvatarTheme } from '../../lib/avatarTheme';
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { setMockFreeSubscriptionsEnabled } from '.././mock-profile-preferences';
-import { getMockSessionUser } from '.././mock-session';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -10,6 +8,8 @@ import {
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
+import { setMockFreeSubscriptionsEnabled } from '../lazy-mock/mock-profile-preferences';
+import { getMockSessionUser } from '../lazy-mock/mock-session';
 
 export type LogoPlacement = 'AVATAR' | 'COVER' | 'BOTH';
 

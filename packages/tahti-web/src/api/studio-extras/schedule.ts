@@ -1,8 +1,8 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { mockFixture } from '.././mock-overrides';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { mockFixture } from '../lazy-mock/mock-overrides';
 
 export type ChannelSchedule = {
   nextBroadcastAt: string | null;

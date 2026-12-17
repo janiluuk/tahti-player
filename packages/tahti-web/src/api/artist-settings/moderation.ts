@@ -3,7 +3,11 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockChatBans, mockMembers, mockMods } from './mock';
+import {
+  mockChatBans,
+  mockMembers,
+  mockMods,
+} from '../lazy-mock/artist-settings__mock';
 
 /** A person on the artist's public lineup/credits roster (M36) — a free
  * name and role, not a Tahti account. */

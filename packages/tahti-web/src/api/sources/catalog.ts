@@ -1,8 +1,8 @@
 import type { FetchMeta } from '.././client';
 import { apiBase } from '.././http';
-import { isMockOauthConnected } from '.././mock-session';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { isMockOauthConnected } from '../lazy-mock/mock-session';
 import { asOauthId, failMeta } from './shared';
 
 export type IntegrationId =

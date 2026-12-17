@@ -1,13 +1,13 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { getJson, sendJson } from '../http';
-import { isForceMock } from '../mode';
 import {
   mockDeclareGovernanceConflict,
   mockGovernanceConflicts,
   mockGovernanceNoticeDeliveries,
   mockRemoveGovernanceConflict,
-} from './admin-governance-records.mock';
+} from '../lazy-mock/admin__admin-governance-records.mock';
+import { isForceMock } from '../mode';
 
 export type GovernanceConflictDeclaration = {
   id: string;

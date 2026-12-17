@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { getJson } from './http';
-import { mockFixture } from './mock-overrides';
+import { mockFixture } from './lazy-mock/mock-overrides';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 

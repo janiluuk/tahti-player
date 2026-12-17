@@ -1,34 +1,36 @@
 import { CheckIcon, PaletteIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
+import type { AdvancedTheme } from '@tahti-player/themes';
 import { Button, SelectableTiles, type SelectableTile } from '@tahti-player/ui';
 
 import { appearanceOptions } from '../lib/appearanceOptions';
-import { useThemeStore, type ColorMode } from '../plugins/themes';
 import {
-  COTTON_CANDY_THEME,
+  getPresetTheme,
+  loadCommunityThemes,
+  useThemeStore,
+  type ColorMode,
+} from '../plugins/themes';
+import {
   COTTON_CANDY_THEME_ID,
-  DRACULA_THEME,
   DRACULA_THEME_ID,
-  GRUVBOX_THEME,
   GRUVBOX_THEME_ID,
-  NORD_THEME,
   NORD_THEME_ID,
-  NUCLEAR_GREEN_THEME,
   NUCLEAR_GREEN_THEME_ID,
-  TAHTI_BLUE_THEME,
   TAHTI_BLUE_THEME_ID,
 } from '../plugins/themes/presets';
 
-export const STARTER_THEMES = [
-  [GRUVBOX_THEME_ID, GRUVBOX_THEME],
-  [TAHTI_BLUE_THEME_ID, TAHTI_BLUE_THEME],
-  [NUCLEAR_GREEN_THEME_ID, NUCLEAR_GREEN_THEME],
-  [DRACULA_THEME_ID, DRACULA_THEME],
-  [NORD_THEME_ID, NORD_THEME],
-  [COTTON_CANDY_THEME_ID, COTTON_CANDY_THEME],
-] as const;
+/** Starter themes, in the order they are offered. Some are community presets,
+ * which load with the guide rather than in the main bundle. */
+const STARTER_THEME_IDS = [
+  GRUVBOX_THEME_ID,
+  TAHTI_BLUE_THEME_ID,
+  NUCLEAR_GREEN_THEME_ID,
+  DRACULA_THEME_ID,
+  NORD_THEME_ID,
+  COTTON_CANDY_THEME_ID,
+];
 
 type Step = 'intro' | 'mode' | 'theme' | 'done';
 
@@ -56,8 +58,29 @@ export function SignupThemeGuide() {
   const themeId = useThemeStore((s) => s.themeId);
   const setTheme = useThemeStore((s) => s.setTheme);
   const [step, setStep] = useState<Step>('intro');
+  const [starterThemes, setStarterThemes] = useState<[string, AdvancedTheme][]>(
+    [],
+  );
 
-  const themeTiles: SelectableTile[] = STARTER_THEMES.map(([id, theme]) => ({
+  useEffect(() => {
+    let alive = true;
+    void loadCommunityThemes().then(() => {
+      if (!alive) {
+        return;
+      }
+      setStarterThemes(
+        STARTER_THEME_IDS.flatMap((id): [string, AdvancedTheme][] => {
+          const theme = getPresetTheme(id);
+          return theme ? [[id, theme]] : [];
+        }),
+      );
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const themeTiles: SelectableTile[] = starterThemes.map(([id, theme]) => ({
     id,
     label: theme.name,
     icon: <Swatches colors={[...(theme.palette ?? [])]} />,

@@ -13,7 +13,7 @@ packages/tahti-web/src/api/radio-sources.ts:448
 packages/tahti-web/src/api/radio-sources.ts:68
 packages/tahti-web/src/api/sources/hearthis.ts:98
 packages/tahti-web/src/api/storage-upload.ts:38
-packages/tahti-web/src/api/studio/studio-sounds.ts:610
+packages/tahti-web/src/api/studio/studio-sounds.ts:613
 packages/tahti-web/src/components/CoverArtGenerator.tsx:67
 packages/tahti-web/src/components/ScreenAtlas.tsx:252
 packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx:191

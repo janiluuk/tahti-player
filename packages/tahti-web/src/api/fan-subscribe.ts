@@ -1,7 +1,10 @@
 import { webT } from '../lib/webT';
 import { getJson, requestJson } from './client-request';
-import { mockFanTiers } from './mock';
-import { getMockSessionUser, mockActivateSubscription } from './mock-session';
+import { mockFanTiers } from './lazy-mock/mock';
+import {
+  getMockSessionUser,
+  mockActivateSubscription,
+} from './lazy-mock/mock-session';
 import {
   allowMockFallback,
   isForceMock,

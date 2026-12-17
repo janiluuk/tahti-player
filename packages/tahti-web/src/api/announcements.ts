@@ -10,8 +10,8 @@ import {
   mockClipSource,
   registerMockClipSource,
   removeMockClipSource,
-} from './clip-editor-mock';
-import { mockFixture, onMockOverridesReset } from './mock-overrides';
+} from './lazy-mock/clip-editor-mock';
+import { mockFixture, onMockOverridesReset } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,

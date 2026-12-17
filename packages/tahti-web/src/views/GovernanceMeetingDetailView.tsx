@@ -5,7 +5,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Badge, ExternalLink, ViewShell } from '@tahti-player/ui';
 
 import { fetchGovernanceMeetings } from '../api/client';
-import { parseMeetingAgenda } from '../api/governanceMocks';
+import { parseMeetingAgenda } from '../api/lazy-mock/governanceMocks';
 import type { GovernanceMeeting } from '../api/types';
 import { GovernancePanel } from '../components/governance/GovernancePanel';
 import { MeetingAgendaItems } from '../components/governance/MeetingAgendaItems';

@@ -1,5 +1,6 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
+import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -16,7 +17,6 @@ import type {
   EditorTimeline,
 } from '../studio-types';
 import { createDefaultEditList } from '../studio-types';
-import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
 let mockProjects: EditorProjectRow[] = [

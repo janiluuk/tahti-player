@@ -3,7 +3,10 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
-import { mockGreenRoom, setMockGreenRoom } from './mock';
+import {
+  mockGreenRoom,
+  setMockGreenRoom,
+} from '../lazy-mock/artist-settings__mock';
 
 export type WireGreenRoomInvitePool =
   'EVERYONE' | 'SUBS_ONLY' | 'MODERATORS_AND_SUBS' | 'MANUAL_ONLY';
