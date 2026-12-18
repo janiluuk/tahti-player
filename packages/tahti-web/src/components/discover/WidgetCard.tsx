@@ -305,7 +305,7 @@ export function WidgetCard({
         <div className={STRIPED_LIST} data-testid="widget-track-list">
           {capItemsPerArtist(
             items,
-            (item) => item.artistUsername ?? item.artist,
+            (item) => item.artistUsername ?? item.channelSlug ?? item.artist,
             { limit: MAX_ROWS },
           ).map((item, index) => (
             <WidgetTrackRow

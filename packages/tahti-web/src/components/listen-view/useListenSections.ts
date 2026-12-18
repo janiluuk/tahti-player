@@ -21,6 +21,7 @@ import {
   type EnabledInternetRadioPreset,
 } from '../../api/radio-public';
 import type { DiscoverTrackItem, TahtiPlayable } from '../../api/types';
+import { capItemsPerArtist } from '../../lib/artistCap';
 import {
   DJ_SET_CONTENT_TYPES,
   TRACK_CONTENT_TYPES,
@@ -100,15 +101,20 @@ async function loadLatestDjSets(): Promise<DiscoverTrackItem[]> {
 /** The playable "New tracks" rows for `tracks`, each remembering the API
  * item it came from for `latestTrackMeta`. */
 function latestTrackPlayables(tracks: DiscoverTrackItem[]): TahtiPlayable[] {
+  const capped = capItemsPerArtist(
+    tracks,
+    (track) => track.artistUsername ?? track.channelSlug ?? track.artist,
+    { limit: LATEST_TRACKS_LIMIT },
+  );
   const playables: TahtiPlayable[] = [];
-  for (const track of tracks) {
+  for (const track of capped) {
     const playable = discoverTrackPlayable(track);
     if (playable) {
       latestTrackSources.set(playable, track);
       playables.push(playable);
     }
   }
-  return playables.slice(0, LATEST_TRACKS_LIMIT);
+  return playables;
 }
 
 /** Signed-in listeners see their own widgets first, then the homepage ones

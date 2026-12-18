@@ -22,6 +22,7 @@ import {
 import { isForceMock } from '../../api/mode';
 import type { DiscoverTrackItem, TahtiPlayable } from '../../api/types';
 import { useDiscoverTrackPlayback } from '../../hooks/useDiscoverTrackPlayback';
+import { capItemsPerArtist } from '../../lib/artistCap';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import { webT } from '../../lib/webT';
@@ -150,7 +151,11 @@ export function TahtiSelectsRow() {
   const { t } = useTranslation(['web', 'listen']);
   const rowLabels = useRowLabels();
   const selects = useSection('listen:selects', loadSelects);
-  const items: TrackRowItem[] = selects.data.map((track) => ({
+  const capped = capItemsPerArtist(
+    selects.data,
+    (track) => track.artistUsername ?? track.channelSlug ?? track.artist,
+  );
+  const items: TrackRowItem[] = capped.map((track) => ({
     id: track.id,
     title: track.title,
     track,
@@ -186,9 +191,11 @@ export function TrendingRow() {
   const trending = useSection('listen:trending', loadTrending);
   const [expanded, setExpanded] = useState(false);
   const limited = !expanded && trending.data.length > TRENDING_INITIAL;
-  const visible = limited
-    ? trending.data.slice(0, TRENDING_INITIAL)
-    : trending.data;
+  const visible = capItemsPerArtist(
+    trending.data,
+    (track) => track.artistUsername ?? track.channelSlug ?? track.artist,
+    { limit: limited ? TRENDING_INITIAL : trending.data.length },
+  );
   const items: TrackRowItem[] = visible.map((track, index) => ({
     id: track.id,
     title: track.title,
