@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
 import type { LogoPlacement } from './studio-extras/profile';
@@ -36,7 +36,7 @@ export async function uploadProfileLogo(
       error: webT()('apiErrors.usePNGOrWebPSoTheLogoKeepsItsTransparency'),
     };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: { logoUrl: URL.createObjectURL(file) } };
   }
   try {
@@ -73,7 +73,7 @@ export async function uploadProfileLogo(
 export async function setProfileLogoPlacement(
   logoPlacement: LogoPlacement,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -93,7 +93,7 @@ export async function setProfileLogoPlacement(
 export async function removeProfileLogo(): Promise<
   { ok: true } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {

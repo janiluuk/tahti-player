@@ -1,14 +1,14 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
-import { isForceMock } from '../mode';
+import { isStudioMock } from '../mode';
 import { requestJson } from './studio-request';
 
 /** Queues processing again for a sound whose upload failed (status ERROR). */
 export async function retrySoundProcessing(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const item = mockSoundStore.find((sound) => sound.id === id);
     if (!item || item.status !== 'ERROR') {
       return {

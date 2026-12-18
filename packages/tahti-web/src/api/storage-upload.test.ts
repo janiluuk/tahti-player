@@ -3,7 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { uploadStashFile } from './sources/stash';
 import { putToStorage, StorageUploadError } from './storage-upload';
 
-vi.mock('./mode', () => ({ isForceMock: () => false }));
+vi.mock('./mode', () => ({
+  isForceMock: () => false,
+  isStudioMock: () => false,
+}));
 
 describe('putToStorage', () => {
   afterEach(() => vi.restoreAllMocks());

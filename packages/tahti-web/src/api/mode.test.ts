@@ -43,4 +43,17 @@ describe('fetch meta helpers', () => {
     expect(result.data).toEqual([]);
     expect(result.meta.source).toBe('api');
   });
+
+  it('isStudioMock enables mock data in Studio preview without flipping isForceMock', async () => {
+    vi.stubEnv('VITE_FORCE_MOCK', '0');
+    const { isForceMock, isStudioMock } = await import('./mode');
+    const { useStudioPreviewStore } =
+      await import('../stores/studioPreviewFlag');
+    expect(isForceMock()).toBe(false);
+    expect(isStudioMock()).toBe(false);
+    useStudioPreviewStore.setState({ active: true });
+    expect(isForceMock()).toBe(false);
+    expect(isStudioMock()).toBe(true);
+    useStudioPreviewStore.setState({ active: false });
+  });
 });

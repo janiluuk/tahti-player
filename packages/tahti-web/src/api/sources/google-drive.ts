@@ -1,6 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson, RequestJsonError } from '.././request-json';
 
 /** `GET /api/me/google-drive/picker-config`: a short-lived Drive token plus
@@ -29,7 +29,7 @@ export type GoogleDrivePickerConfigResult =
     };
 
 export async function fetchGoogleDrivePickerConfig(): Promise<GoogleDrivePickerConfigResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: false,
       reason: 'not-configured',
@@ -75,7 +75,7 @@ export async function fetchGoogleDrivePickerConfig(): Promise<GoogleDrivePickerC
 export async function importGoogleDriveFiles(
   files: GoogleDrivePickedFile[],
 ): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, count: files.length };
   }
   let queued = 0;

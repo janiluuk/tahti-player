@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { DEMO_MP3 } from '.././playables';
 import { requestJson, RequestJsonError } from '.././request-json';
 import type { TahtiPlayable } from '.././types';
@@ -35,7 +35,7 @@ export async function fetchSoundcloudTracks(): Promise<{
   needsReconnect?: boolean;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [
         {
@@ -74,7 +74,7 @@ export async function fetchSoundcloudArtistTracks(profileUrl: string): Promise<{
   if (!trimmed) {
     return { data: [], meta: { source: 'mock', reason: 'empty-profile' } };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const handle =
       trimmed
         .replace(/^https?:\/\/(?:(?:www|m|on)\.)?soundcloud\.com\//i, '')
@@ -114,7 +114,7 @@ export async function fetchSoundcloudArtistTracks(profileUrl: string): Promise<{
 export async function importSoundcloudTracks(
   tracks: Array<{ trackId: string; title: string }>,
 ): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, count: tracks.length };
   }
   try {
@@ -191,7 +191,7 @@ const MOCK_PLAYLIST: SoundcloudPlaylist = {
 export async function fetchSoundcloudPlaylists(): Promise<
   SoundcloudPlaylist[]
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return isMockEmptyListenPlaylists() ? [] : [MOCK_PLAYLIST];
   }
   const { data } = await requestJson<{ playlists: SoundcloudPlaylist[] }>(
@@ -203,7 +203,7 @@ export async function fetchSoundcloudPlaylists(): Promise<
 export async function fetchSoundcloudPlaylistTracks(
   playlistId: string,
 ): Promise<SoundcloudPlaylistTrack[]> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const expiresAt = new Date(Date.now() + 12 * 3600_000).toISOString();
     return [1, 2, 3].map((n) => ({
       id: `sc-mock-${n}`,
@@ -238,7 +238,7 @@ export function isSoundcloudLink(input: string): boolean {
 export async function resolveSoundcloudPlaylist(
   link: string,
 ): Promise<SoundcloudPlaylist> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return MOCK_PLAYLIST;
   }
   const { data } = await requestJson<{ playlist: SoundcloudPlaylist }>(

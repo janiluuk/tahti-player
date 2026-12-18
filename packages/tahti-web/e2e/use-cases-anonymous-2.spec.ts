@@ -29,7 +29,7 @@ test('anonymous: commenting on a track asks to log in', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('anonymous on a phone: the bottom nav and More drawer reach Library', async ({
+test('anonymous on a phone: bottom nav reaches Library and More drawer reaches Studio demo', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -40,10 +40,12 @@ test('anonymous on a phone: the bottom nav and More drawer reach Library', async
     'page',
   );
   await expect(bottomNav.getByRole('link', { name: 'Studio' })).toHaveCount(0);
+  await bottomNav.getByRole('link', { name: 'Library' }).click();
+  await expect(page).toHaveURL(/\/library/);
   await bottomNav.getByRole('button', { name: 'More' }).click();
   const drawer = page.getByTestId('mobile-drawer');
-  await drawer.getByRole('link', { name: 'Library' }).first().click();
-  await expect(page).toHaveURL(/\/library/);
+  await drawer.getByRole('link', { name: 'Studio' }).first().click();
+  await expect(page).toHaveURL(/\/studio/);
   await expect(page.getByTestId('mobile-drawer')).toHaveCount(0);
   await expect(bottomNav).toBeVisible();
 });

@@ -1,6 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import {
   setMockOauthConnected,
@@ -11,7 +11,7 @@ import {
 export async function connectIntegrationMock(
   id: MockOauthId,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (!isForceMock()) {
+  if (!isStudioMock()) {
     return { ok: false, error: 'connectIntegrationMock is mock-only' };
   }
   setMockOauthConnected(id, true);
@@ -21,7 +21,7 @@ export async function connectIntegrationMock(
 export async function disconnectIntegration(
   id: 'bandcamp' | 'soundcloud' | 'google-drive' | 'mixcloud' | 'musicbrainz',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockOauthConnected(id, false);
     return { ok: true };
   }

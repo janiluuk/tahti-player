@@ -1,4 +1,4 @@
-import { allowMockFallback, isForceMock } from './mode';
+import { allowMockFallback, isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type ExportPluginProviderRow = {
@@ -29,7 +29,7 @@ export async function fetchExportPlugins(): Promise<{
   data: ExportPluginProviderRow[];
   source: 'api' | 'mock';
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: MOCK_EXPORT_PLUGINS, source: 'mock' };
   }
   try {

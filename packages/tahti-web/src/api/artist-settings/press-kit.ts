@@ -5,7 +5,7 @@ import { apiBase } from '.././http';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -37,7 +37,7 @@ export async function fetchPressKitMeta(): Promise<{
   data: PressKitMeta;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...mockPress },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -63,7 +63,7 @@ export async function fetchPressKitMeta(): Promise<{
 export async function patchPressKitBio(
   bioShort: string,
 ): Promise<{ ok: true; data: PressKitMeta } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockPress({ ...mockPress, bioShort });
     syncMockPressKitMeta();
     return { ok: true, data: { ...mockPress } };

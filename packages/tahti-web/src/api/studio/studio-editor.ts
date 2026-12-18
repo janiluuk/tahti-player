@@ -4,7 +4,7 @@ import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '../mode';
 import { DEMO_MP3 } from '../playables';
@@ -49,7 +49,7 @@ export async function fetchEditorProjects(): Promise<{
   data: EditorProjectRow[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [...mockProjects],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -74,7 +74,7 @@ export async function createEditorProject(input: {
 }): Promise<
   { ok: true; data: EditorProjectRow } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row: EditorProjectRow = {
       id: `proj-mock-${Date.now()}`,
       title: input.title ?? 'Untitled session',
@@ -106,7 +106,7 @@ export async function fetchEditorProject(id: string): Promise<{
   data: EditorProjectDetail;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row = mockProjects.find((p) => p.id === id) ?? {
       id,
       title: 'Mock project',
@@ -147,7 +147,7 @@ export async function updateEditorProject(
 ): Promise<
   { ok: true; data: EditorProjectDetail } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const project = mockProjects.find((item) => item.id === id);
     if (!project) {
       return { ok: false, error: webT()('apiErrors.projectNotFound') };
@@ -175,7 +175,7 @@ export async function updateEditorProject(
 export async function deleteEditorProject(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockProjects = mockProjects.filter((item) => item.id !== id);
     mockProjectTimelines.delete(id);
     return { ok: true };
@@ -200,7 +200,7 @@ export async function fetchEditorDraft(soundId: string): Promise<{
   data: EditorDraft;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const existing = mockDrafts.get(soundId);
     if (existing) {
       return {
@@ -238,7 +238,7 @@ export async function saveEditorDraft(
   editList: EditList,
   expectedUpdatedAt?: string | null,
 ): Promise<{ ok: true; updatedAt: string } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const updatedAt = new Date().toISOString();
     mockDrafts.set(soundId, {
       editList,
@@ -279,7 +279,7 @@ export async function renderEditorDraft(
 ): Promise<
   { ok: true; versionId: string; status: string } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row = addMockSoundVersion(soundId, {
       versionLabel,
       activate,

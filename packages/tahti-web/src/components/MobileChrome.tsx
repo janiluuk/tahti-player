@@ -2,7 +2,7 @@ import { Link, useRouterState } from '@tanstack/react-router';
 import {
   CompassIcon,
   EllipsisIcon,
-  LayoutDashboardIcon,
+  LibraryIcon,
   ListMusicIcon,
   XIcon,
 } from 'lucide-react';
@@ -16,7 +16,6 @@ import {
   useSkipEnterMotion,
 } from '@tahti-player/ui';
 
-import { hasAccountRole } from '../lib/accountRoles';
 import { cn } from '../lib/cn';
 import {
   activeMobileItem,
@@ -24,7 +23,6 @@ import {
   type MobileItemId,
 } from '../lib/navigationActive';
 import { navigationPathname } from '../lib/navigationPathname';
-import { useAuthStore } from '../stores/authStore';
 
 const DRAWER_EXIT_MS = 200;
 
@@ -41,14 +39,13 @@ export const MOBILE_PRIMARY_TABS = [
     labelKey: 'nav.discover',
     icon: CompassIcon,
   },
+  {
+    to: '/library',
+    id: 'library' as const satisfies MobileItemId,
+    labelKey: 'nav.library',
+    icon: LibraryIcon,
+  },
 ] as const;
-
-const STUDIO_TAB = {
-  to: '/studio',
-  id: 'studio' as const satisfies MobileItemId,
-  labelKey: 'nav.studio' as const,
-  icon: LayoutDashboardIcon,
-};
 
 type MobileBottomNavProps = {
   onOpenMore?: () => void;
@@ -61,18 +58,8 @@ export function MobileBottomNav({
 }: MobileBottomNavProps) {
   const { t } = useTranslation('web');
   const pathname = useRouterState({ select: navigationPathname });
-  const user = useAuthStore((state) => state.user);
-  const signedOut = !user;
-  const showStudio =
-    hasAccountRole(user, 'ARTIST') || hasAccountRole(user, 'BOARD');
-  const items =
-    showStudio || signedOut
-      ? [...MOBILE_PRIMARY_TABS, STUDIO_TAB]
-      : [...MOBILE_PRIMARY_TABS];
   const mobileActive = activeMobileItem(pathname);
-  const moreActive = isMobileMoreRoute(pathname, {
-    studioIsPrimary: showStudio,
-  });
+  const moreActive = isMobileMoreRoute(pathname);
 
   return (
     <nav
@@ -80,27 +67,9 @@ export function MobileBottomNav({
       aria-label={t('nav.primary')}
       data-testid="mobile-bottom-nav"
     >
-      {items.map((item) => {
+      {MOBILE_PRIMARY_TABS.map((item) => {
         const Icon = item.icon;
         const active = mobileActive === item.id;
-        if (item.id === 'studio' && signedOut) {
-          return (
-            <Button
-              key={item.id}
-              variant="plain"
-              size="flexible"
-              aria-disabled="true"
-              aria-label={t('nav.studio')}
-              onClick={(event) => {
-                event.preventDefault();
-              }}
-              className="text-foreground-secondary min-w-0 flex-1 cursor-not-allowed flex-col justify-center gap-1 px-1 py-1.5 text-xs font-medium whitespace-normal active:scale-100"
-            >
-              <Icon size={22} strokeWidth={2} />
-              <span className="truncate">{t(item.labelKey)}</span>
-            </Button>
-          );
-        }
         return (
           <Link
             key={item.to}

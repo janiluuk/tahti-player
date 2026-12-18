@@ -13,7 +13,7 @@ import { BottomBar, cn, Loader, Tooltip } from '@tahti-player/ui';
 
 import { fetchConversations } from '../api/messages';
 import { fetchStudioSounds } from '../api/studio';
-import { fetchStorageUsage } from '../api/studio-extras';
+import { fetchStorageUsage } from '../api/studio-extras/stats';
 import type { StudioSound } from '../api/studio-types';
 import { usePolling } from '../hooks/usePolling';
 import { dateLocaleTag } from '../lib/locale';

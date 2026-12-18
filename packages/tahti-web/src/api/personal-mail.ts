@@ -6,7 +6,7 @@ import {
   mockStatus,
   rows,
 } from './lazy-mock/personal-mail.mock';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export type PersonalMailBlock =
   'not-eligible' | 'reserved-name' | 'unavailable';
@@ -40,14 +40,14 @@ export type PersonalMailMessage = Omit<PersonalMailRow, 'snippet'> & {
 };
 
 export async function fetchPersonalMailStatus(): Promise<PersonalMailStatus> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockStatus();
   }
   return getJson<PersonalMailStatus>('/api/me/mail');
 }
 
 export async function activatePersonalMail(): Promise<PersonalMailStatus> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mock.active = true;
     return mockStatus();
   }
@@ -57,7 +57,7 @@ export async function activatePersonalMail(): Promise<PersonalMailStatus> {
 export async function fetchPersonalMailMessages(
   folder: PersonalMailFolder,
 ): Promise<{ messages: PersonalMailRow[]; total: number }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const list = mock[folder];
     return { messages: rows(list), total: list.length };
   }
@@ -68,7 +68,7 @@ export async function fetchPersonalMailMessage(
   folder: PersonalMailFolder,
   uid: number,
 ): Promise<PersonalMailMessage> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockMessage(folder, uid);
   }
   return getJson<PersonalMailMessage>(
@@ -80,7 +80,7 @@ export async function replyPersonalMail(
   uid: number,
   body: string,
 ): Promise<{ ok: true }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const original = mock.inbox.find((m) => m.uid === uid);
     return mockSent(
       original?.from ?? '',
@@ -96,7 +96,7 @@ export async function sendPersonalMail(mail: {
   subject: string;
   body: string;
 }): Promise<{ ok: true }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockSent(mail.to, mail.subject, mail.body);
   }
   return sendJson('/api/me/mail/messages', 'POST', mail);

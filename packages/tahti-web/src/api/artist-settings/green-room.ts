@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { failMeta, isForceMock } from '.././mode';
+import { failMeta, isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import {
   mockGreenRoom,
@@ -37,7 +37,7 @@ export async function fetchGreenRoomAccess(
   | { ok: true; data: GreenRoomAccess }
   | { ok: false; needsLogin: boolean; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {
@@ -72,7 +72,7 @@ export async function fetchGreenRoomAccess(
 export async function joinGreenRoom(
   channelSlug: string,
 ): Promise<GreenRoomAccess | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return null;
   }
   try {
@@ -100,7 +100,7 @@ export async function fetchGreenRoomPrefs(): Promise<{
   data: GreenRoomPrefs;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...mockGreenRoom },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -119,7 +119,7 @@ export async function fetchGreenRoomPrefs(): Promise<{
 export async function patchGreenRoomPrefs(
   patch: Partial<GreenRoomPrefs>,
 ): Promise<{ ok: true; data: GreenRoomPrefs } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockGreenRoom({ ...mockGreenRoom, ...patch });
     return { ok: true, data: { ...mockGreenRoom } };
   }

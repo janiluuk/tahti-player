@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { failMeta, isForceMock } from '.././mode';
+import { failMeta, isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { apiBase } from '../http';
 import { mockPress, setMockPress } from '../lazy-mock/artist-settings__mock';
@@ -55,7 +55,7 @@ export let mockGalleryImageCounter = 0;
 export async function fetchPublicPressKitImages(
   username: string,
 ): Promise<{ data: PublicPressKitImage[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture(
         'publicGallery',
@@ -86,7 +86,7 @@ export async function fetchMyPressKitImages(): Promise<{
   data: PressKitImageItem[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockGalleryImages.map((i) => ({ ...i })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -105,7 +105,7 @@ export async function fetchMyPressKitImages(): Promise<{
 export async function setPressKitGalleryPublic(
   pressKitGalleryPublic: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockGalleryPublic = pressKitGalleryPublic;
     return { ok: true };
   }
@@ -135,7 +135,7 @@ export async function uploadPressKitImage(
   if (!ACCEPTED_PRESS_KIT_TYPES.includes(type)) {
     return { ok: false, error: i18n.t('web:apiErrors.useJpegPngOrWebp') };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     if (mockGalleryImages.length >= MAX_PRESS_KIT_IMAGES) {
       return {
         ok: false,
@@ -213,7 +213,7 @@ export async function updatePressKitImage(
 ): Promise<
   { ok: true; data: PressKitImageItem } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const current = mockGalleryImages.find((image) => image.id === id);
     if (!current) {
       return { ok: false, error: i18n.t('web:apiErrors.imageNotFound') };
@@ -242,7 +242,7 @@ export async function updatePressKitImage(
 export async function deletePressKitImage(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockGalleryImages = mockGalleryImages.filter((i) => i.id !== id);
     syncMockPressKitMeta();
     notifyPressKitGalleryReload();

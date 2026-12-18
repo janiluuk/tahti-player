@@ -4,7 +4,7 @@ import type { FetchMeta } from './client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { requestJson } from './request-json';
@@ -47,7 +47,7 @@ export async function fetchChannelGallery(): Promise<{
   data: ChannelGallery;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: readMockGallery(),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -69,7 +69,7 @@ export async function fetchChannelGallery(): Promise<{
 export async function patchChannelGallery(
   patch: Partial<ChannelGallery>,
 ): Promise<{ ok: true; data: ChannelGallery } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const data = { ...readMockGallery(), ...patch };
     try {
       localStorage.setItem(MOCK_GALLERY_KEY, JSON.stringify(data));

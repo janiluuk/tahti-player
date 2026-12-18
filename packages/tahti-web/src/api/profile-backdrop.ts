@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
 
@@ -20,7 +20,7 @@ export async function uploadProfileBackdrop(
   if (!BACKDROP_TYPES.includes(contentType)) {
     return { ok: false, error: webT()('apiErrors.useJPEGPNGOrWebP') };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: { backdropUrl: URL.createObjectURL(file) } };
   }
   try {
@@ -57,7 +57,7 @@ export async function uploadProfileBackdrop(
 export async function removeProfileBackdrop(): Promise<
   { ok: true } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {

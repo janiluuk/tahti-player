@@ -1,6 +1,6 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { failMeta, isForceMock } from '.././mode';
+import { failMeta, isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { mockFixture } from '../lazy-mock/mock-overrides';
 
@@ -71,40 +71,48 @@ export type ProgrammeLibraryTrack = {
   soundId: string | null;
 };
 
-export let mockSchedule: ChannelSchedule = {
-  nextBroadcastAt: new Date(Date.now() + 3 * 24 * 3600_000).toISOString(),
-  nextBroadcastNote: 'Mock Friday set',
-  nextBroadcastShowType: 'LIVE_SET',
-  nextBroadcastMode: 'SERIES',
-  nextBroadcastDescription: 'A two-hour northern lights session.',
-  nextBroadcastCoverUrl: null,
-  nextBroadcastDurationHours: 2,
-};
+let mockScheduleCache: ChannelSchedule | null = null;
+function getMockSchedule(): ChannelSchedule {
+  mockScheduleCache ??= {
+    nextBroadcastAt: new Date(Date.now() + 3 * 24 * 3600_000).toISOString(),
+    nextBroadcastNote: 'Mock Friday set',
+    nextBroadcastShowType: 'LIVE_SET',
+    nextBroadcastMode: 'SERIES',
+    nextBroadcastDescription: 'A two-hour northern lights session.',
+    nextBroadcastCoverUrl: null,
+    nextBroadcastDurationHours: 2,
+  };
+  return mockScheduleCache;
+}
 
-export let mockProgramme: ProgrammeView = {
-  fallbackMode: 'shuffle',
-  fallbackEnabled: true,
-  fallbackAutoEnroll: true,
-  announcementsEnabled: true,
-  items: [
-    {
-      id: 'arch-mock-1',
-      title: 'Northern Lights — Live Set',
-      status: 'READY',
-      durationSec: 3720,
-      isFallback: true,
-      fallbackOrder: 0,
-    },
-  ],
-};
+let mockProgrammeCache: ProgrammeView | null = null;
+function getMockProgramme(): ProgrammeView {
+  mockProgrammeCache ??= {
+    fallbackMode: 'shuffle',
+    fallbackEnabled: true,
+    fallbackAutoEnroll: true,
+    announcementsEnabled: true,
+    items: [
+      {
+        id: 'arch-mock-1',
+        title: 'Northern Lights — Live Set',
+        status: 'READY',
+        durationSec: 3720,
+        isFallback: true,
+        fallbackOrder: 0,
+      },
+    ],
+  };
+  return mockProgrammeCache;
+}
 
 export async function fetchChannelSchedule(): Promise<{
   data: ChannelSchedule;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
-      data: { ...mockSchedule },
+      data: { ...getMockSchedule() },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -124,9 +132,9 @@ export async function fetchChannelSchedule(): Promise<{
 export async function patchChannelSchedule(
   patch: Partial<ChannelSchedule>,
 ): Promise<{ ok: true; data: ChannelSchedule } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    mockSchedule = { ...mockSchedule, ...patch };
-    return { ok: true, data: { ...mockSchedule } };
+  if (isStudioMock()) {
+    mockScheduleCache = { ...getMockSchedule(), ...patch };
+    return { ok: true, data: { ...mockScheduleCache } };
   }
   try {
     const { data } = await requestJson<ChannelSchedule>(
@@ -150,15 +158,16 @@ export async function fetchUpcomingBroadcasts(): Promise<{
   data: UpcomingBroadcast[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
-    const first = mockSchedule.nextBroadcastAt;
+  if (isStudioMock()) {
+    const schedule = getMockSchedule();
+    const first = schedule.nextBroadcastAt;
     return {
       data: first
         ? [
             {
               id: 'scheduled-mock-1',
               startAt: first,
-              title: mockSchedule.nextBroadcastNote ?? 'Next live session',
+              title: schedule.nextBroadcastNote ?? 'Next live session',
               episodeNumber: 4,
               showType: 'LIVE_SET',
               visibility: 'PUBLIC',
@@ -207,11 +216,12 @@ export async function fetchProgramme(): Promise<{
   data: ProgrammeView;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const programme = getMockProgramme();
     return {
       data: mockFixture('programme', {
-        ...mockProgramme,
-        items: [...mockProgramme.items],
+        ...programme,
+        items: [...programme.items],
       }),
       meta: { source: 'mock' },
     };
@@ -252,9 +262,10 @@ export async function patchProgramme(
     >
   > & { items?: ProgrammeItemPatch[] },
 ): Promise<{ ok: true; data: ProgrammeView } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    mockProgramme = {
-      ...mockProgramme,
+  if (isStudioMock()) {
+    const current = getMockProgramme();
+    mockProgrammeCache = {
+      ...current,
       ...patch,
       items: patch.items
         ? patch.items.map((i, idx) => ({
@@ -265,11 +276,11 @@ export async function patchProgramme(
             isFallback: i.isFallback,
             fallbackOrder: i.fallbackOrder ?? idx,
           }))
-        : mockProgramme.items,
+        : current.items,
     };
     return {
       ok: true,
-      data: { ...mockProgramme, items: [...mockProgramme.items] },
+      data: { ...mockProgrammeCache, items: [...mockProgrammeCache.items] },
     };
   }
   try {
@@ -295,12 +306,13 @@ export async function addReleaseTrackToProgramme(input: {
   title: string;
   durationSec?: number | null;
 }): Promise<{ ok: true; data: ProgrammeView } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    const order = mockProgramme.items.filter((item) => item.isFallback).length;
-    mockProgramme = {
-      ...mockProgramme,
+  if (isStudioMock()) {
+    const current = getMockProgramme();
+    const order = current.items.filter((item) => item.isFallback).length;
+    mockProgrammeCache = {
+      ...current,
       items: [
-        ...mockProgramme.items,
+        ...current.items,
         {
           id: `release-track-${input.releaseTrackId}`,
           title: input.title,
@@ -311,7 +323,7 @@ export async function addReleaseTrackToProgramme(input: {
         },
       ],
       library: [
-        ...(mockProgramme.library ?? []).filter(
+        ...(current.library ?? []).filter(
           (entry) => entry.releaseTrackId !== input.releaseTrackId,
         ),
         {
@@ -326,7 +338,7 @@ export async function addReleaseTrackToProgramme(input: {
     };
     return {
       ok: true,
-      data: { ...mockProgramme, items: [...mockProgramme.items] },
+      data: { ...mockProgrammeCache, items: [...mockProgrammeCache.items] },
     };
   }
   try {

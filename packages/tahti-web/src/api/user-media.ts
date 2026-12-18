@@ -6,7 +6,7 @@ import {
 } from '../lib/imageUploadContentType';
 import {
   allowMockFallback,
-  isForceMock,
+  isStudioMock,
   withMockFallback,
   type FetchMeta,
 } from './mode';
@@ -32,7 +32,7 @@ export async function fetchUserMedia(): Promise<{
   data: UserMediaFile[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: [...mockMedia], meta: { source: 'mock' } };
   }
   try {
@@ -54,7 +54,7 @@ export async function uploadUserMediaFile(
   | { ok: true; data: UserMediaFile & { key?: string } }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const contentType = resolveImageUploadContentType(file);
     if (!contentType) {
       return { ok: false, error: imageUploadTypeError(file) };
@@ -116,7 +116,7 @@ export async function uploadUserMediaFile(
 export async function deleteUserMedia(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockMedia = mockMedia.filter((file) => file.id !== id);
     return { ok: true };
   }
@@ -142,7 +142,7 @@ export type UnusedMedia = { count: number; totalBytes: number; ids: string[] };
 export async function fetchUnusedMedia(): Promise<
   { ok: true; data: UnusedMedia } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const unused = mockMedia.slice(1);
     return {
       ok: true,
@@ -172,7 +172,7 @@ export async function purgeUnusedMedia(): Promise<
   | { ok: true; data: { deleted: number; freedBytes: number } }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const unused = mockMedia.slice(1);
     mockMedia = mockMedia.slice(0, 1);
     return {

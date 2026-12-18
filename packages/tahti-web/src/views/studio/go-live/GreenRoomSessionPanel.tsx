@@ -21,7 +21,7 @@ import {
 import { StudioPanel } from '../../../components/StudioPanel';
 import { usePolling } from '../../../hooks/usePolling';
 import { webT } from '../../../lib/webT';
-import { useAuthStore } from '../../../stores/authStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 import { GreenRoomInviteForm } from './GreenRoomInviteForm';
 
 const REFRESH_MS = 20_000;
@@ -37,7 +37,7 @@ const SOURCE_LABEL_KEYS = {
  * invited and who has joined, and take guests off the list. */
 export function GreenRoomSessionPanel() {
   const { t } = useTranslation(['web', 'studio']);
-  const username = useAuthStore((s) => s.user?.username);
+  const username = useStudioUser()?.username;
   const [session, setSession] = useState<GreenRoomSession | null>(null);
   const [busy, setBusy] = useState(false);
   const [removingId, setRemovingId] = useState<string | null>(null);

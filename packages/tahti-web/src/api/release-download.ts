@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { listenerFingerprint } from '../lib/listenerFingerprint';
 import { webT } from '../lib/webT';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
 import type { TrackAccessGate } from './track-detail-types';
 
@@ -46,7 +46,7 @@ export async function downloadReleaseTrack(
   | { ok: true; url: string }
   | { ok: false; error: string; unlockSoundId?: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, url: 'https://example.com/mock-download.opus' };
   }
   try {

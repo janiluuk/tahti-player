@@ -1,12 +1,12 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { fetchApi } from './fetch-api';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export async function unsubscribeFromNewsletter(
   token: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {

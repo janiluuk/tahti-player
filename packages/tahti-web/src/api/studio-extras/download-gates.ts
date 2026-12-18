@@ -1,6 +1,6 @@
 import type { FetchMeta } from '../client';
 import { getJson } from '../http';
-import { failMeta, isForceMock } from '../mode';
+import { failMeta, isStudioMock } from '../mode';
 
 export type DownloadGateItemStats = {
   soundId: string;
@@ -62,7 +62,7 @@ export async function fetchDownloadGateStats(): Promise<{
   data: DownloadGateStats | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockDownloadGateStats(),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },

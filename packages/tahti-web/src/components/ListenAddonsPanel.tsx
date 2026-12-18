@@ -12,7 +12,7 @@ import {
   Toggle,
 } from '@tahti-player/ui';
 
-import { fetchMeProfile, patchMeProfile } from '../api/studio-extras';
+import { fetchMeProfile, patchMeProfile } from '../api/studio-extras/profile';
 import {
   fetchHearthisUserSets,
   LISTENER_WIDGET_TYPES,

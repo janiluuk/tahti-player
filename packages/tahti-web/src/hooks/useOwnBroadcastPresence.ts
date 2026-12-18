@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 
-import { fetchSignalStatus } from '../api/broadcast';
+import { fetchSignalStatus } from '../api/broadcast-signal';
 import { resolveBroadcastPresence } from '../lib/broadcastPresence';
 import { useBroadcastPresenceStore } from '../stores/broadcastPresenceStore';
 

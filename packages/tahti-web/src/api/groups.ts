@@ -20,7 +20,7 @@ import {
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
@@ -93,7 +93,7 @@ export async function fetchMyGroups(): Promise<{
   data: MyArtistGroup[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFetchMyGroups(),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -117,7 +117,7 @@ export async function createArtistGroup(input: {
   joinPolicy?: GroupJoinPolicy;
   submitPolicy?: GroupSubmitPolicy;
 }): Promise<{ ok: true; data: MyArtistGroup } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: mockCreateGroup(input) };
   }
   try {
@@ -144,7 +144,7 @@ export async function uploadGroupCover(
   | { ok: true; coverUrl: string; coverKey?: string }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, coverUrl: URL.createObjectURL(file) };
   }
   try {
@@ -189,7 +189,7 @@ export async function patchArtistGroup(
     submitPolicy: GroupSubmitPolicy;
   }>,
 ): Promise<{ ok: true; data: MyArtistGroup } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const data = mockPatchGroup(slug, patch);
     return data
       ? { ok: true, data }
@@ -215,7 +215,7 @@ export async function patchArtistGroup(
 export async function deleteArtistGroup(
   slug: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -239,7 +239,7 @@ export async function joinArtistGroup(
 ): Promise<
   { ok: true; joined: boolean; pending: boolean } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockJoinGroup(slug);
   }
   try {
@@ -266,7 +266,7 @@ export async function joinArtistGroup(
 export async function leaveArtistGroup(
   slug: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockLeaveGroup(slug);
   }
   try {
@@ -288,7 +288,7 @@ export async function leaveArtistGroup(
 export async function fetchSoundGroupMembership(
   soundId: string,
 ): Promise<{ data: GroupMembershipEntry[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockGroupMembership(soundId),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -318,7 +318,7 @@ export async function submitGroupSound(
   | { ok: true; added: boolean; pending: boolean; itemId: string | null }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockSubmitGroupSound(slug, soundId);
   }
   try {
@@ -356,7 +356,7 @@ export async function fetchPublicGroups(query?: {
   data: { items: ArtistGroupSummary[]; total: number };
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFetchPublicGroups(query?.q),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -393,7 +393,7 @@ export async function fetchPublicGroups(query?: {
 export async function fetchPublicGroup(
   slug: string,
 ): Promise<{ data: PublicGroupDetail | null; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFetchPublicGroup(slug),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -418,7 +418,7 @@ export async function fetchPublicGroup(
 export async function fetchGroupJoinRequests(
   slug: string,
 ): Promise<{ data: GroupJoinRequest[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFetchGroupJoinRequests(slug),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -439,7 +439,7 @@ export async function resolveGroupJoinRequest(
   requestId: string,
   action: 'APPROVE' | 'REJECT',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockResolveJoinRequest(slug, requestId, action);
   }
   try {
@@ -462,7 +462,7 @@ export async function resolveGroupJoinRequest(
 export async function fetchGroupSubmissions(
   slug: string,
 ): Promise<{ data: GroupSoundSubmission[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFetchGroupSubmissions(slug),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -482,7 +482,7 @@ export async function approveGroupSubmission(
   slug: string,
   submissionId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockApproveSubmission(slug, submissionId);
   }
   try {
@@ -506,7 +506,7 @@ export async function rejectGroupSubmission(
   slug: string,
   submissionId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockRejectSubmission(slug, submissionId);
   }
   try {

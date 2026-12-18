@@ -6,7 +6,7 @@ import type { FetchMeta } from '../client';
 import { mockProfile } from '../lazy-mock/mock';
 import { mockFixture } from '../lazy-mock/mock-overrides';
 import { getMockSessionUser } from '../lazy-mock/mock-session';
-import { apiErrorMeta, isForceMock } from '../mode';
+import { apiErrorMeta, isStudioMock } from '../mode';
 import { DEMO_MP3 } from '../playables';
 import { mockReleaseTrackStems } from '../release-track-stems';
 import { putToStorage } from '../storage-upload';
@@ -166,7 +166,7 @@ export async function fetchStudioReleases(): Promise<{
   data: StudioReleaseList;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const releases = mockStudioReleaseRows();
     return {
       data: mockFixture('studioReleases', {
@@ -194,7 +194,7 @@ export async function fetchStudioReleases(): Promise<{
 export async function fetchStudioRelease(
   id: string,
 ): Promise<{ ok: true; data: StudioRelease } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const { data } = await fetchStudioReleases();
     const release =
       data.releases.find((r) => r.id === id) ?? mockStudioReleaseById(id);
@@ -231,7 +231,7 @@ export async function patchStudioRelease(
     showPoweredByFooter?: boolean;
   },
 ): Promise<{ ok: true; data: StudioRelease } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {
@@ -274,7 +274,7 @@ export async function patchStudioRelease(
 export async function deleteStudioRelease(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -300,7 +300,7 @@ export async function patchStudioReleaseVisual(
   | { ok: true; data: Pick<StudioRelease, 'visualPreset'> }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: { visualPreset } };
   }
   try {
@@ -330,7 +330,7 @@ export async function addStudioReleaseTrack(
   | { ok: true; data: NonNullable<StudioRelease['tracks']>[number] }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {
@@ -365,7 +365,7 @@ export async function reorderStudioReleaseTracks(
   releaseId: string,
   trackIds: string[],
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -392,7 +392,7 @@ export async function removeStudioReleaseTrack(
   releaseId: string,
   trackId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -418,7 +418,7 @@ export async function createStudioRelease(input: {
   releaseDate: string;
   description?: string;
 }): Promise<{ ok: true; data: StudioRelease } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const id = `rel-mock-${Date.now()}`;
     const row: StudioRelease = {
       id,
@@ -455,7 +455,7 @@ export async function uploadReleaseArtwork(
   | { ok: true; artworkUrl: string; artworkKey?: string }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, artworkUrl: URL.createObjectURL(file) };
   }
   try {
@@ -496,7 +496,7 @@ export async function uploadReleaseArtwork(
 export async function removeReleaseArtwork(
   releaseId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -539,7 +539,7 @@ async function runTrackFingerprint(
 ): Promise<
   { ok: true; data: FingerprintResult } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {
@@ -604,7 +604,7 @@ export async function fetchSoundStems(soundId: string): Promise<{
   data: StemJob[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [
         {
@@ -643,7 +643,7 @@ export async function requestSoundStems(
   soundId: string,
   stemSet: StemSet = 'TWO_STEM',
 ): Promise<{ ok: true; status: string } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, status: 'PENDING' };
   }
   try {
@@ -679,7 +679,7 @@ export async function patchReleaseTrackCredits(
         : {}),
     }))
     .filter((credit) => credit.role && credit.name);
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, credits: cleaned.length > 0 ? cleaned : null };
   }
   try {

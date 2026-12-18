@@ -36,8 +36,8 @@ import {
   type TrackAuditMetrics,
 } from '../../../lib/trackAudit';
 import { useMasteringFeatureStore } from '../../../plugins/mastering/store';
-import { useAuthStore } from '../../../stores/authStore';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 
 /** Loading, editing, playback and quick-render actions for one sound. */
 export function useSoundEditor(id: string) {
@@ -47,7 +47,7 @@ export function useSoundEditor(id: string) {
     tab?: 'details' | 'playlists' | 'insights';
     audit?: true;
   };
-  const user = useAuthStore((state) => state.user);
+  const user = useStudioUser();
   const masteringEnabled = useMasteringFeatureStore((state) => state.enabled);
   const currentId = usePlayerStore((state) => state.currentId);
   const playerStatus = usePlayerStore((state) => state.status);

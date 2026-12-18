@@ -20,7 +20,7 @@ import {
   updateMockListeningParty,
 } from './lazy-mock/listening-parties-mock';
 import { mockFixture } from './lazy-mock/mock-overrides';
-import { apiErrorMeta, isForceMock } from './mode';
+import { apiErrorMeta, isStudioMock } from './mode';
 import { requestJson, RequestJsonError } from './request-json';
 
 export type ListeningPartyState = 'SCHEDULED' | 'LIVE' | 'ENDED' | 'CANCELED';
@@ -146,7 +146,7 @@ export async function fetchListeningParty(id: string): Promise<{
   meta: FetchMeta;
   notFound: boolean;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const data = mockFixture('listeningParty', mockListeningParty(id), id);
     return { data, meta: mockMeta, notFound: data === null };
   }
@@ -172,7 +172,7 @@ export function listeningPartyTrackStreamUrl(
   partyId: string,
   trackId: string,
 ): string {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockListeningPartyStreamUrl(trackId);
   }
   return `${apiBase()}/api/v1/listening-parties/${encodeURIComponent(partyId)}/tracks/${encodeURIComponent(trackId)}/stream`;
@@ -183,7 +183,7 @@ export async function fetchChannelListeningParties(slug: string): Promise<{
   data: ListeningPartySummaryDto[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture(
         'channelListeningParties',
@@ -210,7 +210,7 @@ export async function fetchPublicListeningParties(limit = 20): Promise<{
   data: ListeningPartySummaryDto[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture(
         'publicListeningParties',
@@ -237,7 +237,7 @@ export async function fetchMyListeningParties(): Promise<{
   data: ListeningPartySummaryDto[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture('myListeningParties', listMockMyListeningParties()),
       meta: mockMeta,
@@ -259,7 +259,7 @@ export async function fetchMyListeningParties(): Promise<{
 export async function createListeningParty(
   body: CreateListeningPartyBody,
 ): Promise<ListeningPartyMutationResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return createMockListeningParty(body);
   }
   try {
@@ -282,7 +282,7 @@ export async function updateListeningParty(
   id: string,
   body: UpdateListeningPartyBody,
 ): Promise<ListeningPartyMutationResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return updateMockListeningParty(id, body);
   }
   try {
@@ -302,7 +302,7 @@ export async function updateListeningParty(
 export async function cancelListeningParty(
   id: string,
 ): Promise<ListeningPartyMutationResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return cancelMockListeningParty(id);
   }
   try {
@@ -324,7 +324,7 @@ export async function setListeningPartyChatSlowMode(
   id: string,
   seconds: ListeningPartySlowModeSec,
 ): Promise<ListeningPartyMutationResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return setMockListeningPartyChatSlowMode(id, seconds);
   }
   try {

@@ -3,7 +3,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -27,7 +27,7 @@ export async function fetchChannelVisualPresets(): Promise<{
   data: ChannelVisualPreset[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture('channelVisualPresets', [...mockVisualPresets]),
       meta: { source: 'mock' },
@@ -53,7 +53,7 @@ export async function saveChannelVisualPreset(
 ): Promise<
   { ok: true; data: ChannelVisualPreset } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const now = new Date().toISOString();
     const existing = mockVisualPresets.find((p) => p.name === name);
     const preset: ChannelVisualPreset = existing
@@ -88,7 +88,7 @@ export async function saveChannelVisualPreset(
 export async function deleteChannelVisualPreset(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockVisualPresets = mockVisualPresets.filter((p) => p.id !== id);
     return { ok: true };
   }

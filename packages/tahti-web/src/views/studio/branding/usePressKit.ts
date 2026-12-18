@@ -19,7 +19,7 @@ import {
 import { subscribePressKitGalleryReload } from '../../../api/artist-settings/press-kit-gallery-sync';
 import { fetchMeProfile, type ProfileFields } from '../../../api/studio-extras';
 import { studioT } from '../../../lib/webT';
-import { useAuthStore } from '../../../stores/authStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 
 export type UploadMode = 'append' | 'replace';
 
@@ -30,7 +30,7 @@ export const selectedPressKitImages = (images: PressKitImageItem[]) =>
 
 /** Profile, gallery and press-kit state plus every action on them. */
 export function usePressKit() {
-  const user = useAuthStore((state) => state.user);
+  const user = useStudioUser();
   const [profile, setProfile] = useState<ProfileFields | null>(null);
   const [images, setImages] = useState<PressKitImageItem[]>([]);
   const [pressKit, setPressKit] = useState<PressKitMeta | null>(null);

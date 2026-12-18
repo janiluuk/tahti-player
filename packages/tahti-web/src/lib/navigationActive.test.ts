@@ -131,7 +131,7 @@ describe('navigation active states', () => {
     expect(activeSidebarItem('/search?q=techno')).toBeNull();
     expect(activeSidebarItem('/search?tag=ambient')).toBeNull();
     expect(activeMobileItem('/search?q=techno')).toBeNull();
-    expect(isMobileMoreRoute('/search', { studioIsPrimary: true })).toBe(false);
+    expect(isMobileMoreRoute('/search')).toBe(false);
   });
 
   it('lights the redirect targets of the old Listen feed, favorites and history links', () => {
@@ -142,18 +142,13 @@ describe('navigation active states', () => {
   });
 
   it('lights More for destinations that are not primary phone tabs', () => {
-    expect(isMobileMoreRoute('/library', { studioIsPrimary: true })).toBe(true);
-    expect(isMobileMoreRoute('/settings', { studioIsPrimary: true })).toBe(
-      true,
-    );
-    expect(isMobileMoreRoute('/help', { studioIsPrimary: false })).toBe(true);
-    expect(isMobileMoreRoute('/chat', { studioIsPrimary: true })).toBe(true);
-    expect(
-      isMobileMoreRoute('/chat/northern-lights', { studioIsPrimary: true }),
-    ).toBe(true);
-    expect(isMobileMoreRoute('/studio', { studioIsPrimary: false })).toBe(true);
-    expect(isMobileMoreRoute('/studio', { studioIsPrimary: true })).toBe(false);
-    expect(isMobileMoreRoute('/', { studioIsPrimary: false })).toBe(false);
+    expect(isMobileMoreRoute('/library')).toBe(false);
+    expect(isMobileMoreRoute('/settings')).toBe(true);
+    expect(isMobileMoreRoute('/help')).toBe(true);
+    expect(isMobileMoreRoute('/chat')).toBe(true);
+    expect(isMobileMoreRoute('/chat/northern-lights')).toBe(true);
+    expect(isMobileMoreRoute('/studio')).toBe(true);
+    expect(isMobileMoreRoute('/')).toBe(false);
   });
 
   it('lights Co-op for the governance pages, also the old Studio ones', () => {

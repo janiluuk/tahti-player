@@ -4,7 +4,7 @@ import { webT } from '../lib/webT';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
@@ -50,7 +50,7 @@ export async function fetchDiscordBotSettings(): Promise<{
   data: DiscordBotSettings;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockSettings(),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -81,7 +81,7 @@ export async function saveDiscordBotSettings(input: {
 }): Promise<
   { ok: true; data: DiscordBotSettings } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {
@@ -114,7 +114,7 @@ export async function saveDiscordBotSettings(input: {
 export async function restartDiscordBot(): Promise<
   { ok: true } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {

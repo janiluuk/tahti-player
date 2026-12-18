@@ -1,7 +1,7 @@
 import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { getJson, mutate, sendJson } from './http';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 
 /** What the daily download scan flagged; the same codes as the
  * PATTERN_FRAUD_FLAGGED notice. */
@@ -70,7 +70,7 @@ export async function fetchMyPatternFraudAppeals(): Promise<{
   data: PatternFraudAppeal[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockState().filter((row) => row.artistUsername === 'demo'),
       meta: MOCK_META,
@@ -91,7 +91,7 @@ export async function filePatternFraudAppeal(input: {
   body: string;
 }): Promise<Result<PatternFraudAppeal>> {
   const body = input.body.trim();
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const created: AdminPatternFraudAppeal = {
       id: `appeal-mock-${Date.now()}`,
       code: input.code,
@@ -126,7 +126,7 @@ export async function filePatternFraudAppeal(input: {
 export async function fetchAdminPatternFraudAppeals(
   status?: PatternFraudAppealStatus,
 ): Promise<{ data: AdminPatternFraudAppeal[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockState().filter((row) => !status || row.status === status),
       meta: MOCK_META,
@@ -151,7 +151,7 @@ export async function resolvePatternFraudAppeal(
   status: Exclude<PatternFraudAppealStatus, 'OPEN'>,
   resolutionNote?: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row = mockState().find((item) => item.id === id);
     if (row) {
       row.status = status;

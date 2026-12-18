@@ -30,12 +30,12 @@ import { playableFromStudioHearthis } from '../../../lib/embedPlayback';
 import { toastWithUndo } from '../../../lib/undoToast';
 import { useEditMode } from '../../../lib/useEditMode';
 import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
-import { useAuthStore } from '../../../stores/authStore';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 
 /** Loading, editing, publishing, artwork and playback for one release. */
 export function useReleaseDetail(id: string) {
-  const user = useAuthStore((state) => state.user);
+  const user = useStudioUser();
   const currentId = usePlayerStore((state) => state.currentId);
   const playbackStatus = usePlayerStore((state) => state.status);
   const setPlaybackStatus = usePlayerStore((state) => state.setStatus);

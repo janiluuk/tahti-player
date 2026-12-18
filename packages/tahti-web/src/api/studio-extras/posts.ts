@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { failMeta, isForceMock } from '.././mode';
+import { failMeta, isForceMock, isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import type { PostCategory } from '../community-stories';
 import { putToStorage } from '../storage-upload';
@@ -68,25 +68,37 @@ function defaultMockDrafts(): NewsletterDraft[] {
   ];
 }
 
-export let mockPosts: ArtistPost[] = defaultMockPosts();
+let mockPostsCache: ArtistPost[] | null = null;
+let mockDraftsCache: NewsletterDraft[] | null = null;
 
-export let mockDrafts: NewsletterDraft[] = defaultMockDrafts();
+function getMockPosts(): ArtistPost[] {
+  mockPostsCache ??= defaultMockPosts();
+  return mockPostsCache;
+}
+
+function getMockDrafts(): NewsletterDraft[] {
+  mockDraftsCache ??= defaultMockDrafts();
+  return mockDraftsCache;
+}
 
 export function resetMockArtistPosts(): void {
-  mockPosts = defaultMockPosts();
+  mockPostsCache = defaultMockPosts();
 }
 
 export function resetMockNewsletterDrafts(): void {
-  mockDrafts = defaultMockDrafts();
+  mockDraftsCache = defaultMockDrafts();
 }
 
 export async function fetchArtistPosts(): Promise<{
   data: ArtistPost[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
-      data: mockPosts.map((post) => ({ ...post, images: [...post.images] })),
+      data: getMockPosts().map((post) => ({
+        ...post,
+        images: [...post.images],
+      })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -109,7 +121,10 @@ export async function fetchChannelPosts(slug: string): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: mockPosts.map((post) => ({ ...post, images: [...post.images] })),
+      data: getMockPosts().map((post) => ({
+        ...post,
+        images: [...post.images],
+      })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -147,7 +162,7 @@ export async function createArtistPost(input: {
   publishAt?: string;
   category?: PostCategory;
 }): Promise<{ ok: true; data: ArtistPost } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row: ArtistPost = {
       id: `post-mock-${Date.now()}`,
       title: input.title ?? null,
@@ -159,7 +174,7 @@ export async function createArtistPost(input: {
       createdAt: new Date().toISOString(),
       category: input.category ?? 'STORY',
     };
-    mockPosts = [row, ...mockPosts];
+    mockPostsCache = [row, ...getMockPosts()];
     return { ok: true, data: row };
   }
   try {
@@ -194,13 +209,15 @@ export async function updateArtistPost(
   id: string,
   patch: ArtistPostPatch,
 ): Promise<{ ok: true; data: ArtistPost } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    const current = mockPosts.find((post) => post.id === id);
+  if (isStudioMock()) {
+    const current = getMockPosts().find((post) => post.id === id);
     if (!current) {
       return { ok: false, error: i18n.t('web:apiErrors.postNotFound') };
     }
     const data: ArtistPost = { ...current, ...patch };
-    mockPosts = mockPosts.map((post) => (post.id === id ? data : post));
+    mockPostsCache = getMockPosts().map((post) =>
+      post.id === id ? data : post,
+    );
     return { ok: true, data };
   }
   try {
@@ -230,14 +247,16 @@ export async function uploadArtistPostImage(
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
     return { ok: false, error: i18n.t('web:apiErrors.chooseAJpegPngOrWebp') };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const imageUrl = URL.createObjectURL(file);
-    const current = mockPosts.find((post) => post.id === postId);
+    const current = getMockPosts().find((post) => post.id === postId);
     if (!current) {
       return { ok: false, error: i18n.t('web:apiErrors.postNotFound') };
     }
     const data = { ...current, images: [...current.images, imageUrl] };
-    mockPosts = mockPosts.map((post) => (post.id === postId ? data : post));
+    mockPostsCache = getMockPosts().map((post) =>
+      post.id === postId ? data : post,
+    );
     return { ok: true, data, key: null };
   }
   try {
@@ -275,8 +294,8 @@ export async function uploadArtistPostImage(
 export async function deleteArtistPost(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    mockPosts = mockPosts.filter((p) => p.id !== id);
+  if (isStudioMock()) {
+    mockPostsCache = getMockPosts().filter((p) => p.id !== id);
     return { ok: true };
   }
   try {
@@ -299,9 +318,9 @@ export async function fetchNewsletterDrafts(): Promise<{
   data: NewsletterDraft[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
-      data: [...mockDrafts],
+      data: [...getMockDrafts()],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -320,8 +339,8 @@ export async function fetchNewsletterDrafts(): Promise<{
 export async function deleteNewsletterDraft(
   draftId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    const draft = mockDrafts.find((entry) => entry.id === draftId);
+  if (isStudioMock()) {
+    const draft = getMockDrafts().find((entry) => entry.id === draftId);
     if (!draft) {
       return { ok: false, error: i18n.t('web:apiErrors.draftNotFound') };
     }
@@ -331,7 +350,7 @@ export async function deleteNewsletterDraft(
         error: i18n.t('web:apiErrors.waitForTheSendToFinish'),
       };
     }
-    mockDrafts = mockDrafts.filter((entry) => entry.id !== draftId);
+    mockDraftsCache = getMockDrafts().filter((entry) => entry.id !== draftId);
     return { ok: true };
   }
   try {
@@ -355,8 +374,8 @@ export async function sendNewsletterDraft(
   draftId: string,
   audience?: 'all' | 'fans',
 ): Promise<{ ok: true; queued?: number } | { ok: false; error: string }> {
-  if (isForceMock()) {
-    mockDrafts = mockDrafts.map((d) =>
+  if (isStudioMock()) {
+    mockDraftsCache = getMockDrafts().map((d) =>
       d.id === draftId
         ? { ...d, state: 'SENT', sentAt: new Date().toISOString() }
         : d,
@@ -385,7 +404,7 @@ export async function createNewsletterDraft(input: {
 }): Promise<
   { ok: true; data: NewsletterDraft } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row: NewsletterDraft = {
       id: `nl-mock-${Date.now()}`,
       subject: input.subject,
@@ -395,7 +414,7 @@ export async function createNewsletterDraft(input: {
       createdAt: new Date().toISOString(),
       sentAt: null,
     };
-    mockDrafts = [row, ...mockDrafts];
+    mockDraftsCache = [row, ...getMockDrafts()];
     return { ok: true, data: row };
   }
   try {
@@ -454,7 +473,7 @@ export async function fetchNewsletterSubscriberStats(): Promise<{
   data: NewsletterSubscriberStats | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: {
         total: 48,

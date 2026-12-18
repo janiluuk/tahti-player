@@ -1,5 +1,5 @@
 import type { FetchMeta } from './client';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type InsightsPeriod = '7d' | '30d' | 'all';
@@ -74,7 +74,7 @@ export async function fetchTrackInsights(
   id: string,
   period: InsightsPeriod = '30d',
 ): Promise<{ data: TrackInsights | null; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockInsights(period, 'Mock track'),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },

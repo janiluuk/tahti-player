@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { firstFramePng } from '../../lib/gifPoster';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { putToStorage } from '../storage-upload';
 import { ACCEPTED_PRESS_KIT_TYPES } from './press-kit-images';
@@ -62,7 +62,7 @@ export async function uploadProfileAvatar(file: File): Promise<
       };
     }
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       avatarUrl: URL.createObjectURL(file),
@@ -101,7 +101,7 @@ export async function uploadProfileAvatar(file: File): Promise<
 export async function removeProfileAvatar(): Promise<
   { ok: true } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {

@@ -1,11 +1,11 @@
 import { fetchApi } from './fetch-api';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export function recordSmartLinkClick(
   smartLinkSlug: string,
   platform: string,
 ): void {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return;
   }
   const referer =

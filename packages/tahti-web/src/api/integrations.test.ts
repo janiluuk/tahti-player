@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./mode', () => ({
   isForceMock: () => true,
+  isStudioMock: () => true,
 }));
 
 describe('integrations mock client', () => {

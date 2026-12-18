@@ -1,12 +1,12 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
-import { failMeta, isForceMock } from '.././mode';
+import { failMeta, isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 
 export async function checkSlugAvailable(
   slug: string,
 ): Promise<{ available: boolean; reason?: string; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       available: slug.length >= 3 && slug !== 'taken',
       reason: slug === 'taken' ? 'taken' : undefined,
@@ -41,7 +41,7 @@ export type ChannelSlugRenamed = {
 export async function updateChannelSlug(
   slug: string,
 ): Promise<ChannelSlugRenamed | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     if (slug.length < 3) {
       return { ok: false, error: webT()('apiErrors.slugTooShort') };
     }
@@ -80,7 +80,7 @@ export async function setCustomDomain(
   | { ok: true; domain: string; txtHost: string; txtRecord: string }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       domain,
@@ -112,7 +112,7 @@ export async function setCustomDomain(
 export async function verifyCustomDomain(): Promise<
   { ok: true; verified: boolean } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, verified: true };
   }
   try {

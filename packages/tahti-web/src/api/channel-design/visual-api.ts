@@ -4,7 +4,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -22,7 +22,7 @@ export async function fetchChannelVisual(): Promise<{
   data: ChannelVisual;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture('channelVisual', { ...mockVisual }),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },

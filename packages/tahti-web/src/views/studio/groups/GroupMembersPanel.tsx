@@ -20,7 +20,7 @@ import {
 } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { groupPersonName } from '../../../lib/groupPeople';
-import { useAuthStore } from '../../../stores/authStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 
 type Props = {
   slug: string;
@@ -53,7 +53,7 @@ export function GroupMembersPanel({
   onTransferred,
 }: Props) {
   const { t } = useTranslation(['web', 'studio']);
-  const viewerUsername = useAuthStore((s) => s.user?.username);
+  const viewerUsername = useStudioUser()?.username;
   const [members, setMembers] = useState<GroupMember[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);

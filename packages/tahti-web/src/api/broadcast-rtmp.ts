@@ -4,7 +4,7 @@ import type { FetchMeta } from './client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { requestJson } from './request-json';
@@ -60,7 +60,7 @@ export async function fetchRtmpTargets(scope: RtmpTargetScope = 'me'): Promise<{
   data: RtmpTarget[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [...readMockTargets(scope)],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -88,7 +88,7 @@ export async function createRtmpTarget(
   },
   scope: RtmpTargetScope = 'me',
 ): Promise<{ ok: true; target: RtmpTarget } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     if (input.streamKey.trim() === 'fail') {
       return {
         ok: false,
@@ -127,7 +127,7 @@ export async function patchRtmpTarget(
   patch: { enabled?: boolean; alwaysMirror?: boolean; label?: string },
   scope: RtmpTargetScope = 'me',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     writeMockTargets(
       scope,
       readMockTargets(scope).map((t) => (t.id === id ? { ...t, ...patch } : t)),
@@ -153,7 +153,7 @@ export async function deleteRtmpTarget(
   id: string,
   scope: RtmpTargetScope = 'me',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     writeMockTargets(
       scope,
       readMockTargets(scope).filter((t) => t.id !== id),
@@ -181,7 +181,7 @@ export async function testRtmpTarget(
   | { ok: true; reachable: boolean; error?: string }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, reachable: true };
   }
   try {

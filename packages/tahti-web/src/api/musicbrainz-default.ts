@@ -1,6 +1,6 @@
 import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 /** `true`/`false` once the artist has chosen, `null` while they haven't. */
@@ -14,7 +14,7 @@ export async function fetchMusicbrainzDefault(): Promise<{
   data: MusicbrainzDefault;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockDefault,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -42,7 +42,7 @@ export async function fetchMusicbrainzDefault(): Promise<{
 export async function saveMusicbrainzDefault(
   value: MusicbrainzDefault,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockDefault = value;
     return { ok: true };
   }

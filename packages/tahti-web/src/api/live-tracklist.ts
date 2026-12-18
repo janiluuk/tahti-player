@@ -1,6 +1,6 @@
 import { getJson } from './http';
 import { mockFixture } from './lazy-mock/mock-overrides';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export type LiveTracklistEntry = {
   startSec: number;
@@ -16,7 +16,7 @@ export type LiveTracklistEntry = {
 export async function fetchLiveTracklist(
   slug: string,
 ): Promise<LiveTracklistEntry[]> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockFixture(
       'liveTracklist',
       [

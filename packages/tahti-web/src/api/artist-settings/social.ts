@@ -4,7 +4,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -65,7 +65,7 @@ export async function fetchSocialConnections(): Promise<{
   data: SocialConnections;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...mockSocial },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -94,7 +94,7 @@ export async function patchSocialConnections(
 ): Promise<
   { ok: true; data: SocialConnections } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockSocial({ ...mockSocial, ...patch });
     return { ok: true, data: { ...mockSocial } };
   }

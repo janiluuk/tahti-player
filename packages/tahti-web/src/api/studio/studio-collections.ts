@@ -4,7 +4,7 @@ import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { mockFixture, onMockOverridesReset } from '../lazy-mock/mock-overrides';
 import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
-import { apiErrorMeta, isForceMock } from '../mode';
+import { apiErrorMeta, isStudioMock } from '../mode';
 import { putToStorage } from '../storage-upload';
 import type {
   CollectionTrackSortMode,
@@ -100,7 +100,7 @@ export function fetchStudioCollections(): Promise<StudioCollectionsResult> {
 }
 
 async function loadStudioCollections(): Promise<StudioCollectionsResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: getMockCollectionStore().map((row) => ({ ...row })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -120,7 +120,7 @@ export async function fetchStudioCollectionCount(): Promise<{
   data: number;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const { data } = await fetchStudioCollections();
     return {
       data: data.length,
@@ -163,7 +163,7 @@ export async function fetchStudioCollection(slug: string): Promise<{
   data: StudioCollection;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const listed = getMockCollectionStore().find((row) => row.slug === slug);
     return {
       data: {
@@ -216,7 +216,7 @@ export async function addStudioCollectionItem(
       : item.soundId
         ? { soundId: item.soundId }
         : { releaseId: item.releaseId };
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, itemId: null };
   }
   try {
@@ -240,7 +240,7 @@ export async function reorderStudioCollectionItems(
   slug: string,
   itemIds: string[],
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -265,7 +265,7 @@ export async function removeStudioCollectionItem(
   slug: string,
   itemId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const removed = mockRemovedItems.get(slug) ?? new Set<string>();
     removed.add(itemId);
     mockRemovedItems.set(slug, removed);
@@ -289,7 +289,7 @@ export async function removeStudioCollectionItem(
 export async function deleteStudioCollection(
   slug: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -318,7 +318,7 @@ export async function createStudioCollection(input: {
 }): Promise<
   { ok: true; data: StudioCollection } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const slug =
       input.name
         .toLowerCase()
@@ -395,7 +395,7 @@ export async function patchStudioCollection(
 ): Promise<
   { ok: true; data: StudioCollection } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const listed = getMockCollectionStore().find((row) => row.slug === slug);
     if (listed) {
       Object.assign(
@@ -455,7 +455,7 @@ export async function uploadCollectionCover(
   | { ok: true; coverUrl: string; coverKey?: string }
   | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const url = URL.createObjectURL(file);
     return { ok: true, coverUrl: url };
   }
@@ -514,7 +514,7 @@ const DEFAULT_COLLECTION_GALLERY: CollectionGallery = {
 export async function fetchCollectionGallery(
   slug: string,
 ): Promise<{ data: CollectionGallery; meta: { loaded: boolean } }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: DEFAULT_COLLECTION_GALLERY, meta: { loaded: true } };
   }
   try {
@@ -537,7 +537,7 @@ export async function patchCollectionGallery(
 ): Promise<
   { ok: true; data: CollectionGallery } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {

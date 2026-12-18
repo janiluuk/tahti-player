@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { DEMO_MP3 } from '.././playables';
 import { requestJson } from '.././request-json';
 import { putToStorage } from '../storage-upload';
@@ -34,7 +34,7 @@ export async function fetchStashFiles(): Promise<{
   data: StashFile[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [
         {
@@ -63,7 +63,7 @@ export async function fetchStashDownload(id: string): Promise<{
   data: { url: string; filename?: string } | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { url: DEMO_MP3, filename: 'mock.mp3' },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -82,7 +82,7 @@ export async function fetchStashDownload(id: string): Promise<{
 export async function uploadStashFile(
   file: File,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, id: `mock-stash-${Date.now()}` };
   }
   try {
@@ -126,7 +126,7 @@ export async function uploadStashFile(
 export async function deleteStashFile(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true };
   }
   try {
@@ -153,7 +153,7 @@ export async function createStashShare(
     expiresInDays?: number;
   },
 ): Promise<{ ok: true; data: StashShare } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const now = new Date();
     const share: StashShare = {
       id: `mock-share-${Date.now()}`,
@@ -204,7 +204,7 @@ export async function createStashShare(
 export async function revokeStashShare(
   shareId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockStashShares = mockStashShares.filter((share) => share.id !== shareId);
     return { ok: true };
   }

@@ -55,6 +55,7 @@ import {
   useSettingsModalStore,
   type ArtistSettingsSection,
 } from '../../../stores/settingsModalStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 import { ProfileIdentityHeader } from '../../studio/branding/ProfileIdentityHeader';
 import { StudioBrandingPanel } from '../../studio/StudioBrandingView';
 import { ChannelMembersEditor } from '../ChannelMembersEditor';
@@ -184,7 +185,7 @@ export function ArtistPanel({
   section,
 }: { section?: ArtistSettingsSection } = {}) {
   const { t } = useTranslation(['web', 'settings']);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
   const refreshAuth = useAuthStore((s) => s.refresh);
   const modalSection = useSettingsModalStore((s) => s.artistSection);
   const artistSection = section ?? modalSection;

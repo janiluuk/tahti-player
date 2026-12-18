@@ -6,7 +6,7 @@ import {
   mockClipSource,
 } from './lazy-mock/clip-editor-mock';
 import { mockFixture } from './lazy-mock/mock-overrides';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type ClipVoiceSettings = AnnouncementTrim & {
@@ -51,14 +51,14 @@ const path = (id: string) =>
   `/api/me/announcements/${encodeURIComponent(id)}/editor`;
 
 export async function fetchClipEditorSource(id: string) {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockFixture('clipEditorSource', mockClipSource(id), id);
   }
   return (await requestJson<ClipEditorSource>(`${path(id)}/source`)).data;
 }
 
 export async function previewClipEdit(id: string, settings: ClipVoiceSettings) {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockClipPreview(id, settings);
   }
   return (
@@ -80,7 +80,7 @@ export async function applyClipEdit(
     renderToken: string;
   },
 ) {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     applyMockClipPreview(id, settings.renderToken);
     const result = await patchAnnouncementClip(id, settings);
     if (!result.ok) {

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
-import { postChatReaction } from '../api/studio-extras';
+import { postChatReaction } from '../api/studio-extras/posts';
 import { useChannelReactions } from '../lib/useChannelReactions';
 import { webT } from '../lib/webT';
 import { Eyebrow } from './tahti/Eyebrow';

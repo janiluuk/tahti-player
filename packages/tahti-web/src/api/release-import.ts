@@ -1,5 +1,5 @@
 import { webT } from '../lib/webT';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type ReleaseImportResult = {
@@ -28,7 +28,7 @@ export async function importReleasesCsv(
 ): Promise<
   { ok: true; data: ReleaseImportResult } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       ok: true,
       data: {

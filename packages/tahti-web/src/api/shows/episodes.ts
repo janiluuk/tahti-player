@@ -4,7 +4,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -53,7 +53,7 @@ export async function fetchShowRefBySoundItemId(): Promise<{
 export async function fetchEpisode(
   id: string,
 ): Promise<{ data: StudioEpisode | null; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const all = seedEpisodes();
     return {
       data: all.find((e) => e.id === id) ?? null,
@@ -88,7 +88,7 @@ export async function createEpisode(input: {
   /** Override title; defaults to "{show} — Episode {n}". */
   title?: string;
 }): Promise<{ ok: true; data: StudioEpisode } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const seriesList = seedSeries();
     const show = seriesList.find((s) => s.id === input.showId);
     if (!show) {
@@ -160,7 +160,7 @@ export async function patchEpisode(
     >
   >,
 ): Promise<{ ok: true; data: StudioEpisode } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const list = seedEpisodes();
     const idx = list.findIndex((e) => e.id === id);
     if (idx < 0) {

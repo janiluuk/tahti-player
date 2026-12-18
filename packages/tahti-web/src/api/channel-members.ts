@@ -3,7 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { webT } from '../lib/webT';
 import type { ChannelMember } from './artist-settings/moderation';
 import { mockMembers } from './lazy-mock/artist-settings__mock';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
 
@@ -17,7 +17,7 @@ export async function addChannelMember(input: {
   name: string;
   role: string;
 }): Promise<MemberResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const member: ChannelMember = {
       id: `mock-member-${Date.now()}`,
       name: input.name,
@@ -46,7 +46,7 @@ export async function updateChannelMember(
   id: string,
   patch: { name?: string; role?: string },
 ): Promise<MemberResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const member = mockMembers.find((item) => item.id === id);
     if (!member) {
       return { ok: false, error: webT()('apiErrors.memberNotFound') };
@@ -74,7 +74,7 @@ export async function updateChannelMember(
 export async function removeChannelMember(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const index = mockMembers.findIndex((item) => item.id === id);
     if (index >= 0) {
       mockMembers.splice(index, 1);
@@ -110,7 +110,7 @@ export async function uploadChannelMemberPicture(
   if (!MEMBER_PICTURE_TYPES.includes(contentType)) {
     return { ok: false, error: webT()('apiErrors.useJPEGPNGOrWebP') };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const url = URL.createObjectURL(file);
     const member = mockMembers.find((item) => item.id === id);
     if (member) {
@@ -148,7 +148,7 @@ export async function uploadChannelMemberPicture(
 export async function clearChannelMemberPicture(
   id: string,
 ): Promise<MemberResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const member = mockMembers.find((item) => item.id === id);
     if (!member) {
       return { ok: false, error: webT()('apiErrors.memberNotFound') };
@@ -177,7 +177,7 @@ export async function clearChannelMemberPicture(
 export async function reorderChannelMembers(
   ids: string[],
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockMembers.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
     mockMembers.forEach((member, position) => {
       member.position = position;
@@ -205,7 +205,7 @@ export async function reorderChannelMembers(
 export async function fetchPublicChannelMembers(
   slug: string,
 ): Promise<ChannelMember[]> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return [...mockMembers];
   }
   try {

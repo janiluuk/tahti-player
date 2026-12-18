@@ -3,7 +3,7 @@ import type { FetchMeta } from './client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { requestJson } from './request-json';
@@ -36,7 +36,7 @@ export async function fetchMyFanTiers(): Promise<{
   data: FanTierRow[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockTiers.map((t) => ({ ...t })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -62,7 +62,7 @@ export async function createFanTier(input: {
   description?: string;
   perks?: string[];
 }): Promise<{ ok: true; data?: FanTierRow } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row: FanTierRow = {
       id: `tier-mock-${Date.now()}`,
       name: input.name,
@@ -93,7 +93,7 @@ export async function setFanTierActive(
   id: string,
   active: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockTiers = mockTiers.map((t) => (t.id === id ? { ...t, active } : t));
     return { ok: true };
   }
