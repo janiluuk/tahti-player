@@ -1,6 +1,7 @@
 import type { FetchMeta } from '../client';
-import { isForceMock } from '../mode';
+import { isForceMock, withMockFallback } from '../mode';
 import { requestJson } from '../request-json';
+import { MOCK_FAN_PAYOUT, MOCK_RECENT_SOUNDS } from './studio-recent-mock';
 
 export type RecentSound = {
   id: string;
@@ -9,11 +10,6 @@ export type RecentSound = {
   createdAt: string;
 };
 
-const failMeta = (err: unknown): FetchMeta => ({
-  source: 'api',
-  reason: err instanceof Error ? err.message : 'fetch failed',
-});
-
 /** The artist's newest uploads (`GET /api/me/sound/recent`, two rows). */
 export async function fetchRecentSounds(): Promise<{
   data: RecentSound[];
@@ -21,14 +17,7 @@ export async function fetchRecentSounds(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: [
-        {
-          id: 'arch-1',
-          title: 'Midnight Broadcast',
-          durationSec: 3600,
-          createdAt: '2026-10-18T20:00:00.000Z',
-        },
-      ],
+      data: MOCK_RECENT_SOUNDS,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -36,7 +25,11 @@ export async function fetchRecentSounds(): Promise<{
     const { data } = await requestJson<RecentSound[]>('/api/me/sound/recent');
     return { data: Array.isArray(data) ? data : [], meta: { source: 'api' } };
   } catch (err) {
-    return { data: [], meta: failMeta(err) };
+    return withMockFallback<RecentSound[]>(
+      err,
+      () => [...MOCK_RECENT_SOUNDS],
+      () => [],
+    );
   }
 }
 
@@ -48,7 +41,7 @@ export async function fetchFanPayoutSummary(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: { thisMonthNetCents: 1240 },
+      data: { ...MOCK_FAN_PAYOUT },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -61,6 +54,10 @@ export async function fetchFanPayoutSummary(): Promise<{
       meta: { source: 'api' },
     };
   } catch (err) {
-    return { data: null, meta: failMeta(err) };
+    return withMockFallback<{ thisMonthNetCents: number } | null>(
+      err,
+      () => ({ ...MOCK_FAN_PAYOUT }),
+      () => null,
+    );
   }
 }
