@@ -56,10 +56,13 @@ import {
   PlayableTrackResolverContext,
 } from './PlayableTrackContextMenu';
 import { TrackSortButton } from './TrackSortButton';
-import {
-  WebTrackConvertDialog,
-  type WebConvertTarget,
-} from './WebTrackConvertDialog';
+import type { WebConvertTarget } from './WebTrackConvertDialog';
+
+const WebTrackConvertDialog = lazy(() =>
+  import('./WebTrackConvertDialog').then((m) => ({
+    default: m.WebTrackConvertDialog,
+  })),
+);
 
 // The table pulls @tanstack/table-core into whichever chunk imports it; lazy
 // here keeps it out of the app shell that Listen (the index route) lives in.
@@ -566,7 +569,12 @@ export function PlayableAmbientTrackList({
         </div>
       ) : null}
       {convertTarget ? (
-        <WebTrackConvertDialog target={convertTarget} onClose={closeConvert} />
+        <Suspense fallback={null}>
+          <WebTrackConvertDialog
+            target={convertTarget}
+            onClose={closeConvert}
+          />
+        </Suspense>
       ) : null}
       {playlistTarget ? (
         <AddToPlaylistPanel
