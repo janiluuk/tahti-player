@@ -59,6 +59,34 @@ describe('HomeNews', () => {
     expect(screen.queryByText('Konekellari mix')).toBeNull();
   });
 
+  it('keeps the Platform news only checkbox accessible when the filtered list is empty', async () => {
+    vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
+      data: [
+        {
+          ...post('kk-1', 'Konekellari mix', '2026-10-03T00:00:00.000Z'),
+          sourceKey: 'konekellari',
+          authorName: 'Konekellari',
+        },
+      ],
+      meta: { source: 'api' },
+    });
+
+    await renderWithRouter(<HomeNews />);
+    expect(await screen.findByText('Konekellari')).toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Platform news only' }),
+    );
+    expect(await screen.findByText('No news yet')).toBeVisible();
+    const checkbox = screen.getByRole('checkbox', {
+      name: 'Platform news only',
+    });
+    expect(checkbox).toBeChecked();
+
+    await userEvent.click(checkbox);
+    expect(await screen.findByText('Konekellari mix')).toBeVisible();
+  });
+
   it('shows the newest posts first and links to all news', async () => {
     vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
       data: [

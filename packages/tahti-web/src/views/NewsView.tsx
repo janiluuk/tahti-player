@@ -7,6 +7,7 @@ import {
   Badge,
   Button,
   ButtonAnchor,
+  Checkbox,
   ImageReveal,
   ViewShell,
 } from '@tahti-player/ui';
@@ -124,15 +125,17 @@ function NewsEntry({
 const INITIAL_COUNT = 5;
 
 export function NewsView() {
-  const { t } = useTranslation(['web', 'help']);
+  const { t } = useTranslation(['web', 'help', 'listen']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const snapshot = useSnapshotFetch<Announcement[]>('platform-news', async () =>
-    apiResult(await fetchAnnouncements()),
+  const [platformOnly, setPlatformOnly] = useState(false);
+  const snapshot = useSnapshotFetch<Announcement[]>(
+    `platform-news:${platformOnly ? 'platform' : 'all'}`,
+    async () => apiResult(await fetchAnnouncements({ platformOnly })),
   );
-  const entries = [...(snapshot.data ?? [])].sort((a, b) =>
-    b.publishedAt.localeCompare(a.publishedAt),
-  );
+  const entries = [...(snapshot.data ?? [])]
+    .filter((post) => !platformOnly || !post.sourceKey)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const { loading, error: loadError, retry } = snapshot;
   const setEntries = (update: (current: Announcement[]) => Announcement[]) =>
     snapshot.mutate((current) => update(current ?? []));
@@ -166,16 +169,26 @@ export function NewsView() {
         className="flex w-full max-w-2xl flex-col gap-6"
         data-testid="news-column"
       >
-        <p className="text-foreground-secondary text-sm">
-          {t('help:newsView.intro')}{' '}
-          <Link
-            to="/whats-new"
-            className="text-primary-strong font-medium underline-offset-2 hover:underline"
-          >
-            {t('help:newsView.seeWhatSNewIn')}
-          </Link>
-          .
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-foreground-secondary text-sm">
+            {t('help:newsView.intro')}{' '}
+            <Link
+              to="/whats-new"
+              className="text-primary-strong font-medium underline-offset-2 hover:underline"
+            >
+              {t('help:newsView.seeWhatSNewIn')}
+            </Link>
+            .
+          </p>
+          <label className="text-foreground-secondary inline-flex cursor-pointer items-center gap-2 text-xs select-none">
+            <Checkbox
+              checked={platformOnly}
+              onChange={setPlatformOnly}
+              aria-label={t('listen:homeNews.platformNewsOnly')}
+            />
+            <span>{t('listen:homeNews.platformNewsOnly')}</span>
+          </label>
+        </div>
 
         {loading && <PageLoading label={t('loading.loadingAnnouncements')} />}
 
