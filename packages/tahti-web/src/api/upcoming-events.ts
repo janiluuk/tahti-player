@@ -10,6 +10,7 @@ import {
   type ArtistEventGalleryImage,
   type ArtistEventVenue,
 } from './events';
+import { mockFixture } from './mock-overrides';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 
@@ -70,7 +71,10 @@ export async function fetchUpcomingEvents(
 }> {
   if (isForceMock()) {
     return {
-      data: await mockUpcoming(limit, hosted, withoutCity),
+      data: mockFixture(
+        'upcomingEvents',
+        await mockUpcoming(limit, hosted, withoutCity),
+      ),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }

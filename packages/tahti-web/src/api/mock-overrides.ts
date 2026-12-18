@@ -61,6 +61,7 @@ import type {
   TrackComment,
   VenueProfile,
 } from './types';
+import type { UpcomingEvent } from './upcoming-events';
 
 /**
  * Overridable fixtures: `data` is what the fixture returns, `args` what the
@@ -128,6 +129,7 @@ export interface MockFixtures {
   membership: { data: MembershipStatus | null; args: [] };
   messageContacts: { data: MessageContact[]; args: [] };
   myEvents: { data: ArtistEvent[]; args: [] };
+  upcomingEvents: { data: UpcomingEvent[]; args: [] };
   myListeningParties: { data: ListeningPartySummaryDto[]; args: [] };
   notifications: {
     data: TahtiNotification[];

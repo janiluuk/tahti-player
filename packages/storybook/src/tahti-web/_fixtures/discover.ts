@@ -96,7 +96,7 @@ export const venueRichData: MockOverrides = {
 };
 
 export const venueBareData: MockOverrides = {
-  myEvents: () => [],
+  upcomingEvents: () => [],
   venueProfile: (base) =>
     base
       ? {
