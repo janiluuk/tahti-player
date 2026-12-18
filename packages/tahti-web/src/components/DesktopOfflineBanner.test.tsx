@@ -55,10 +55,18 @@ describe('DesktopOfflineBanner', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', '/library/files');
   });
 
-  it('stays hidden in a regular browser even when offline', () => {
+  it('shows a web offline notice without local-files link in a regular browser', () => {
     vi.mocked(isDesktopApp).mockReturnValue(false);
     setNavigatorOnline(false);
     render(<DesktopOfflineBanner />);
+    const banner = screen.getByTestId('desktop-offline-banner');
+    expect(banner).toHaveTextContent(/offline/i);
+    expect(screen.queryByRole('link')).toBeNull();
+
+    act(() => {
+      setNavigatorOnline(true);
+      window.dispatchEvent(new Event('online'));
+    });
     expect(screen.queryByTestId('desktop-offline-banner')).toBeNull();
   });
 });

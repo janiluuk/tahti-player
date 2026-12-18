@@ -676,6 +676,7 @@
       "goBack": "Takaisin",
       "goForward": "Eteenpäin",
       "desktopOfflineNotice": "Olet offline-tilassa. Paikalliset tiedostot ovat edelleen käytettävissä.",
+      "webOfflineNotice": "Ei verkkoyhteyttä. Striimit ja päivitykset jatkuvat, kun yhteys palaa.",
       "openLocalFiles": "Avaa paikalliset tiedostot",
       "notifications": "Ilmoitukset",
       "messages": "Viestit",
