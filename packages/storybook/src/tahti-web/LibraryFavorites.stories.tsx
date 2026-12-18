@@ -33,9 +33,8 @@ export const SignedOut: Story = {
     await expect(
       canvas.queryByRole('heading', { name: 'Channels' }),
     ).toBeNull();
-    await expect(
-      canvas.getByText('Sign in to see the tracks you like'),
-    ).toBeVisible();
+    await expect(canvas.queryByRole('tab', { name: 'Files' })).toBeNull();
+    await expect(canvas.getByText('No liked tracks')).toBeVisible();
   },
 };
 
