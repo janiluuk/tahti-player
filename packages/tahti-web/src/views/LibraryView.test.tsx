@@ -71,14 +71,15 @@ describe('LibraryView tabs', () => {
     expect(screen.queryByRole('tab', { name: /Overview/ })).toBeNull();
   });
 
-  it('allows all library tabs when signed out and warns that data stays in the browser', async () => {
+  it('allows browser-backed library tabs when signed out and warns that data stays in the browser', async () => {
     useAuthStore.setState({ user: null, hydrated: true, loading: false });
     await renderWithRouter(<LibraryView tab="favorites" />);
     const tabs = await screen.findAllByRole('tab');
-    expect(tabs).toHaveLength(5);
+    expect(tabs).toHaveLength(4);
     for (const tab of tabs) {
       expect(tab).not.toBeDisabled();
     }
+    expect(screen.queryByRole('tab', { name: 'Files' })).toBeNull();
     expect(
       screen.getByTestId('library-browser-only-warning'),
     ).toHaveTextContent(/stored only in this browser/i);

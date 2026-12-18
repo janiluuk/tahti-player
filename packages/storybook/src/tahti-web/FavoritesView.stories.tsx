@@ -63,7 +63,7 @@ const meta: Meta<typeof FavoritesView> = {
     docs: {
       description: {
         component:
-          'Favorites: favorite radio stations (when there are any), then one Liked tracks list from the account likes (the heart). Followed and favorited channels live in Library → Following. Signed out, the list asks the listener to sign in.',
+          'Favorites: favorite radio stations (when there are any), then one Liked tracks list from account likes when signed in or local storage when browsing anonymously. Followed and favorited channels live in Library → Following.',
       },
     },
   },
@@ -110,11 +110,10 @@ export const SignedOut: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      await canvas.findByText('Sign in to see the tracks you like'),
+      await canvas.findByText('No liked tracks'),
     ).toBeInTheDocument();
-    await expect(canvas.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
-      'href',
-      '/login',
-    );
+    await expect(
+      canvas.getByRole('link', { name: 'Find music' }),
+    ).toHaveAttribute('href', '/discover');
   },
 };

@@ -108,7 +108,11 @@ export const LIBRARY_SECTION_TABS = [
 export type LibrarySectionId = (typeof LIBRARY_SECTION_TABS)[number]['id'];
 
 function useLibraryTabs() {
-  return LIBRARY_SECTION_TABS.map((item) => ({
+  const signedIn = useAuthStore((state) => Boolean(state.user));
+  const desktopLocal = Boolean(getNativeLibrary());
+  return LIBRARY_SECTION_TABS.filter(
+    (item) => item.id !== 'files' || signedIn || desktopLocal,
+  ).map((item) => ({
     ...item,
     disabled: false,
   }));
@@ -181,11 +185,15 @@ const FILE_KIND_ICONS = {
 function LibraryFiles({ kind }: { kind: LibraryFileKind }) {
   const { t } = useTranslation('web');
   const navigate = useNavigate();
+  const signedIn = useAuthStore((state) => Boolean(state.user));
   const desktopLocal = Boolean(getNativeLibrary());
-  const kinds = LIBRARY_FILE_KINDS.filter(
-    (id) => desktopLocal || id !== 'local',
+  const kinds = LIBRARY_FILE_KINDS.filter((id) =>
+    id === 'local' ? desktopLocal : signedIn,
   );
-  const shown = kinds.includes(kind) ? kind : 'media';
+  if (kinds.length === 0) {
+    return null;
+  }
+  const shown = kinds.includes(kind) ? kind : kinds[0];
   return (
     <div className="mt-2 flex flex-col gap-4">
       <FilterChips

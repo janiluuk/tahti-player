@@ -68,6 +68,21 @@ describe('LibraryFollowingView', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('shows the normal empty state for a signed-out visitor with no local favorites', async () => {
+    useAuthStore.setState({ user: null });
+    useLibraryStore.setState({ favoriteChannels: [] });
+    const fetch = vi.spyOn(follows, 'fetchFollowList');
+
+    await renderWithRouter(<LibraryFollowingView />, {
+      paths: ['/discover'],
+    });
+
+    expect(
+      await screen.findByText("You don't follow anyone yet"),
+    ).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it('lists who you follow, falling back to the username, and pages on', async () => {
     const fetch = vi
       .spyOn(follows, 'fetchFollowList')

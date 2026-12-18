@@ -372,6 +372,21 @@ describe('DiscoverView', () => {
     });
   });
 
+  it('hides auth-only widgets like new-to-you when signed out', async () => {
+    useAuthStore.setState({ user: null, hydrated: true });
+    useDiscoverStore.setState({
+      enabledWidgets: ['new-to-you', 'latest-tracks'],
+    });
+    const fetchNewToYou = vi.spyOn(discoverApi, 'fetchNewToYou');
+    const { container } = await renderDiscover('/discover');
+
+    expect(container.querySelector('[data-widget-id="new-to-you"]')).toBeNull();
+    expect(
+      container.querySelector('[data-widget-id="latest-tracks"]'),
+    ).not.toBeNull();
+    expect(fetchNewToYou).not.toHaveBeenCalled();
+  });
+
   it.each(['/discover', '/discover?tab=artists', '/discover?tab=venues'])(
     'titles %s Discover, like every section page',
     async (path) => {

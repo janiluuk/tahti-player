@@ -137,8 +137,7 @@ export const SignedOut: Story = {
   decorators: [withMockAuth(null)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      await canvas.findByText('Sign in to see your playlists'),
-    ).toBeVisible();
+    await expect(await canvas.findByText('Saved')).toBeVisible();
+    await expect(canvas.getByText('Sauna Ambient')).toBeVisible();
   },
 };

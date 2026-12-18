@@ -209,7 +209,18 @@ export function PlayableTrackContextMenuContent({
                   }
                 />
               }
-              onClick={() => toggleLike(likeSubject)}
+              onClick={() => {
+                const playable = toPlayable();
+                toggleLike(
+                  playable
+                    ? {
+                        ...playable,
+                        id: likeSubject.id,
+                        kind: likeSubject.kind,
+                      }
+                    : likeSubject,
+                );
+              }}
               data-testid="track-context-menu-like"
             >
               {liked ? t('actions.unlike') : t('actions.like')}

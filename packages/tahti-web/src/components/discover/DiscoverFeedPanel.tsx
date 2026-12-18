@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { SegmentedControl } from '@tahti-player/ui';
 
+import { useAuthStore } from '../../stores/authStore';
 import { EventCalendar } from '../events/EventCalendar';
 import { PageLoading } from '../PageStates';
 import { CommunityStoriesWidget } from './CommunityStoriesWidget';
@@ -22,6 +23,7 @@ export function DiscoverFeedPanel({
   onCalendarChange: (calendar: boolean) => void;
 }) {
   const { t } = useTranslation(['web', 'discover']);
+  const signedIn = useAuthStore((state) => Boolean(state.user));
   return (
     <div className="flex flex-col gap-6" data-testid="discover-feed">
       <SegmentedControl
@@ -48,13 +50,15 @@ export function DiscoverFeedPanel({
         <>
           <CommunityStoriesWidget />
           <RecentRepostsWidget />
-          <Suspense
-            fallback={
-              <PageLoading label={t('discover:discover.loadingFeed')} />
-            }
-          >
-            <FeedView embedded />
-          </Suspense>
+          {signedIn ? (
+            <Suspense
+              fallback={
+                <PageLoading label={t('discover:discover.loadingFeed')} />
+              }
+            >
+              <FeedView embedded />
+            </Suspense>
+          ) : null}
         </>
       )}
     </div>

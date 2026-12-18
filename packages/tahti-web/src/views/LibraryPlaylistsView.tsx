@@ -42,7 +42,6 @@ export function LibraryPlaylistsView() {
   };
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const username = useAuthStore((s) => s.user?.username ?? null);
-  const hydrated = useAuthStore((s) => s.hydrated);
   const canCreate = useAuthStore((s) => hasStudioAccess(s.user));
   const favoritePlaylists = useLibraryStore((s) => s.favoritePlaylists);
   const toggleFavoritePlaylist = useLibraryStore(
@@ -83,10 +82,6 @@ export function LibraryPlaylistsView() {
         (row.ownerUsername ?? '').toLowerCase().includes(needle),
     );
   }, [favoritePlaylists, needle]);
-
-  if (hydrated && !userId) {
-    return <PageEmpty title={t('library.playlists.signIn')} />;
-  }
 
   const busy = Boolean(userId) && loading && ownRows === null;
   const failed = error !== null && ownRows === null;

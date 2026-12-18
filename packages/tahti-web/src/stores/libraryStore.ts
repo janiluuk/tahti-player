@@ -85,6 +85,7 @@ export type LibraryState = PersistedLibrarySlice & {
   setFavoriteChannel: (channel: FavoriteChannel, favorite: boolean) => void;
   isFavoriteChannel: (slug: string) => boolean;
   toggleFavoriteStation: (station: TahtiPlayable) => void;
+  toggleFavoriteTrack: (track: TahtiPlayable) => void;
   /** Drops saved items by playable id, e.g. sounds moved to account likes. */
   removeFavoriteTracks: (ids: string[]) => void;
   toggleFavoritePlaylist: (playlist: FavoritePlaylist) => void;
@@ -184,6 +185,17 @@ export const useLibraryStore = create<LibraryState>()(
             favoriteTracks: exists
               ? s.favoriteTracks.filter((t) => t.id !== station.id)
               : [station, ...s.favoriteTracks],
+          };
+        });
+      },
+
+      toggleFavoriteTrack: (track) => {
+        set((s) => {
+          const exists = s.favoriteTracks.some((t) => t.id === track.id);
+          return {
+            favoriteTracks: exists
+              ? s.favoriteTracks.filter((t) => t.id !== track.id)
+              : [track, ...s.favoriteTracks],
           };
         });
       },

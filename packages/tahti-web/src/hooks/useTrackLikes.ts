@@ -3,17 +3,26 @@ import { toast } from 'sonner';
 
 import type { TahtiPlayable } from '../api/types';
 import { trackLikeTarget } from '../lib/trackLikeTarget';
-import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
+import { useLibraryStore } from '../stores/libraryStore';
 import { useSoundLikesStore } from '../stores/soundLikesStore';
 
-/** Account likes for track rows, menus and pages: the one way to save a
- * track. Like controls only show for a signed-in listener. */
+type LikeableTrack =
+  TahtiPlayable | Pick<TahtiPlayable, 'id' | 'kind' | 'channelSlug'>;
+
+function isFullPlayable(track: LikeableTrack): track is TahtiPlayable {
+  return 'title' in track && 'streamUrl' in track;
+}
+
+/** Track likes for track rows, menus and pages: synced to the account when
+ * signed in, or persisted locally in Library when browsing anonymously. */
 export function useTrackLikes() {
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const liked = useSoundLikesStore((s) => s.liked);
   const load = useSoundLikesStore((s) => s.load);
   const setLike = useSoundLikesStore((s) => s.setLike);
+  const favoriteTracks = useLibraryStore((s) => s.favoriteTracks);
+  const toggleFavoriteTrack = useLibraryStore((s) => s.toggleFavoriteTrack);
 
   useEffect(() => {
     if (userId) {
@@ -22,27 +31,37 @@ export function useTrackLikes() {
   }, [userId, load]);
 
   const canLike = useCallback(
-    (playable: Pick<TahtiPlayable, 'id' | 'kind' | 'channelSlug'>) =>
-      Boolean(userId && trackLikeTarget(playable)),
-    [userId],
+    (playable: LikeableTrack) => Boolean(trackLikeTarget(playable)),
+    [],
   );
 
   const isLiked = useCallback(
-    (playable: Pick<TahtiPlayable, 'id' | 'kind' | 'channelSlug'>) => {
+    (playable: LikeableTrack) => {
       const target = trackLikeTarget(playable);
-      return Boolean(target && liked.has(target.soundId));
+      if (!target) {
+        return false;
+      }
+      if (userId) {
+        return liked.has(target.soundId);
+      }
+      return favoriteTracks.some((track) => track.id === playable.id);
     },
-    [liked],
+    [favoriteTracks, liked, userId],
   );
 
   const toggleLike = useCallback(
-    (playable: Pick<TahtiPlayable, 'id' | 'kind' | 'channelSlug'>) => {
+    (playable: LikeableTrack) => {
       const target = trackLikeTarget(playable);
       if (!target) {
         return;
       }
       if (!userId) {
-        useAuthModalStore.getState().open('login');
+        if (
+          isFullPlayable(playable) ||
+          favoriteTracks.some((track) => track.id === playable.id)
+        ) {
+          toggleFavoriteTrack(playable as TahtiPlayable);
+        }
         return;
       }
       void setLike(
@@ -55,7 +74,7 @@ export function useTrackLikes() {
         }
       });
     },
-    [liked, setLike, userId],
+    [favoriteTracks, liked, setLike, toggleFavoriteTrack, userId],
   );
 
   return { signedIn: Boolean(userId), canLike, isLiked, toggleLike };

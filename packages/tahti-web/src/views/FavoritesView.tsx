@@ -44,6 +44,10 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
   const radioFavorites = favoriteTracks.filter(
     (track) => track.kind === 'radio',
   );
+  const localFavoriteTracks = useMemo(
+    () => favoriteTracks.filter((track) => track.kind !== 'radio'),
+    [favoriteTracks],
+  );
   const likesImported = useSoundLikesStore((s) => s.importedAt);
   const userId = hydrated ? (user?.id ?? null) : null;
   const {
@@ -121,20 +125,24 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
 
       <SectionShell title={t('favoritesView.likedTracks')}>
         {!hydrated ? null : !user ? (
-          <PageEmpty
-            title={t('empties.signInToSeeYourLikes')}
-            description={t('empties.likesFollowYourAccount')}
-            action={
-              <ButtonLink
-                className="w-fit"
-                to="/login"
-                size="sm"
-                variant="secondary"
-              >
-                {t('actions.signIn')}
-              </ButtonLink>
-            }
-          />
+          localFavoriteTracks.length > 0 ? (
+            <PlayableAmbientTrackList items={localFavoriteTracks} />
+          ) : (
+            <PageEmpty
+              title={t('empties.noLikedTracks')}
+              description={t('empties.heartATrackOnItsPage')}
+              action={
+                <ButtonLink
+                  className="w-fit"
+                  to="/discover"
+                  size="sm"
+                  variant="secondary"
+                >
+                  {t('favoritesView.findMusic')}
+                </ButtonLink>
+              }
+            />
+          )
         ) : likesError && !likesLoaded ? (
           <PageError
             title={t('loadErrors.couldNotLoadYourLikes')}

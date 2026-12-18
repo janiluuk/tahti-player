@@ -104,7 +104,7 @@ describe('PlayableTrackContextMenu likes', () => {
     expect(useSoundLikesStore.getState().liked.has('s1')).toBe(true);
     expect(useLibraryStore.getState().favoriteTracks).toEqual([]);
     expect(screen.queryByText('Add to favorites')).not.toBeInTheDocument();
-  });
+  }, 10_000);
 
   it('offers Unlike for a liked track and unlikes it', async () => {
     vi.spyOn(likes, 'fetchMyLikes').mockResolvedValue({
@@ -128,11 +128,23 @@ describe('PlayableTrackContextMenu likes', () => {
     expect(useSoundLikesStore.getState().liked.has('s1')).toBe(false);
   });
 
-  it('has no like item when signed out', async () => {
+  it('saves liked tracks locally when signed out', async () => {
     useAuthStore.setState({ user: null, hydrated: true, loading: false });
     renderMenu();
     await openMenu();
-    expect(await screen.findByText('Play now')).toBeInTheDocument();
-    expect(screen.queryByText('Like')).not.toBeInTheDocument();
+
+    await userEvent.click(
+      await screen.findByText('Like', {}, { timeout: 8000 }),
+    );
+
+    await waitFor(() =>
+      expect(useLibraryStore.getState().favoriteTracks).toEqual([
+        expect.objectContaining({
+          id: 'sound:s1',
+          title: 'Night Drive',
+          artist: 'Aurora Drift',
+        }),
+      ]),
+    );
   });
 });

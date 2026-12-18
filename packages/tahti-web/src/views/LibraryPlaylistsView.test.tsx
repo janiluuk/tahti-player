@@ -107,4 +107,19 @@ describe('LibraryPlaylistsView', () => {
       expect(router.state.location.pathname).toBe('/u/dj/c/warm-up'),
     );
   });
+
+  it('shows locally saved playlists for a signed-out visitor', async () => {
+    useAuthStore.setState({ user: null, hydrated: true });
+    useLibraryStore.setState({
+      favoritePlaylists: [
+        { slug: 'warm-up', name: 'Warm up', ownerUsername: 'dj' },
+      ],
+    });
+    const fetchCollections = vi.spyOn(collections, 'fetchStudioCollections');
+    await renderWithRouter(<LibraryPlaylistsView />, {
+      paths: ['/library/playlists', '/u/$username/c/$slug'],
+    });
+    expect(await screen.findByText('Warm up')).toBeInTheDocument();
+    expect(fetchCollections).not.toHaveBeenCalled();
+  });
 });
