@@ -37,3 +37,13 @@ row. Mark OK or note the wrong string (English key path if known).
 - [ ] Interpolation placeholders still present (`{{name}}`, counts)
 - [ ] No email addresses used as display names in examples
 - [ ] File findings under this todo; land fixes in `packages/i18n/src/locales/fi_FI.json` (and `studio` / help keys as needed)
+
+## Draft findings (agent pass, not a native review)
+
+Covers the For artists copy in `packages/tahti-web/src/content/forArtists.ts` only. The Help copy in `packages/tahti-web/src/content/help.fi.ts` is not reviewed yet. Nothing here is applied to `fi_FI.json`.
+
+- Channel Designer line ("lookit"): the word reads as a transliteration of "looks". Consider "ulkoasut".
+- Earn line ("kertostot"): probably a typo for "kertaostot" (one-time purchases).
+- Subtitle ("sinun tulosi"): "tulosi" is ambiguous as "your income". Consider "ansiosi" or rephrasing.
+- Same action, two wordings: "Mene liveen" in the lead, "Mene lähetykseen" in the steps. Pick one.
+- Placeholders: none in this copy. No email addresses used as names.
