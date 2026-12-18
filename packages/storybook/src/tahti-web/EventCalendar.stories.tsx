@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CalendarEvent } from '@tahti-web/api/event-calendar';
-import { mockEvents } from '@tahti-web/api/events';
+import { mockEvents } from '@tahti-web/api/events-fixtures';
 import { EventCalendar } from '@tahti-web/components/events/EventCalendar';
 import { expect, userEvent, within } from 'storybook/test';
 

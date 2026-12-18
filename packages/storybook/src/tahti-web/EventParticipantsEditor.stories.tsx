@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { mockEvents } from '@tahti-web/api/events';
+import { mockEvents } from '@tahti-web/api/events-fixtures';
 import { EventParticipantsEditor } from '@tahti-web/components/events/EventParticipantsEditor';
 import { expect, fn, userEvent, within } from 'storybook/test';
 

@@ -2,11 +2,11 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchReactionsToken } from '../api/chat-reactions';
-import { postChatReaction } from '../api/studio-extras';
+import { postChatReaction } from '../api/studio-extras/posts';
 import { ChatReactionBar } from './ChatReactionBar';
 
 vi.mock('../api/chat-reactions', () => ({ fetchReactionsToken: vi.fn() }));
-vi.mock('../api/studio-extras', () => ({ postChatReaction: vi.fn() }));
+vi.mock('../api/studio-extras/posts', () => ({ postChatReaction: vi.fn() }));
 
 class FakeSocket {
   static last: FakeSocket | null = null;

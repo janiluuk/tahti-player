@@ -101,7 +101,7 @@ export const BottomNavListener: Story = {
 };
 
 export const BottomNavArtist: Story = {
-  name: 'MobileBottomNav (artist — Studio tab + More open)',
+  name: 'MobileBottomNav (artist — Library tab + More open)',
   decorators: [withMockAuth(MOCK_USERS.artist)],
   render: (args) => (
     <div className="bg-background-secondary flex h-24 flex-col justify-end">
@@ -112,7 +112,8 @@ export const BottomNavArtist: Story = {
     const nav = within(
       within(canvasElement).getByRole('navigation', { name: 'Primary' }),
     );
-    await expect(nav.getByRole('link', { name: 'Studio' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Library' })).toBeVisible();
+    await expect(nav.queryByRole('link', { name: 'Studio' })).toBeNull();
     await expect(
       nav.getByRole('button', { name: 'More navigation' }),
     ).toHaveAttribute('aria-expanded', 'true');
