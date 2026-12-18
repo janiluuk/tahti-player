@@ -118,9 +118,7 @@ export const SignedOut: Story = {
     ).toBeNull();
     await expect(canvas.queryByRole('link', { name: 'Favorites' })).toBeNull();
     await expect(canvas.getByRole('link', { name: 'Library' })).toBeVisible();
-    await expect(
-      canvas.getByRole('button', { name: 'Studio' }),
-    ).toHaveAttribute('aria-disabled', 'true');
+    await expect(canvas.getByRole('link', { name: 'Studio' })).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'Admin' })).toBeNull();
     await expect(canvas.queryByRole('link', { name: 'Admin' })).toBeNull();
   },
