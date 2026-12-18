@@ -25,7 +25,9 @@ test('anonymous: plays a track page and pauses it from the player bar', async ({
   expect(errors).toEqual([]);
 });
 
-test('anonymous: reactions and likes ask to log in', async ({ page }) => {
+test('anonymous: reactions ask to log in while likes save locally to Library', async ({
+  page,
+}) => {
   await page.goto('/t/demo-archive-1');
   const main = page.getByRole('main');
   await expect(
@@ -34,7 +36,8 @@ test('anonymous: reactions and likes ask to log in', async ({ page }) => {
   await main
     .getByRole('button', { name: 'Like Midnight Broadcast', exact: true })
     .click();
-  await expect(page.getByLabel('Password')).toBeVisible();
+  await page.goto('/library/favorites');
+  await expect(page.getByText('Midnight Broadcast')).toBeVisible();
 });
 
 test('anonymous: searches and opens a track result', async ({ page }) => {
