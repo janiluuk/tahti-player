@@ -42,11 +42,10 @@ function formatBytes(bytes: number): string {
 
 export function LibraryMediaView() {
   const { t } = useTranslation('web');
-  const userId = useAuthStore((s) => s.user?.id ?? null);
   const canOpenBranding = useAuthStore((s) => hasStudioAccess(s.user));
   const snapshot = useSnapshotFetch<UserMediaFile[]>(
-    `library-media:${userId ?? ''}`,
-    async () => (userId ? apiResult(await fetchUserMedia()) : []),
+    'library-media',
+    async () => apiResult(await fetchUserMedia()),
   );
   const files = snapshot.data ?? [];
   const { loading, error: loadError, retry: reload } = snapshot;
