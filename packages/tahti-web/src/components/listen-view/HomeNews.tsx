@@ -5,6 +5,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import {
   Button,
   ButtonLink,
+  Checkbox,
   ImageReveal,
   StoryCard,
   StoryRow,
@@ -60,18 +61,38 @@ function NewsThumbnail({
   );
 }
 
-/** The latest Tahti news posts on Discover, linking to /news. */
+const PLATFORM_NEWS_ONLY_KEY = 'tahti-web:discover:platform-news-only';
+
+function readPlatformNewsOnly(): boolean {
+  try {
+    return window.localStorage.getItem(PLATFORM_NEWS_ONLY_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/** Community & platform news posts on Discover, linking to /news. */
 export function HomeNews({ limit = 12 }: { limit?: number }) {
   const { t } = useTranslation(['web', 'listen']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [posts, setPosts] = useState<Announcement[]>([]);
   const [status, setStatus] = useState<ListenSectionStatus>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [platformOnly, setPlatformOnly] = useState(readPlatformNewsOnly);
+
+  const togglePlatformOnly = useCallback((next: boolean) => {
+    setPlatformOnly(next);
+    try {
+      window.localStorage.setItem(PLATFORM_NEWS_ONLY_KEY, String(next));
+    } catch {
+      // Ignore storage errors in private browsing.
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     setStatus('loading');
-    void fetchAnnouncements().then(({ data, meta }) => {
+    void fetchAnnouncements({ platformOnly }).then(({ data, meta }) => {
       if (cancelled) {
         return;
       }
@@ -82,17 +103,20 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, platformOnly]);
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
-  const items = [...posts]
+  const visiblePosts = platformOnly
+    ? posts.filter((post) => !post.sourceKey)
+    : posts;
+  const items = [...visiblePosts]
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, limit);
 
   return (
     <ListenSection
       data-testid="home-news"
-      title={t('listen:homeNews.fromTahti')}
+      title={t('listen:homeNews.communityNews')}
       badge={t('listen:homeNews.badge')}
       badgeColor="yellow"
       status={status}
@@ -122,19 +146,29 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
         </Suspense>
       ) : null}
       <StoryRow
-        title={t('listen:homeNews.fromTahti')}
+        title={t('listen:homeNews.communityNews')}
         data-testid="home-news"
         className="pr-1"
         actions={
-          <ButtonLink
-            to="/news"
-            size="sm"
-            variant="secondary"
-            className="gap-1.5"
-          >
-            {t('listen:homeNews.showAllNews')}
-            <ArrowRightIcon size={14} aria-hidden />
-          </ButtonLink>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="text-foreground-secondary inline-flex cursor-pointer items-center gap-2 text-xs select-none">
+              <Checkbox
+                checked={platformOnly}
+                onChange={togglePlatformOnly}
+                aria-label={t('listen:homeNews.platformNewsOnly')}
+              />
+              <span>{t('listen:homeNews.platformNewsOnly')}</span>
+            </label>
+            <ButtonLink
+              to="/news"
+              size="sm"
+              variant="secondary"
+              className="gap-1.5"
+            >
+              {t('listen:homeNews.showAllNews')}
+              <ArrowRightIcon size={14} aria-hidden />
+            </ButtonLink>
+          </div>
         }
       >
         {items.map((post, index) => (

@@ -20,6 +20,11 @@ export const NEWS_FEED_PRESET_GROUPS: NewsFeedPresetGroup[] = [
     title: 'DJ & electronic music',
     feeds: [
       {
+        title: 'Konekellari',
+        url: 'https://konekellari.fi/feed/',
+        description: 'Finnish electronic music news, club culture and mixes.',
+      },
+      {
         title: 'DJ Mag',
         url: 'https://djmag.com/rss.xml',
         description: 'News, features and the Top 100 from DJ Mag.',
