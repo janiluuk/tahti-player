@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from './client';
 import { getJson } from './http';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 import { DEMO_MP3 } from './playables';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
@@ -87,7 +87,7 @@ export async function fetchReleaseTrackStems(
   releaseId: string,
   trackId: string,
 ): Promise<{ data: ReleaseTrackStem[] | null; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockReleaseTrackStems(releaseId, trackId),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -113,7 +113,7 @@ export async function uploadReleaseTrackStem(
   if (!RELEASE_TRACK_STEM_TYPES.includes(contentType)) {
     return { ok: false, error: i18n.t('web:batch53.useAudioFormats') };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const key = mockKey(releaseId, trackId);
     const current = mockReleaseTrackStems(releaseId, trackId).filter(
       (stem) => stem.role !== role,
@@ -168,7 +168,7 @@ export async function deleteReleaseTrackStem(
   trackId: string,
   stemId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const key = mockKey(releaseId, trackId);
     mockStems.set(
       key,

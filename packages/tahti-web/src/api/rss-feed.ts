@@ -4,7 +4,7 @@ import { parseRssXml, type RssArticle } from '../lib/parseRss';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
@@ -58,7 +58,7 @@ export async function fetchRssArticles(feedUrl: string): Promise<{
   feedTitle?: string;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: MOCK_RSS_ARTICLES,
       feedTitle: 'Tahti News',

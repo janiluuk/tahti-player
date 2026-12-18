@@ -3,7 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from './client';
 import { mockVenues } from './lazy-mock/mock';
 import { mockFixture } from './lazy-mock/mock-overrides';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isForceMock, isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type ArtistEventStatus = 'DRAFT' | 'PUBLISHED' | 'CANCELLED';
@@ -147,167 +147,12 @@ export function normalizeEvent(
   };
 }
 
-const mockBase = {
-  ticketUrl: null,
-  imageUrl: null,
-  endAt: null,
-  timezone: null,
-  venue: null,
-  visibility: 'PUBLIC' as ArtistEventVisibility,
-  status: 'PUBLISHED' as const,
-  publishedAt: '2026-08-01T10:00:00.000Z',
-  participants: [] as ArtistEventParticipant[],
-  gallery: [] as ArtistEventGalleryImage[],
-};
-
-function presetUrl(n: number): string {
-  return `/artwork-presets/artwork-${String(n).padStart(2, '0')}.webp`;
-}
-
-export const mockEventGallery: ArtistEventGalleryImage[] = [
-  { url: presetUrl(3), caption: 'Doors open - the queue reached the corner' },
-  { url: presetUrl(7), caption: 'Modular rig during the opening set' },
-  {
-    url: presetUrl(10),
-    caption: 'Northern Signals joined for the closing track',
-  },
-  { url: presetUrl(12), caption: '' },
-  { url: presetUrl(14), caption: 'Crowd after the encore' },
-];
-
-export const mockEvents: ArtistEvent[] = [
-  {
-    ...mockBase,
-    id: 'evt-mock-1',
-    title: 'Album release show',
-    description:
-      'Live debut of the full "Polar Static" record, played start to finish with the modular rig that built it. Doors 18:00, set starts 19:30. Limited-run cassette on sale at the door.',
-    place: 'Northern Lights Hall',
-    location: 'Helsinki, Finland',
-    eventUrl: null,
-    startAt: '2026-09-05T18:00:00.000Z',
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-2',
-    title: 'Late-night broadcast + open studio',
-    description:
-      'A rare in-person edition of the Thursday show — recorded live in front of an audience, includes a Q&A on the tape-warp bass chain between sets. BYO headphones for the silent-disco closer.',
-    place: 'Kuudes Linja',
-    location: 'Helsinki, Finland',
-    eventUrl: 'https://kuudeslinja.fi/events/midnight-cartography',
-    ticketUrl: 'https://tickets.example/kuudes-linja',
-    gallery: mockEventGallery,
-    startAt: '2026-09-19T21:00:00.000Z',
-    endAt: '2026-09-20T02:00:00.000Z',
-    timezone: 'Europe/Helsinki',
-    venue: {
-      id: 'venue-1',
-      slug: 'kuudes-linja',
-      name: 'Kuudes Linja',
-      city: 'Helsinki',
-    },
-    participants: [
-      {
-        username: 'northern-signals',
-        displayName: 'Northern Signals',
-        avatarUrl: null,
-        channelSlug: 'northern-signals',
-        role: 'PERFORMER',
-        status: 'ACCEPTED',
-      },
-      {
-        username: 'yaniho',
-        displayName: 'Yaniho',
-        avatarUrl: null,
-        channelSlug: null,
-        role: 'GUEST',
-        status: 'PENDING',
-      },
-    ],
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-3',
-    title: 'Boathouse Sessions — audience recording',
-    description:
-      'Quarterly in-person edition of the boathouse improv sessions. Bring a chair; seating is on the dock. Set list is fully improvised and never repeated — this one will be pressed for Vol. 2.',
-    place: 'Saimaa Boathouse Studio',
-    location: 'Lappeenranta, Finland',
-    eventUrl: null,
-    startAt: '2026-08-22T17:00:00.000Z',
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-4',
-    title: 'Loop Diary release cypher',
-    description:
-      'All six Kaiku Collective producers on one bill, each playing the beat they contributed to Loop Diary before joining a closing group freestyle. All ages until 22:00, 18+ after.',
-    place: 'Vanha Kutomo',
-    location: 'Turku, Finland',
-    eventUrl: 'https://vanhakutomo.fi/kaiku-loop-diary',
-    startAt: '2026-10-03T19:00:00.000Z',
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-5',
-    title: 'All-night analog stream',
-    description:
-      'Monthly all-night synth broadcast for the arcade crowd — six hours, no laptops, tape-to-tape only. Streamed live on the channel with an in-person watch party at the venue bar.',
-    place: 'Pelikonepelastus Arcade Bar',
-    location: 'Tampere, Finland',
-    eventUrl: null,
-    startAt: '2026-08-29T20:00:00.000Z',
-    status: 'CANCELLED',
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-6',
-    title: 'Forest Cover — outdoor listening session',
-    description:
-      'An acoustic set recorded and played back the same evening, outdoors near the recording location. Weather-dependent; bring a blanket. Free entry, donations to the local trail fund.',
-    place: 'Nuuksio National Park — Haukkalampi',
-    location: 'Espoo, Finland',
-    eventUrl: null,
-    startAt: '2026-09-12T16:30:00.000Z',
-    visibility: 'FANS',
-  },
-  {
-    ...mockBase,
-    id: 'evt-mock-7',
-    title: 'Winter residency showcase',
-    description:
-      "End-of-residency showcase featuring three of this season's Northern Lights guest artists, closing with a joint ambient set built during the residency's final week.",
-    place: 'Rovaniemi Cultural House Korundi',
-    location: 'Rovaniemi, Finland',
-    eventUrl: 'https://korundi.fi/tahti-residency-2026',
-    startAt: '2026-11-14T19:00:00.000Z',
-    status: 'DRAFT',
-    publishedAt: null,
-  },
-];
-
-/** The fixed mock dates were written around mid-September 2026; shifting by
- * the same offset keeps their spacing and leaves some upcoming and some past
- * whatever the date. */
-const MOCK_EVENTS_WRITTEN_AT = Date.UTC(2026, 8, 15);
-
-function mockEventsAroundNow(): ArtistEvent[] {
-  const offset = Date.now() - MOCK_EVENTS_WRITTEN_AT;
-  const shift = (iso: string | null) =>
-    iso ? new Date(new Date(iso).getTime() + offset).toISOString() : iso;
-  return mockEvents.map((event) => ({
-    ...event,
-    startAt: shift(event.startAt) ?? event.startAt,
-    endAt: shift(event.endAt),
-  }));
-}
-
 export async function fetchMyEvents(): Promise<{
   data: ArtistEvent[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEventsAroundNow } = await import('./events-fixtures');
     return {
       data: mockFixture('myEvents', mockEventsAroundNow()).map(normalizeEvent),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -362,7 +207,8 @@ function mockEventVenue(
 export async function createEvent(
   input: CreateArtistEventInput,
 ): Promise<{ ok: true; data: ArtistEvent } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const status = input.status ?? 'PUBLISHED';
     const row: ArtistEvent = {
       id: `evt-mock-${Date.now()}`,
@@ -415,7 +261,8 @@ export async function updateEvent(
   id: string,
   input: Partial<CreateArtistEventInput>,
 ): Promise<{ ok: true; data: ArtistEvent } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const row = mockEvents.find((e) => e.id === id);
     if (!row) {
       return { ok: false, error: i18n.t('web:batch53.eventNotFound') };
@@ -457,7 +304,8 @@ export async function updateEvent(
 export async function deleteEvent(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const idx = mockEvents.findIndex((e) => e.id === id);
     if (idx >= 0) {
       mockEvents.splice(idx, 1);
@@ -493,6 +341,7 @@ export async function fetchChannelEvents(
   const scope = opts?.scope ?? 'upcoming';
   const limit = opts?.limit;
   if (isForceMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const now = new Date().toISOString();
     const base = mockEvents.filter((e) => e.status !== 'DRAFT');
     const fromFixture = mockFixture('channelEvents', base, slug).map(

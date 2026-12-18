@@ -3,7 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { rightsErrorMessage } from '../lib/rightsErrors';
 import type { FetchMeta } from './client';
 import { getMockUploadedSound } from './lazy-mock/mock-uploads';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 import { DEMO_MP3 } from './playables';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
@@ -131,7 +131,7 @@ export async function fetchSoundVersions(soundId: string): Promise<{
   data: SoundVersion[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockVersions(soundId).map((version) => ({ ...version })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -151,7 +151,7 @@ export async function activateSoundVersion(
   soundId: string,
   versionId: string,
 ): Promise<{ ok: true; data: SoundVersion[] } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const versions = mockVersions(soundId).map((v) => ({
       ...v,
       isActive: v.id === versionId,
@@ -181,7 +181,7 @@ export async function fetchVersionDownloadUrl(
   soundId: string,
   versionId: string,
 ): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const stored = mockVersionFiles.get(versionId);
     return { ok: true, url: stored?.url ?? DEMO_MP3 };
   }
@@ -211,7 +211,7 @@ export async function uploadSoundVersion(
 > {
   const label =
     versionLabel.trim() || file.name || i18n.t('web:soundVersions.newRevision');
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const row = addMockSoundVersion(soundId, {
       versionLabel: label,
       url: URL.createObjectURL(file),

@@ -4,7 +4,7 @@ import type { DiscoWidgetRenderItem } from './disco-widgets';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
@@ -61,7 +61,7 @@ export async function fetchChannelBlocks(slug: string): Promise<{
   data: PublicChannelBlock[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: [], meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' } };
   }
   try {
@@ -80,7 +80,7 @@ export async function fetchChannelBlocks(slug: string): Promise<{
 export async function fetchMyChannelBlocks(): Promise<
   ActionResult<ChannelBlockView[]>
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { error: null, data: [] };
   }
   try {
@@ -97,7 +97,7 @@ export async function createAddonBlock(
   addonInstallId: string,
   width: ChannelBlockWidth,
 ): Promise<ActionResult<ChannelBlockView>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { error: mockError() };
   }
   try {
@@ -122,7 +122,7 @@ export async function createLogoBlock(
   config: { assetId: string; url: string },
   width: ChannelBlockWidth = 'FULL',
 ): Promise<ActionResult<ChannelBlockView>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       error: null,
       data: {
@@ -156,7 +156,7 @@ export async function patchChannelBlockWidth(
   id: string,
   width: ChannelBlockWidth,
 ): Promise<ActionResult<ChannelBlockView>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { error: mockError() };
   }
   try {
@@ -173,7 +173,7 @@ export async function patchChannelBlockWidth(
 export async function reorderChannelBlocks(
   ids: string[],
 ): Promise<ActionResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { error: mockError() };
   }
   try {
@@ -188,7 +188,7 @@ export async function reorderChannelBlocks(
 }
 
 export async function deleteChannelBlock(id: string): Promise<ActionResult> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { error: mockError() };
   }
   try {

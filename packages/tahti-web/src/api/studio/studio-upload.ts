@@ -6,7 +6,7 @@ import type { FetchMeta } from '../client';
 import { getMockSessionUser } from '../lazy-mock/mock-session';
 import { registerMockUploadedSound } from '../lazy-mock/mock-uploads';
 import { mockSoundStore } from '../lazy-mock/studio__studio-mock';
-import { isForceMock } from '../mode';
+import { isStudioMock } from '../mode';
 import { RequestJsonError } from '../request-json';
 import { storageErrorMessage } from '../storage-upload';
 import { requestJson } from './studio-request';
@@ -31,7 +31,7 @@ export async function uploadSoundFile(input: {
     return { ok: false, error: i18n.t('studio:uploadErrors.notAudio') };
   }
   const isPublic = input.isPublic ?? true;
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const id = `arch-mock-${Date.now()}`;
     const channelSlug = getMockSessionUser()?.username ?? 'demo';
     const mime = input.file.type || 'audio/wav';

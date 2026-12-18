@@ -1,5 +1,5 @@
 import { isMockEmptyListenPlaylists } from '../lazy-mock/mock-session';
-import { isForceMock } from '../mode';
+import { isStudioMock } from '../mode';
 import { requestJson } from '../request-json';
 import { oauthStartUrl } from './catalog';
 
@@ -27,7 +27,7 @@ export async function fetchSpotifyListenConnection(): Promise<{
   connected: boolean;
   configured: boolean;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { connected: true, configured: true };
   }
   try {
@@ -47,7 +47,7 @@ export async function fetchSpotifyListenConnection(): Promise<{
 export async function fetchSpotifyListenPlaylists(): Promise<
   SpotifyListenPlaylist[]
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return isMockEmptyListenPlaylists() ? [] : [MOCK_PLAYLIST];
   }
   const { data } = await requestJson<{ playlists: SpotifyListenPlaylist[] }>(
@@ -59,7 +59,7 @@ export async function fetchSpotifyListenPlaylists(): Promise<
 export async function fetchSpotifyPlaylistMeta(
   playlistUrl: string,
 ): Promise<{ title: string } | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { title: 'Mock Spotify playlist' };
   }
   try {

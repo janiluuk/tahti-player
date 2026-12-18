@@ -24,7 +24,7 @@ import {
   fetchSpotifyPlaylistMeta,
   spotifyListenOAuthStartUrl,
 } from '../api/sources/spotify-listen';
-import { fetchMeProfile } from '../api/studio-extras';
+import { fetchMeProfile } from '../api/studio-extras/profile';
 import {
   fetchHearthisUserSets,
   LISTENER_WIDGET_TYPES,

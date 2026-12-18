@@ -1,7 +1,7 @@
 import type { ImageCropRect } from '@tahti-player/ui';
 
 import { resolveImageUploadContentType } from '../lib/imageUploadContentType';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
 
@@ -32,7 +32,7 @@ export function setMockImageOriginal(
 export async function fetchImageOriginal(
   imageUrl: string,
 ): Promise<ImageOriginal | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return mockOriginals.get(imageUrl) ?? null;
   }
   try {
@@ -53,7 +53,7 @@ export async function saveImageOriginal(
   crop: ImageCropRect,
 ): Promise<ImageOriginal | null> {
   const contentType = resolveImageUploadContentType(original);
-  if (isForceMock() || !contentType) {
+  if (isStudioMock() || !contentType) {
     return null;
   }
   const { data: prep } = await requestJson<{
@@ -74,7 +74,7 @@ export async function linkImageOriginal(
   originalKey: string,
   crop: ImageCropRect,
 ): Promise<ImageOriginal | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return null;
   }
   const { data } = await requestJson<ImageOriginal>('/api/me/image-originals', {

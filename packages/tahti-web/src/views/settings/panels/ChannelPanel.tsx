@@ -25,7 +25,7 @@ import {
   normalizeGenresForPicker,
   parseGenreTags,
 } from '../../../lib/genres';
-import { useAuthStore } from '../../../stores/authStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 import { StudioBrandingPanel } from '../../studio/StudioBrandingView';
 import { SettingsHint, SettingsToggle } from '../SettingsFields';
 import { AiDjOptOutToggle } from './AiDjOptOutToggle';
@@ -40,7 +40,7 @@ export function ChannelPanel({
   section: 'design' | 'visibility' | 'address';
 }) {
   const { t } = useTranslation(['web', 'settings']);
-  const user = useAuthStore((s) => s.user);
+  const user = useStudioUser();
   const channel = user?.channel;
   const [channelProfile, setChannelProfile] = useState<ProfileFields | null>(
     null,

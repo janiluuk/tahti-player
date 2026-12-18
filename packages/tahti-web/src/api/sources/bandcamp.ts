@@ -1,7 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { failMeta } from './shared';
 
@@ -23,7 +23,7 @@ export async function fetchBandcampAlbums(): Promise<{
   importAvailable?: boolean;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: [
         {
@@ -67,7 +67,7 @@ export async function fetchBandcampAlbums(): Promise<{
 export async function importBandcampAlbum(
   album: BandcampAlbum,
 ): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, count: album.trackCount ?? 0 };
   }
   // Catalog honesty: GET /api/me/import-plugins marks bandcamp import:false —

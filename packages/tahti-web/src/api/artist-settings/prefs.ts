@@ -4,7 +4,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -26,7 +26,7 @@ export async function fetchNotificationPrefs(): Promise<{
   data: NotificationPrefs;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...mockNotifications },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -58,7 +58,7 @@ export async function patchNotificationPrefs(
 ): Promise<
   { ok: true; data: NotificationPrefs } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockNotifications({ ...mockNotifications, ...patch });
     return { ok: true, data: { ...mockNotifications } };
   }

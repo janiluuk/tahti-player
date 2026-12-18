@@ -4,7 +4,7 @@ import type { FetchMeta } from './client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { requestJson } from './request-json';
@@ -37,7 +37,7 @@ export async function fetchStreamOverlay(): Promise<{
   data: StreamOverlay;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...mockStreamOverlay },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -59,7 +59,7 @@ export async function fetchStreamOverlay(): Promise<{
 export async function patchStreamOverlay(
   patch: StreamOverlay,
 ): Promise<{ ok: true; data: StreamOverlay } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockStreamOverlay = { ...patch };
     return { ok: true, data: { ...mockStreamOverlay } };
   }

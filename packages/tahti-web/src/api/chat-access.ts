@@ -5,7 +5,7 @@ import { mockChatAccess, mockChatHistory } from './lazy-mock/mock';
 import { mockFixture } from './lazy-mock/mock-overrides';
 import {
   allowMockFallback,
-  isForceMock,
+  isStudioMock,
   withMockFallback,
   type FetchMeta,
 } from './mode';
@@ -15,7 +15,7 @@ export async function fetchChatAccess(slug: string): Promise<{
   data: ChatAccess;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture('chatAccess', mockChatAccess(), slug),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -45,7 +45,7 @@ export async function fetchChatHistory(slug: string): Promise<{
   data: ChatMessage[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockChatHistory(slug),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -74,7 +74,7 @@ export async function requestChatToken(
   handle: string,
   hcaptchaToken?: string,
 ): Promise<{ data: ChatTokenResponse; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture(
         'chatToken',
@@ -108,7 +108,7 @@ export async function requestChatToken(
 export async function requestChatViewerToken(
   slug: string,
 ): Promise<string | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return null;
   }
   try {

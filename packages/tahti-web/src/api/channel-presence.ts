@@ -1,10 +1,10 @@
 import { getJson } from './http';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export async function fetchChannelPresence(
   slug: string,
 ): Promise<number | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return 12;
   }
   try {
@@ -46,7 +46,7 @@ const MOCK_CHAT_MEMBERS: ChatMembers = {
 export async function fetchChannelChatMembers(
   slug: string,
 ): Promise<ChatMembers | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return MOCK_CHAT_MEMBERS;
   }
   try {

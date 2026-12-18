@@ -87,13 +87,12 @@ test('mobile bottom nav and drawer move between sections', async ({ page }) => {
     'page',
   );
 
-  await bottomNav.getByRole('link', { name: 'Studio' }).click();
-  await expect(page).toHaveURL(/\/studio$/);
-  await expectChrome(page, [SHELL, TOP_NAV, BOTTOM_NAV, STUDIO_NAV]);
-  await expect(bottomNav.getByRole('link', { name: 'Studio' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await bottomNav.getByRole('link', { name: 'Library' }).click();
+  await expect(page).toHaveURL(/\/library/);
+  await expectChrome(page, [SHELL, TOP_NAV, BOTTOM_NAV]);
+  await expect(
+    bottomNav.getByRole('link', { name: 'Library' }),
+  ).toHaveAttribute('aria-current', 'page');
 
   await bottomNav.getByRole('button', { name: 'More' }).click();
   const drawer = page.locator(DRAWER).filter({ hasText: 'Navigate' });
@@ -102,10 +101,9 @@ test('mobile bottom nav and drawer move between sections', async ({ page }) => {
     'aria-expanded',
     'true',
   );
-  await drawer.getByRole('link', { name: 'Library' }).first().click();
+  await drawer.getByRole('link', { name: 'Studio' }).first().click();
   await expect(page.locator(DRAWER)).toHaveCount(0);
-  await expect(page).toHaveURL(/\/library/);
-  await expectChrome(page, [SHELL, TOP_NAV, BOTTOM_NAV]);
-  await expect(page.locator(STUDIO_NAV)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/studio$/);
+  await expectChrome(page, [SHELL, TOP_NAV, BOTTOM_NAV, STUDIO_NAV]);
   expect(errors).toEqual([]);
 });

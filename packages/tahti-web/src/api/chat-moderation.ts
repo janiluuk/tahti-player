@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
 import { mockChatBans } from './lazy-mock/artist-settings__mock';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 /** A chat message as the channel's owner and moderators see it
@@ -65,7 +65,7 @@ export async function fetchModerationMessages(
 ): Promise<
   { ok: true; data: ModerationChatMessage[] } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: [...mockMessages] };
   }
   try {
@@ -90,7 +90,7 @@ export async function removeChatMessage(
   slug: string,
   id: string,
 ): Promise<Result> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockMessages = mockMessages.filter((m) => m.id !== id);
     return { ok: true };
   }
@@ -115,7 +115,7 @@ export async function banChatMessageSender(
   slug: string,
   id: string,
 ): Promise<Result> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const sender = mockMessages.find((m) => m.id === id)?.handle;
     if (sender && !mockChatBans.some((b) => b.handle === sender)) {
       mockChatBans.unshift({
@@ -160,7 +160,7 @@ let mockModerated: ModeratedChannel[] = [
 export async function fetchModeratedChannels(): Promise<
   { ok: true; data: ModeratedChannel[] } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: [...mockModerated] };
   }
   try {
@@ -180,7 +180,7 @@ export async function fetchModeratedChannels(): Promise<
 /** Gives up the signed-in account's moderator role on someone else's
  * channel (`DELETE /api/me/moderate/:slug`). */
 export async function stopModerating(slug: string): Promise<Result> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockModerated = mockModerated.filter((c) => c.slug !== slug || c.isOwner);
     return { ok: true };
   }

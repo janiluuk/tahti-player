@@ -3,7 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { webT } from '../lib/webT';
 import { apiBase } from './http';
 import { mockFixture } from './lazy-mock/mock-overrides';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type IntegrationScope = 'IMPORT' | 'EXPORT' | 'FINGERPRINT' | 'SCROBBLE';
@@ -29,7 +29,7 @@ export async function fetchMeIntegrations(): Promise<{
   data: IntegrationView[];
   source: 'api' | 'mock';
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture('meIntegrations', [
         {
@@ -64,7 +64,7 @@ export async function installMeIntegration(
   slug: string,
   fields: Record<string, string>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     if (slug === 'listenbrainz' && !fields.userToken?.trim()) {
       return {
         ok: false,
@@ -101,7 +101,7 @@ export async function installMeIntegration(
 export async function uninstallMeIntegration(
   slug: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockInstalled.delete(slug);
     return { ok: true };
   }

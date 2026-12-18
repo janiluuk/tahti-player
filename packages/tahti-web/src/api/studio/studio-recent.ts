@@ -1,5 +1,5 @@
 import type { FetchMeta } from '../client';
-import { isForceMock, withMockFallback } from '../mode';
+import { isStudioMock, withMockFallback } from '../mode';
 import { requestJson } from '../request-json';
 import { MOCK_FAN_PAYOUT, MOCK_RECENT_SOUNDS } from './studio-recent-mock';
 
@@ -15,7 +15,7 @@ export async function fetchRecentSounds(): Promise<{
   data: RecentSound[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: MOCK_RECENT_SOUNDS,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -39,7 +39,7 @@ export async function fetchFanPayoutSummary(): Promise<{
   data: { thisMonthNetCents: number } | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: { ...MOCK_FAN_PAYOUT },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },

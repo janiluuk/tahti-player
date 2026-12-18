@@ -1,6 +1,6 @@
 import type { FetchMeta } from '.././client';
 import { apiBase } from '.././http';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { isMockOauthConnected } from '../lazy-mock/mock-session';
 import { asOauthId, failMeta } from './shared';
@@ -253,10 +253,10 @@ export async function fetchConnectionStatus(
   ) {
     return {
       data: { connected: true, configured: true },
-      meta: { source: isForceMock() ? 'mock' : 'api' },
+      meta: { source: isStudioMock() ? 'mock' : 'api' },
     };
   }
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const oauthId = asOauthId(id);
     if (oauthId) {
       return {

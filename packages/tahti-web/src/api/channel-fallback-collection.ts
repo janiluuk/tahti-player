@@ -1,5 +1,5 @@
 import { getJson, mutate } from './http';
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 
 export type LinkedFallbackCollection = {
   id: string;
@@ -15,7 +15,7 @@ export type LinkedFallbackCollection = {
 export async function fetchLinkedFallbackCollection(
   channelSlug: string,
 ): Promise<LinkedFallbackCollection | null> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return null;
   }
   try {
@@ -38,7 +38,7 @@ export async function fetchLinkedFallbackCollection(
 
 /** Unlinks the collection so the rotation edited in Studio plays again. */
 export function unlinkFallbackCollection(channelSlug: string) {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return Promise.resolve({ ok: true as const });
   }
   return mutate(

@@ -3,15 +3,13 @@ import { i18n } from '@tahti-player/i18n';
 import { matchesHosted, type EventsHosted } from '../lib/eventSource';
 import type { FetchMeta } from './client';
 import {
-  mockEventGallery,
-  mockEvents,
   normalizeEvent,
   type ArtistEvent,
   type ArtistEventParticipantStatus,
   type ArtistEventRole,
 } from './events';
 import { apiBase } from './http';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isForceMock, isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 export type CalendarEvent = ArtistEvent & {
@@ -30,100 +28,8 @@ export type EventInvite = {
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-const MOCK_HOST = {
-  artistDisplayName: 'Demo Artist',
-  artistUsername: 'demo',
-  channelSlug: 'demo',
-  avatarUrl: null,
-};
-
-const DAY = 86_400_000;
-
 function errorText(err: unknown, fallback: string) {
   return err instanceof Error ? err.message : fallback;
-}
-
-/** Banners for the public mock listing by event id; the rest keep none so
- * the default artwork shows too. */
-const MOCK_BANNERS: Record<string, string> = {
-  'evt-mock-1': '/artwork-presets/artwork-05.webp',
-  'evt-mock-2': '/artwork-presets/artwork-11.webp',
-  'evt-mock-4': '/artwork-presets/artwork-16.webp',
-};
-
-function mockCalendarRows(): CalendarEvent[] {
-  const base = Date.now();
-  const shifted = mockEvents.map((event, index) => {
-    const startAt = new Date(base + (index * 4 + 2) * DAY).toISOString();
-    return {
-      ...event,
-      ...MOCK_HOST,
-      imageUrl: MOCK_BANNERS[event.id] ?? event.imageUrl,
-      startAt,
-      endAt: null,
-    };
-  });
-  return [
-    ...shifted,
-    {
-      ...normalizeEvent({
-        id: 'evt-mock-guest',
-        title: 'Aurora Drift b2b Northern Lights',
-        description: 'Back-to-back closing set on the roof terrace.',
-        place: 'Kaiku',
-        location: 'Helsinki, Finland',
-        position: { lat: 60.18338, lng: 24.95886 },
-        startAt: new Date(base + 3 * DAY).toISOString(),
-        status: 'PUBLISHED',
-        imageUrl: '/artwork-presets/artwork-09.webp',
-        gallery: mockEventGallery,
-      }),
-      artistDisplayName: 'Northern Lights',
-      artistUsername: 'northern-lights',
-      channelSlug: 'northern-lights',
-      avatarUrl: null,
-    },
-    {
-      ...normalizeEvent({
-        id: 'evt-mock-city-listing',
-        title: 'Helsinki Philharmonic: New Year concert',
-        description:
-          'Lähde: Helsingin kaupungin tapahtumarajapinta (Linked Events), CC BY 4.0.',
-        place: 'Musiikkitalo',
-        location: 'Helsinki',
-        position: { lat: 60.17322, lng: 24.93296 },
-        eventUrl: 'https://tapahtumat.hel.fi/fi/events/helsinki:mock',
-        startAt: new Date(base + 5 * DAY).toISOString(),
-        status: 'PUBLISHED',
-        imageUrl: '/artwork-presets/artwork-07.webp',
-        importedFrom: 'linkedevents-helsinki',
-      }),
-      artistDisplayName: 'Tahti',
-      artistUsername: 'tahti',
-      channelSlug: null,
-      avatarUrl: null,
-    },
-    {
-      ...normalizeEvent({
-        id: 'evt-mock-month-opener',
-        title: 'Month opener at Kaiku',
-        description: 'Monthly club night that opens the calendar month.',
-        place: 'Kaiku',
-        location: 'Helsinki, Finland',
-        startAt: monthOpenerStart(base).toISOString(),
-        status: 'PUBLISHED',
-        imageUrl: null,
-      }),
-      ...MOCK_HOST,
-    },
-  ];
-}
-
-/** 19:00 on the 1st of the current month, so the mock calendar's current
- * month is never empty (the other rows sit 2+ days ahead of now). */
-function monthOpenerStart(now: number): Date {
-  const date = new Date(now);
-  return new Date(date.getFullYear(), date.getMonth(), 1, 19, 0, 0);
 }
 
 /** Public events between `from` and `to` (at most 92 days), optionally for
@@ -139,6 +45,7 @@ export async function fetchEventCalendar(params: {
   const from = params.from.toISOString();
   const to = params.to.toISOString();
   if (isForceMock()) {
+    const { mockCalendarRows } = await import('./events-fixtures');
     const rows = mockCalendarRows().filter(
       (event) =>
         event.status !== 'DRAFT' &&
@@ -186,6 +93,7 @@ export async function fetchPublicEvent(id: string): Promise<{
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
+    const { mockCalendarRows } = await import('./events-fixtures');
     const row = mockCalendarRows().find(
       (event) => event.id === id && event.status !== 'DRAFT',
     );
@@ -214,7 +122,8 @@ async function transition(
   action: 'publish' | 'cancel',
   shareTo: EventShareTarget[] = [],
 ): Promise<Result<ArtistEvent>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const row = mockEvents.find((event) => event.id === id);
     if (!row) {
       return { ok: false, error: i18n.t('web:batch53.eventNotFound') };
@@ -266,7 +175,8 @@ export async function setEventParticipants(
   id: string,
   participants: EventParticipantInput[],
 ): Promise<Result<ArtistEvent>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockEvents } = await import('./events-fixtures');
     const row = mockEvents.find((event) => event.id === id);
     if (!row) {
       return { ok: false, error: i18n.t('web:batch53.eventNotFound') };
@@ -298,33 +208,13 @@ export async function setEventParticipants(
   }
 }
 
-const mockInvites: EventInvite[] = [
-  {
-    event: normalizeEvent({
-      id: 'evt-invite-1',
-      title: 'Kaiku Collective night',
-      description: 'Six producers, one long night.',
-      place: 'Vanha Kutomo',
-      location: 'Turku, Finland',
-      startAt: '2026-12-05T19:00:00.000Z',
-      status: 'PUBLISHED',
-    }),
-    host: {
-      username: 'kaiku-collective',
-      displayName: 'Kaiku Collective',
-      channelSlug: 'kaiku-collective',
-    },
-    role: 'PERFORMER',
-    status: 'PENDING',
-  },
-];
-
 /** Events other artists tagged you on (`GET /api/me/event-invites`). */
 export async function fetchEventInvites(): Promise<{
   data: EventInvite[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockInvites } = await import('./events-fixtures');
     return {
       data: mockInvites.map((invite) => ({ ...invite })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -351,7 +241,8 @@ export async function answerEventInvite(
   eventId: string,
   answer: 'accept' | 'decline',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
+    const { mockInvites } = await import('./events-fixtures');
     const invite = mockInvites.find((row) => row.event.id === eventId);
     if (invite) {
       invite.status = answer === 'accept' ? 'ACCEPTED' : 'DECLINED';
@@ -445,7 +336,7 @@ export async function fetchEventShares(id: string): Promise<{
   data: EventShare[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: (mockShares.get(id) ?? []).map((share) => ({ ...share })),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
@@ -466,7 +357,7 @@ export async function retryEventShare(
   eventId: string,
   shareId: string,
 ): Promise<Result<EventShare>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const share = mockShares.get(eventId)?.find((row) => row.id === shareId);
     if (!share) {
       return { ok: false, error: i18n.t('web:batch53.shareNotFound') };

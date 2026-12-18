@@ -85,15 +85,9 @@ export function activeMobileItem(
   return null;
 }
 
-export function isMobileMoreRoute(
-  location: string | undefined,
-  opts: { studioIsPrimary: boolean },
-): boolean {
+export function isMobileMoreRoute(location: string | undefined): boolean {
   const id = activeMobileItem(location);
-  if (id === 'library') {
-    return true;
-  }
-  if (id === 'studio' && !opts.studioIsPrimary) {
+  if (id === 'studio') {
     return true;
   }
   const path = locationPathname(location);

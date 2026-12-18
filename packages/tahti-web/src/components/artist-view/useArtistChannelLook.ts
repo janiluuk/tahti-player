@@ -15,7 +15,10 @@ import {
   type DiscoWidgetRenderItem,
 } from '../../api/disco-widgets';
 import { fetchPublicRadioShow, type PublicRadioShow } from '../../api/shows';
-import { fetchChannelPosts, type ArtistPost } from '../../api/studio-extras';
+import {
+  fetchChannelPosts,
+  type ArtistPost,
+} from '../../api/studio-extras/posts';
 import type { PublicChannel } from '../../api/types';
 import {
   loadArtistLookVisibility,

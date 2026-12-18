@@ -7,7 +7,7 @@ import {
   AI_DJ_MOCK_TEMPLATE,
   aiDjMock,
 } from './lazy-mock/ai-dj.mock';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 
 export type AiDjSegmentKind =
   | 'TRACK_INTRO'
@@ -119,7 +119,7 @@ export async function fetchAiDjSettings(): Promise<{
   data: AiDjSettings | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: { ...aiDjMock.settings }, meta: MOCK_META };
   }
   try {
@@ -135,7 +135,7 @@ export async function fetchAiDjSettings(): Promise<{
 export async function updateAiDjSettings(
   patch: AiDjSettingsPatch,
 ): Promise<{ ok: true; data: AiDjSettings } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     aiDjMock.settings = {
       ...aiDjMock.settings,
       ...patch,
@@ -162,7 +162,7 @@ export async function fetchAiDjSegments(status?: AiDjSegmentStatus): Promise<{
   data: { segments: AiDjSegment[]; counts: AiDjSegmentCounts } | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: {
         segments: aiDjMock.segments.filter(
@@ -189,7 +189,7 @@ export async function reviewAiDjSegment(
   decision: 'approve' | 'reject',
   reason?: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     aiDjMock.segments = aiDjMock.segments.map((s) =>
       s.id === id
         ? {
@@ -213,7 +213,7 @@ export async function fetchAiDjTemplates(): Promise<{
   data: AiDjPromptTemplate[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: aiDjMock.templates, meta: MOCK_META };
   }
   try {
@@ -232,7 +232,7 @@ export async function saveAiDjTemplate(
   body: string,
   tone: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     aiDjMock.templates = aiDjMock.templates.map((t) =>
       t.kind === kind && t.language === language
         ? {
@@ -256,7 +256,7 @@ export async function resetAiDjTemplate(
   kind: AiDjSegmentKind,
   language: AiDjLanguage,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     aiDjMock.templates = aiDjMock.templates.map((t) =>
       t.kind === kind && t.language === language
         ? { ...t, body: AI_DJ_MOCK_TEMPLATE, isDefault: true, updatedAt: null }
@@ -271,7 +271,7 @@ export async function fetchAiDjOptOut(): Promise<{
   data: boolean | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: aiDjMock.optOut, meta: MOCK_META };
   }
   try {
@@ -285,7 +285,7 @@ export async function fetchAiDjOptOut(): Promise<{
 export async function setAiDjOptOut(
   optOut: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     aiDjMock.optOut = optOut;
     return { ok: true };
   }
@@ -299,7 +299,7 @@ export async function fetchStationLibrary(
   data: { requestsOpen: boolean; tracks: StationLibraryTrack[] };
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const needle = q?.trim().toLowerCase();
     return {
       data: {
@@ -332,7 +332,7 @@ export async function requestSong(
   soundId: string,
   message?: string,
 ): Promise<{ ok: true; data: SongRequest } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const track = AI_DJ_MOCK_LIBRARY.find((t) => t.id === soundId);
     if (aiDjMock.requests.some((r) => r.status === 'PENDING')) {
       return { ok: false, error: i18n.t('web:songRequest.alreadyPending') };
@@ -369,7 +369,7 @@ export async function fetchMySongRequests(): Promise<{
   data: SongRequest[];
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: aiDjMock.requests, meta: MOCK_META };
   }
   try {

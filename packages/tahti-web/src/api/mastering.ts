@@ -1,4 +1,4 @@
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { DEMO_MP3 } from './playables';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
@@ -42,7 +42,7 @@ function soundPath(soundId: string, rest = ''): string {
 export async function fetchMastering(
   soundId: string,
 ): Promise<Result<MasteringJob | null>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const job = mockJobs.get(soundId);
     if (!job) {
       return { ok: true, data: null };
@@ -84,7 +84,7 @@ export async function startMastering(
   reference: File,
 ): Promise<Result<{ jobId: string }>> {
   const referenceName = reference.name.replace(/\.[^.]+$/, '').slice(0, 120);
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const id = `mock-master-${Date.now()}`;
     mockJobs.set(soundId, {
       id,
@@ -128,7 +128,7 @@ export async function saveMastering(
   soundId: string,
   jobId: string,
 ): Promise<Result<{ versionId: string; versionNumber: number }>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const job = mockJobs.get(soundId);
     if (job) {
       job.versionId = `mock-version-${jobId}`;

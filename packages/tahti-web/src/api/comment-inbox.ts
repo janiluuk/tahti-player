@@ -1,7 +1,7 @@
 import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { getJson, mutate, sendJson } from './http';
-import { failMeta, isForceMock } from './mode';
+import { failMeta, isStudioMock } from './mode';
 
 export type CommentInboxFilter = 'all' | 'questions' | 'unanswered';
 
@@ -114,7 +114,7 @@ const EMPTY: CommentInbox = {
 export async function fetchCommentInbox(
   filter: CommentInboxFilter = 'all',
 ): Promise<{ data: CommentInbox; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { data: mockInbox(filter), meta: MOCK_META };
   }
   try {
@@ -128,7 +128,7 @@ export async function fetchCommentInbox(
 }
 
 export async function markCommentInboxSeen(): Promise<void> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     for (const item of mockState()) {
       item.unread = false;
     }
@@ -157,7 +157,7 @@ export async function replyToInboxComment(
   { ok: true; reply: CommentInboxReply } | { ok: false; error: string }
 > {
   const text = body.trim();
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const reply: CommentInboxReply = {
       id: `inbox-reply-${Date.now()}`,
       body: text,

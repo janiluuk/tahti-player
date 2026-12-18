@@ -1,6 +1,6 @@
 import type { FetchMeta } from '../client';
 import { getJson } from '../http';
-import { failMeta, isForceMock } from '../mode';
+import { failMeta, isStudioMock } from '../mode';
 
 export type SoundDownloadGateStats = {
   repostToDownload: boolean;
@@ -15,7 +15,7 @@ export async function fetchSoundDownloadGateStats(soundId: string): Promise<{
   data: SoundDownloadGateStats | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: {
         repostToDownload: true,

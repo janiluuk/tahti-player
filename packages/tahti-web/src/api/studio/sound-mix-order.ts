@@ -1,6 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { isForceMock } from '../mode';
+import { isStudioMock } from '../mode';
 import { requestJson } from '../request-json';
 
 export type MixOrderTrack = {
@@ -48,7 +48,7 @@ function mockMixOrder(ids: string[]): MixOrder {
 export async function suggestSoundMixOrder(
   ids: string[],
 ): Promise<{ ok: true; data: MixOrder } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: mockMixOrder(ids) };
   }
   try {

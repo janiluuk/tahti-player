@@ -27,7 +27,10 @@ describe('AppSidebarNav', () => {
     );
     expect(screen.queryByRole('link', { name: 'Admin' })).toBeNull();
     expect(screen.queryByText('Admin')).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Studio' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Studio' })).toHaveAttribute(
+      'href',
+      '/studio',
+    );
   });
 
   it('lists Admin for a board member', async () => {

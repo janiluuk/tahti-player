@@ -38,6 +38,13 @@ export function isForceMock(): boolean {
   return import.meta.env.VITE_FORCE_MOCK === '1';
 }
 
+/** True in offline demos (`VITE_FORCE_MOCK=1`) or anonymous Studio preview.
+ * Studio API modules use this so every Studio view serves sample data without
+ * keeping Listen/shell mock branches in the initial bundle. */
+export function isStudioMock(): boolean {
+  return import.meta.env.VITE_FORCE_MOCK === '1' || isStudioPreviewActive();
+}
+
 export function allowMockFallback(): boolean {
   return (
     import.meta.env.VITE_FORCE_MOCK === '1' ||

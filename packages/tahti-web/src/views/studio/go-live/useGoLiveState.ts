@@ -24,10 +24,12 @@ import {
   type SignalStatus,
   type StreamSettings,
 } from '../../../api/broadcast';
+import { isForceMock } from '../../../api/mode';
 import { usePolling } from '../../../hooks/usePolling';
 import { useAuthStore } from '../../../stores/authStore';
 import { useBroadcastPresenceStore } from '../../../stores/broadcastPresenceStore';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { useStudioUser } from '../../../stores/studioPreviewStore';
 import {
   markDestinationRestoreLive,
   restoreOneOffDestinations,
@@ -41,7 +43,7 @@ export type GoLiveMessage = { tone: 'error' | 'success'; text: string };
 
 /** Broadcast settings, live signal polling, go-live and recording actions. */
 export function useGoLiveState() {
-  const user = useAuthStore((state) => state.user);
+  const user = useStudioUser();
   const refresh = useAuthStore((state) => state.refresh);
   const play = usePlayerStore((state) => state.play);
   const playbackStatus = usePlayerStore((state) => state.status);
@@ -71,7 +73,7 @@ export function useGoLiveState() {
   const slug = user?.channel?.slug ?? '';
   const displayName = user?.displayName ?? slug;
   const streamPlayableId = `live:${slug}`;
-  const isMock = import.meta.env.VITE_FORCE_MOCK === '1';
+  const isMock = isForceMock();
   const ingestStatus: IngestStatus =
     signal?.ingest ??
     user?.channel?.ingest ??

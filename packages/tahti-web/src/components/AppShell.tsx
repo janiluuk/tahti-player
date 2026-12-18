@@ -55,6 +55,7 @@ import { useLayoutStore } from '../stores/layoutStore';
 import { usePlaybackPrefsStore } from '../stores/playbackPrefsStore';
 import { playableFromQueueItem, usePlayerStore } from '../stores/playerStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
+import { useStudioPreviewStore } from '../stores/studioPreviewStore';
 import { useTourStore } from '../stores/tourStore';
 import { AmbientBackground } from './AmbientBackground';
 import { AppSidebarNav } from './AppSidebarNav';
@@ -233,10 +234,22 @@ export function AppShell() {
   const userId = useAuthStore((s) => s.user?.id);
   const routeContentKey = useRouteContentKey(userId);
   const authHydrated = useAuthStore((s) => s.hydrated);
-  const studioAccess = useAuthStore((s) => hasStudioAccess(s.user));
+  const studioPreviewActive = useStudioPreviewStore((s) => s.active);
+  const exitStudioPreview = useStudioPreviewStore((s) => s.exit);
+  const studioAccess =
+    useAuthStore((s) => hasStudioAccess(s.user)) ||
+    (!userId && studioPreviewActive);
   const openAuth = useAuthModalStore((s) => s.open);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    if (!studioPreviewActive) {
+      return;
+    }
+    if (userId || !pathname.startsWith('/studio')) {
+      exitStudioPreview();
+    }
+  }, [exitStudioPreview, pathname, studioPreviewActive, userId]);
   useEffect(() => {
     const label = artistSubdomainLabel(window.location.hostname);
     if (!label) {

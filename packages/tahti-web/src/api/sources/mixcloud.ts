@@ -2,7 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { apiBase } from '../http';
 import { installMeIntegration } from '../integrations';
-import { isForceMock } from '../mode';
+import { isStudioMock } from '../mode';
 import { requestJson } from '../request-json';
 
 export type MixcloudCloudcast = {
@@ -31,7 +31,7 @@ const MOCK_CLOUDCAST: MixcloudCloudcast = {
 };
 
 async function list(path: string): Promise<Result<MixcloudCloudcast[]>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: [MOCK_CLOUDCAST] };
   }
   try {
@@ -67,7 +67,7 @@ export async function addMixcloudCloudcast(
   collectionId: string,
   cloudcastUrl: string,
 ): Promise<Result<{ soundId: string }>> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, data: { soundId: `mixcloud-${cloudcastUrl}` } };
   }
   const installed = await installMeIntegration('mixcloud-import', {});

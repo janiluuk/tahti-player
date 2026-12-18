@@ -93,10 +93,11 @@ describe('MobileDrawer', () => {
 });
 
 describe('MobileBottomNav tabs', () => {
-  it('lists Listen, Discover in the desktop sidebar order', () => {
+  it('lists Listen, Discover, Library in the desktop sidebar order', () => {
     expect(MOBILE_PRIMARY_TABS.map((tab) => tab.id)).toEqual([
       'listen',
       'discover',
+      'library',
     ]);
   });
 });

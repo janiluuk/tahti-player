@@ -44,7 +44,7 @@ test('SPA anonymous: Listen home renders with chrome and no page errors', async 
   await expectListenHome(page);
   await expect(
     page.locator(SIDEBAR).first().getByRole('link', { name: 'Studio' }),
-  ).toHaveCount(0);
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 

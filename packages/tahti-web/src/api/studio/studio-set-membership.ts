@@ -2,7 +2,7 @@ import type { FetchMeta } from '../client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '../mode';
 import { fetchStudioCollections } from './studio-collections';
@@ -27,7 +27,7 @@ export type SetMembershipEntry = {
 export async function fetchSoundSetMembership(
   soundId: string,
 ): Promise<{ data: SetMembershipEntry[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const collections = await fetchStudioCollections();
     const data: SetMembershipEntry[] = collections.data
       .filter((c) => {

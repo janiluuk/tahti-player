@@ -1,5 +1,5 @@
 import { webT } from '../../lib/webT';
-import { isForceMock } from '.././mode';
+import { isStudioMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { mockVisual, setMockVisual } from '../lazy-mock/channel-design__mock';
 import { normalizeChannelVisual, type ChannelVisual } from './visual';
@@ -8,7 +8,7 @@ import { toChannelVisualApiPatch, type ChannelVisualPatch } from './visual-api';
 export async function patchChannelVisual(
   patch: ChannelVisualPatch,
 ): Promise<{ ok: true; data: ChannelVisual } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockVisual({
       ...mockVisual,
       ...(patch.showSiteSidebar !== undefined

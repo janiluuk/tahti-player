@@ -1,6 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { isForceMock } from './mode';
+import { isStudioMock } from './mode';
 import { requestJson } from './request-json';
 
 let mockAutoPublish = true;
@@ -10,7 +10,7 @@ let mockAutoPublish = true;
 export async function fetchAutoPublishBroadcast(): Promise<
   { ok: true; autoPublish: boolean } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return { ok: true, autoPublish: mockAutoPublish };
   }
   try {
@@ -32,7 +32,7 @@ export async function fetchAutoPublishBroadcast(): Promise<
 export async function setAutoPublishBroadcast(
   autoPublish: boolean,
 ): Promise<{ ok: true; autoPublish: boolean } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     mockAutoPublish = autoPublish;
     return { ok: true, autoPublish };
   }

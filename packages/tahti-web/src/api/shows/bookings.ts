@@ -3,7 +3,7 @@ import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
   apiErrorMeta,
-  isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -15,7 +15,7 @@ export async function fetchShowBookings(
   from: string,
   to: string,
 ): Promise<{ data: StudioShowBooking[]; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: mockFixture(
         'showBookings',
@@ -51,7 +51,7 @@ export async function createShowBooking(input: {
 }): Promise<
   { ok: true; data: StudioShowBooking } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const booking: StudioShowBooking = {
       id: `booking-${Date.now()}`,
       startAt: input.startAt,
@@ -95,7 +95,7 @@ export async function updateShowBooking(
 ): Promise<
   { ok: true; data: StudioShowBooking } | { ok: false; error: string }
 > {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     let updated: StudioShowBooking | undefined;
     setMockBookings(
       mockBookings.map((b) => {
@@ -136,7 +136,7 @@ export async function updateShowBooking(
 export async function cancelShowBooking(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     setMockBookings(mockBookings.filter((b) => b.id !== id));
     return { ok: true };
   }

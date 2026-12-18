@@ -7,7 +7,6 @@ import {
   startMockLiveEpisode,
 } from './lazy-mock/mock-broadcast-preflight';
 import {
-  getMockIngest,
   getMockSignalConnected,
   getMockChannelState as readMockChannelState,
   setMockChannelLive,
@@ -21,6 +20,7 @@ import {
   allowMockFallback,
   apiErrorMeta,
   isForceMock,
+  isStudioMock,
   mockFallbackMeta,
 } from './mode';
 import { DEMO_MP3 } from './playables';
@@ -163,7 +163,7 @@ export async function fetchBroadcastPreflight(): Promise<{
   data: BroadcastPreflight | null;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     try {
       const data = await mockFixture('broadcastPreflight', {
         ...mockPreflight,
@@ -364,46 +364,12 @@ export async function rotateIcecastPassword(): Promise<
   }
 }
 
-export async function fetchSignalStatus(): Promise<{
-  data: SignalStatus;
-  meta: FetchMeta;
-}> {
-  if (isForceMock()) {
-    return {
-      data: {
-        connected: getMockSignalConnected(),
-        codec: getMockSignalConnected() ? 'aac' : null,
-        bitrateKbps: getMockSignalConnected() ? 160 : null,
-        listeners: getMockSignalConnected() ? 1 : null,
-        ...getMockIngest(),
-      },
-      meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
-    };
-  }
-  try {
-    const { data } = await requestJson<SignalStatus>(
-      '/api/me/stream-settings/status',
-    );
-    return { data, meta: { source: 'api' } };
-  } catch (err) {
-    return {
-      data: {
-        connected: false,
-        codec: null,
-        bitrateKbps: null,
-        listeners: null,
-        ingest: 'disconnected',
-        reconnectDeadline: null,
-      },
-      meta: apiErrorMeta(err),
-    };
-  }
-}
+export { fetchSignalStatus } from './broadcast-signal';
 
 export async function fetchChannelManageStats(
   slug: string,
 ): Promise<{ data: ChannelManageStats | null; meta: FetchMeta }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     return {
       data: {
         audioBitrateKbps: getMockSignalConnected() ? 160 : 192,
@@ -453,7 +419,7 @@ export async function fetchAutoRecordEnabled(): Promise<{
   data: boolean;
   meta: FetchMeta;
 }> {
-  if (isForceMock()) {
+  if (isStudioMock()) {
     const stored = localStorage.getItem(MOCK_RECORDING_STORAGE_KEY);
     return {
       data: stored === null ? true : stored === 'true',

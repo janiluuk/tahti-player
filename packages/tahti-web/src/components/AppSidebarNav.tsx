@@ -20,12 +20,14 @@ import { activeSidebarItem } from '../lib/navigationActive';
 import { navigationPathname } from '../lib/navigationPathname';
 import { useAuthStore } from '../stores/authStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
+import { useStudioPreviewStore } from '../stores/studioPreviewStore';
 import { MikseriSidebarWidget } from './MikseriSidebarWidget';
 import { StudioMainNavItems } from './StudioNav';
 
 export function AppSidebarNav({ compact }: { compact: boolean }) {
   const { t } = useTranslation('web');
   const isLoggedIn = useAuthStore((state) => Boolean(state.user));
+  const studioPreviewActive = useStudioPreviewStore((state) => state.active);
   const isBoard = useAuthStore((state) => hasAccountRole(state.user, 'BOARD'));
   const isMember = useAuthStore((state) => Boolean(state.user?.isMember));
   // Until the profile loads, the stored user may lack its channel: treat the
@@ -96,11 +98,15 @@ export function AppSidebarNav({ compact }: { compact: boolean }) {
                 {!isListener && <StudioMainNavItems />}
               </>
             ) : (
-              <SidebarNavigationItem
-                disabled
-                icon={<LayoutDashboardIcon size={16} />}
-                label={t('nav.studio')}
-              />
+              <>
+                <SidebarNavigationItem
+                  to="/studio"
+                  icon={<LayoutDashboardIcon size={16} />}
+                  label={t('nav.studio')}
+                  isSelected={sidebarActive === 'studio'}
+                />
+                {studioPreviewActive && <StudioMainNavItems />}
+              </>
             )}
           </div>
           {isMember || isBoard ? (
