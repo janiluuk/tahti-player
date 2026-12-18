@@ -500,6 +500,7 @@ export function DesktopLibraryPanel() {
         onPlay={(track) => void playNative(track)}
         onQueue={(track) => void queueNative([track])}
         onReveal={(track) => void revealNative(track)}
+        onConvert={setConvertTrack}
         onRelink={(track) => void relinkNative(track)}
         onRemove={(ids, title) => void removeNative(ids, title)}
         onRemoveRoot={(root) => void removeRoot(root)}

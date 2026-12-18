@@ -41,6 +41,7 @@ type Props = {
   onPlay: (track: NativeLibraryTrack) => void;
   onQueue: (track: NativeLibraryTrack) => void;
   onReveal: (track: NativeLibraryTrack) => void;
+  onConvert?: (track: NativeLibraryTrack) => void;
   onRelink: (track: NativeLibraryTrack) => void;
   onRemove: (ids: string[], title: string | null) => void;
   onRemoveRoot: (root: NativeLibraryRoot) => void;
@@ -68,6 +69,7 @@ export function DesktopLibraryDialogs({
   onPlay,
   onQueue,
   onReveal,
+  onConvert,
   onRelink,
   onRemove,
   onRemoveRoot,
@@ -114,6 +116,14 @@ export function DesktopLibraryDialogs({
         }}
         onQueue={onQueue}
         onReveal={onReveal}
+        onConvert={
+          onConvert
+            ? (track) => {
+                setInspected(null);
+                onConvert(track);
+              }
+            : undefined
+        }
         onLocate={(track) => {
           setInspected(null);
           onRelink(track);

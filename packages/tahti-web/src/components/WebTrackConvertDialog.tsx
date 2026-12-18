@@ -19,6 +19,8 @@ export type WebConvertTarget = {
   channelSlug: string;
   soundId: string;
   title: string;
+  artist?: string;
+  album?: string;
 };
 
 type Source = { url: string; format: string | null };
@@ -71,7 +73,11 @@ export function WebTrackConvertDialog({
     }
     setConverting(format);
     setError(null);
-    void convertWebTrack(source.url, format, target.title).then(
+    void convertWebTrack(source.url, format, target.title, {
+      title: target.title,
+      artist: target.artist,
+      album: target.album,
+    }).then(
       (fileName) => {
         setConverting(null);
         toast.success(t('trackConvert.saved', { name: fileName }));

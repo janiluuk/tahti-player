@@ -403,6 +403,7 @@ export function PlayableAmbientTrackList({
                               channelSlug: item.channelSlug!,
                               soundId,
                               title: item.title,
+                              artist: item.artist,
                             }),
                         },
                       ]
