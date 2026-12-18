@@ -132,10 +132,19 @@ type WidgetData = {
   artist?: DiscoverArtistOfWeek;
 };
 
+const AUTH_ONLY_WIDGET_IDS = new Set<DiscoverWidgetId>(['new-to-you']);
+
 export function DiscoverView() {
   const { t } = useTranslation(['web', 'discover']);
+  const user = useAuthStore((state) => state.user);
   const enabledWidgets = useDiscoverStore((s) => s.enabledWidgets);
-  const columnWidgets = enabledWidgets;
+  const columnWidgets = useMemo(
+    () =>
+      user
+        ? enabledWidgets
+        : enabledWidgets.filter((id) => !AUTH_ONLY_WIDGET_IDS.has(id)),
+    [enabledWidgets, user],
+  );
   const genreFilter = useDiscoverStore((s) => s.genreFilter);
   const contentTypeFilter = useDiscoverStore((s) => s.contentTypeFilter);
   const storeAddWidget = useDiscoverStore((s) => s.addWidget);
@@ -170,7 +179,6 @@ export function DiscoverView() {
   );
   const randomTrackPool = useRef<DiscoverTrackItem[]>([]);
   const play = usePlayerStore((state) => state.play);
-  const user = useAuthStore((state) => state.user);
   const isAdmin = hasAccountRole(user, 'BOARD');
   const viewerId = user?.id ?? null;
   const widgetKey = (id: DiscoverWidgetId) =>
@@ -183,7 +191,7 @@ export function DiscoverView() {
     ])}`;
   const [data, setData] = useState<Record<string, WidgetData>>(() =>
     Object.fromEntries(
-      enabledWidgets.flatMap((id) => {
+      columnWidgets.flatMap((id) => {
         const saved = peekSnapshot<WidgetData>(widgetKey(id));
         return saved ? [[id, saved]] : [];
       }),
@@ -234,7 +242,7 @@ export function DiscoverView() {
   useEffect(() => {
     let cancelled = false;
 
-    for (const id of enabledWidgets) {
+    for (const id of columnWidgets) {
       const key = widgetKey(id);
       const saved = peekSnapshot<WidgetData>(key);
       setData((prev) => ({
@@ -401,7 +409,7 @@ export function DiscoverView() {
       cancelled = true;
     };
   }, [
-    enabledWidgets,
+    columnWidgets,
     filters,
     randomArtistRotationDays,
     randomTrackGenres,
@@ -428,12 +436,14 @@ export function DiscoverView() {
     });
 
   const widgetRefreshError =
-    enabledWidgets
+    columnWidgets
       .map((id) => data[id]?.refreshError)
       .find((reason) => reason) ?? null;
 
   const availableToAdd = ALL_WIDGET_IDS.filter(
-    (id) => !enabledWidgets.includes(id),
+    (id) =>
+      !enabledWidgets.includes(id) &&
+      (Boolean(user) || !AUTH_ONLY_WIDGET_IDS.has(id)),
   );
 
   const selectTrack = async (item: DiscoverTrackItem) => {

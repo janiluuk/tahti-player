@@ -114,9 +114,10 @@ export function TrackHero({
   const canGoBack = useCanGoBack();
   const { isLiked, toggleLike } = useTrackLikes();
   const likeSubject = {
+    ...playable,
     id: `sound:${id}`,
     kind: 'sound' as const,
-    channelSlug: detail?.channelSlug,
+    channelSlug: detail?.channelSlug ?? playable.channelSlug,
   };
   const liked = isLiked(likeSubject);
   const { repost } = engagement;

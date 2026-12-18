@@ -103,16 +103,23 @@ describe('FavoritesView', () => {
     ).toHaveAttribute('href', '/radio');
   });
 
-  it('asks a signed-out visitor to sign in for their liked tracks', async () => {
+  it('shows locally saved favorite tracks for a signed-out visitor', async () => {
+    useAuthStore.setState({ user: null, hydrated: true, loading: false });
+    useLibraryStore.setState({ favoriteTracks: [TRACK] });
+    renderFavorites();
+
+    expect(await screen.findByText('Night Drive')).toBeInTheDocument();
+    expect(likes.fetchMyLikes).not.toHaveBeenCalled();
+  });
+
+  it('shows the normal empty state when a signed-out visitor has no likes', async () => {
     useAuthStore.setState({ user: null, hydrated: true, loading: false });
     renderFavorites();
 
-    expect(
-      await screen.findByText('Sign in to see the tracks you like'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+    expect(await screen.findByText('No liked tracks')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Find music' })).toHaveAttribute(
       'href',
-      '/login',
+      '/discover',
     );
     expect(likes.fetchMyLikes).not.toHaveBeenCalled();
   });

@@ -46,7 +46,7 @@ export function SidebarQueuePanel({
   const playQueueIndex = usePlayerStore((s) => s.playQueueIndex);
   const removeFromQueue = usePlayerStore((s) => s.removeFromQueue);
   const reorderQueue = usePlayerStore((s) => s.reorderQueue);
-  const { signedIn, isLiked: isTrackLiked, toggleLike } = useTrackLikes();
+  const { isLiked: isTrackLiked, toggleLike } = useTrackLikes();
   const queueById = useMemo(
     () => new Map(queue.map((item) => [item.id, item])),
     [queue],
@@ -108,7 +108,7 @@ export function SidebarQueuePanel({
           onRemoveItem={removeFromQueue}
           onTitleClick={handleTitleClick}
           isLiked={isLiked}
-          onToggleLike={signedIn ? handleToggleLike : undefined}
+          onToggleLike={handleToggleLike}
           labels={queueLabels(t)}
           emptyAction={
             <div className="flex flex-wrap items-center justify-center gap-2">

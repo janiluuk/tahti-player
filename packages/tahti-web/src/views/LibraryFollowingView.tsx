@@ -111,7 +111,15 @@ export function LibraryFollowingView() {
         <FollowListRows users={local} />
       </div>
     ) : (
-      <PageEmpty title={t('library.following.signIn')} />
+      <PageEmpty
+        title={t('library.following.emptyTitle')}
+        description={t('library.following.emptyDescription')}
+        action={
+          <ButtonLink to="/discover" size="sm">
+            {t('nav.discover')}
+          </ButtonLink>
+        }
+      />
     );
   }
 
