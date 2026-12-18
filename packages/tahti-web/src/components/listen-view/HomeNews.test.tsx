@@ -17,10 +17,11 @@ const post = (id: string, headline: string, publishedAt: string) => ({
 
 describe('HomeNews', () => {
   afterEach(async () => {
+    window.localStorage.removeItem('tahti-web:discover:platform-news-only');
     await applyLocale('en_US');
   });
 
-  it('shows the Finnish From Tahti heading when the locale is fi', async () => {
+  it('shows the Finnish Community news heading when the locale is fi', async () => {
     vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
       data: [post('b', 'Beta is open', '2026-10-01T00:00:00.000Z')],
       meta: { source: 'api' },
@@ -28,8 +29,34 @@ describe('HomeNews', () => {
     await applyLocale('fi_FI');
     await renderWithRouter(<HomeNews />);
     expect(
-      await screen.findByRole('heading', { name: 'Mitä täällä tapahtuu?' }),
+      await screen.findByRole('heading', { name: 'Yhteisön uutiset' }),
     ).toBeVisible();
+  });
+
+  it('filters to platform news only when the checkbox is toggled', async () => {
+    const fetchSpy = vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
+      data: [
+        post('tahti-1', 'Tahti release', '2026-10-02T00:00:00.000Z'),
+        {
+          ...post('kk-1', 'Konekellari mix', '2026-10-03T00:00:00.000Z'),
+          sourceKey: 'konekellari',
+        },
+      ],
+      meta: { source: 'api' },
+    });
+
+    await renderWithRouter(<HomeNews />);
+    expect(await screen.findByText('Konekellari mix')).toBeVisible();
+    expect(screen.getByText('Tahti release')).toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Platform news only' }),
+    );
+    await waitFor(() =>
+      expect(fetchSpy).toHaveBeenLastCalledWith({ platformOnly: true }),
+    );
+    expect(screen.getByText('Tahti release')).toBeVisible();
+    expect(screen.queryByText('Konekellari mix')).toBeNull();
   });
 
   it('shows the newest posts first and links to all news', async () => {

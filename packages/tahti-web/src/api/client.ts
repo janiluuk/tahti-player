@@ -560,29 +560,39 @@ export * from './support';
 
 export * from './feature-requests';
 
-export async function fetchAnnouncements(): Promise<{
+export async function fetchAnnouncements(options?: {
+  platformOnly?: boolean;
+}): Promise<{
   data: Announcement[];
   meta: FetchMeta;
 }> {
+  const platformOnly = Boolean(options?.platformOnly);
   if (isForceMock()) {
     const { listMockPublishedNews } = await import('./admin');
+    const items = listMockPublishedNews().map((post) => ({
+      id: post.id,
+      headline: post.headline,
+      summary: post.summary,
+      imageUrl: post.imageUrl ?? null,
+      linkUrl: post.linkUrl ?? null,
+      linkLabel: post.linkLabel ?? null,
+      authorName: post.authorName,
+      publishedAt: post.publishedAt!,
+    }));
     return {
-      data: listMockPublishedNews().map((post) => ({
-        id: post.id,
-        headline: post.headline,
-        summary: post.summary,
-        imageUrl: post.imageUrl ?? null,
-        linkUrl: post.linkUrl ?? null,
-        linkLabel: post.linkLabel ?? null,
-        authorName: post.authorName,
-        publishedAt: post.publishedAt!,
-      })),
+      data: items,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
   try {
-    const data = await getJson<Announcement[]>('/api/v1/news');
-    return { data, meta: { source: 'api' } };
+    const path = platformOnly
+      ? '/api/v1/news?platformOnly=true'
+      : '/api/v1/news';
+    const data = await getJson<Announcement[]>(path);
+    return {
+      data: platformOnly ? data.filter((post) => !post.sourceKey) : data,
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return withMockFallback(
       err,

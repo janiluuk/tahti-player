@@ -10,6 +10,8 @@
   "homeNews": {
     "showAllNews": "Näytä kaikki uutiset",
     "fromTahti": "Mitä täällä tapahtuu?",
+    "communityNews": "Yhteisön uutiset",
+    "platformNewsOnly": "Vain alustan uutiset",
     "badge": "Uutiset",
     "empty": "Ei vielä uutisia"
   },

@@ -773,6 +773,7 @@ export type Announcement = {
   linkUrl?: string | null;
   linkLabel?: string | null;
   authorName: string;
+  sourceKey?: string | null;
   publishedAt: string;
 };
 
