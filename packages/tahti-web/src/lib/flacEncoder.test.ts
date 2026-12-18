@@ -35,4 +35,16 @@ describe('encodeFlac', () => {
     const bytes = encodeFlac([new Float32Array(0)], 48_000);
     expect(bytes.length).toBe(4 + 4 + 34);
   });
+
+  it('appends a VORBIS_COMMENT metadata block when tags are provided', () => {
+    const bytes = encodeFlac([new Float32Array(0)], 48_000, {
+      title: 'Night Drive',
+      artist: 'Aurora Drift',
+    });
+    expect(bytes[4]).toBe(0x00);
+    expect(bytes[4 + 4 + 34]).toBe(0x84);
+    expect(new TextDecoder().decode(bytes.subarray(4 + 4 + 34))).toContain(
+      'TITLE=Night Drive',
+    );
+  });
 });

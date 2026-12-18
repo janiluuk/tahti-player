@@ -1,3 +1,5 @@
+import { buildVorbisCommentBlock, type AudioTrackTags } from './audioTags';
+
 const BLOCK_SIZE = 4096;
 const SAMPLE_BITS = 24;
 const SAMPLE_SIZE_CODE = 6;
@@ -388,6 +390,7 @@ function streamInfo(
 export function encodeFlac(
   channels: Float32Array[],
   sampleRate: number,
+  tags?: AudioTrackTags,
 ): Uint8Array<ArrayBuffer> {
   const channelCount = channels.length;
   if (channelCount < 1 || channelCount > 8) {
@@ -408,11 +411,25 @@ export function encodeFlac(
     frames.push(encodeFrame(index, length, blocks));
   }
   const info = streamInfo(sampleRate, channelCount, totalFrames);
-  const headerLength = 4 + 4 + STREAM_INFO_BYTES;
+  const vorbisBlock = buildVorbisCommentBlock(tags);
+  const streamInfoHeaderByte = vorbisBlock ? 0x00 : 0x80;
+  const headerLength = 4 + 4 + STREAM_INFO_BYTES + (vorbisBlock?.length ?? 0);
   const framesLength = frames.reduce((sum, frame) => sum + frame.length, 0);
   const out = new Uint8Array(headerLength + framesLength);
-  out.set([0x66, 0x4c, 0x61, 0x43, 0x80, 0x00, 0x00, STREAM_INFO_BYTES]);
+  out.set([
+    0x66,
+    0x4c,
+    0x61,
+    0x43,
+    streamInfoHeaderByte,
+    0x00,
+    0x00,
+    STREAM_INFO_BYTES,
+  ]);
   out.set(info, 8);
+  if (vorbisBlock) {
+    out.set(vorbisBlock, 8 + STREAM_INFO_BYTES);
+  }
   let offset = headerLength;
   for (const frame of frames) {
     out.set(frame, offset);

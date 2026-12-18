@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, MediaArtwork } from '@tahti-player/ui';
 
+import { conversionTargetsFor } from '../lib/audioConversion';
 import { formatLibrarySize } from '../lib/libraryFormat';
 import {
   nativeArtworkSrc,
@@ -90,6 +91,7 @@ type Props = {
   onPlay: (track: NativeLibraryTrack) => void;
   onQueue: (track: NativeLibraryTrack) => void;
   onReveal: (track: NativeLibraryTrack) => void;
+  onConvert?: (track: NativeLibraryTrack) => void;
   onLocate: (track: NativeLibraryTrack) => void;
   onRemove: (track: NativeLibraryTrack) => void;
   /** Called after analysis or a correction changed the catalog. */
@@ -104,6 +106,7 @@ export function TrackInspectorDialog({
   onPlay,
   onQueue,
   onReveal,
+  onConvert,
   onLocate,
   onRemove,
   onChanged,
@@ -225,6 +228,11 @@ export function TrackInspectorDialog({
               <Button variant="text" onClick={() => onReveal(track)}>
                 {t('library:trackInspector.revealInFolder')}
               </Button>
+              {onConvert && conversionTargetsFor(track.format).length > 0 ? (
+                <Button variant="text" onClick={() => onConvert(track)}>
+                  {t('trackConvert.menu')}
+                </Button>
+              ) : null}
             </>
           ) : (
             <Button variant="secondary" onClick={() => onLocate(track)}>

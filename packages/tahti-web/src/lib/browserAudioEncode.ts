@@ -1,5 +1,6 @@
 import { adtsFrame } from './adtsFrame';
 import type { ConversionTarget } from './audioConversion';
+import { buildId3v2Tag, type AudioTrackTags } from './audioTags';
 import { encodeFlac } from './flacEncoder';
 
 const MP3_KBPS = 320;
@@ -55,12 +56,13 @@ export async function isAacEncodingAvailable(): Promise<boolean> {
 export function encodeBuffer(
   buffer: AudioBuffer,
   target: ConversionTarget,
+  tags?: AudioTrackTags,
 ): Promise<Blob> {
   if (target === 'mp3') {
-    return encodeMp3(buffer);
+    return encodeMp3(buffer, tags);
   }
   if (target === 'flac') {
-    return encodeFlacTrack(buffer);
+    return encodeFlacTrack(buffer, tags);
   }
   return encodeAac(buffer);
 }
@@ -89,7 +91,10 @@ function toInt16(samples: Float32Array): Int16Array {
   return out;
 }
 
-async function encodeMp3(buffer: AudioBuffer): Promise<Blob> {
+async function encodeMp3(
+  buffer: AudioBuffer,
+  tags?: AudioTrackTags,
+): Promise<Blob> {
   if (buffer.numberOfChannels > 2) {
     throw new ConversionError('channels');
   }
@@ -99,6 +104,10 @@ async function encodeMp3(buffer: AudioBuffer): Promise<Blob> {
   const left = toInt16(buffer.getChannelData(0));
   const right = channels > 1 ? toInt16(buffer.getChannelData(1)) : null;
   const parts: Uint8Array<ArrayBuffer>[] = [];
+  const id3 = buildId3v2Tag(tags);
+  if (id3) {
+    parts.push(id3);
+  }
   for (let start = 0; start < left.length; start += MP3_BLOCK) {
     const leftBlock = left.subarray(start, start + MP3_BLOCK);
     const chunk = right
@@ -118,7 +127,10 @@ async function encodeMp3(buffer: AudioBuffer): Promise<Blob> {
   return new Blob(parts, { type: 'audio/mpeg' });
 }
 
-async function encodeFlacTrack(buffer: AudioBuffer): Promise<Blob> {
+async function encodeFlacTrack(
+  buffer: AudioBuffer,
+  tags?: AudioTrackTags,
+): Promise<Blob> {
   const channels = buffer.numberOfChannels;
   if (channels > 8) {
     throw new ConversionError('channels');
@@ -126,7 +138,7 @@ async function encodeFlacTrack(buffer: AudioBuffer): Promise<Blob> {
   const planar = Array.from({ length: channels }, (_, ch) =>
     buffer.getChannelData(ch),
   );
-  return new Blob([encodeFlac(planar, buffer.sampleRate)], {
+  return new Blob([encodeFlac(planar, buffer.sampleRate, tags)], {
     type: 'audio/flac',
   });
 }

@@ -5,6 +5,7 @@ import {
   conversionFileName,
   type ConversionTarget,
 } from './audioConversion';
+import type { AudioTrackTags } from './audioTags';
 import {
   ConversionError,
   decodeAudio,
@@ -40,13 +41,14 @@ export async function convertWebTrack(
   url: string,
   target: ConversionTarget,
   title: string,
+  tags?: AudioTrackTags,
 ): Promise<string> {
   const response = await fetch(url).catch(() => null);
   if (!response?.ok) {
     throw new ConversionError('download');
   }
   const buffer = await decodeAudio(await response.arrayBuffer());
-  const blob = await encodeBuffer(buffer, target);
+  const blob = await encodeBuffer(buffer, target, tags ?? { title });
   const fileName = conversionFileName(title, target);
   saveBlob(blob, fileName);
   return fileName;
