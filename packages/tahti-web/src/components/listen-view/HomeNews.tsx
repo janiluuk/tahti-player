@@ -113,6 +113,23 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, limit);
 
+  const headerActions = (
+    <div className="flex flex-wrap items-center gap-3">
+      <label className="text-foreground-secondary inline-flex cursor-pointer items-center gap-2 text-xs select-none">
+        <Checkbox
+          checked={platformOnly}
+          onChange={togglePlatformOnly}
+          aria-label={t('listen:homeNews.platformNewsOnly')}
+        />
+        <span>{t('listen:homeNews.platformNewsOnly')}</span>
+      </label>
+      <ButtonLink to="/news" size="sm" variant="secondary" className="gap-1.5">
+        {t('listen:homeNews.showAllNews')}
+        <ArrowRightIcon size={14} aria-hidden />
+      </ButtonLink>
+    </div>
+  );
+
   return (
     <ListenSection
       data-testid="home-news"
@@ -122,6 +139,7 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
       status={status}
       empty={items.length === 0}
       emptyTitle={t('listen:homeNews.empty')}
+      actions={headerActions}
       onRetry={retry}
     >
       {selected ? (
@@ -149,27 +167,7 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
         title={t('listen:homeNews.communityNews')}
         data-testid="home-news"
         className="pr-1"
-        actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="text-foreground-secondary inline-flex cursor-pointer items-center gap-2 text-xs select-none">
-              <Checkbox
-                checked={platformOnly}
-                onChange={togglePlatformOnly}
-                aria-label={t('listen:homeNews.platformNewsOnly')}
-              />
-              <span>{t('listen:homeNews.platformNewsOnly')}</span>
-            </label>
-            <ButtonLink
-              to="/news"
-              size="sm"
-              variant="secondary"
-              className="gap-1.5"
-            >
-              {t('listen:homeNews.showAllNews')}
-              <ArrowRightIcon size={14} aria-hidden />
-            </ButtonLink>
-          </div>
-        }
+        actions={headerActions}
       >
         {items.map((post, index) => (
           <StoryCard
@@ -184,7 +182,7 @@ export function HomeNews({ limit = 12 }: { limit?: number }) {
               />
             }
             artworkSeed={post.id}
-            kind={t('feedStory.news')}
+            kind={post.sourceKey ? post.authorName : t('feedStory.news')}
             date={storyDate(post.publishedAt)}
             dateTime={post.publishedAt}
             title={
