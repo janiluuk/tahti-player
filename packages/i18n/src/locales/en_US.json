@@ -676,6 +676,7 @@
       "goBack": "Go back",
       "goForward": "Go forward",
       "desktopOfflineNotice": "You are offline. Local files remain available.",
+      "webOfflineNotice": "You're offline. Streams and live updates will resume when your connection returns.",
       "openLocalFiles": "Open local files",
       "notifications": "Notifications",
       "messages": "Messages",

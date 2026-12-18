@@ -15,7 +15,7 @@ export function DesktopOfflineBanner() {
   );
 
   useEffect(() => {
-    if (!desktopApp || typeof window === 'undefined') {
+    if (typeof window === 'undefined') {
       return;
     }
     const handleOnline = () => setOnline(true);
@@ -26,13 +26,13 @@ export function DesktopOfflineBanner() {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [desktopApp]);
+  }, []);
 
-  if (!desktopApp || online) {
+  if (online) {
     return null;
   }
 
-  const hasLocalLibrary = getNativeLibrary() !== null;
+  const hasLocalLibrary = desktopApp && getNativeLibrary() !== null;
 
   return (
     <div
@@ -42,7 +42,11 @@ export function DesktopOfflineBanner() {
     >
       <div className="flex min-w-0 items-center gap-2">
         <WifiOffIcon size={14} className="shrink-0" aria-hidden />
-        <span>{t('nav.desktopOfflineNotice')}</span>
+        <span>
+          {desktopApp
+            ? t('nav.desktopOfflineNotice')
+            : t('nav.webOfflineNotice')}
+        </span>
       </div>
       {hasLocalLibrary ? (
         <ButtonLink
