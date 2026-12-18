@@ -1,6 +1,7 @@
 import type { FetchMeta } from '../client';
 import { isForceMock, withMockFallback } from '../mode';
 import { requestJson } from '../request-json';
+import { MOCK_FAN_PAYOUT, MOCK_RECENT_SOUNDS } from './studio-recent-mock';
 
 export type RecentSound = {
   id: string;
@@ -8,24 +9,6 @@ export type RecentSound = {
   durationSec: number | null;
   createdAt: string;
 };
-
-/** Sample uploads for the anonymous Studio preview and offline demos. */
-const MOCK_RECENT_SOUNDS: RecentSound[] = [
-  {
-    id: 'arch-1',
-    title: 'Midnight Broadcast',
-    durationSec: 3600,
-    createdAt: '2026-10-18T20:00:00.000Z',
-  },
-  {
-    id: 'arch-2',
-    title: 'Night Drive Sessions',
-    durationSec: 2412,
-    createdAt: '2026-10-14T19:30:00.000Z',
-  },
-];
-
-const MOCK_FAN_PAYOUT = { thisMonthNetCents: 1240 };
 
 /** The artist's newest uploads (`GET /api/me/sound/recent`, two rows). */
 export async function fetchRecentSounds(): Promise<{
